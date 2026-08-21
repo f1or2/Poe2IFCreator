@@ -9,3 +9,23 @@ html, body, #root {
 * {
   box-sizing: border-box;
 }
+
+/* Кастомний темний скролбар */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0e0e11;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2e261f;
+  border-radius: 3px;
+  border: 1px solid #1a1612;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e5a93c;
+}

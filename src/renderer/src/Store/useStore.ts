@@ -1,52 +1,57 @@
 import { create } from 'zustand';
 
-// Описуємо тип для кольору (як у PoE: від 0 до 255)
 export interface Color {
   r: number;
   g: number;
   b: number;
-  a?: number; // Прозорість (опціонально, за замовчуванням 255)
+  a?: number;
 }
 
-// Описуємо всі можливі налаштування для одного предмета
+export type MinimapColor = 'Red' | 'Green' | 'Blue' | 'Brown' | 'White' | 'Yellow' | 'Cyan' | 'Grey' | 'Orange' | 'Pink' | 'Purple';
+export type MinimapShape = 'Circle' | 'Diamond' | 'Hexagon' | 'Square' | 'Star' | 'Triangle' | 'Cross' | 'Moon' | 'Raindrop' | 'Kite' | 'Pentagon' | 'UpsideDownDrop';
+export type EffectColor = 'Red' | 'Green' | 'Blue' | 'Brown' | 'White' | 'Yellow' | 'Cyan' | 'Grey' | 'Orange' | 'Pink' | 'Purple';
+
 export interface ItemStyle {
+  hidden?: boolean; // false або undefined -> Show, true -> Hide
   textColor?: Color;
   backgroundColor?: Color;
   borderColor?: Color;
   fontSize?: number;
+  minimapIcon?: {
+    size: 0 | 1 | 2;
+    color: MinimapColor;
+    shape: MinimapShape;
+  };
+  playEffect?: {
+    color: EffectColor;
+    temp?: boolean;
+  };
+  alertSound?: {
+    id: number;
+    volume: number;
+  };
 }
 
 interface AppState {
   selectedItem: string | null;
   setSelectedItem: (id: string | null) => void;
-  
-  // Словник стилів: ключ — це назва предмета (наприклад, "Chaos Orb"), значення — його стиль
   styles: Record<string, ItemStyle>;
-  
-  // Функція для оновлення стилю конкретного предмета
   updateItemStyle: (id: string, newStyle: Partial<ItemStyle>) => void;
-  
-  // ДОДАНО: Функція для повного перезапису всіх стилів (потрібна для парсера з тексту)
-  setAllStyles: (newStyles: Record<string, ItemStyle>) => void; 
+  setAllStyles: (newStyles: Record<string, ItemStyle>) => void;
 }
 
 export const useStore = create<AppState>((set) => ({
   selectedItem: 'Chaos Orb',
   setSelectedItem: (id) => set({ selectedItem: id }),
-  
-  styles: {}, // Спочатку словник порожній
-  
-  // Логіка оновлення: беремо старий стан предмета і накладаємо на нього нові налаштування
+  styles: {},
   updateItemStyle: (id, newStyle) => set((state) => ({
     styles: {
       ...state.styles,
       [id]: {
-        ...(state.styles[id] || {}), // Якщо стиль вже був — залишаємо старе
-        ...newStyle                  // Перезаписуємо новими налаштуваннями
+        ...(state.styles[id] || {}),
+        ...newStyle
       }
     }
   })),
-
-  // ДОДАНО: Реалізація функції перезапису стилів
   setAllStyles: (newStyles) => set({ styles: newStyles })
 }));
