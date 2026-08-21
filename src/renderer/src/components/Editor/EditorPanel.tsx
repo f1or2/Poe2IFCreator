@@ -65,6 +65,12 @@ const hexToRgb = (hex: string) => {
   } : { r: 255, g: 255, b: 255 };
 };
 
+const toRgbaString = (color?: Color, defaultColor = { r: 255, g: 255, b: 255, a: 255 }) => {
+  const c = color || defaultColor;
+  const alpha = (c.a ?? 255) / 255;
+  return `rgba(${c.r}, ${c.g}, ${c.b}, ${alpha})`;
+};
+
 const ColorPickerBlock = ({ label, color, onChange }: { label: string, color?: Color, onChange: (newColor: Color) => void }) => {
   const safeColor = color || { r: 255, g: 255, b: 255, a: 255 };
   const hexColor = rgbToHex(safeColor.r, safeColor.g, safeColor.b);
@@ -266,6 +272,36 @@ export const EditorPanel: React.FC = () => {
                   </label>
                 </div>
 
+                {/* ВІКОНЦЕ ПОПЕРЕДНЬОГО ПЕРЕГЛЯДУ ПІД ЧЕКБОКСОМ */}
+                <div style={{ 
+                  marginBottom: '16px', 
+                  padding: '24px 16px', 
+                  backgroundColor: '#0a0a0c', 
+                  borderRadius: '6px', 
+                  border: '1px solid #262626',
+                  display: 'flex', 
+                  justifyContent: 'center', 
+                  alignItems: 'center',
+                  minHeight: '70px',
+                  boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.6)'
+                }}>
+                  <div style={{
+                    color: toRgbaString(currentStyle.textColor, { r: 255, g: 255, b: 255, a: 255 }),
+                    backgroundColor: toRgbaString(currentStyle.backgroundColor, { r: 0, g: 0, b: 0, a: 200 }),
+                    border: `1.5px solid ${toRgbaString(currentStyle.borderColor, { r: 120, g: 120, b: 120, a: 255 })}`,
+                    fontSize: `${(currentStyle.fontSize ?? 32) * 0.65}px`,
+                    padding: '4px 12px',
+                    fontFamily: 'serif',
+                    letterSpacing: '0.5px',
+                    textAlign: 'center',
+                    userSelect: 'none',
+                    boxShadow: '0 4px 12px rgba(0,0,0,0.5)',
+                    transition: 'all 0.1s ease'
+                  }}>
+                    {selectedItem}
+                  </div>
+                </div>
+
                 {/* Розмір шрифту */}
                 <div style={{ marginBottom: '16px', padding: '10px', backgroundColor: '#1a1a1d', borderRadius: '6px' }}>
                   <div style={{ marginBottom: '8px', fontWeight: 'bold', color: '#ccc' }}>Розмір шрифту: {currentStyle.fontSize ?? 32}</div>
@@ -412,7 +448,7 @@ export const EditorPanel: React.FC = () => {
               onChange={(e) => setFilterText(e.target.value)}
               readOnly={!isManualEdit} 
               spellCheck={false}
-              placeholder="Код фільтра..."
+              placeholder="Фільтр ще не створено..."
               style={{
                 flex: 1, width: '100%', boxSizing: 'border-box',
                 backgroundColor: isManualEdit ? '#050505' : '#1a1a1d', 
