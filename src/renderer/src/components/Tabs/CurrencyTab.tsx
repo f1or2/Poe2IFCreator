@@ -2,10 +2,10 @@ import React from 'react';
 import { Slot } from '../Stash/Slot';
 import { useStore } from '../../Store/useStore'; // Підключаємо наш стор
 
-// Наша магічна функція для генерації шляху до іконки
+// Оновлений шлях до src/renderer/src/assets/img/currency/
 const getIcon = (id: string) => {
   const fileName = id.toLowerCase().replace(/'/g, '').replace(/ /g, '_');
-  return `/currency/${fileName}.png`;
+  return new URL(`../../assets/img/currency/${fileName}.png`, import.meta.url).href;
 };
 
 const LEFT_BLOCK_CURRENCIES = [

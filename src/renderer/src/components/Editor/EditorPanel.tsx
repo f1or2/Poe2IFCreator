@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useStore, Color, ItemStyle, MinimapColor, MinimapShape, EffectColor } from '../../Store/useStore';
+import { PoeMinimapIcon } from './PoeMinimapIcon';
 
 type EditorTabId = 'settings' | 'simulation' | 'code';
 
@@ -325,31 +326,52 @@ export const EditorPanel: React.FC = () => {
                     />
                   </div>
                   {currentStyle.minimapIcon && (
-                    <div style={{ display: 'flex', gap: '8px', marginTop: '8px' }}>
-                      <select 
-                        value={currentStyle.minimapIcon.size} 
-                        onChange={(e) => updateItemStyle(selectedItem, { minimapIcon: { ...currentStyle.minimapIcon!, size: Number(e.target.value) as 0 | 1 | 2 } })}
-                        style={selectStyle}
-                      >
-                        <option value={0}>Велика</option>
-                        <option value={1}>Середня</option>
-                        <option value={2}>Мала</option>
-                      </select>
-                      <select 
-                        value={currentStyle.minimapIcon.color} 
-                        onChange={(e) => updateItemStyle(selectedItem, { minimapIcon: { ...currentStyle.minimapIcon!, color: e.target.value as MinimapColor } })}
-                        style={selectStyle}
-                      >
-                        {MINIMAP_COLORS.map(c => <option key={c} value={c}>{ICON_COLOR_TRANSLATIONS[c]}</option>)}
-                      </select>
-                      <select 
-                        value={currentStyle.minimapIcon.shape} 
-                        onChange={(e) => updateItemStyle(selectedItem, { minimapIcon: { ...currentStyle.minimapIcon!, shape: e.target.value as MinimapShape } })}
-                        style={selectStyle}
-                      >
-                        {MINIMAP_SHAPES.map(s => <option key={s} value={s}>{SHAPE_TRANSLATIONS[s]}</option>)}
-                      </select>
-                    </div>
+                    <>
+                      <div style={{ display: 'flex', gap: '8px', marginTop: '8px', marginBottom: '12px' }}>
+                        <select 
+                          value={currentStyle.minimapIcon.size} 
+                          onChange={(e) => updateItemStyle(selectedItem, { minimapIcon: { ...currentStyle.minimapIcon!, size: Number(e.target.value) as 0 | 1 | 2 } })}
+                          style={selectStyle}
+                        >
+                          <option value={0}>Велика</option>
+                          <option value={1}>Середня</option>
+                          <option value={2}>Мала</option>
+                        </select>
+                        <select 
+                          value={currentStyle.minimapIcon.color} 
+                          onChange={(e) => updateItemStyle(selectedItem, { minimapIcon: { ...currentStyle.minimapIcon!, color: e.target.value as MinimapColor } })}
+                          style={selectStyle}
+                        >
+                          {MINIMAP_COLORS.map(c => <option key={c} value={c}>{ICON_COLOR_TRANSLATIONS[c]}</option>)}
+                        </select>
+                        <select 
+                          value={currentStyle.minimapIcon.shape} 
+                          onChange={(e) => updateItemStyle(selectedItem, { minimapIcon: { ...currentStyle.minimapIcon!, shape: e.target.value as MinimapShape } })}
+                          style={selectStyle}
+                        >
+                          {MINIMAP_SHAPES.map(s => <option key={s} value={s}>{SHAPE_TRANSLATIONS[s]}</option>)}
+                        </select>
+                      </div>
+
+                      {/* Візуальне відображення обраної іконки */}
+                      <div style={{ 
+                        padding: '16px', 
+                        backgroundColor: '#161619', // Більш спокійний фон, як у сусідніх блоків
+                        borderRadius: '6px', 
+                        border: '1px solid #262626', // М'якша рамка
+                        display: 'flex', 
+                        alignItems: 'center', 
+                        justifyContent: 'center', // Чітке центрування
+                        minHeight: '75px',
+                        boxShadow: 'inset 0 1px 4px rgba(0,0,0,0.3)' // Неагресивна внутрішня тінь
+                      }}>
+                        <PoeMinimapIcon 
+                          shape={currentStyle.minimapIcon.shape} 
+                          color={currentStyle.minimapIcon.color} 
+                          size={currentStyle.minimapIcon.size} 
+                        />
+                      </div>
+                    </>
                   )}
                 </div>
 
