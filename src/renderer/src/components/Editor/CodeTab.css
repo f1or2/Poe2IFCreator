@@ -1,0 +1,69 @@
+/* --- CODE TAB STYLES --- */
+
+.code-tab-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+}
+
+.code-tab-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.code-tab-title {
+  margin: 0;
+  color: #ccc;
+}
+
+.code-tab-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.code-tab-label-active {
+  color: #e5a93c;
+}
+
+.code-tab-label-inactive {
+  color: #888;
+}
+
+.code-tab-checkbox {
+  accent-color: #e5a93c;
+  width: 16px;
+  height: 16px;
+}
+
+.code-tab-textarea {
+  flex: 1;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: Consolas, monospace;
+  font-size: 14px;
+  padding: 12px;
+  border: 1px solid #262626;
+  border-radius: 4px;
+  resize: none;
+  outline: none;
+  line-height: 1.5;
+  transition: all 0.3s ease;
+}
+
+.code-tab-textarea-active {
+  background-color: #050505;
+  color: #e5a93c;
+  cursor: text;
+}
+
+.code-tab-textarea-inactive {
+  background-color: #1a1a1d;
+  color: #888;
+  cursor: not-allowed;
+}

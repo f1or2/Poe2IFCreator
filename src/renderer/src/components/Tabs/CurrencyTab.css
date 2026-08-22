@@ -1,0 +1,73 @@
+/* src/components/Tabs/CurrencyTab.css */
+
+.currency-tab-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at 50% 50%, #222226 0%, #202024 45%, #121215 85%, #08080a 100%);
+  box-shadow: inset 0 0 45px rgba(0, 0, 0, 0.85);
+  border: 2px solid #362d24;
+  padding: 2vw;
+  border-radius: 6px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.currency-tab-grid {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 1vw;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.currency-block-left {
+  grid-column: 1 / 4;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1vw;
+  align-content: start;
+}
+
+.currency-block-center {
+  grid-column: 5 / 8;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5vw;
+}
+
+.currency-block-right {
+  grid-column: 9 / 12;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1vw;
+  align-content: start;
+}
+
+.currency-center-inner-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1vw;
+}
+
+.currency-center-item-left {
+  grid-column: 1 / 2;
+}
+
+.currency-center-item-right {
+  grid-column: 3 / 4;
+}
+
+.currency-center-bottom-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.currency-center-bottom-inner {
+  width: 64.5%;
+}
+
+.currency-bottom-slot {
+  margin-top: 1.5vw;
+}

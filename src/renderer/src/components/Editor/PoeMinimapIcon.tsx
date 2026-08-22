@@ -1,5 +1,6 @@
 import React from 'react';
 import { MinimapColor, MinimapShape } from '../../Store/useStore';
+import './PoeMinimapIcon.css'; // Підключаємо стилі
 
 // Автоматичне сканування всіх png-файлів у папці minimap-icon
 const icons = import.meta.glob('../../assets/img/minimap-icon/*.png', {
@@ -34,27 +35,12 @@ export const PoeMinimapIcon: React.FC<Props> = ({ shape, color, size }) => {
   if (!src) {
     return (
       <div
-        style={{
-          width: `${containerPx}px`,
-          height: `${containerPx}px`,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          flexShrink: 0
-        }}
+        className="minimap-icon-wrapper"
+        style={{ width: `${containerPx}px`, height: `${containerPx}px` }}
       >
         <div
-          style={{
-            width: `${displayPx}px`,
-            height: `${displayPx}px`,
-            border: '1px dashed #666',
-            borderRadius: '4px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: '14px',
-            color: '#888'
-          }}
+          className="minimap-icon-placeholder"
+          style={{ width: `${displayPx}px`, height: `${displayPx}px` }}
           title={`Файл не знайдено`}
         >
           ?
@@ -65,34 +51,17 @@ export const PoeMinimapIcon: React.FC<Props> = ({ shape, color, size }) => {
 
   return (
     <div
-      style={{
-        width: `${containerPx}px`,
-        height: `${containerPx}px`,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        flexShrink: 0
-      }}
+      className="minimap-icon-wrapper"
+      style={{ width: `${containerPx}px`, height: `${containerPx}px` }}
     >
       <div
-        style={{
-          width: `${displayPx}px`,
-          height: `${displayPx}px`,
-          display: 'inline-flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          filter: 'drop-shadow(0 2px 6px rgba(0,0,0,0.9))'
-        }}
+        className="minimap-icon-inner"
+        style={{ width: `${displayPx}px`, height: `${displayPx}px` }}
       >
         <img
           src={src}
           alt={`${shape} ${color}`}
-          style={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'contain',
-            imageRendering: 'pixelated'
-          }}
+          className="minimap-icon-image"
         />
       </div>
     </div>

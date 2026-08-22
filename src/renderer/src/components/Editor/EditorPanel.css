@@ -1,0 +1,59 @@
+/* --- EDITOR PANEL STYLES --- */
+
+.editor-panel-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.editor-panel-nav {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #262626;
+  padding-bottom: 12px;
+}
+
+.editor-panel-nav-btn {
+  padding: 8px 16px;
+  border: 1px solid #3d3329;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.editor-panel-nav-btn-active {
+  background-color: #2a2a2e;
+  color: #e5a93c;
+}
+
+.editor-panel-nav-btn-inactive {
+  background-color: transparent;
+  color: #888;
+}
+
+.editor-panel-nav-btn-inactive:hover {
+  background-color: #1a1a1d;
+  color: #aaa;
+}
+
+.editor-panel-nav-btn-save {
+  margin-left: auto;
+  font-size: 16px;
+}
+
+.editor-panel-content {
+  flex: 1;
+  background-color: #121215;
+  border-radius: 8px;
+  padding: 16px;
+  border: 1px solid #362d24;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.editor-panel-placeholder {
+  color: #ccc;
+  margin-top: 0;
+}
