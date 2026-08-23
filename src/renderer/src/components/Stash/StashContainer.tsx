@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { TabConfig, TabId } from '../../types/stash';
 import { CurrencyTab } from '../Tabs/CurrencyTab';
+import './StashContainer.css'; // Підключаємо стилі
 
 const TABS: TabConfig[] = [
   { id: 'currency', label: 'Currency', color: '#c58b2b' },
@@ -14,46 +15,17 @@ export const StashContainer: React.FC = () => {
   const [activeTab, setActiveTab] = useState<TabId>('currency');
 
   return (
-    <div
-      style={{
-        width: '100%',
-        height: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        background: '#0a0a0a',
-        border: '2px solid #262626',
-        borderRadius: '8px',
-        padding: '16px',
-        boxShadow: '0 4px 20px rgba(0,0,0,0.8)',
-        boxSizing: 'border-box'
-      }}
-    >
+    <div className="stash-container">
       {/* Шапка з вкладками */}
-      <div
-        style={{
-          display: 'flex',
-          gap: '6px',
-          marginBottom: '12px',
-          borderBottom: '1px solid #262626',
-          paddingBottom: '8px'
-        }}
-      >
+      <div className="stash-header-tabs">
         {TABS.map((tab) => {
           const isActive = activeTab === tab.id;
           return (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              style={{
-                backgroundColor: isActive ? tab.color : '#1e1e1e',
-                color: isActive ? '#fff' : '#888',
-                border: `1px solid ${isActive ? tab.color : '#333'}`,
-                padding: '6px 14px',
-                borderRadius: '4px',
-                cursor: 'pointer',
-                fontWeight: isActive ? 'bold' : 'normal',
-                transition: 'all 0.15s ease'
-              }}
+              className={`stash-tab-btn ${isActive ? 'stash-tab-btn-active' : 'stash-tab-btn-inactive'}`}
+              style={isActive ? { backgroundColor: tab.color, borderColor: tab.color } : undefined}
             >
               {tab.label}
             </button>
@@ -62,11 +34,11 @@ export const StashContainer: React.FC = () => {
       </div>
 
       {/* Вміст активної вкладки */}
-      <div style={{ flex: 1, overflowY: 'auto' }}>
+      <div className="stash-content-area">
         {activeTab === 'currency' ? (
           <CurrencyTab />
         ) : (
-          <div style={{ padding: '30px', color: '#666', textAlign: 'center' }}>
+          <div className="stash-placeholder-message">
             Вкладка <strong>{activeTab}</strong> в розробці...
           </div>
         )}

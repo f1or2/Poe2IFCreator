@@ -1,12 +1,7 @@
 import React from 'react';
 import { MinimapColor, MinimapShape } from '../../Store/useStore';
-import './PoeMinimapIcon.css'; // Підключаємо стилі
-
-// Автоматичне сканування всіх png-файлів у папці minimap-icon
-const icons = import.meta.glob('../../assets/img/minimap-icon/*.png', {
-  eager: true,
-  import: 'default'
-}) as Record<string, string>;
+import { MINIMAP_COLOR_INDEX, MINIMAP_SHAPE_INDEX } from '../../constants/filterConstants';
+import './PoeMinimapIcon.css';
 
 interface Props {
   shape: MinimapShape;
@@ -15,55 +10,38 @@ interface Props {
 }
 
 export const PoeMinimapIcon: React.FC<Props> = ({ shape, color, size }) => {
-  const exactKey = `../../assets/img/minimap-icon/${shape}_${color}_${size}.png`;
-  const baseKey = `../../assets/img/minimap-icon/${shape}_${color}.png`;
+  // Розміри для відображення: Велика: 80px | Середня: 60px | Мала: 40px
+  const displayPx = size === 0 ? 80 : size === 1 ? 60 : 40;
+  const containerPx = 84; // Обгортка
 
-  // Спочатку шукаємо точний файл з цифрою, якщо немає — беремо базовий
-  const exactSrc = icons[exactKey];
-  const baseSrc = icons[baseKey];
-  const src = exactSrc || baseSrc;
+  // Математика спрайта
+  const ICON_SIZE = 64; 
+  const STRIDE = 128;
 
-  // Збільшені розміри для кращої видимості в редакторі
-  // Велика: 80px | Середня: 60px | Мала: 40px
-  const displayPx = exactSrc 
-    ? 80 
-    : (size === 0 ? 80 : size === 1 ? 60 : 40);
+  const colIdx = MINIMAP_COLOR_INDEX[color] ?? 0;
+  const rowIdx = MINIMAP_SHAPE_INDEX[shape] ?? 0;
 
-  // Фіксований розмір обгортки, щоб дизайн не стрибав
-  const containerPx = 84; 
+  // Зсув фону
+  const posX = colIdx * STRIDE + 3;
+  const posY = rowIdx * STRIDE;
 
-  if (!src) {
-    return (
-      <div
-        className="minimap-icon-wrapper"
-        style={{ width: `${containerPx}px`, height: `${containerPx}px` }}
-      >
-        <div
-          className="minimap-icon-placeholder"
-          style={{ width: `${displayPx}px`, height: `${displayPx}px` }}
-          title={`Файл не знайдено`}
-        >
-          ?
-        </div>
-      </div>
-    );
-  }
+  // Вираховуємо коефіцієнт масштабування (наприклад, 80 / 64 = 1.25)
+  const scaleRatio = displayPx / ICON_SIZE;
 
   return (
-    <div
+    <div 
       className="minimap-icon-wrapper"
       style={{ width: `${containerPx}px`, height: `${containerPx}px` }}
     >
       <div
-        className="minimap-icon-inner"
-        style={{ width: `${displayPx}px`, height: `${displayPx}px` }}
-      >
-        <img
-          src={src}
-          alt={`${shape} ${color}`}
-          className="minimap-icon-image"
-        />
-      </div>
+        className="minimap-icon-sprite"
+        style={{
+          width: `${ICON_SIZE}px`,
+          height: `${ICON_SIZE}px`,
+          backgroundPosition: `-${posX}px -${posY}px`,
+          transform: `scale(${scaleRatio})`
+        }}
+      />
     </div>
   );
 };

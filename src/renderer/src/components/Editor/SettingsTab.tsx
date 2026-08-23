@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import { useStore, Color, MinimapColor, MinimapShape, EffectColor } from '../../Store/useStore';
 import { PoeMinimapIcon } from './PoeMinimapIcon';
+import { PoeBeamIcon } from './PoeBeamIcon';
 import { 
   ICON_COLOR_TRANSLATIONS, 
   EFFECT_COLOR_TRANSLATIONS, 
@@ -10,7 +11,12 @@ import {
   EFFECT_COLORS 
 } from '../../constants/filterConstants';
 import { rgbToHex, hexToRgb, toRgbaString } from '../../utils/filterUtils';
-import './SettingsTab.css'; // Підключаємо стилі
+import { soundService } from '../../utils/audioService';
+import './SettingsTab.css';
+
+// ГЛОБАЛЬНИЙ КЕШ
+const customSoundFileCache: Record<string, string> = {};
+const previousSoundSettings: Record<string, { custom?: any; builtin?: any }> = {};
 
 const ColorPickerBlock = ({ 
   label, 
@@ -63,10 +69,133 @@ const ColorPickerBlock = ({
 export const SettingsTab: React.FC = () => {
   const { selectedItem, styles, updateItemStyle } = useStore();
   const currentStyle = selectedItem ? (styles[selectedItem] ?? {}) : {};
+  const soundInputRef = useRef<HTMLInputElement | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const [soundMode, setSoundMode] = useState<'builtin' | 'custom'>(
+    currentStyle.customSound ? 'custom' : 'builtin'
+  );
+
+  useEffect(() => {
+    if (currentStyle.customSound) {
+      setSoundMode('custom');
+    } else {
+      setSoundMode('builtin');
+    }
+  }, [selectedItem]);
+
+  useEffect(() => {
+    if (!selectedItem) return;
+    if (currentStyle.customSound) {
+      previousSoundSettings[selectedItem] = { ...previousSoundSettings[selectedItem], custom: currentStyle.customSound };
+    }
+    if (currentStyle.alertSound) {
+      previousSoundSettings[selectedItem] = { ...previousSoundSettings[selectedItem], builtin: currentStyle.alertSound };
+    }
+  }, [selectedItem, currentStyle.customSound, currentStyle.alertSound]);
+
+  useEffect(() => {
+    const el = soundInputRef.current;
+    if (!el || !currentStyle.alertSound || !selectedItem || soundMode !== 'builtin') return;
+
+    const handleWheelNative = (e: WheelEvent) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 1 : -1;
+      const currentId = currentStyle.alertSound?.id ?? 1;
+      const newId = Math.max(1, Math.min(16, currentId + delta));
+      updateItemStyle(selectedItem, {
+        alertSound: { ...currentStyle.alertSound!, id: newId }
+      });
+    };
+
+    el.addEventListener('wheel', handleWheelNative, { passive: false });
+    return () => {
+      el.removeEventListener('wheel', handleWheelNative);
+    };
+  }, [selectedItem, currentStyle.alertSound?.id, currentStyle.alertSound?.volume, soundMode, updateItemStyle]);
 
   if (!selectedItem) {
     return <p className="settings-placeholder">Оберіть предмет у лівій панелі.</p>;
   }
+
+  const hasAnySound = !!(currentStyle.alertSound || currentStyle.customSound);
+
+  const handleSoundCheckbox = (enabled: boolean) => {
+    if (!enabled) {
+      updateItemStyle(selectedItem, { alertSound: undefined, customSound: undefined });
+    } else {
+      if (soundMode === 'builtin') {
+        updateItemStyle(selectedItem, { 
+          alertSound: previousSoundSettings[selectedItem]?.builtin || { id: 1, volume: 300 }, 
+          customSound: undefined 
+        });
+      } else {
+        const fallbackCustom = previousSoundSettings[selectedItem]?.custom || { soundFile: 'sound.mp3', volume: 300, optional: false };
+        if (!fallbackCustom.soundDataUrl && customSoundFileCache[fallbackCustom.soundFile]) {
+          fallbackCustom.soundDataUrl = customSoundFileCache[fallbackCustom.soundFile];
+        }
+        updateItemStyle(selectedItem, {
+          customSound: fallbackCustom,
+          alertSound: undefined
+        });
+      }
+    }
+  };
+
+  const handleModeSwitch = (mode: 'builtin' | 'custom') => {
+    setSoundMode(mode);
+    if (!hasAnySound) return;
+
+    if (mode === 'builtin') {
+      const vol = currentStyle.customSound?.volume ?? 300;
+      updateItemStyle(selectedItem, {
+        alertSound: previousSoundSettings[selectedItem]?.builtin || { id: 1, volume: vol },
+        customSound: undefined
+      });
+    } else {
+      const vol = currentStyle.alertSound?.volume ?? 300;
+      const fallbackCustom = previousSoundSettings[selectedItem]?.custom || { soundFile: 'sound.mp3', volume: vol, optional: false };
+      
+      if (!fallbackCustom.soundDataUrl && fallbackCustom.soundFile && customSoundFileCache[fallbackCustom.soundFile]) {
+        fallbackCustom.soundDataUrl = customSoundFileCache[fallbackCustom.soundFile];
+      }
+
+      updateItemStyle(selectedItem, {
+        customSound: fallbackCustom,
+        alertSound: undefined
+      });
+    }
+  };
+
+  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !selectedItem) return;
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const dataUrl = event.target?.result as string;
+      customSoundFileCache[file.name] = dataUrl;
+
+      const updatedCustomSound = {
+        soundFile: file.name,
+        soundDataUrl: dataUrl,
+        volume: currentStyle.customSound?.volume ?? 300,
+        optional: currentStyle.customSound?.optional ?? false
+      };
+
+      previousSoundSettings[selectedItem] = {
+        ...previousSoundSettings[selectedItem],
+        custom: updatedCustomSound
+      };
+
+      updateItemStyle(selectedItem, {
+        customSound: updatedCustomSound,
+        alertSound: undefined
+      });
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  };
 
   const handleColorUpdate = (type: 'textColor' | 'backgroundColor' | 'borderColor', newColor: Color) => {
     updateItemStyle(selectedItem, { [type]: newColor });
@@ -99,7 +228,7 @@ export const SettingsTab: React.FC = () => {
         </label>
       </div>
 
-      {/* ВІКОНЦЕ ПОПЕРЕДНЬОГО ПЕРЕГЛЯДУ (Інлайн стилі залишаються, бо вони динамічні) */}
+      {/* ВІКОНЦЕ ПОПЕРЕДНЬОГО ПЕРЕГЛЯДУ */}
       <div className="settings-preview-wrapper">
         <div className="settings-preview-text" style={{
           color: toRgbaString(currentStyle.textColor, { r: 255, g: 255, b: 255, a: 255 }),
@@ -129,7 +258,7 @@ export const SettingsTab: React.FC = () => {
       <ColorPickerBlock label="Колір фону" color={currentStyle.backgroundColor} onChange={(c) => handleColorUpdate('backgroundColor', c)} />
       <ColorPickerBlock label="Колір рамки" color={currentStyle.borderColor} onChange={(c) => handleColorUpdate('borderColor', c)} />
 
-      {/* Іконка на міні-карті */}
+      {/* Іконка на міні-карті (ОНОВЛЕНИЙ ДИЗАЙН: вертикальні селектори) */}
       <div className="settings-block">
         <div className="settings-row-between settings-block-title" style={{ marginBottom: 0 }}>
           <span>Іконка на міні-карті</span>
@@ -141,44 +270,57 @@ export const SettingsTab: React.FC = () => {
           />
         </div>
         {currentStyle.minimapIcon && (
-          <>
-            <div className="settings-select-group">
-              <select 
-                value={currentStyle.minimapIcon.size} 
-                onChange={(e) => updateItemStyle(selectedItem, { minimapIcon: { ...currentStyle.minimapIcon!, size: Number(e.target.value) as 0 | 1 | 2 } })}
-                className="settings-select"
-              >
-                <option value={0}>Велика</option>
-                <option value={1}>Середня</option>
-                <option value={2}>Мала</option>
-              </select>
-              <select 
-                value={currentStyle.minimapIcon.color} 
-                onChange={(e) => updateItemStyle(selectedItem, { minimapIcon: { ...currentStyle.minimapIcon!, color: e.target.value as MinimapColor } })}
-                className="settings-select"
-              >
-                {MINIMAP_COLORS.map(c => <option key={c} value={c}>{ICON_COLOR_TRANSLATIONS[c]}</option>)}
-              </select>
-              <select 
-                value={currentStyle.minimapIcon.shape} 
-                onChange={(e) => updateItemStyle(selectedItem, { minimapIcon: { ...currentStyle.minimapIcon!, shape: e.target.value as MinimapShape } })}
-                className="settings-select"
-              >
-                {MINIMAP_SHAPES.map(s => <option key={s} value={s}>{SHAPE_TRANSLATIONS[s]}</option>)}
-              </select>
+          <div className="settings-preview-card">
+            <div className="settings-preview-controls">
+              
+              <div className="settings-control-row">
+                <span className="settings-control-label">Розмір</span>
+                <select 
+                  value={currentStyle.minimapIcon.size} 
+                  onChange={(e) => updateItemStyle(selectedItem, { minimapIcon: { ...currentStyle.minimapIcon!, size: Number(e.target.value) as 0 | 1 | 2 } })}
+                  className="settings-select"
+                >
+                  <option value={0}>Великий</option>
+                  <option value={1}>Середній</option>
+                  <option value={2}>Малий</option>
+                </select>
+              </div>
+
+              <div className="settings-control-row">
+                <span className="settings-control-label">Колір</span>
+                <select 
+                  value={currentStyle.minimapIcon.color} 
+                  onChange={(e) => updateItemStyle(selectedItem, { minimapIcon: { ...currentStyle.minimapIcon!, color: e.target.value as MinimapColor } })}
+                  className="settings-select"
+                >
+                  {MINIMAP_COLORS.map(c => <option key={c} value={c}>{ICON_COLOR_TRANSLATIONS[c]}</option>)}
+                </select>
+              </div>
+
+              <div className="settings-control-row">
+                <span className="settings-control-label">Форма</span>
+                <select 
+                  value={currentStyle.minimapIcon.shape} 
+                  onChange={(e) => updateItemStyle(selectedItem, { minimapIcon: { ...currentStyle.minimapIcon!, shape: e.target.value as MinimapShape } })}
+                  className="settings-select"
+                >
+                  {MINIMAP_SHAPES.map(s => <option key={s} value={s}>{SHAPE_TRANSLATIONS[s]}</option>)}
+                </select>
+              </div>
+
             </div>
-            <div className="settings-icon-preview">
+            <div className="settings-preview-box">
               <PoeMinimapIcon 
                 shape={currentStyle.minimapIcon.shape} 
                 color={currentStyle.minimapIcon.color} 
                 size={currentStyle.minimapIcon.size} 
               />
             </div>
-          </>
+          </div>
         )}
       </div>
 
-      {/* Промінь світла */}
+      {/* Промінь світла (ОНОВЛЕНИЙ ДИЗАЙН: вертикальні селектори) */}
       <div className="settings-block">
         <div className="settings-row-between settings-block-title" style={{ marginBottom: 0 }}>
           <span>Промінь світла</span>
@@ -190,58 +332,202 @@ export const SettingsTab: React.FC = () => {
           />
         </div>
         {currentStyle.playEffect && (
-          <div className="settings-effect-row">
-            <select 
-              value={currentStyle.playEffect.color} 
-              onChange={(e) => updateItemStyle(selectedItem, { playEffect: { ...currentStyle.playEffect!, color: e.target.value as EffectColor } })}
-              className="settings-select"
-            >
-              {EFFECT_COLORS.map(c => <option key={c} value={c}>{EFFECT_COLOR_TRANSLATIONS[c]}</option>)}
-            </select>
-            <label className="settings-checkbox-label-small">
-              <input 
-                type="checkbox" 
-                checked={currentStyle.playEffect.temp ?? false} 
-                onChange={(e) => updateItemStyle(selectedItem, { playEffect: { ...currentStyle.playEffect!, temp: e.target.checked } })}
-                className="settings-checkbox"
-              />
-              Зникаючий
-            </label>
+          <div className="settings-preview-card">
+            <div className="settings-preview-controls">
+              
+              <div className="settings-control-row">
+                <span className="settings-control-label">Колір</span>
+                <select 
+                  value={currentStyle.playEffect.color} 
+                  onChange={(e) => updateItemStyle(selectedItem, { playEffect: { ...currentStyle.playEffect!, color: e.target.value as EffectColor } })}
+                  className="settings-select"
+                >
+                  {EFFECT_COLORS.map(c => <option key={c} value={c}>{EFFECT_COLOR_TRANSLATIONS[c]}</option>)}
+                </select>
+              </div>
+
+              <div className="settings-control-row">
+                <span className="settings-control-label">Стиль</span>
+                <label className="settings-checkbox-label-small" style={{ margin: 0 }}>
+                  <input 
+                    type="checkbox" 
+                    checked={currentStyle.playEffect.temp ?? false} 
+                    onChange={(e) => updateItemStyle(selectedItem, { playEffect: { ...currentStyle.playEffect!, temp: e.target.checked } })}
+                    className="settings-checkbox"
+                  />
+                  Зникаючий
+                </label>
+              </div>
+
+            </div>
+            <div className="settings-preview-box">
+              <PoeBeamIcon color={currentStyle.playEffect.color} />
+            </div>
           </div>
         )}
       </div>
 
-      {/* Звукове сповіщення */}
+      {/* Звук сповіщення */}
       <div className="settings-block">
         <div className="settings-row-between settings-block-title" style={{ marginBottom: 0 }}>
-          <span>Звук гри</span>
+          <span>Звук сповіщення</span>
           <input 
             type="checkbox" 
-            checked={!!currentStyle.alertSound} 
-            onChange={(e) => updateItemStyle(selectedItem, { alertSound: e.target.checked ? { id: 1, volume: 300 } : undefined })}
+            checked={hasAnySound} 
+            onChange={(e) => handleSoundCheckbox(e.target.checked)}
             className="settings-checkbox"
           />
         </div>
-        {currentStyle.alertSound && (
+
+        {hasAnySound && (
           <div className="settings-sound-group">
-            <div className="settings-sound-row">
-              <span className="settings-sound-label">Звук №:</span>
-              <input 
-                type="number" min="1" max="16" 
-                value={currentStyle.alertSound.id} 
-                onChange={(e) => updateItemStyle(selectedItem, { alertSound: { ...currentStyle.alertSound!, id: Math.max(1, Math.min(16, Number(e.target.value))) } })}
-                className="settings-select settings-sound-input"
-              />
+            {/* Перемикач режимів звуку */}
+            <div className="settings-sound-mode-toggle">
+              <button 
+                type="button" 
+                className={`settings-sound-mode-btn ${soundMode === 'builtin' ? 'settings-sound-mode-btn-active' : ''}`}
+                onClick={() => handleModeSwitch('builtin')}
+              >
+                Вбудований (1-16)
+              </button>
+              <button 
+                type="button" 
+                className={`settings-sound-mode-btn ${soundMode === 'custom' ? 'settings-sound-mode-btn-active' : ''}`}
+                onClick={() => handleModeSwitch('custom')}
+              >
+                Кастомний (.mp3)
+              </button>
             </div>
-            <div className="settings-sound-row">
-              <span className="settings-sound-label">Гучність:</span>
+
+            {/* Вбудований звук */}
+            {soundMode === 'builtin' && currentStyle.alertSound && (
+              <>
+                <div className="settings-sound-row">
+                  <span className="settings-sound-label">Звук №:</span>
+                  <input 
+                    ref={soundInputRef}
+                    type="number" 
+                    min="1" 
+                    max="16" 
+                    value={currentStyle.alertSound.id} 
+                    onChange={(e) => updateItemStyle(selectedItem, { alertSound: { ...currentStyle.alertSound!, id: Math.max(1, Math.min(16, Number(e.target.value))) } })}
+                    className="settings-select settings-sound-input"
+                  />
+                  <button 
+                    type="button"
+                    onClick={() => soundService.playAlertSound(currentStyle.alertSound!.id, currentStyle.alertSound!.volume)}
+                    className="settings-select settings-sound-btn"
+                    title="Прослухати звук"
+                  >
+                    🔊 Тест
+                  </button>
+                </div>
+
+                <div className="settings-sound-row">
+                  <span className="settings-sound-label">Гучність:</span>
+                  <input 
+                    type="range" 
+                    min="0" 
+                    max="300" 
+                    value={currentStyle.alertSound.volume} 
+                    onChange={(e) => updateItemStyle(selectedItem, { alertSound: { ...currentStyle.alertSound!, volume: Number(e.target.value) } })}
+                    className="settings-range-flex"
+                  />
+                  <span className="settings-value-display" style={{ width: '35px' }}>{currentStyle.alertSound.volume}</span>
+                </div>
+              </>
+            )}
+
+            {/* Кастомний звук */}
+            {soundMode === 'custom' && currentStyle.customSound && (
+              <>
+                <div className="settings-sound-row">
+                  <input 
+                    type="file" 
+                    ref={fileInputRef} 
+                    accept=".mp3,.wav,.ogg,audio/*" 
+                    style={{ display: 'none' }} 
+                    onChange={handleFileUpload} 
+                  />
+                  <button 
+                    type="button" 
+                    onClick={() => fileInputRef.current?.click()}
+                    className="settings-select settings-sound-btn"
+                  >
+                    📁 Обрати файл
+                  </button>
+                  <span className="settings-file-name" title={currentStyle.customSound.soundFile}>
+                    {currentStyle.customSound.soundFile}
+                  </span>
+                  <button 
+                    type="button"
+                    onClick={() => {
+                      const dataUrl = currentStyle.customSound?.soundDataUrl || customSoundFileCache[currentStyle.customSound?.soundFile || ''];
+                      if (dataUrl) {
+                        soundService.playCustomSound(dataUrl, currentStyle.customSound!.volume);
+                      } else {
+                        alert(`Файл "${currentStyle.customSound?.soundFile}" не завантажено в пам'ять додатка.\n\nЗ міркувань безпеки браузер не має доступу до ваших дисків. Будь ласка, натисніть "📁 Обрати файл" і вкажіть його ще раз, щоб прослухати.`);
+                      }
+                    }}
+                    className="settings-select settings-sound-btn"
+                    title="Прослухати обраний файл"
+                  >
+                    🔊 Тест
+                  </button>
+                </div>
+
+                <div className="settings-sound-row">
+                  <span className="settings-sound-label">Гучність:</span>
+                  <input 
+                    type="range" 
+                    min="0" 
+                    max="300" 
+                    value={currentStyle.customSound.volume} 
+                    onChange={(e) => updateItemStyle(selectedItem, { customSound: { ...currentStyle.customSound!, volume: Number(e.target.value) } })}
+                    className="settings-range-flex"
+                  />
+                  <span className="settings-value-display" style={{ width: '35px' }}>{currentStyle.customSound.volume}</span>
+                </div>
+
+                <div className="settings-sub-row" style={{ borderTop: 'none', paddingTop: 0 }}>
+                  <input 
+                    id="optional-sound-checkbox"
+                    type="checkbox" 
+                    checked={currentStyle.customSound.optional ?? false} 
+                    onChange={(e) => updateItemStyle(selectedItem, { customSound: { ...currentStyle.customSound!, optional: e.target.checked } })}
+                    className="settings-checkbox-sub"
+                  />
+                  <label htmlFor="optional-sound-checkbox" style={{ display: 'flex', alignItems: 'center', cursor: 'pointer' }}>
+                    <span style={{ fontSize: '13px', color: '#b0b0b0' }}>Опціональний</span>
+                    <div className="settings-tooltip-container">
+                      <span className="settings-tooltip-icon">?</span>
+                      <div className="settings-tooltip-text">
+                        Якщо увімкнено (CustomAlertSoundOptional), гра не видаватиме помилку завантаження фільтра, якщо вказаний аудіофайл відсутній у папці з фільтрами. Корисно при передачі фільтра іншим гравцям.
+                      </div>
+                    </div>
+                  </label>
+                </div>
+              </>
+            )}
+
+            {/* Звук падіння */}
+            <div className="settings-sub-row">
               <input 
-                type="range" min="0" max="300" 
-                value={currentStyle.alertSound.volume} 
-                onChange={(e) => updateItemStyle(selectedItem, { alertSound: { ...currentStyle.alertSound!, volume: Number(e.target.value) } })}
-                className="settings-range-flex"
+                id="drop-sound-checkbox"
+                type="checkbox" 
+                checked={currentStyle.enableDropSound ?? true} 
+                onChange={(e) => updateItemStyle(selectedItem, { enableDropSound: e.target.checked })}
+                className="settings-checkbox-sub"
               />
-              <span className="settings-value-display" style={{ width: '35px' }}>{currentStyle.alertSound.volume}</span>
+              <label htmlFor="drop-sound-checkbox" style={{ display: 'flex', alignItems: 'center', cursor: 'pointer' }}>
+                <span style={{ fontSize: '13px', color: '#b0b0b0' }}>Звук падіння</span>
+                <div className="settings-tooltip-container">
+                  <span className="settings-tooltip-icon">?</span>
+                  <div className="settings-tooltip-text">
+                    Коли увімкнено, предмет зберігає свій стандартний звук падіння (металевий дзвін зброї, звук валюти тощо). Предмет може мати одночасно звук падіння та звук сповіщення.
+                  </div>
+                </div>
+              </label>
             </div>
           </div>
         )}

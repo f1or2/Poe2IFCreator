@@ -1,3 +1,5 @@
+/* --- MINIMAP ICON STYLES --- */
+
 .minimap-icon-wrapper {
   display: flex;
   align-items: center;
@@ -5,26 +7,10 @@
   flex-shrink: 0;
 }
 
-.minimap-icon-placeholder {
-  border: 1px dashed #666;
-  border-radius: 4px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 14px;
-  color: #888;
-}
-
-.minimap-icon-inner {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.9));
-}
-
-.minimap-icon-image {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  image-rendering: pixelated;
+.minimap-icon-sprite {
+  background-image: url('../../assets/img/minimap-icon/MiniMapIcon_list.png');
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.9));
+  transform-origin: center;
+  flex-shrink: 0;
 }

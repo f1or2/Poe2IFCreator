@@ -1,0 +1,52 @@
+/* --- SLOT STYLES --- */
+
+.slot-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  min-width: 0;
+  background-color: #121215;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  box-sizing: border-box;
+  transition: all 0.15s ease;
+}
+
+/* Стани рамок та тіней */
+.slot-default {
+  border: 1px solid #423c33;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.8), inset 0 0 8px rgba(0, 0, 0, 0.9);
+}
+
+.slot-ornate {
+  border: 1px solid #6b502b;
+  box-shadow: 0 0 4px rgba(107, 80, 43, 0.3), inset 0 0 8px rgba(0, 0, 0, 0.7);
+}
+
+.slot-selected {
+  border: 1px solid #e5a93c;
+  box-shadow: 0 0 8px rgba(229, 169, 60, 0.6), inset 0 0 6px #000;
+}
+
+/* Внутрішні елементи */
+.slot-icon {
+  max-width: 85%;
+  max-height: 85%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.slot-tier {
+  position: absolute;
+  bottom: 2px;
+  right: 4px;
+  font-size: clamp(12px, 1vw, 16px);
+  font-weight: bold;
+  color: #8ba4b4;
+  text-shadow: 1px 1px 2px #000, -1px -1px 2px #000;
+  pointer-events: none;
+}

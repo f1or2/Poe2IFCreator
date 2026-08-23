@@ -5,7 +5,7 @@ import { SettingsTab } from './SettingsTab';
 import { CodeTab } from './CodeTab';
 import './EditorPanel.css'; // Підключаємо стилі
 
-type EditorTabId = 'settings' | 'simulation' | 'code';
+type EditorTabId = 'settings' | 'code';
 
 export const EditorPanel: React.FC = () => {
   const [activeTab, setActiveTab] = useState<EditorTabId>('settings');
@@ -14,27 +14,25 @@ export const EditorPanel: React.FC = () => {
   const { styles, setAllStyles } = useStore();
 
   const handleTabChange = (tab: EditorTabId) => {
-    if (activeTab === 'code' && tab !== 'code' && isManualEdit) {
-      // Зберігаємо ручні зміни при виході з вкладки коду
-      setAllStyles(parseFilterText(filterText));
-    } else if (tab === 'code') {
-      // Генеруємо текст лише при вході на вкладку коду
+    // Якщо ми вперше заходимо на вкладку коду, генеруємо його з налаштувань, щоб не було пусто.
+    if (tab === 'code' && filterText === '') {
       setFilterText(generateFilterText(styles));
     }
     setActiveTab(tab);
   };
 
   const handleSave = () => {
-    const textToSave = (activeTab === 'code' && isManualEdit) 
-      ? filterText 
-      : generateFilterText(styles);
-    
     if (activeTab === 'code' && isManualEdit) {
+      // Якщо збереження натиснуто на вкладці КОДУ (і включено ручне редагування):
+      // парсимо написаний текст і оновлюємо візуальні налаштування
       setAllStyles(parseFilterText(filterText));
     } else {
-      setFilterText(textToSave);
+      // Якщо збереження натиснуто у НАЛАШТУВАННЯХ:
+      // генеруємо текст коду на основі візуальних змін
+      const generatedText = generateFilterText(styles);
+      setFilterText(generatedText);
+      console.log("=== ФІЛЬТР ЗБЕРЕЖЕНО (НАЛАШТУВАННЯ -> КОД) ===\n", generatedText);
     }
-    console.log("=== ФІЛЬТР ЗБЕРЕЖЕНО ===\n", textToSave);
   };
 
   const getNavBtnClass = (tab: EditorTabId) => {
@@ -49,12 +47,6 @@ export const EditorPanel: React.FC = () => {
           className={getNavBtnClass('settings')}
         >
           ⚙️ Налаштування
-        </button>
-        <button 
-          onClick={() => handleTabChange('simulation')} 
-          className={getNavBtnClass('simulation')}
-        >
-          👁️ Симуляція дропу
         </button>
         <button 
           onClick={() => handleTabChange('code')} 
@@ -73,7 +65,6 @@ export const EditorPanel: React.FC = () => {
 
       <div className="editor-panel-content">
         {activeTab === 'settings' && <SettingsTab />}
-        {activeTab === 'simulation' && <h3 className="editor-panel-placeholder">Візуал (в розробці)</h3>}
         {activeTab === 'code' && (
           <CodeTab 
             filterText={filterText} 

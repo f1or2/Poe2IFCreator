@@ -30,6 +30,13 @@ export interface ItemStyle {
     id: number;
     volume: number;
   };
+  customSound?: {
+    soundFile: string;    
+    soundDataUrl?: string; 
+    volume: number;        
+    optional?: boolean;  
+  };
+  enableDropSound?: boolean;
 }
 
 interface AppState {

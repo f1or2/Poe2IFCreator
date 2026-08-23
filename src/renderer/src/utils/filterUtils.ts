@@ -37,6 +37,13 @@ export const generateFilterText = (styles: Record<string, ItemStyle>) => {
     if (style.alertSound) {
       text += `    PlayAlertSound ${style.alertSound.id} ${style.alertSound.volume}\n`;
     }
+    if (style.customSound) {
+      const directive = style.customSound.optional ? 'CustomAlertSoundOptional' : 'CustomAlertSound';
+      text += `    ${directive} "${style.customSound.soundFile}" ${style.customSound.volume}\n`;
+    }
+    if (style.enableDropSound === false) {
+      text += `    DisableDropSound\n`;
+    }
     text += `\n`;
   });
   return text;
@@ -73,6 +80,19 @@ export const parseFilterText = (text: string): Record<string, ItemStyle> => {
 
       const pas = block.match(/PlayAlertSound\s+(\d+)(?:\s+(\d+))?/);
       if (pas) style.alertSound = { id: +pas[1], volume: pas[2] ? +pas[2] : 300 };
+
+      const cas = block.match(/(CustomAlertSoundOptional|CustomAlertSound)\s+"([^"]+)"(?:\s+(\d+))?/i);
+      if (cas) {
+        style.customSound = {
+          optional: cas[1].toLowerCase() === 'customalertsoundoptional',
+          soundFile: cas[2],
+          volume: cas[3] ? +cas[3] : 300
+        };
+      }
+
+      if (/DisableDropSound/i.test(block)) {
+        style.enableDropSound = false;
+      }
 
       newStyles[itemName] = style;
     }
