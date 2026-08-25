@@ -8,7 +8,7 @@ export interface Color {
 }
 
 export type MinimapColor = 'Red' | 'Green' | 'Blue' | 'Brown' | 'White' | 'Yellow' | 'Cyan' | 'Grey' | 'Orange' | 'Pink' | 'Purple';
-export type MinimapShape = 'Circle' | 'Diamond' | 'Hexagon' | 'Square' | 'Star' | 'Triangle' | 'Cross' | 'Moon' | 'Raindrop' | 'Kite' | 'Pentagon' | 'UpsideDownDrop';
+export type MinimapShape = 'Circle' | 'Diamond' | 'Hexagon' | 'Square' | 'Star' | 'Triangle' | 'Cross' | 'Moon' | 'Raindrop' | 'Kite' | 'Pentagon' | 'UpsideDownHouse';
 export type EffectColor = 'Red' | 'Green' | 'Blue' | 'Brown' | 'White' | 'Yellow' | 'Cyan' | 'Grey' | 'Orange' | 'Pink' | 'Purple';
 
 export interface ItemStyle {

@@ -16,11 +16,11 @@ export const SHAPE_TRANSLATIONS: Record<MinimapShape, string> = {
   Circle: 'Коло', Diamond: 'Ромб', Hexagon: 'Шестикутник', Square: 'Квадрат',
   Star: 'Зірка', Triangle: 'Трикутник', Cross: 'Хрест', Moon: 'Місяць',
   Raindrop: 'Крапля', Kite: 'Повітряний змій', Pentagon: 'П’ятикутник',
-  UpsideDownDrop: 'Перевернута крапля'
+  UpsideDownHouse: 'Перевернута крапля'
 };
 
 export const MINIMAP_COLORS: MinimapColor[] = ['Red', 'Green', 'Blue', 'Brown', 'White', 'Yellow', 'Cyan', 'Grey', 'Orange', 'Pink', 'Purple'];
-export const MINIMAP_SHAPES: MinimapShape[] = ['Circle', 'Diamond', 'Hexagon', 'Square', 'Star', 'Triangle', 'Cross', 'Moon', 'Raindrop', 'Kite', 'Pentagon', 'UpsideDownDrop'];
+export const MINIMAP_SHAPES: MinimapShape[] = ['Circle', 'Diamond', 'Hexagon', 'Square', 'Star', 'Triangle', 'Cross', 'Moon', 'Raindrop', 'Kite', 'Pentagon', 'UpsideDownHouse'];
 export const EFFECT_COLORS: EffectColor[] = ['Red', 'Green', 'Blue', 'Brown', 'White', 'Yellow', 'Cyan', 'Grey', 'Orange', 'Pink', 'Purple'];
 
 // Індекси колонок на спрайті (зліва направо 0..10)
@@ -51,5 +51,5 @@ export const MINIMAP_SHAPE_INDEX: Record<MinimapShape, number> = {
   Raindrop: 8,
   Kite: 9,
   Pentagon: 10,
-  UpsideDownDrop: 11
+  UpsideDownHouse: 11
 };

@@ -10,36 +10,53 @@ interface Props {
 }
 
 export const PoeMinimapIcon: React.FC<Props> = ({ shape, color, size }) => {
-  // Розміри для відображення: Велика: 80px | Середня: 60px | Мала: 40px
-  const displayPx = size === 0 ? 80 : size === 1 ? 60 : 40;
-  const containerPx = 84; // Обгортка
+  const safeColor = color || 'Red';
+  const safeShape = shape || 'Star';
+  const safeSize = size ?? 0;
 
-  // Математика спрайта
-  const ICON_SIZE = 64; 
-  const STRIDE = 128;
+  // Бажаний розмір іконки на екрані
+  const displayPx = safeSize === 0 ? 80 : safeSize === 1 ? 60 : 40;
 
-  const colIdx = MINIMAP_COLOR_INDEX[color] ?? 0;
-  const rowIdx = MINIMAP_SHAPE_INDEX[shape] ?? 0;
+  // --- ВИПРАВЛЕНА МАТЕМАТИКА СПРАЙТІВ ---
+  const ICON_SIZE = 64;  // Розмір самої іконки
+  const STRIDE_X = 192;  // Відстань між колонками (кольорами) по горизонталі (128 відстань між іконками + 64 розмір самої іконки)
+  const STRIDE_Y = 64;   // Відстань між рядками (формами) по вертикалі
 
-  // Зсув фону
-  const posX = colIdx * STRIDE + 3;
-  const posY = rowIdx * STRIDE;
+  const colIdx = MINIMAP_COLOR_INDEX[safeColor] ?? 0;
+  const rowIdx = MINIMAP_SHAPE_INDEX[safeShape] ?? 0;
 
-  // Вираховуємо коефіцієнт масштабування (наприклад, 80 / 64 = 1.25)
+  // Вираховуємо точні координати з різними кроками
+  const posX = colIdx * STRIDE_X;
+  const posY = rowIdx * STRIDE_Y;
+
+  // Коефіцієнт масштабування (наприклад, 80 / 64 = 1.25)
   const scaleRatio = displayPx / ICON_SIZE;
 
   return (
     <div 
       className="minimap-icon-wrapper"
-      style={{ width: `${containerPx}px`, height: `${containerPx}px` }}
+      style={{ 
+        width: `${displayPx}px`, 
+        height: `${displayPx}px`,
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        overflow: 'hidden',
+        flexShrink: 0
+      }}
+      title={`Форма: ${safeShape}, Колір: ${safeColor} | PosX: ${posX}, PosY: ${posY}`}
     >
       <div
         className="minimap-icon-sprite"
         style={{
           width: `${ICON_SIZE}px`,
           height: `${ICON_SIZE}px`,
+          minWidth: `${ICON_SIZE}px`,
+          minHeight: `${ICON_SIZE}px`,
           backgroundPosition: `-${posX}px -${posY}px`,
-          transform: `scale(${scaleRatio})`
+          transform: `scale(${scaleRatio})`,
+          transformOrigin: 'center center',
+          flexShrink: 0
         }}
       />
     </div>
