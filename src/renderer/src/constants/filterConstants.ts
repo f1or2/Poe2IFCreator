@@ -16,7 +16,7 @@ export const SHAPE_TRANSLATIONS: Record<MinimapShape, string> = {
   Circle: 'Коло', Diamond: 'Ромб', Hexagon: 'Шестикутник', Square: 'Квадрат',
   Star: 'Зірка', Triangle: 'Трикутник', Cross: 'Хрест', Moon: 'Місяць',
   Raindrop: 'Крапля', Kite: 'Повітряний змій', Pentagon: 'П’ятикутник',
-  UpsideDownHouse: 'Перевернута крапля'
+  UpsideDownHouse: 'Перевернутий будинок'
 };
 
 export const MINIMAP_COLORS: MinimapColor[] = ['Red', 'Green', 'Blue', 'Brown', 'White', 'Yellow', 'Cyan', 'Grey', 'Orange', 'Pink', 'Purple'];
