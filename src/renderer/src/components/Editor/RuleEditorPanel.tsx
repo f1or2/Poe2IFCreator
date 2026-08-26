@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { 
   useStore, RuleOverride, FilterCondition, ConditionType, ComparisonOp, Color, 
-  MinimapColor, MinimapShape, EffectColor 
+  MinimapColor, MinimapShape, EffectColor, ItemStyle // ДОДАНО: ItemStyle
 } from '../../Store/useStore';
 import { rgbToHex, hexToRgb } from '../../utils/filterUtils';
 import { PoeMinimapIcon } from './PoeMinimapIcon';
@@ -146,8 +146,8 @@ export const RuleEditorPanel: React.FC = () => {
     updateItemStyle(selectedItem, { rules: updated });
   };
 
-  // Функція для оновлення стилів конкретного правила
-  const handleRuleStyleUpdate = (ruleId: string, styleUpdates: Partial<typeof activeRule.style>) => {
+  // ВИПРАВЛЕННЯ ТИПУ: використовуємо Partial<ItemStyle> замість typeof activeRule.style
+  const handleRuleStyleUpdate = (ruleId: string, styleUpdates: Partial<ItemStyle>) => {
     const updated = currentRules.map(r => {
       if (r.id !== ruleId) return r;
       return { ...r, style: { ...r.style, ...styleUpdates } };
@@ -157,19 +157,21 @@ export const RuleEditorPanel: React.FC = () => {
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!file || !activeRule) return;
+    const currentRule = activeRule; // ВИПРАВЛЕННЯ: локальна змінна для TS
+
+    if (!file || !currentRule) return;
 
     const reader = new FileReader();
     reader.onload = (event) => {
       const dataUrl = event.target?.result as string;
       ruleCustomSoundFileCache[file.name] = dataUrl;
 
-      handleRuleStyleUpdate(activeRule.id, {
+      handleRuleStyleUpdate(currentRule.id, {
         customSound: {
           soundFile: file.name,
           soundDataUrl: dataUrl,
-          volume: activeRule.style.customSound?.volume ?? 300,
-          optional: activeRule.style.customSound?.optional ?? false
+          volume: currentRule.style.customSound?.volume ?? 300,
+          optional: currentRule.style.customSound?.optional ?? false
         },
         alertSound: undefined
       });
@@ -187,7 +189,6 @@ export const RuleEditorPanel: React.FC = () => {
           Правила для <span className="settings-header-highlight">{selectedItem}</span>
         </h3>
         <div style={{ display: 'flex', gap: '12px' }}>
-          {/* КНОПКИ ПОМІНЯНІ МІСЦЯМИ */}
           <button 
             type="button" 
             onClick={() => setIsAdvancedOpen(false)} 
@@ -287,7 +288,6 @@ export const RuleEditorPanel: React.FC = () => {
                     onChange={(e) => handleRuleStyleUpdate(activeRule.id, { hidden: !e.target.checked })}
                     className="settings-checkbox-green"
                   />
-                  {/* ТЕКСТ ПРИБРАНО */}
                   Показувати
                 </label>
               </div>

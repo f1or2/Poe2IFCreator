@@ -1,6 +1,7 @@
-import { app, shell, BrowserWindow, ipcMain } from 'electron'
+import { app, shell, BrowserWindow, ipcMain, dialog } from 'electron'
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
+import * as fs from 'fs/promises'
 import icon from '../../resources/icon.png?asset'
 
 function createWindow(): void {
@@ -29,7 +30,6 @@ function createWindow(): void {
   })
 
   // HMR for renderer base on electron-vite cli.
-  // Load the remote URL for development or the local html file for production.
   if (is.dev && process.env['ELECTRON_RENDERER_URL']) {
     mainWindow.loadURL(process.env['ELECTRON_RENDERER_URL'])
   } else {
@@ -37,40 +37,92 @@ function createWindow(): void {
   }
 }
 
-// This method will be called when Electron has finished
-// initialization and is ready to create browser windows.
-// Some APIs can only be used after this event occurs.
 app.whenReady().then(() => {
-  // Set app user model id for windows
   electronApp.setAppUserModelId('com.electron')
 
-  // Default open or close DevTools by F12 in development
-  // and ignore CommandOrControl + R in production.
-  // see https://github.com/alex8088/electron-toolkit/tree/master/packages/utils
   app.on('browser-window-created', (_, window) => {
     optimizer.watchWindowShortcuts(window)
   })
 
-  // IPC test
   ipcMain.on('ping', () => console.log('pong'))
+
+  // ==========================================
+  // IPC ФАЙЛОВІ ДІАЛОГИ ДЛЯ РЕДАКТОРА
+  // ==========================================
+
+  // 1. Відкрити проєкт
+  ipcMain.handle('project:open-file', async () => {
+    const { canceled, filePaths } = await dialog.showOpenDialog({
+      title: 'Відкрити проєкт фільтра',
+      filters: [{ name: 'PoE2 Filter Project', extensions: ['poe2proj', 'json'] }],
+      properties: ['openFile']
+    });
+  
+    if (canceled || filePaths.length === 0) return null;
+  
+    const filePath = filePaths[0];
+    const content = await fs.readFile(filePath, 'utf-8');
+    return { filePath, content };
+  });
+  
+  // 2. Зберегти у відкритий файл (перезапис)
+  ipcMain.handle('project:save-file', async (_event, filePath: string, content: string) => {
+    await fs.writeFile(filePath, content, 'utf-8');
+    return true;
+  });
+  
+  // 3. Зберегти як новий файл
+  ipcMain.handle('project:save-file-as', async (_event, defaultName: string, content: string) => {
+    const { canceled, filePath } = await dialog.showSaveDialog({
+      title: 'Зберегти проєкт як...',
+      defaultPath: `${defaultName}.poe2proj`,
+      filters: [{ name: 'PoE2 Filter Project', extensions: ['poe2proj', 'json'] }]
+    });
+  
+    if (canceled || !filePath) return null;
+  
+    await fs.writeFile(filePath, content, 'utf-8');
+    return filePath;
+  });
+  
+  // 4. Експорт .filter для гри
+  ipcMain.handle('project:export-filter', async (_event, defaultName: string, content: string) => {
+    const { canceled, filePath } = await dialog.showSaveDialog({
+      title: 'Експорт фільтра у гру',
+      defaultPath: `${defaultName}.filter`,
+      filters: [{ name: 'PoE Filter', extensions: ['filter'] }]
+    });
+  
+    if (canceled || !filePath) return false;
+  
+    await fs.writeFile(filePath, content, 'utf-8');
+    return true;
+  });
+
+  // 5. Системний діалог при закритті вікна (СИНХРОННИЙ)
+  ipcMain.on('project:ask-close', (event) => {
+    const choice = dialog.showMessageBoxSync({
+      type: 'warning',
+      buttons: ['Вийти без збереження', 'Скасувати'],
+      defaultId: 1,
+      cancelId: 1,
+      title: 'Незбережені зміни',
+      message: 'У вас є незбережені зміни. Якщо ви вийдете, вони будуть втрачені. Дійсно вийти?'
+    });
+    
+    // Якщо користувач обрав "Вийти" (індекс 0), повертаємо true
+    event.returnValue = (choice === 0);
+  });
 
   createWindow()
 
   app.on('activate', function () {
-    // On macOS it's common to re-create a window in the app when the
-    // dock icon is clicked and there are no other windows open.
     if (BrowserWindow.getAllWindows().length === 0) createWindow()
   })
 })
 
-// Quit when all windows are closed, except on macOS. There, it's common
-// for applications and their menu bar to stay active until the user quits
-// explicitly with Cmd + Q.
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') {
     app.quit()
   }
 })
-
-// In this file you can include the rest of your app's specific main process
-// code. You can also put them in separate files and require them here.

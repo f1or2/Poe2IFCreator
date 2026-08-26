@@ -8,6 +8,7 @@
 
 .editor-panel-nav {
   display: flex;
+  align-items: center;
   gap: 8px;
   margin-bottom: 16px;
   border-bottom: 1px solid #262626;
@@ -20,11 +21,17 @@
   border-radius: 4px;
   cursor: pointer;
   transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
 }
 
 .editor-panel-nav-btn-active {
   background-color: #2a2a2e;
   color: #e5a93c;
+  border-color: #e5a93c;
 }
 
 .editor-panel-nav-btn-inactive {
@@ -35,11 +42,24 @@
 .editor-panel-nav-btn-inactive:hover {
   background-color: #1a1a1d;
   color: #aaa;
+  border-color: #555;
 }
 
 .editor-panel-nav-btn-save {
   margin-left: auto;
-  font-size: 16px;
+  border-color: #2e3b2e;
+  color: #a3c9a8;
+}
+
+.editor-panel-nav-btn-save:hover {
+  background-color: rgba(0, 255, 102, 0.08);
+  border-color: #00ff66;
+  color: #00ff66;
+}
+
+.editor-panel-save-icon {
+  flex-shrink: 0;
+  stroke: currentColor;
 }
 
 .editor-panel-content {

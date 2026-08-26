@@ -1,0 +1,147 @@
+.welcome-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background-color: #050507;
+  color: #fff;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.welcome-card {
+  background-color: #0e0e12;
+  border: 1px solid #26262b;
+  border-radius: 12px;
+  padding: 40px;
+  width: 460px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+.welcome-icon {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.welcome-title {
+  font-size: 24px;
+  color: #e5a93c;
+  margin: 0 0 8px 0;
+}
+
+.welcome-subtitle {
+  color: #888;
+  font-size: 14px;
+  margin-bottom: 32px;
+}
+
+.welcome-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.welcome-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background-color: #141418;
+  border: 1px solid #333;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.welcome-action-btn:hover {
+  border-color: #e5a93c;
+  background-color: #1a1a22;
+}
+
+.welcome-btn-icon {
+  font-size: 20px;
+}
+
+.welcome-btn-text {
+  text-align: left;
+}
+
+.welcome-btn-title {
+  font-weight: bold;
+  color: #fff;
+}
+
+.welcome-btn-desc {
+  font-size: 12px;
+  color: #888;
+}
+
+.welcome-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.welcome-input-group {
+  text-align: left;
+}
+
+.welcome-label {
+  font-size: 13px;
+  color: #ccc;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.welcome-input {
+  width: 100%;
+  padding: 10px 14px;
+  background-color: #16161b;
+  border: 1px solid #e5a93c;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.welcome-form-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.welcome-cancel-btn {
+  flex: 1;
+  padding: 10px;
+  background-color: #1a1a1f;
+  border: 1px solid #333;
+  color: #ccc;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.15s ease;
+}
+
+.welcome-cancel-btn:hover {
+  background-color: #24242a;
+}
+
+.welcome-submit-btn {
+  flex: 1;
+  padding: 10px;
+  background-color: #e5a93c;
+  border: none;
+  color: #111;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.15s ease;
+}
+
+.welcome-submit-btn:hover {
+  background-color: #f0b74b;
+}

@@ -1,59 +1,240 @@
+import { useEffect, useState, useRef } from 'react';
 import { StashContainer } from './components/Stash/StashContainer';
 import { EditorPanel } from './components/Editor/EditorPanel'; 
-import { useStore } from './Store/useStore';
+import { WelcomeScreen } from './components/Welcome/WelcomeScreen';
+import { useStore, ItemStyle } from './Store/useStore';
+import { generateFilterText } from './utils/filterUtils';
+import './App.css';
+
+export interface FilterProjectData {
+  version: string;
+  projectName: string;
+  updatedAt: string;
+  styles: Record<string, ItemStyle>;
+}
+
+declare global {
+  interface Window {
+    api: any;
+  }
+}
 
 function App() {
-  const { isAdvancedOpen } = useStore();
+  const { 
+    isProjectOpen, setIsProjectOpen, 
+    projectName, setProjectName, 
+    currentFilePath, setCurrentFilePath,
+    isAdvancedOpen, isDirty, 
+    styles, setAllStyles, markAsSaved 
+  } = useStore();
+
+  const [isEditingName, setIsEditingName] = useState(false);
+  const [tempName, setTempName] = useState(projectName);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    setTempName(projectName);
+  }, [projectName]);
+
+  // Закриття меню при кліку в будь-якому іншому місці
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setIsMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  // Захист від закриття вікна при наявності незбережених змін
+  useEffect(() => {
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (isDirty) {
+        if (window.api?.askCloseConfirmation) {
+          const shouldClose = window.api.askCloseConfirmation();
+          if (!shouldClose) {
+            e.preventDefault();
+            e.returnValue = false;
+          }
+        } else {
+          e.preventDefault();
+          e.returnValue = '';
+        }
+      }
+    };
+    
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+  }, [isDirty]);
+
+  if (!isProjectOpen) {
+    return <WelcomeScreen />;
+  }
+
+  const serializeProject = () => {
+    const data: FilterProjectData = {
+      version: '1.0.0',
+      projectName: projectName.trim() || 'my_filter_project',
+      updatedAt: new Date().toISOString(),
+      styles
+    };
+    return JSON.stringify(data, null, 2);
+  };
+
+  // 1. ЗБЕРЕГТИ ЯК...
+  const handleSaveAs = async () => {
+    setIsMenuOpen(false);
+    if (!window.api?.saveProjectFileAs) return;
+    const content = serializeProject();
+    const savedPath = await window.api.saveProjectFileAs(projectName, content);
+    if (savedPath) {
+      setCurrentFilePath(savedPath);
+      markAsSaved();
+    }
+  };
+
+  // 2. ЗБЕРЕГТИ
+  const handleSave = async () => {
+    setIsMenuOpen(false);
+    if (!currentFilePath) {
+      await handleSaveAs();
+      return;
+    }
+    if (window.api?.saveProjectFile) {
+      await window.api.saveProjectFile(currentFilePath, serializeProject());
+      markAsSaved();
+    }
+  };
+
+  // 3. ВІДКРИТИ ІНШИЙ ПРОЄКТ
+  const handleOpen = async () => {
+    setIsMenuOpen(false);
+    if (isDirty) {
+      const confirmOpen = window.confirm('У вас є незбережені зміни. Відкрити інший проєкт без збереження?');
+      if (!confirmOpen) return;
+    }
+
+    if (window.api?.openProjectFile) {
+      const result = await window.api.openProjectFile();
+      if (!result) return;
+      try {
+        const parsed: FilterProjectData = JSON.parse(result.content);
+        if (parsed && typeof parsed.styles === 'object') {
+          const fileName = result.filePath.split(/[\\/]/).pop()?.replace(/\.(poe2proj|json)$/i, '') || 'Мій фільтр';
+          setAllStyles(parsed.styles);
+          setProjectName(parsed.projectName || fileName);
+          setCurrentFilePath(result.filePath);
+        }
+      } catch {
+        alert('Помилка читання файлу!');
+      }
+    }
+  };
+
+  // 4. ЕКСПОРТ .FILTER
+  const handleExportFilter = async () => {
+    if (!window.api?.exportGameFilter) return;
+    const content = generateFilterText(styles);
+    await window.api.exportGameFilter(projectName, content);
+  };
+
+  const handleCloseProject = () => {
+    if (isDirty) {
+      const confirmClose = window.confirm('У вас є незбережені зміни! Ви впевнені, що хочете вийти на головну?');
+      if (!confirmClose) return;
+    }
+    setIsProjectOpen(false);
+  };
+
+  const handleNameSubmit = () => {
+    if (tempName.trim()) {
+      setProjectName(tempName.trim());
+    } else {
+      setTempName(projectName);
+    }
+    setIsEditingName(false);
+  };
 
   return (
-    <div
-      style={{
-        display: 'flex',
-        height: '100vh',
-        backgroundColor: '#050505',
-        color: '#fff',
-        fontFamily: 'Segoe UI, sans-serif',
-        overflow: 'hidden'
-      }}
-    >
-      {/* 
-        ЛІВА ЧАСТИНА (Обгортка). 
-        Вона завжди є в DOM, просто плавно змінює ширину від 60% до 0%. 
-      */}
-      <div
-        style={{
-          width: isAdvancedOpen ? '0%' : '60%',
-          opacity: isAdvancedOpen ? 0 : 1,
-          borderRight: isAdvancedOpen ? 'none' : '2px solid #1a1a1a',
-          transition: 'all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1)',
-          overflow: 'hidden' // Блокуємо контент, щоб він не вилазив при стисканні
-        }}
-      >
-        {/* 
-          ВАЖКИЙ КОНТЕНТ (Інвентар).
-          Ми миттєво ВИДАЛЯЄМО його з DOM, коли відкриваються правила.
-          Браузер анімує просто порожній чорний блок, тому лагів немає взагалі!
-        */}
-        {!isAdvancedOpen && (
-          <div style={{ width: '60vw', padding: '24px', height: '100%', overflowY: 'auto', boxSizing: 'border-box' }}>
-            <StashContainer />
-          </div>
-        )}
-      </div>
+    <div className="app-container">
+      {/* ПАНЕЛЬ УПРАВЛІННЯ ПРОЄКТОМ */}
+      <header className="app-header">
+        <div className="app-header-left">
+          <button type="button" onClick={handleCloseProject} className="app-home-btn" title="Вийти на головну">
+            🏠 Головна
+          </button>
+          <span className="app-header-divider">|</span>
+          {isEditingName ? (
+            <input
+              type="text"
+              autoFocus
+              value={tempName}
+              onChange={(e) => setTempName(e.target.value)}
+              onBlur={handleNameSubmit}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') handleNameSubmit();
+                if (e.key === 'Escape') {
+                  setTempName(projectName);
+                  setIsEditingName(false);
+                }
+              }}
+              className="app-name-input"
+            />
+          ) : (
+            <div onClick={() => setIsEditingName(true)} className="app-project-name-badge" title="Натисніть, щоб змінити назву проєкту">
+              <span className="app-project-title">📁 {projectName}</span>
+              <span className="app-edit-icon">✏️</span>
+            </div>
+          )}
+          {isDirty && <span className="app-unsaved-badge">● Не збережено</span>}
+        </div>
 
-      {/* ПРАВА ЧАСТИНА - Редактор. ПЛАВНО займає вільне місце */}
-      <div
-        style={{
-          width: isAdvancedOpen ? '100%' : '40%',
-          padding: '24px',
-          display: 'flex',
-          flexDirection: 'column',
-          backgroundColor: '#0a0a0a',
-          transition: 'width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1)', // М'яка анімація
-          boxSizing: 'border-box'
-        }}
-      >
-        <EditorPanel />
+        <div className="app-header-right">
+          {/* ВИПАДАЮЧЕ МЕНЮ ФАЙЛУ */}
+          <div className="app-dropdown-container" ref={dropdownRef}>
+            <button 
+              type="button" 
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className={`app-btn ${isMenuOpen ? 'app-btn-active' : ''}`}
+            >
+              📁 Файл <span style={{ fontSize: '10px', marginLeft: '2px' }}>{isMenuOpen ? '▲' : '▼'}</span>
+            </button>
+
+            {isMenuOpen && (
+              <div className="app-dropdown-menu">
+                <button type="button" onClick={handleOpen} className="app-dropdown-item">
+                  <span>📂</span> Відкрити проєкт
+                </button>
+                <button type="button" onClick={handleSave} className="app-dropdown-item">
+                  <span>💾</span> Зберегти
+                </button>
+                <button type="button" onClick={handleSaveAs} className="app-dropdown-item">
+                  <span>📋</span> Зберегти як...
+                </button>
+              </div>
+            )}
+          </div>
+
+          <button type="button" onClick={handleExportFilter} className="app-btn app-btn-primary" title="Згенерувати файл .filter">
+            📥 Експорт .filter
+          </button>
+        </div>
+      </header>
+
+      {/* ОСНОВНА РОБОЧА ОБЛАСТЬ */}
+      <div className="app-workspace">
+        <div className={`app-stash-column ${isAdvancedOpen ? 'hidden' : ''}`} style={{ width: isAdvancedOpen ? '0%' : '60%', opacity: isAdvancedOpen ? 0 : 1 }}>
+          {!isAdvancedOpen && (
+            <div className="app-stash-inner">
+              <StashContainer />
+            </div>
+          )}
+        </div>
+        <div className="app-editor-column" style={{ width: isAdvancedOpen ? '100%' : '40%' }}>
+          <EditorPanel />
+        </div>
       </div>
     </div>
   );

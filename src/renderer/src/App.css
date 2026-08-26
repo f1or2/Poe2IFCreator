@@ -1,0 +1,224 @@
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #050505;
+  color: #fff;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+/* Верхній тулбар */
+.app-header {
+  height: 48px;
+  border-bottom: 1px solid #1a1a1a;
+  background-color: #0a0a0c;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 100;
+}
+
+.app-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.app-home-btn {
+  background: none;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  transition: color 0.15s ease;
+}
+
+.app-home-btn:hover {
+  color: #e5a93c;
+}
+
+.app-header-divider {
+  color: #333;
+}
+
+.app-project-name-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: background-color 0.15s ease;
+}
+
+.app-project-name-badge:hover {
+  background-color: rgba(229, 169, 60, 0.1);
+}
+
+.app-project-title {
+  font-weight: bold;
+  color: #e5a93c;
+  font-size: 14px;
+}
+
+.app-edit-icon {
+  font-size: 11px;
+  color: #666;
+}
+
+.app-name-input {
+  background-color: #16161b;
+  border: 1px solid #e5a93c;
+  color: #e5a93c;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 14px;
+  font-weight: bold;
+  outline: none;
+}
+
+.app-unsaved-badge {
+  font-size: 11px;
+  color: #ffb347;
+  background-color: rgba(255, 179, 71, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* Права частина шапки та випадаюче меню */
+.app-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.app-dropdown-container {
+  position: relative;
+}
+
+.app-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  background-color: #121216;
+  border: 1px solid #2e2e36;
+  border-radius: 6px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  min-width: 170px;
+  padding: 6px;
+  gap: 4px;
+  z-index: 1000;
+  animation: fadeInDown 0.15s ease-out;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.app-dropdown-item {
+  background: none;
+  border: none;
+  color: #ddd;
+  padding: 8px 12px;
+  font-size: 13px;
+  text-align: left;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.15s ease;
+}
+
+.app-dropdown-item:hover {
+  background-color: #1e1e24;
+  color: #e5a93c;
+}
+
+.app-btn {
+  background-color: #161619;
+  border: 1px solid #333;
+  color: #ddd;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.app-btn:hover {
+  background-color: #222228;
+  border-color: #555;
+}
+
+.app-btn-active {
+  border-color: #e5a93c;
+  color: #e5a93c;
+}
+
+.app-btn-primary {
+  background-color: #e5a93c;
+  color: #111;
+  font-weight: bold;
+  border-color: #e5a93c;
+}
+
+.app-btn-primary:hover {
+  background-color: #f0b74b;
+  border-color: #f0b74b;
+}
+
+/* Робочі панелі */
+.app-workspace {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.app-stash-column {
+  border-right: 2px solid #1a1a1a;
+  transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  overflow: hidden;
+}
+
+.app-stash-column.hidden {
+  border-right: none;
+}
+
+.app-stash-inner {
+  width: 60vw;
+  padding: 24px;
+  height: 100%;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.app-editor-column {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  background-color: #0a0a0a;
+  transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-sizing: border-box;
+}
