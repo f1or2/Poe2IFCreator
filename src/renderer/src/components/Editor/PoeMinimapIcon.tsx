@@ -18,14 +18,14 @@ export const PoeMinimapIcon: React.FC<Props> = ({ shape, color, size }) => {
   const displayPx = safeSize === 0 ? 80 : safeSize === 1 ? 60 : 40;
 
   // --- ВИПРАВЛЕНА МАТЕМАТИКА СПРАЙТІВ ---
-  const ICON_SIZE = 64;  // Розмір самої іконки
-  const STRIDE_X = 192;  // Відстань між колонками (кольорами) по горизонталі (128 відстань між іконками + 64 розмір самої іконки)
-  const STRIDE_Y = 64;   // Відстань між рядками (формами) по вертикалі
+  const ICON_SIZE = 64;  // Розмір самої іконки (зафіксовано в CSS)
+  const STRIDE_X = 192;  // Відстань між колонками (кольорами)
+  const STRIDE_Y = 64;   // Відстань між рядками (формами)
 
   const colIdx = MINIMAP_COLOR_INDEX[safeColor] ?? 0;
   const rowIdx = MINIMAP_SHAPE_INDEX[safeShape] ?? 0;
 
-  // Вираховуємо точні координати з різними кроками
+  // Вираховуємо точні координати
   const posX = colIdx * STRIDE_X;
   const posY = rowIdx * STRIDE_Y;
 
@@ -37,26 +37,15 @@ export const PoeMinimapIcon: React.FC<Props> = ({ shape, color, size }) => {
       className="minimap-icon-wrapper"
       style={{ 
         width: `${displayPx}px`, 
-        height: `${displayPx}px`,
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        overflow: 'hidden',
-        flexShrink: 0
+        height: `${displayPx}px`
       }}
       title={`Форма: ${safeShape}, Колір: ${safeColor} | PosX: ${posX}, PosY: ${posY}`}
     >
       <div
         className="minimap-icon-sprite"
         style={{
-          width: `${ICON_SIZE}px`,
-          height: `${ICON_SIZE}px`,
-          minWidth: `${ICON_SIZE}px`,
-          minHeight: `${ICON_SIZE}px`,
           backgroundPosition: `-${posX}px -${posY}px`,
-          transform: `scale(${scaleRatio})`,
-          transformOrigin: 'center center',
-          flexShrink: 0
+          transform: `scale(${scaleRatio})`
         }}
       />
     </div>

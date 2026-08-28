@@ -5,6 +5,8 @@
   flex-direction: column;
   animation: slideInSoft 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
   opacity: 0;
+  overflow-y: auto;
+  padding-right: 8px;
 }
 
 @keyframes slideInSoft {
@@ -25,6 +27,15 @@
   margin-bottom: 20px;
   padding-bottom: 16px;
   border-bottom: 1px solid #262626;
+}
+
+.rule-editor-header h3 {
+  margin: 0; 
+}
+
+.rule-header-actions {
+  display: flex;
+  gap: 12px; 
 }
 
 .rule-add-btn {
@@ -129,6 +140,7 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
+  padding-bottom: 40px; 
 }
 
 .rule-input-name {
@@ -174,6 +186,17 @@
   font-size: 14px;
 }
 
+/* Секція дій (Показувати/Сховати) */
+.rule-action-section {
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid #262626;
+}
+
+.rule-action-checkbox {
+  margin-top: 12px;
+}
+
 /* Порожній стан (Empty State) */
 .rule-empty-state {
   display: flex;
@@ -192,4 +215,105 @@
 .rule-empty-icon {
   font-size: 32px;
   opacity: 0.5;
+}
+
+.rule-empty-subtext {
+  font-size: 12px; 
+}
+
+
+/* --- СТИЛІ ДЛЯ ПЕРЕВИЗНАЧЕННЯ СТИЛІВ (RuleStyleOverrides) --- */
+.rule-overrides-section {
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid #262626;
+}
+
+.rule-overrides-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+  padding: 8px 0;
+}
+
+.rule-overrides-title {
+  color: #fff;
+  margin: 0;
+}
+
+/* Іконка стрілочки */
+.rule-overrides-icon {
+  transition: transform 0.2s ease;
+  color: #888;
+  font-size: 12px;
+}
+.rule-overrides-icon.is-open {
+  transform: rotate(180deg);
+}
+
+/* Анімація акордеона (Grid) */
+.rule-overrides-grid {
+  display: grid;
+  transition: grid-template-rows 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.rule-overrides-grid.is-closed {
+  grid-template-rows: 0fr;
+}
+.rule-overrides-grid.is-open {
+  grid-template-rows: 1fr;
+}
+
+.rule-overrides-grid-inner {
+  overflow: hidden;
+}
+
+/* Вміст акордеона */
+.rule-overrides-content {
+  padding-top: 12px;
+  transition: opacity 0.3s ease;
+}
+.rule-overrides-content.is-closed {
+  opacity: 0;
+  pointer-events: none;
+}
+.rule-overrides-content.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.rule-overrides-desc {
+  margin-bottom: 20px;
+}
+
+.rule-overrides-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Блоки всередині перевизначень */
+.rule-override-block {
+  background-color: #121215;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #262626;
+}
+
+.rule-override-label {
+  font-size: 14px;
+  margin: 0;
+  width: 100%;
+  cursor: pointer;
+}
+.rule-override-label.is-active {
+  color: #e5a93c;
+}
+.rule-override-label.is-inactive {
+  color: #ccc;
+}
+
+.rule-override-range-wrapper {
+  margin-top: 12px;
 }

@@ -1,3 +1,49 @@
+/* --- LAYOUT STYLES --- */
+.settings-tab-layout {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.settings-main-column {
+  width: 100%;
+  flex-shrink: 0;
+  transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  overflow: hidden;
+}
+
+.settings-main-column.advanced-open {
+  width: 450px;
+}
+
+.settings-advanced-panel {
+  flex: 1;
+  min-width: 400px;
+}
+
+.settings-advanced-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: #1a1a1d;
+  border: 1px solid #e5a93c;
+  color: #e5a93c;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.settings-advanced-btn:hover {
+  background-color: #e5a93c;
+  color: #121215;
+}
+
 /* --- SETTINGS TAB STYLES --- */
 
 .settings-top-header {
@@ -312,7 +358,6 @@
   position: relative;
   overflow: hidden; 
 }
-
 
 /* Sound & Effects */
 .settings-sound-group {
