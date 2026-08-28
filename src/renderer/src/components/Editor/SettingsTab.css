@@ -1,51 +1,15 @@
 /* --- LAYOUT STYLES --- */
 .settings-tab-layout {
   display: flex;
-  gap: 24px;
-  align-items: flex-start;
   width: 100%;
 }
 
 .settings-main-column {
   width: 100%;
   flex-shrink: 0;
-  transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-  overflow: hidden;
-}
-
-.settings-main-column.advanced-open {
-  width: 450px;
-}
-
-.settings-advanced-panel {
-  flex: 1;
-  min-width: 400px;
-}
-
-.settings-advanced-btn {
-  width: 100%;
-  padding: 12px;
-  background-color: #1a1a1d;
-  border: 1px solid #e5a93c;
-  color: #e5a93c;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: bold;
-  font-size: 14px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  transition: all 0.2s ease;
-}
-
-.settings-advanced-btn:hover {
-  background-color: #e5a93c;
-  color: #121215;
 }
 
 /* --- SETTINGS TAB STYLES --- */
-
 .settings-top-header {
   display: flex;
   justify-content: space-between;
@@ -88,9 +52,66 @@
   color: #666;
 }
 
+/* --- ВНУТРІШНІ ВКЛАДКИ (SUBTABS) --- */
+.settings-subtabs-header {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #262626;
+  padding-bottom: 8px;
+}
+
+.settings-subtab-btn {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  background-color: #121215;
+  color: #888;
+  border: 1px solid #262626;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.settings-subtab-btn:hover {
+  background-color: #1a1a1f;
+  color: #ccc;
+  border-color: #3d3329;
+}
+
+.settings-subtab-btn.active {
+  background-color: #24201a;
+  color: #e5a93c;
+  border-color: #e5a93c;
+  font-weight: bold;
+}
+
+.settings-tab-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: fadeInSoft 0.25s ease forwards;
+}
+
+@keyframes fadeInSoft {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Base Blocks */
 .settings-block {
-  margin-bottom: 16px;
+  margin-bottom: 12px;
   padding: 10px;
   background-color: #1a1a1d;
   border-radius: 6px;
@@ -256,10 +277,57 @@
   transition: all 0.1s ease;
 }
 
-/* Inputs & Controls */
-.settings-color-input {
-  width: 40px;
-  height: 40px;
+/* --- СІТКА КОЛЬОРІВ В ОДИН РЯД (SharedColorPicker) --- */
+.settings-colors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+
+.compact-color-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #161619;
+  border: 1px solid #262626;
+  padding: 10px 8px;
+  border-radius: 6px;
+  gap: 10px;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.compact-color-card.inactive {
+  opacity: 0.5;
+}
+
+.compact-color-card-header {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+
+.compact-color-card-title {
+  font-size: 12px;
+  color: #ccc;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.compact-color-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.compact-color-input {
+  width: 100%;
+  height: 30px;
   padding: 0;
   border: 1px solid #3d3329;
   border-radius: 4px;
@@ -267,6 +335,44 @@
   background-color: transparent;
 }
 
+.compact-alpha-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #0f0f12;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid #2a2a30;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.compact-alpha-icon {
+  color: #777;
+  font-size: 11px;
+  font-family: monospace;
+  flex-shrink: 0;
+}
+
+.compact-alpha-slider {
+  flex: 1;
+  min-width: 0;
+  accent-color: #e5a93c;
+  cursor: pointer;
+}
+
+.compact-alpha-val {
+  min-width: 28px;
+  color: #e5a93c;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: right;
+  user-select: none;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Inputs & Controls */
 .settings-range-full {
   width: 100%;
   accent-color: #e5a93c;
@@ -275,25 +381,6 @@
 .settings-range-flex {
   flex: 1;
   accent-color: #e5a93c;
-}
-
-.settings-alpha-row {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  gap: 8px;
-}
-
-.settings-alpha-label {
-  color: #888;
-  font-size: 12px;
-  text-transform: uppercase;
-}
-
-.settings-value-display {
-  width: 30px;
-  color: #e5a93c;
-  text-align: right;
 }
 
 /* Selects & Buttons */
@@ -313,7 +400,7 @@
   color-scheme: dark;
 }
 
-/* --- Компактна картка з прев'ю (для іконки та променя) --- */
+/* Preview Card */
 .settings-preview-card {
   display: flex;
   align-items: center;
@@ -354,12 +441,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: inset 0 2px 6px rgba(0,0,0,0.6);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
   position: relative;
-  overflow: hidden; 
+  overflow: hidden;
 }
 
-/* Sound & Effects */
+/* Sound Styles */
 .settings-sound-group {
   display: flex;
   flex-direction: column;
@@ -413,7 +500,7 @@
   cursor: default;
 }
 
-.settings-sound-input::-webkit-inner-spin-button, 
+.settings-sound-input::-webkit-inner-spin-button,
 .settings-sound-input::-webkit-outer-spin-button {
   opacity: 0.8;
   cursor: default;
@@ -422,7 +509,7 @@
   margin: 0;
 }
 
-.settings-sound-input::-webkit-inner-spin-button:hover, 
+.settings-sound-input::-webkit-inner-spin-button:hover,
 .settings-sound-input::-webkit-outer-spin-button:hover {
   opacity: 1;
 }
@@ -446,4 +533,316 @@
   overflow: hidden;
   white-space: nowrap;
   max-width: 140px;
+}
+
+/* --- СЕКЦІЯ ТА КАРТКИ ПРАВИЛ (ЗГОРТАННЯ/РОЗГОРТАННЯ) --- */
+.rules-section-container {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #262626;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rules-section-title {
+  font-size: 14px;
+  font-weight: bold;
+  color: #ccc;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rules-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rule-card {
+  background-color: #161619;
+  border: 1px solid #2e2820;
+  border-radius: 6px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  transition: all 0.2s ease;
+}
+
+.rule-card.is-collapsed {
+  padding: 8px 14px;
+  background-color: #121215;
+}
+
+.rule-card.is-collapsed:hover {
+  border-color: #3d3329;
+}
+
+.rule-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.rule-card.is-open .rule-card-header {
+  padding-bottom: 10px;
+  border-bottom: 1px solid #262626;
+}
+
+.rule-card-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0; 
+}
+
+.rule-card-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rule-card-arrow {
+  color: #888;
+  font-size: 11px;
+  transition: transform 0.2s ease;
+}
+
+.rule-card-arrow.is-open {
+  transform: rotate(180deg);
+  color: #e5a93c;
+}
+
+.rule-card-badge {
+  font-size: 11px;
+  font-weight: bold;
+  color: #e5a93c;
+  background-color: #24201a;
+  border: 1px solid #3d3329;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.rule-card-name-input {
+  background-color: transparent;
+  border: 1px solid transparent;
+  color: #e5a93c;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  outline: none;
+  flex: 1; 
+  width: 100%;
+  min-width: 0;
+  cursor: text;
+  transition: all 0.15s ease;
+}
+
+.rule-card-name-input:hover {
+  background-color: rgba(255, 255, 255, 0.03);
+  border-color: #3d3329;
+}
+
+.rule-card-name-input:focus {
+  background-color: #0a0a0c;
+  border-color: #e5a93c;
+  box-shadow: 0 0 6px rgba(229, 169, 60, 0.2);
+}
+
+.rule-card-delete-btn {
+  background: transparent;
+  border: 1px solid #443030;
+  color: #c97a7e;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 4px 8px;
+  font-size: 11px;
+  transition: all 0.15s ease;
+}
+
+.rule-card-delete-btn:hover {
+  background-color: rgba(255, 77, 77, 0.15);
+  border-color: #ff4d4d;
+  color: #ff4d4d;
+}
+
+.rule-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: fadeInSoft 0.2s ease forwards;
+}
+
+/* Умови всередині картки */
+.rule-condition-wrapper {
+  background-color: #0a0a0c;
+  border: 1px solid #262626;
+  border-radius: 6px;
+  padding: 12px;
+}
+
+.rule-condition-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.rule-operator-select {
+  width: 70px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.rule-value-input {
+  width: 100px;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* Секція дії (Показувати предмет) */
+.rule-action-section {
+  padding-top: 8px;
+  border-top: 1px solid #262626;
+}
+
+/* Блок перевизначень (RuleStyleOverrides) */
+.rule-overrides-section {
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid #262626;
+}
+
+.rule-overrides-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+  padding: 6px 0;
+}
+
+.rule-overrides-title {
+  color: #fff;
+  margin: 0;
+  font-size: 13px;
+}
+
+.rule-overrides-icon {
+  transition: transform 0.2s ease;
+  color: #888;
+  font-size: 11px;
+}
+
+.rule-overrides-icon.is-open {
+  transform: rotate(180deg);
+}
+
+.rule-overrides-grid {
+  display: grid;
+  transition: grid-template-rows 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.rule-overrides-grid.is-closed {
+  grid-template-rows: 0fr;
+}
+
+.rule-overrides-grid.is-open {
+  grid-template-rows: 1fr;
+}
+
+.rule-overrides-grid-inner {
+  overflow: hidden;
+}
+
+.rule-overrides-content {
+  padding-top: 8px;
+  transition: opacity 0.3s ease;
+}
+
+.rule-overrides-content.is-closed {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rule-overrides-content.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.rule-overrides-desc {
+  margin-bottom: 12px;
+}
+
+.rule-overrides-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rule-override-block {
+  background-color: #121215;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #262626;
+}
+
+.rule-override-label {
+  font-size: 13px;
+  margin: 0;
+  width: 100%;
+  cursor: pointer;
+}
+
+.rule-override-label.is-active {
+  color: #e5a93c;
+}
+
+.rule-override-label.is-inactive {
+  color: #ccc;
+}
+
+.rule-override-range-wrapper {
+  margin-top: 10px;
+}
+
+/* Віконце з плюсиком (Додати правило) */
+.rule-add-card-btn {
+  width: 100%;
+  height: 52px;
+  background-color: rgba(26, 26, 29, 0.4);
+  border: 2px dashed #3d3329;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #888;
+  transition: all 0.2s ease;
+}
+
+.rule-add-card-btn:hover {
+  background-color: rgba(229, 169, 60, 0.05);
+  border-color: #e5a93c;
+  color: #e5a93c;
+}
+
+.rule-add-icon {
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.rule-add-label {
+  font-size: 13px;
+  font-weight: 500;
 }

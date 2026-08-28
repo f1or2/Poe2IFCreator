@@ -34,7 +34,7 @@
   grid-column: 5 / 8;
   display: flex;
   flex-direction: column;
-  gap: 1.5vw;
+  gap: 1vw;
 }
 
 .currency-block-right {
@@ -51,23 +51,29 @@
   gap: 1vw;
 }
 
-.currency-center-item-left {
-  grid-column: 1 / 2;
-}
-
-.currency-center-item-right {
-  grid-column: 3 / 4;
-}
-
-.currency-center-bottom-wrapper {
+/* Рядок для Mirror та Hinekora */
+.currency-center-ornate-row {
   display: flex;
   justify-content: center;
+  gap: 1vw;
+  width: 100%;
 }
 
-.currency-center-bottom-inner {
-  width: 64.5%;
+.currency-center-ornate-row > div {
+  width: calc((100% - 2vw) / 3); /* однаковий розмір ячейки з іншими 3-колонковими сітками */
+  flex-shrink: 0;
+}
+
+/* Центрований рядок для 4 нижніх слотів */
+.currency-bottom-row {
+  grid-column: 1 / 12;
+  display: flex;
+  justify-content: center;
+  gap: 1vw;
+  margin-top: 4.5vw;
 }
 
 .currency-bottom-slot {
-  margin-top: 1.5vw;
+  width: calc((100% - 10vw) / 11); /* точний розмір 1 колонки з 11-колонкової сітки */
+  flex-shrink: 0;
 }

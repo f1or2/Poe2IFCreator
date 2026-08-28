@@ -48,31 +48,22 @@ export const CurrencyTab: React.FC = () => {
             ))}
           </div>
           
-          <div className="currency-center-inner-grid">
-            <div className="currency-center-item-left">
-              <Slot 
-                id="Mirror of Kalandra" 
-                iconUrl={getIcon("Mirror of Kalandra")} 
-                isOrnate 
-                isSelected={selectedItem === 'Mirror of Kalandra'} 
-                onClick={() => handleSlotClick('Mirror of Kalandra')} 
-              />
-            </div>
-            <div className="currency-center-item-right">
-              <Slot 
-                id="Hinekora's Lock" 
-                iconUrl={getIcon("Hinekora's Lock")} 
-                isOrnate 
-                isSelected={selectedItem === "Hinekora's Lock"} 
-                onClick={() => handleSlotClick("Hinekora's Lock")} 
-              />
-            </div>
-          </div>
-          
-          <div className="currency-center-bottom-wrapper">
-            <div className="currency-center-bottom-inner"> 
-              <Slot style={{ aspectRatio: '1 / 1.4', cursor: 'default' }} />
-            </div>
+          {/* Центровані Mirror та Hinekora з єдиним gap */}
+          <div className="currency-center-ornate-row">
+            <Slot 
+              id="Mirror of Kalandra" 
+              iconUrl={getIcon("Mirror of Kalandra")} 
+              isOrnate 
+              isSelected={selectedItem === 'Mirror of Kalandra'} 
+              onClick={() => handleSlotClick('Mirror of Kalandra')} 
+            />
+            <Slot 
+              id="Hinekora's Lock" 
+              iconUrl={getIcon("Hinekora's Lock")} 
+              isOrnate 
+              isSelected={selectedItem === "Hinekora's Lock"} 
+              onClick={() => handleSlotClick("Hinekora's Lock")} 
+            />
           </div>
         </div>
 
@@ -97,21 +88,19 @@ export const CurrencyTab: React.FC = () => {
           <Slot id="Scroll of Wisdom" iconUrl={getIcon("Scroll of Wisdom")} isSelected={selectedItem === "Scroll of Wisdom"} onClick={() => handleSlotClick("Scroll of Wisdom")} />
         </div>
 
-        {/* === НИЖНІ СЛОТИ === */}
-        {CURRENCY_LAYOUT.bottomSlots.map((item) => (
-          <div 
-            key={item.id} 
-            className="currency-bottom-slot" 
-            style={{ gridColumn: `${item.col} / span 1` }}
-          >
-            <Slot 
-              id={item.id} 
-              iconUrl={getIcon(item.id)} 
-              isSelected={selectedItem === item.id} 
-              onClick={() => handleSlotClick(item.id)} 
-            />
-          </div>
-        ))}
+        {/* === НИЖНІ СЛОТИ (Центровані) === */}
+        <div className="currency-bottom-row">
+          {CURRENCY_LAYOUT.bottomSlots.map((item) => (
+            <div key={item.id} className="currency-bottom-slot">
+              <Slot 
+                id={item.id} 
+                iconUrl={getIcon(item.id)} 
+                isSelected={selectedItem === item.id} 
+                onClick={() => handleSlotClick(item.id)} 
+              />
+            </div>
+          ))}
+        </div>
         
       </div>
     </div>

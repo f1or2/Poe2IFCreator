@@ -1,0 +1,44 @@
+.hold-delete-btn {
+  position: relative;
+  overflow: hidden;
+  background-color: transparent;
+  border: 1px solid #443030;
+  color: #c97a7e;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 4px 8px;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.hold-delete-btn:hover {
+  border-color: #ff4d4d;
+  color: #ff4d4d;
+}
+
+/* Шар червоного наповнення */
+.hold-delete-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background-color: #b32626;
+  transition: width 0.1s linear;
+  pointer-events: none;
+}
+
+/* Коли користувач затиснув кнопку */
+.hold-delete-btn.is-holding .hold-delete-fill {
+  width: 100%;
+  transition: width var(--hold-time, 5000ms) linear;
+}
+
+.hold-delete-icon {
+  position: relative;
+  z-index: 1;
+}
