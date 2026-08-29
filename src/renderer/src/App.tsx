@@ -37,7 +37,6 @@ function App() {
     setTempName(projectName);
   }, [projectName]);
 
-  // Закриття меню при кліку в будь-якому іншому місці
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
@@ -48,7 +47,6 @@ function App() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  // Захист від закриття вікна при наявності незбережених змін
   useEffect(() => {
     const handleBeforeUnload = (e: BeforeUnloadEvent) => {
       if (isDirty) {
@@ -83,7 +81,6 @@ function App() {
     return JSON.stringify(data, null, 2);
   };
 
-  // 1. ЗБЕРЕГТИ ЯК...
   const handleSaveAs = async () => {
     setIsMenuOpen(false);
     if (!window.api?.saveProjectFileAs) return;
@@ -95,7 +92,6 @@ function App() {
     }
   };
 
-  // 2. ЗБЕРЕГТИ
   const handleSave = async () => {
     setIsMenuOpen(false);
     if (!currentFilePath) {
@@ -108,7 +104,6 @@ function App() {
     }
   };
 
-  // 3. ВІДКРИТИ ІНШИЙ ПРОЄКТ
   const handleOpen = async () => {
     setIsMenuOpen(false);
     if (isDirty) {
@@ -133,7 +128,6 @@ function App() {
     }
   };
 
-  // 4. ЕКСПОРТ .FILTER
   const handleExportFilter = async () => {
     if (!window.api?.exportGameFilter) return;
     const content = generateFilterText(styles);
@@ -159,7 +153,6 @@ function App() {
 
   return (
     <div className="app-container">
-      {/* ПАНЕЛЬ УПРАВЛІННЯ ПРОЄКТОМ */}
       <header className="app-header">
         <div className="app-header-left">
           <button type="button" onClick={handleCloseProject} className="app-home-btn" title="Вийти на головну">
@@ -192,7 +185,6 @@ function App() {
         </div>
 
         <div className="app-header-right">
-          {/* ВИПАДАЮЧЕ МЕНЮ ФАЙЛУ */}
           <div className="app-dropdown-container" ref={dropdownRef}>
             <button 
               type="button" 
@@ -223,8 +215,9 @@ function App() {
         </div>
       </header>
 
-      {/* ОСНОВНА РОБОЧА ОБЛАСТЬ */}
+      {/* РОБОЧА ОБЛАСТЬ */}
       <div className="app-workspace">
+        {/* Ліва панель (Схованка) */}
         <div className={`app-stash-column ${isAdvancedOpen ? 'hidden' : ''}`} style={{ width: isAdvancedOpen ? '0%' : '60%', opacity: isAdvancedOpen ? 0 : 1 }}>
           {!isAdvancedOpen && (
             <div className="app-stash-inner">
@@ -232,7 +225,10 @@ function App() {
             </div>
           )}
         </div>
+        
+        {/* Права панель (Редактор) */}
         <div className="app-editor-column" style={{ width: isAdvancedOpen ? '100%' : '40%' }}>
+          {/* Саме тут EditorPanel */}
           <EditorPanel />
         </div>
       </div>

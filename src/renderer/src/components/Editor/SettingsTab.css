@@ -2,35 +2,47 @@
 .settings-tab-layout {
   display: flex;
   width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-sizing: border-box;
 }
 
 .settings-main-column {
   width: 100%;
-  flex-shrink: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-/* --- SETTINGS TAB STYLES --- */
+/* --- TOP HEADER --- */
 .settings-top-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 16px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid #262626;
+  padding: 0 0 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .settings-header-title {
   font-size: 15px;
-  color: #ccc;
+  color: #a0a0a5;
 }
 
 .settings-header-highlight {
   color: #e5a93c;
+  font-weight: 600;
 }
 
 .settings-reset-btn {
-  background-color: transparent;
-  border: 1px solid #443030;
+  background: transparent;
+  border: 1px solid rgba(255, 77, 77, 0.2);
   color: #c97a7e;
   padding: 4px 10px;
   border-radius: 4px;
@@ -52,101 +64,47 @@
   color: #666;
 }
 
-/* --- ВНУТРІШНІ ВКЛАДКИ (SUBTABS) --- */
-.settings-subtabs-header {
-  display: flex;
-  gap: 6px;
-  margin-bottom: 12px;
-  border-bottom: 1px solid #262626;
-  padding-bottom: 8px;
-}
-
-.settings-subtab-btn {
-  flex: 1;
-  padding: 8px 10px;
-  border-radius: 4px;
-  cursor: pointer;
-  background-color: #121215;
-  color: #888;
-  border: 1px solid #262626;
-  font-size: 13px;
-  font-weight: 500;
-  transition: all 0.15s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-}
-
-.settings-subtab-btn:hover {
-  background-color: #1a1a1f;
-  color: #ccc;
-  border-color: #3d3329;
-}
-
-.settings-subtab-btn.active {
-  background-color: #24201a;
-  color: #e5a93c;
-  border-color: #e5a93c;
-  font-weight: bold;
-}
-
-.settings-tab-pane {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  animation: fadeInSoft 0.25s ease forwards;
-}
-
-@keyframes fadeInSoft {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Base Blocks */
-.settings-block {
-  margin-bottom: 12px;
-  padding: 10px;
-  background-color: #1a1a1d;
-  border-radius: 6px;
-}
-
-.settings-block-title {
-  margin-bottom: 8px;
-  font-weight: bold;
-  color: #ccc;
-}
-
-.settings-flex-row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
+/* --- СТАТУС ВІДОБРАЖЕННЯ --- */
 .settings-row-between {
   display: flex;
+  flex-direction: row;
   justify-content: space-between;
   align-items: center;
+  padding: 0;
+  width: 100%;
+  box-sizing: border-box;
 }
 
-/* Checkboxes & Labels */
+.settings-status-text {
+  font-weight: 600;
+  font-size: 14px;
+}
+.settings-status-hidden {
+  color: #ff5555;
+}
+.settings-status-visible {
+  color: #44bb44;
+}
+
+.settings-description {
+  font-size: 12px;
+  color: #777;
+  margin-top: 2px;
+}
+
 .settings-checkbox-label {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   color: #ccc;
   cursor: pointer;
+  font-size: 13px;
+  user-select: none;
 }
 
 .settings-checkbox-label-small {
   color: #888;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 4px;
   cursor: pointer;
@@ -162,174 +120,173 @@
 
 .settings-checkbox-green {
   accent-color: #44bb44;
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   cursor: pointer;
 }
 
-/* Sub-row for inner options (Drop Sound & Optional) */
-.settings-sub-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 6px;
-  padding-top: 8px;
-  border-top: 1px solid #262626;
-  user-select: none;
-}
-
-.settings-checkbox-sub {
-  accent-color: #e5a93c;
-  width: 14px;
-  height: 14px;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-/* Tooltip для Drop Sound */
-.settings-tooltip-container {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  margin-left: 6px;
-  cursor: help;
-}
-
-.settings-tooltip-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  background-color: #2b2b32;
-  color: #a0a0a8;
-  font-size: 11px;
-  font-weight: bold;
-  user-select: none;
-}
-
-.settings-tooltip-text {
-  visibility: hidden;
-  opacity: 0;
-  width: 230px;
-  background-color: #0d0d11;
-  color: #e0e0e0;
-  text-align: left;
-  border-radius: 6px;
-  padding: 8px 10px;
-  position: absolute;
-  z-index: 100;
-  bottom: 125%;
-  left: 50%;
-  transform: translateX(-50%);
-  border: 1px solid #3d3329;
-  font-size: 11px;
-  line-height: 1.4;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.8);
-  transition: opacity 0.2s ease, visibility 0.2s ease;
-  pointer-events: none;
-}
-
-.settings-tooltip-container:hover .settings-tooltip-text {
-  visibility: visible;
-  opacity: 1;
-}
-
-/* Visibility Status */
-.settings-status-text {
-  font-weight: bold;
-}
-.settings-status-hidden {
-  color: #ff5555;
-}
-.settings-status-visible {
-  color: #44bb44;
-}
-
-.settings-description {
-  font-size: 12px;
-  color: #888;
-  margin-top: 2px;
-}
-
-/* Item Preview Window */
+/* --- ПРЕВ'Ю ПРЕДМЕТА --- */
 .settings-preview-wrapper {
-  margin-bottom: 16px;
+  width: 100%;
   padding: 24px 16px;
-  background-color: #0a0a0c;
+  background-color: #060608;
   border-radius: 6px;
-  border: 1px solid #262626;
+  border: 1px solid rgba(255, 255, 255, 0.05);
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 70px;
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
+  min-height: 72px;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.7);
+  box-sizing: border-box;
 }
 
 .settings-preview-text {
-  padding: 4px 12px;
+  padding: 5px 14px;
   font-family: serif;
   letter-spacing: 0.5px;
   text-align: center;
   user-select: none;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
   transition: all 0.1s ease;
 }
 
-/* --- СІТКА КОЛЬОРІВ В ОДИН РЯД (SharedColorPicker) --- */
+/* --- БЛОКИ ТА РОЗМІР ШРИФТУ --- */
+.settings-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.settings-block-title {
+  font-size: 13px;
+  color: #aaa;
+  font-weight: 500;
+}
+
+.settings-range-full {
+  width: 100%;
+  accent-color: #e5a93c;
+  cursor: pointer;
+}
+
+.settings-range-flex {
+  flex: 1;
+  accent-color: #e5a93c;
+}
+
+/* --- ВКЛАДКИ (SUBTABS) --- */
+.settings-subtabs-header {
+  display: flex;
+  gap: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 0;
+  margin-top: 4px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.settings-subtab-btn {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: #777;
+  padding: 8px 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+  border-radius: 0;
+}
+
+.settings-subtab-btn:hover {
+  color: #ccc;
+}
+
+.settings-subtab-btn.active {
+  color: #e5a93c;
+  border-bottom-color: #e5a93c;
+  font-weight: 600;
+}
+
+.settings-subtabs-content {
+  margin-top: 4px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.settings-tab-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: fadeInSoft 0.2s ease forwards;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@keyframes fadeInSoft {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- СІТКА КОЛЬОРІВ --- */
 .settings-colors-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: 10px;
   width: 100%;
+  box-sizing: border-box;
 }
 
 .compact-color-card {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  background-color: #161619;
-  border: 1px solid #262626;
-  padding: 10px 8px;
+  background-color: #111114;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 10px;
   border-radius: 6px;
-  gap: 10px;
+  gap: 8px;
   box-sizing: border-box;
-  min-width: 0;
 }
 
 .compact-color-card.inactive {
-  opacity: 0.5;
+  opacity: 0.75;
+  border-color: rgba(255, 255, 255, 0.04);
+}
+
+.compact-color-card.inactive .compact-color-card-title,
+.compact-color-card.inactive .settings-checkbox-label {
+  color: #9a9aa0;
 }
 
 .compact-color-card-header {
-  width: 100%;
   display: flex;
-  justify-content: center;
-  text-align: center;
+  justify-content: flex-start;
 }
 
 .compact-color-card-title {
   font-size: 12px;
-  color: #ccc;
+  color: #888;
   font-weight: 500;
-  white-space: nowrap;
 }
 
 .compact-color-card-body {
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: 8px;
   width: 100%;
 }
 
 .compact-color-input {
   width: 100%;
-  height: 30px;
+  height: 28px;
   padding: 0;
-  border: 1px solid #3d3329;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 4px;
   cursor: pointer;
   background-color: transparent;
@@ -339,19 +296,13 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  background-color: #0f0f12;
-  padding: 4px 8px;
-  border-radius: 4px;
-  border: 1px solid #2a2a30;
   width: 100%;
-  box-sizing: border-box;
 }
 
 .compact-alpha-icon {
-  color: #777;
-  font-size: 11px;
+  color: #555;
+  font-size: 12px;
   font-family: monospace;
-  flex-shrink: 0;
 }
 
 .compact-alpha-slider {
@@ -362,54 +313,43 @@
 }
 
 .compact-alpha-val {
-  min-width: 28px;
-  color: #e5a93c;
-  font-size: 12px;
-  font-weight: 500;
+  min-width: 24px;
+  color: #999;
+  font-size: 11px;
   text-align: right;
-  user-select: none;
-  flex-shrink: 0;
   font-variant-numeric: tabular-nums;
 }
 
-/* Inputs & Controls */
-.settings-range-full {
-  width: 100%;
-  accent-color: #e5a93c;
-}
-
-.settings-range-flex {
-  flex: 1;
-  accent-color: #e5a93c;
-}
-
-/* Selects & Buttons */
+/* --- КЕРУВАННЯ (SELECTS & INPUTS) --- */
 .settings-select {
-  background-color: #0a0a0c;
+  background-color: #0c0c0f;
   color: #e5a93c;
-  border: 1px solid #3d3329;
+  border: 1px solid #2e2820;
   border-radius: 4px;
-  padding: 6px 8px;
+  padding: 6px 10px;
   flex: 1;
   min-width: 0;
   outline: none;
   cursor: pointer;
-  text-overflow: ellipsis;
-  overflow: hidden;
-  white-space: nowrap;
+  font-size: 13px;
   color-scheme: dark;
 }
 
-/* Preview Card */
+.settings-select:focus {
+  border-color: #e5a93c;
+}
+
+/* --- ВІКНО ПРЕВ'Ю ДЛЯ МІНІ-КАРТИ ТА ПРОМЕНЯ --- */
 .settings-preview-card {
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-top: 12px;
-  background-color: #121215;
+  background-color: #111114;
   padding: 12px;
   border-radius: 6px;
-  border: 1px solid #262626;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .settings-preview-controls {
@@ -432,12 +372,12 @@
 }
 
 .settings-preview-box {
-  width: 114px;
-  height: 114px;
+  width: 100px;
+  height: 100px;
   flex-shrink: 0;
-  background-color: #0a0a0c;
+  background-color: #060608;
   border-radius: 6px;
-  border: 1px solid #3d3329;
+  border: 1px solid #2e2820;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -446,153 +386,233 @@
   overflow: hidden;
 }
 
-/* Sound Styles */
+/* --- ЗВУК ТА ПІДКАЗКИ --- */
 .settings-sound-group {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-top: 8px;
+  gap: 14px;
+  background-color: #111114;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 6px;
+  padding: 14px 16px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
+/* Перемикач режимів (Вбудований / Кастомний) */
 .settings-sound-mode-toggle {
   display: flex;
-  background-color: #121215;
-  border-radius: 4px;
-  padding: 2px;
-  border: 1px solid #2e2820;
-  margin-bottom: 4px;
+  background-color: #0a0a0d;
+  border-radius: 5px;
+  padding: 3px;
+  border: 1px solid #242429;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .settings-sound-mode-btn {
   flex: 1;
   background: transparent;
   border: none;
-  color: #888;
-  padding: 5px 8px;
-  font-size: 12px;
+  color: #777;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 500;
   cursor: pointer;
-  border-radius: 3px;
+  border-radius: 4px;
   transition: all 0.15s ease;
+  text-align: center;
 }
 
 .settings-sound-mode-btn-active {
-  background-color: #24242b;
+  background-color: #1e1e24;
   color: #e5a93c;
-  font-weight: bold;
+  font-weight: 600;
 }
 
+/* Рядок вибору файлу та тестування */
 .settings-sound-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-}
-
-.settings-sound-label {
-  color: #888;
-  font-size: 13px;
-}
-
-.settings-sound-input {
-  max-width: 50px;
-  flex: none;
-  padding-right: 0;
-  padding-left: 8px;
-  cursor: default;
-}
-
-.settings-sound-input::-webkit-inner-spin-button,
-.settings-sound-input::-webkit-outer-spin-button {
-  opacity: 0.8;
-  cursor: default;
-  transition: opacity 0.2s ease;
-  height: 28px;
-  margin: 0;
-}
-
-.settings-sound-input::-webkit-inner-spin-button:hover,
-.settings-sound-input::-webkit-outer-spin-button:hover {
-  opacity: 1;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .settings-sound-btn {
-  flex: none;
-  padding: 6px 14px;
-  width: auto;
+  flex-shrink: 0;
+  padding: 7px 16px;
+  background-color: #161619;
+  border: 1px solid #3d3329;
+  color: #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   transition: all 0.15s ease;
 }
 
 .settings-sound-btn:hover {
-  background-color: #1f1f24;
+  background-color: #24242b;
   border-color: #e5a93c;
+  color: #fff;
+}
+
+.settings-sound-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  border-color: #262626;
 }
 
 .settings-file-name {
+  flex: 1;
   color: #e5a93c;
   font-size: 12px;
   text-overflow: ellipsis;
   overflow: hidden;
   white-space: nowrap;
-  max-width: 140px;
+  background-color: #0a0a0d;
+  padding: 7px 12px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  text-align: center;
 }
 
-/* --- СЕКЦІЯ ТА КАРТКИ ПРАВИЛ (ЗГОРТАННЯ/РОЗГОРТАННЯ) --- */
+.settings-sound-volume-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.settings-sound-volume-label {
+  color: #888;
+  font-size: 13px;
+  min-width: 65px;
+}
+
+.settings-sub-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  margin-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.settings-checkbox-sub {
+  accent-color: #e5a93c;
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+/* Тултип зі знаком питання */
+.settings-tooltip-container {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: help;
+}
+
+.settings-tooltip-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background-color: #242429;
+  color: #888;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.settings-tooltip-text {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  bottom: 130%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  background-color: #0b0b0e;
+  border: 1px solid #3d3329;
+  color: #ddd;
+  font-size: 11px;
+  line-height: 1.35;
+  padding: 6px 10px;
+  border-radius: 4px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+  z-index: 100;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+}
+
+.settings-tooltip-container:hover .settings-tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* --- СЕКЦІЯ ТА КАРТКИ ПРАВИЛ --- */
 .rules-section-container {
-  margin-top: 24px;
-  padding-top: 16px;
-  border-top: 1px solid #262626;
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .rules-section-title {
-  font-size: 14px;
-  font-weight: bold;
-  color: #ccc;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  color: #aaa;
 }
 
 .rules-cards-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .rule-card {
-  background-color: #161619;
-  border: 1px solid #2e2820;
+  background-color: #111114;
+  border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 6px;
-  padding: 10px 14px;
+  padding: 8px 12px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-  transition: all 0.2s ease;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease;
 }
 
-.rule-card.is-collapsed {
-  padding: 8px 14px;
-  background-color: #121215;
-}
-
-.rule-card.is-collapsed:hover {
-  border-color: #3d3329;
+.rule-card:hover {
+  border-color: rgba(229, 169, 60, 0.3);
 }
 
 .rule-card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
   cursor: pointer;
-  user-select: none;
+  width: 100%;
 }
 
 .rule-card.is-open .rule-card-header {
-  padding-bottom: 10px;
-  border-bottom: 1px solid #262626;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .rule-card-header-left {
@@ -600,7 +620,7 @@
   align-items: center;
   gap: 8px;
   flex: 1;
-  min-width: 0; 
+  min-width: 0;
 }
 
 .rule-card-header-right {
@@ -609,38 +629,25 @@
   gap: 10px;
 }
 
-.rule-card-arrow {
-  color: #888;
-  font-size: 11px;
-  transition: transform 0.2s ease;
-}
-
-.rule-card-arrow.is-open {
-  transform: rotate(180deg);
-  color: #e5a93c;
-}
-
 .rule-card-badge {
   font-size: 11px;
-  font-weight: bold;
+  font-weight: 600;
   color: #e5a93c;
-  background-color: #24201a;
-  border: 1px solid #3d3329;
+  background-color: rgba(229, 169, 60, 0.1);
   padding: 2px 6px;
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
 .rule-card-name-input {
   background-color: transparent;
   border: 1px solid transparent;
   color: #e5a93c;
-  padding: 5px 10px;
-  border-radius: 4px;
-  font-size: 14px;
-  font-weight: 600;
+  padding: 4px 6px;
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 500;
   outline: none;
-  flex: 1; 
-  width: 100%;
+  flex: 1;
   min-width: 0;
   cursor: text;
   transition: all 0.15s ease;
@@ -652,103 +659,113 @@
 }
 
 .rule-card-name-input:focus {
-  background-color: #0a0a0c;
+  background-color: #060608;
   border-color: #e5a93c;
   box-shadow: 0 0 6px rgba(229, 169, 60, 0.2);
 }
 
-.rule-card-delete-btn {
-  background: transparent;
-  border: 1px solid #443030;
-  color: #c97a7e;
-  border-radius: 4px;
-  cursor: pointer;
-  padding: 4px 8px;
-  font-size: 11px;
-  transition: all 0.15s ease;
+.rule-card-arrow {
+  color: #666;
+  font-size: 10px;
+  transition: transform 0.2s ease;
 }
 
-.rule-card-delete-btn:hover {
-  background-color: rgba(255, 77, 77, 0.15);
-  border-color: #ff4d4d;
-  color: #ff4d4d;
+.rule-card-arrow.is-open {
+  transform: rotate(180deg);
+  color: #e5a93c;
 }
 
 .rule-card-body {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  animation: fadeInSoft 0.2s ease forwards;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
-/* Умови всередині картки */
 .rule-condition-wrapper {
-  background-color: #0a0a0c;
-  border: 1px solid #262626;
-  border-radius: 6px;
-  padding: 12px;
+  background-color: #08080a;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+  padding: 8px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .rule-condition-row {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   align-items: center;
+  width: 100%;
 }
 
 .rule-operator-select {
-  width: 70px;
+  width: 65px;
   text-align: center;
   font-weight: bold;
-  font-size: 16px;
 }
 
 .rule-value-input {
-  width: 100px;
+  width: 90px;
   text-align: center;
-  font-size: 14px;
 }
 
-/* Секція дії (Показувати предмет) */
 .rule-action-section {
-  padding-top: 8px;
-  border-top: 1px solid #262626;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  width: 100%;
 }
 
-/* Блок перевизначень (RuleStyleOverrides) */
+/* --- АКОРДЕОН ПЕРЕВИЗНАЧЕННЯ СТИЛІВ У ПРАВИЛАХ --- */
 .rule-overrides-section {
-  margin-top: 4px;
-  padding-top: 8px;
-  border-top: 1px solid #262626;
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .rule-overrides-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
   cursor: pointer;
   user-select: none;
-  padding: 6px 0;
+  padding: 4px 0 8px 0;
+  width: 100%;
 }
 
 .rule-overrides-title {
-  color: #fff;
-  margin: 0;
-  font-size: 13px;
+  color: #ddd !important;
+  margin: 0 !important;
+  font-size: 13px !important;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .rule-overrides-icon {
-  transition: transform 0.2s ease;
   color: #888;
   font-size: 11px;
+  transition: transform 0.2s ease, color 0.2s ease;
+  line-height: 1;
+}
+
+.rule-overrides-header:hover .rule-overrides-icon {
+  color: #e5a93c;
 }
 
 .rule-overrides-icon.is-open {
   transform: rotate(180deg);
+  color: #e5a93c;
 }
 
 .rule-overrides-grid {
   display: grid;
-  transition: grid-template-rows 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: grid-template-rows 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  width: 100%;
 }
 
 .rule-overrides-grid.is-closed {
@@ -761,11 +778,13 @@
 
 .rule-overrides-grid-inner {
   overflow: hidden;
+  width: 100%;
 }
 
 .rule-overrides-content {
   padding-top: 8px;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.25s ease;
+  width: 100%;
 }
 
 .rule-overrides-content.is-closed {
@@ -779,61 +798,53 @@
 }
 
 .rule-overrides-desc {
+  font-size: 12px;
+  color: #777;
   margin-bottom: 12px;
 }
 
 .rule-overrides-controls {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
+  width: 100%;
 }
 
 .rule-override-block {
-  background-color: #121215;
-  padding: 10px;
-  border-radius: 6px;
-  border: 1px solid #262626;
-}
-
-.rule-override-label {
-  font-size: 13px;
-  margin: 0;
+  background-color: transparent;
+  border: none;
+  padding: 2px 0;
   width: 100%;
-  cursor: pointer;
-}
-
-.rule-override-label.is-active {
-  color: #e5a93c;
-}
-
-.rule-override-label.is-inactive {
-  color: #ccc;
 }
 
 .rule-override-range-wrapper {
-  margin-top: 10px;
+  margin-top: 8px;
+  padding-left: 24px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 /* Віконце з плюсиком (Додати правило) */
 .rule-add-card-btn {
   width: 100%;
-  height: 52px;
-  background-color: rgba(26, 26, 29, 0.4);
-  border: 2px dashed #3d3329;
+  height: 42px;
+  background-color: transparent;
+  border: 1px dashed rgba(255, 255, 255, 0.12);
   border-radius: 6px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  color: #888;
-  transition: all 0.2s ease;
+  color: #666;
+  transition: all 0.15s ease;
+  box-sizing: border-box;
 }
 
 .rule-add-card-btn:hover {
-  background-color: rgba(229, 169, 60, 0.05);
   border-color: #e5a93c;
   color: #e5a93c;
+  background-color: rgba(229, 169, 60, 0.02);
 }
 
 .rule-add-icon {
