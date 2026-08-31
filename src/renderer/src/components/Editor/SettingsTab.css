@@ -64,13 +64,13 @@
   color: #666;
 }
 
-/* --- СТАТУС ВІДОБРАЖЕННЯ --- */
+/* --- СТАТУС ВІДОБРАЖЕННЯ (ФІКСОВАНА ГОРИЗОНТАЛЬНА СТРУКТУРА) --- */
 .settings-row-between {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0;
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 2px 0;
   width: 100%;
   box-sizing: border-box;
 }
@@ -100,6 +100,7 @@
   cursor: pointer;
   font-size: 13px;
   user-select: none;
+  flex-shrink: 0;
 }
 
 .settings-checkbox-label-small {
@@ -399,7 +400,6 @@
   box-sizing: border-box;
 }
 
-/* Перемикач режимів (Вбудований / Кастомний) */
 .settings-sound-mode-toggle {
   display: flex;
   background-color: #0a0a0d;
@@ -430,7 +430,6 @@
   font-weight: 600;
 }
 
-/* Рядок вибору файлу та тестування */
 .settings-sound-row {
   display: flex;
   align-items: center;
@@ -512,7 +511,6 @@
   cursor: pointer;
 }
 
-/* Тултип зі знаком питання */
 .settings-tooltip-container {
   position: relative;
   display: inline-flex;

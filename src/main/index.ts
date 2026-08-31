@@ -5,7 +5,6 @@ import * as fs from 'fs/promises'
 import icon from '../../resources/icon.png?asset'
 
 function createWindow(): void {
-  // Create the browser window.
   const mainWindow = new BrowserWindow({
     width: 1280,       
     height: 720,       
@@ -29,7 +28,6 @@ function createWindow(): void {
     return { action: 'deny' }
   })
 
-  // HMR for renderer base on electron-vite cli.
   if (is.dev && process.env['ELECTRON_RENDERER_URL']) {
     mainWindow.loadURL(process.env['ELECTRON_RENDERER_URL'])
   } else {
@@ -50,11 +48,14 @@ app.whenReady().then(() => {
   // IPC ФАЙЛОВІ ДІАЛОГИ ДЛЯ РЕДАКТОРА
   // ==========================================
 
-  // 1. Відкрити проєкт
+  // 1. Відкрити проєкт (тільки файли проєкту)
   ipcMain.handle('project:open-file', async () => {
     const { canceled, filePaths } = await dialog.showOpenDialog({
       title: 'Відкрити проєкт фільтра',
-      filters: [{ name: 'PoE2 Filter Project', extensions: ['poe2proj', 'json'] }],
+      filters: [
+        { name: 'Файли проєктів (*.poe2proj, *.json)', extensions: ['poe2proj', 'json'] },
+        { name: 'Усі файли (*.*)', extensions: ['*'] }
+      ],
       properties: ['openFile']
     });
   
@@ -110,7 +111,6 @@ app.whenReady().then(() => {
       message: 'У вас є незбережені зміни. Якщо ви вийдете, вони будуть втрачені. Дійсно вийти?'
     });
     
-    // Якщо користувач обрав "Вийти" (індекс 0), повертаємо true
     event.returnValue = (choice === 0);
   });
 

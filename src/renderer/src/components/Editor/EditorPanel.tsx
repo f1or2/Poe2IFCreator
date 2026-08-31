@@ -1,33 +1,31 @@
 import React, { useState } from 'react';
 import { useStore } from '../../Store/useStore';
-import { generateFilterText, parseFilterText } from '../../utils/filterUtils';
+import { generateFilterText } from '../../utils/filterGenerator';
 import { SettingsTab } from './SettingsTab';
+import { TiersTab } from './TiersTab';
 import { CodeTab } from './CodeTab';
 import './EditorPanel.css';
 
-type EditorTabId = 'settings' | 'code';
+type EditorTabId = 'settings' | 'tiers' | 'code';
 
 export const EditorPanel: React.FC = () => {
   const [activeTab, setActiveTab] = useState<EditorTabId>('settings');
   const [filterText, setFilterText] = useState('');
   const [isManualEdit, setIsManualEdit] = useState(false);
-  const { styles, setAllStyles } = useStore();
+  const { styles, tiers } = useStore();
 
   const handleTabChange = (tab: EditorTabId) => {
-    if (tab === 'code' && filterText === '') {
-      setFilterText(generateFilterText(styles));
+    if (tab === 'code') {
+      setFilterText(generateFilterText(styles, tiers));
     }
     setActiveTab(tab);
   };
 
   const handleSave = () => {
-    if (activeTab === 'code' && isManualEdit) {
-      setAllStyles(parseFilterText(filterText));
-    } else {
-      const generatedText = generateFilterText(styles);
-      setFilterText(generatedText);
-      console.log("=== ФІЛЬТР ЗБЕРЕЖЕНО (НАЛАШТУВАННЯ -> КОД) ===\n", generatedText);
-    }
+    // Оновлюємо згенерований код з актуального стану
+    const generatedText = generateFilterText(styles, tiers);
+    setFilterText(generatedText);
+    useStore.getState().markAsSaved();
   };
 
   const getNavBtnClass = (tab: EditorTabId) => {
@@ -38,26 +36,34 @@ export const EditorPanel: React.FC = () => {
     <div className="editor-panel-container">
       <div className="editor-panel-nav">
         <button 
-          type="button"
+          type="button" 
           onClick={() => handleTabChange('settings')} 
           className={getNavBtnClass('settings')}
         >
           ⚙️ Налаштування
         </button>
+
         <button 
-          type="button"
+          type="button" 
+          onClick={() => handleTabChange('tiers')} 
+          className={getNavBtnClass('tiers')}
+        >
+          🏷️ Теги
+        </button>
+
+        <button 
+          type="button" 
           onClick={() => handleTabChange('code')} 
           className={getNavBtnClass('code')}
         >
           📝 Код
         </button>
         
-        {/* КНОПКА ЗАСТОСУВАННЯ З ГАЛОЧКОЮ ТА ДЕТАЛЬНИМ TITLE */}
         <button 
-          type="button"
+          type="button" 
           onClick={handleSave} 
           className="editor-panel-nav-btn editor-panel-nav-btn-inactive editor-panel-nav-btn-save"
-          title="Застосувати налаштування з візуального редактора до коду фільтра"
+          title="Оновити код фільтра згідно з налаштуваннями"
         >
           <svg 
             xmlns="http://www.w3.org/2000/svg" 
@@ -68,7 +74,7 @@ export const EditorPanel: React.FC = () => {
             stroke="currentColor" 
             strokeWidth="2.5" 
             strokeLinecap="round" 
-            strokeLinejoin="round"
+            strokeLinejoin="round" 
             className="editor-panel-save-icon"
           >
             <polyline points="20 6 9 17 4 12" />
@@ -78,6 +84,7 @@ export const EditorPanel: React.FC = () => {
 
       <div className="editor-panel-content">
         {activeTab === 'settings' && <SettingsTab />}
+        {activeTab === 'tiers' && <TiersTab />}
         {activeTab === 'code' && (
           <CodeTab 
             filterText={filterText} 

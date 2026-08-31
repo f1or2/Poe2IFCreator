@@ -1,6 +1,6 @@
 import React from 'react';
 import { Color } from '../../../Store/useStore';
-import { rgbToHex, hexToRgb } from '../../../utils/filterUtils';
+import { rgbToHex, hexToRgb } from '@renderer/utils/filterGenerator';
 
 interface SharedColorPickerProps {
   label: string;

@@ -2,8 +2,8 @@ import { useEffect, useState, useRef } from 'react';
 import { StashContainer } from './components/Stash/StashContainer';
 import { EditorPanel } from './components/Editor/EditorPanel'; 
 import { WelcomeScreen } from './components/Welcome/WelcomeScreen';
-import { useStore, ItemStyle } from './Store/useStore';
-import { generateFilterText } from './utils/filterUtils';
+import { useStore, ItemStyle, FilterTier } from './Store/useStore';
+import { generateFilterText } from './utils/filterGenerator';
 import './App.css';
 
 export interface FilterProjectData {
@@ -11,6 +11,7 @@ export interface FilterProjectData {
   projectName: string;
   updatedAt: string;
   styles: Record<string, ItemStyle>;
+  tiers?: Record<string, FilterTier>;
 }
 
 declare global {
@@ -25,7 +26,7 @@ function App() {
     projectName, setProjectName, 
     currentFilePath, setCurrentFilePath,
     isAdvancedOpen, isDirty, 
-    styles, setAllStyles, markAsSaved 
+    styles, tiers, setAllStylesAndTiers, markAsSaved 
   } = useStore();
 
   const [isEditingName, setIsEditingName] = useState(false);
@@ -73,14 +74,16 @@ function App() {
 
   const serializeProject = () => {
     const data: FilterProjectData = {
-      version: '1.0.0',
+      version: '1.1.0',
       projectName: projectName.trim() || 'my_filter_project',
       updatedAt: new Date().toISOString(),
-      styles
+      styles,
+      tiers
     };
     return JSON.stringify(data, null, 2);
   };
 
+  // 1. ЗБЕРЕГТИ ЯК...
   const handleSaveAs = async () => {
     setIsMenuOpen(false);
     if (!window.api?.saveProjectFileAs) return;
@@ -92,6 +95,7 @@ function App() {
     }
   };
 
+  // 2. ЗБЕРЕГТИ
   const handleSave = async () => {
     setIsMenuOpen(false);
     if (!currentFilePath) {
@@ -104,6 +108,7 @@ function App() {
     }
   };
 
+  // 3. ВІДКРИТИ ПРОЄКТ (з очищенням старого сховища)
   const handleOpen = async () => {
     setIsMenuOpen(false);
     if (isDirty) {
@@ -117,20 +122,26 @@ function App() {
       try {
         const parsed: FilterProjectData = JSON.parse(result.content);
         if (parsed && typeof parsed.styles === 'object') {
+          // Очищаємо попередній автозвіт перед завантаженням нового файлу
+          useStore.persist.clearStorage();
+          
           const fileName = result.filePath.split(/[\\/]/).pop()?.replace(/\.(poe2proj|json)$/i, '') || 'Мій фільтр';
-          setAllStyles(parsed.styles);
+          setAllStylesAndTiers(parsed.styles || {}, parsed.tiers || {});
           setProjectName(parsed.projectName || fileName);
           setCurrentFilePath(result.filePath);
+        } else {
+          alert('Невірний формат файлу проєкту!');
         }
       } catch {
-        alert('Помилка читання файлу!');
+        alert('Помилка читання файлу проєкту!');
       }
     }
   };
 
+  // 4. ЕКСПОРТ .FILTER
   const handleExportFilter = async () => {
     if (!window.api?.exportGameFilter) return;
-    const content = generateFilterText(styles);
+    const content = generateFilterText(styles, tiers);
     await window.api.exportGameFilter(projectName, content);
   };
 
@@ -209,15 +220,13 @@ function App() {
             )}
           </div>
 
-          <button type="button" onClick={handleExportFilter} className="app-btn app-btn-primary" title="Згенерувати файл .filter">
+          <button type="button" onClick={handleExportFilter} className="app-btn app-btn-primary" title="Згенерувати файл .filter для гри">
             📥 Експорт .filter
           </button>
         </div>
       </header>
 
-      {/* РОБОЧА ОБЛАСТЬ */}
       <div className="app-workspace">
-        {/* Ліва панель (Схованка) */}
         <div className={`app-stash-column ${isAdvancedOpen ? 'hidden' : ''}`} style={{ width: isAdvancedOpen ? '0%' : '60%', opacity: isAdvancedOpen ? 0 : 1 }}>
           {!isAdvancedOpen && (
             <div className="app-stash-inner">
@@ -226,9 +235,7 @@ function App() {
           )}
         </div>
         
-        {/* Права панель (Редактор) */}
         <div className="app-editor-column" style={{ width: isAdvancedOpen ? '100%' : '40%' }}>
-          {/* Саме тут EditorPanel */}
           <EditorPanel />
         </div>
       </div>

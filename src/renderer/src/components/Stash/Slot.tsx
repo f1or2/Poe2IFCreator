@@ -1,53 +1,43 @@
 import React from 'react';
-import './Slot.css'; // Підключаємо стилі
 
-export interface SlotProps {
-  id?: string;
+interface SlotProps {
+  id: string;
   tier?: string;
   iconUrl?: string;
-  isOrnate?: boolean;
   isSelected?: boolean;
-  onClick?: () => void;
-  style?: React.CSSProperties; 
+  isSameTier?: boolean;
+  isHidden?: boolean;
+  isOrnate?: boolean;
+  onClick?: (e: React.MouseEvent<HTMLDivElement>) => void;
 }
 
 export const Slot: React.FC<SlotProps> = ({
+  id,
   tier,
   iconUrl,
-  isOrnate = false,
-  isSelected = false,
-  onClick,
-  style
+  isSelected,
+  isSameTier,
+  isHidden,
+  isOrnate,
+  onClick
 }) => {
-  // Визначаємо, який клас застосувати для рамки та тіні
-  let stateClass = 'slot-default';
-  if (isSelected) {
-    stateClass = 'slot-selected';
-  } else if (isOrnate) {
-    stateClass = 'slot-ornate';
-  }
+  const classes = [
+    'currency-slot',
+    isSelected ? 'selected' : '',
+    isSameTier ? 'same-tier' : '',
+    isHidden ? 'is-hidden-item' : '',
+    isOrnate ? 'ornate' : ''
+  ].filter(Boolean).join(' ');
 
   return (
-    <div
-      onClick={onClick}
-      className={`slot-container ${stateClass}`}
-      style={style}
+    <div 
+      className={classes} 
+      onClick={onClick} 
+      title={`${id}`}
     >
-      {/* Іконка предмета (якщо є) */}
-      {iconUrl && (
-        <img
-          src={iconUrl}
-          alt="item"
-          className="slot-icon"
-        />
-      )}
-
-      {/* Римські цифри тиру */}
-      {tier && (
-        <span className="slot-tier">
-          {tier}
-        </span>
-      )}
+      {iconUrl && <img src={iconUrl} alt={id} className="currency-slot-icon" />}
+      {tier && <span className="currency-slot-tier">{tier}</span>}
+      {isHidden && <span className="currency-hidden-indicator" title="Приховано">🙈</span>}
     </div>
   );
 };

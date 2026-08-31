@@ -36,6 +36,14 @@ export interface ItemStyle {
   rules?: RuleOverride[];
 }
 
+export interface FilterTier {
+  id: string;
+  name: string;
+  category?: string;
+  items: string[];
+  style: ItemStyle;
+}
+
 interface AppState {
   projectName: string;
   setProjectName: (name: string) => void;
@@ -48,11 +56,21 @@ interface AppState {
 
   selectedItem: string | null;
   setSelectedItem: (id: string | null) => void;
+
   styles: Record<string, ItemStyle>;
+  tiers: Record<string, FilterTier>;
+
   updateItemStyle: (id: string, newStyle: Partial<ItemStyle>) => void;
-  resetItemStyle: (id: string) => void; // ДОДАНО: Скидання налаштувань предмета
-  setAllStyles: (newStyles: Record<string, ItemStyle>) => void;
-  
+  updateTierStyle: (tierId: string, newStyle: Partial<ItemStyle>) => void;
+  resetItemStyle: (id: string) => void;
+  setAllStylesAndTiers: (newStyles: Record<string, ItemStyle>, newTiers: Record<string, FilterTier>) => void;
+
+  createTierWithItem: (tierName: string, initialItem: string, category?: string) => void;
+  addItemToTier: (tierId: string, item: string) => void;
+  removeItemFromTier: (tierId: string, item: string) => void;
+  renameTier: (tierId: string, newName: string) => void;
+  deleteTier: (tierId: string) => void;
+
   isAdvancedOpen: boolean;
   setIsAdvancedOpen: (val: boolean) => void;
 
@@ -78,6 +96,7 @@ export const useStore = create<AppState>()(
       setSelectedItem: (id) => set({ selectedItem: id }),
 
       styles: {},
+      tiers: {},
       isDirty: false,
 
       updateItemStyle: (id, newStyle) =>
@@ -92,34 +111,171 @@ export const useStore = create<AppState>()(
           }
         })),
 
-      // ДОДАНО: видаляємо предмет із налаштувань (скидання до дефолту)
+      updateTierStyle: (tierId, newStyle) =>
+        set((state) => ({
+          isDirty: true,
+          tiers: {
+            ...state.tiers,
+            [tierId]: {
+              ...state.tiers[tierId],
+              style: {
+                ...(state.tiers[tierId]?.style || {}),
+                ...newStyle
+              }
+            }
+          }
+        })),
+
       resetItemStyle: (id) =>
         set((state) => {
-          const updated = { ...state.styles };
-          delete updated[id];
+          const updatedStyles = { ...state.styles };
+          delete updatedStyles[id];
+
+          const updatedTiers = { ...state.tiers };
+          Object.keys(updatedTiers).forEach((tierId) => {
+            const tier = updatedTiers[tierId];
+            if (tier.items.includes(id)) {
+              updatedTiers[tierId] = {
+                ...tier,
+                items: tier.items.filter((item) => item !== id)
+              };
+            }
+          });
+
           return {
             isDirty: true,
-            styles: updated
+            styles: updatedStyles,
+            tiers: updatedTiers
           };
         }),
 
-      setAllStyles: (newStyles) => set({ styles: newStyles, isDirty: false }),
+      createTierWithItem: (tierName, initialItem, category = 'Custom') =>
+        set((state) => {
+          const tierId = `tier_${Date.now()}`;
+          const baseStyle = state.styles[initialItem] || { hidden: false };
+
+          const updatedStyles = { ...state.styles };
+          delete updatedStyles[initialItem];
+
+          const updatedTiers = { ...state.tiers };
+          Object.keys(updatedTiers).forEach((tId) => {
+            updatedTiers[tId] = {
+              ...updatedTiers[tId],
+              items: updatedTiers[tId].items.filter((i) => i !== initialItem)
+            };
+          });
+
+          return {
+            isDirty: true,
+            styles: updatedStyles,
+            tiers: {
+              ...updatedTiers,
+              [tierId]: {
+                id: tierId,
+                name: tierName.trim() || 'Новий Тір',
+                category,
+                items: [initialItem],
+                style: baseStyle
+              }
+            }
+          };
+        }),
+
+      addItemToTier: (tierId, item) =>
+        set((state) => {
+          const tier = state.tiers[tierId];
+          if (!tier || tier.items.includes(item)) return state;
+
+          const updatedTiers = { ...state.tiers };
+          Object.keys(updatedTiers).forEach((tId) => {
+            updatedTiers[tId] = {
+              ...updatedTiers[tId],
+              items: updatedTiers[tId].items.filter((i) => i !== item)
+            };
+          });
+
+          updatedTiers[tierId] = {
+            ...tier,
+            items: [...tier.items, item]
+          };
+
+          const updatedStyles = { ...state.styles };
+          delete updatedStyles[item];
+
+          return {
+            isDirty: true,
+            styles: updatedStyles,
+            tiers: updatedTiers
+          };
+        }),
+
+      removeItemFromTier: (tierId, item) =>
+        set((state) => {
+          const tier = state.tiers[tierId];
+          if (!tier) return state;
+
+          const newItems = tier.items.filter((i) => i !== item);
+          const updatedTiers = { ...state.tiers };
+
+          if (newItems.length === 0) {
+            delete updatedTiers[tierId];
+          } else {
+            updatedTiers[tierId] = { ...tier, items: newItems };
+          }
+
+          return {
+            isDirty: true,
+            tiers: updatedTiers,
+            styles: {
+              ...state.styles,
+              [item]: { ...tier.style }
+            }
+          };
+        }),
+
+      renameTier: (tierId, newName) =>
+        set((state) => {
+          const tier = state.tiers[tierId];
+          if (!tier) return state;
+
+          return {
+            isDirty: true,
+            tiers: {
+              ...state.tiers,
+              [tierId]: { ...tier, name: newName.trim() || tier.name }
+            }
+          };
+        }),
+
+      deleteTier: (tierId) =>
+        set((state) => {
+          const updatedTiers = { ...state.tiers };
+          delete updatedTiers[tierId];
+          return { isDirty: true, tiers: updatedTiers };
+        }),
+
+      setAllStylesAndTiers: (newStyles, newTiers) =>
+        set({ styles: newStyles, tiers: newTiers, isDirty: false }),
 
       isAdvancedOpen: false,
       setIsAdvancedOpen: (val) => set({ isAdvancedOpen: val }),
 
       markAsSaved: () => set({ isDirty: false }),
 
-      createNewProject: (name) =>
+      createNewProject: (name) => {
+        // Очищаємо автозбереження у localStorage при створенні нового проєкту
+        useStore.persist.clearStorage();
         set({
           projectName: name.trim() || 'Мій фільтр PoE2',
           currentFilePath: null,
           styles: {},
+          tiers: {},
           selectedItem: 'Chaos Orb',
           isAdvancedOpen: false,
           isDirty: false,
           isProjectOpen: true
-        })
+        });
+      }
     }),
     {
       name: 'poe2-filter-project-autosave',
@@ -127,7 +283,8 @@ export const useStore = create<AppState>()(
       partialize: (state) => ({ 
         projectName: state.projectName, 
         currentFilePath: state.currentFilePath,
-        styles: state.styles, 
+        styles: state.styles,
+        tiers: state.tiers,
         isAdvancedOpen: state.isAdvancedOpen,
         isProjectOpen: state.isProjectOpen 
       })
