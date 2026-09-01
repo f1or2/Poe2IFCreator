@@ -1,32 +1,35 @@
 import React from 'react';
+import './Slot.css';
+
+export type SlotSize = 'normal' | 'large' | 'wide';
 
 interface SlotProps {
   id: string;
+  size?: SlotSize;
   tier?: string;
   iconUrl?: string;
   isSelected?: boolean;
   isSameTier?: boolean;
   isHidden?: boolean;
-  isOrnate?: boolean;
   onClick?: (e: React.MouseEvent<HTMLDivElement>) => void;
 }
 
 export const Slot: React.FC<SlotProps> = ({
   id,
+  size = 'normal',
   tier,
   iconUrl,
   isSelected,
   isSameTier,
   isHidden,
-  isOrnate,
   onClick
 }) => {
   const classes = [
-    'currency-slot',
+    'item-slot',
+    `item-slot-${size}`,
     isSelected ? 'selected' : '',
     isSameTier ? 'same-tier' : '',
     isHidden ? 'is-hidden-item' : '',
-    isOrnate ? 'ornate' : ''
   ].filter(Boolean).join(' ');
 
   return (
@@ -35,9 +38,9 @@ export const Slot: React.FC<SlotProps> = ({
       onClick={onClick} 
       title={`${id}`}
     >
-      {iconUrl && <img src={iconUrl} alt={id} className="currency-slot-icon" />}
-      {tier && <span className="currency-slot-tier">{tier}</span>}
-      {isHidden && <span className="currency-hidden-indicator" title="Приховано">🙈</span>}
+      {iconUrl && <img src={iconUrl} alt={id} className="item-slot-icon" />}
+      {tier && <span className="item-slot-tier">{tier}</span>}
+      {isHidden && <span className="item-hidden-indicator" title="Приховано">🙈</span>}
     </div>
   );
 };
