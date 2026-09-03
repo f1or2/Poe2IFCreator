@@ -25,14 +25,16 @@
   padding: 6px 14px;
   border-radius: 4px;
   cursor: pointer;
-  transition: all 0.15s ease;
+  border: 1px solid transparent;
+  box-sizing: border-box;
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .stash-tab-btn-inactive {
   background-color: #1e1e1e;
   color: #888;
-  border: 1px solid #333;
-  font-weight: normal;
+  border-color: #333; 
 }
 
 .stash-tab-btn-inactive:hover {
@@ -42,12 +44,12 @@
 
 .stash-tab-btn-active {
   color: #fff;
-  font-weight: bold;
 }
 
 .stash-content-area {
   flex: 1;
   overflow-y: auto;
+  scrollbar-gutter: stable;  
 }
 
 .stash-placeholder-message {

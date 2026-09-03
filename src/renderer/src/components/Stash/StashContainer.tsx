@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { TabConfig, TabId } from '../../types/stash';
 import { CurrencyTab } from '../Tabs/CurrencyTab';
-import './StashContainer.css'; // Підключаємо стилі
+import { FragmentsTab } from '../Tabs/FragmentsTab';
+import './StashContainer.css';
 
 const TABS: TabConfig[] = [
   { id: 'currency', label: 'Currency', color: '#c58b2b' },
@@ -37,6 +38,8 @@ export const StashContainer: React.FC = () => {
       <div className="stash-content-area">
         {activeTab === 'currency' ? (
           <CurrencyTab />
+        ) : activeTab === 'fragment' ? (
+          <FragmentsTab />
         ) : (
           <div className="stash-placeholder-message">
             Вкладка <strong>{activeTab}</strong> в розробці...

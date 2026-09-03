@@ -29,14 +29,14 @@ export const CURRENCY_LAYOUT = {
 
 export const FRAGMENTS_LAYOUT = {
   // 3 верхні слота
- CrisisFragment: ['Ancient Crisis fragment', 'Faded Crisis Fragment', 'Weathered Crisis Fragment'],
+ CrisisFragment: ['Ancient Crisis Fragment', 'Faded Crisis Fragment', 'Weathered Crisis Fragment'],
 
  // 2 центральні слота(1 - звичайний, 2 - великий)
  PrecursorFragments: ['Origin Spark', 'Origin Cradle'],
 
  // 3 ліві слота (бріч) (1-2 - звичайні, 3 - великий)
 
-  BreachFragments: ['Breachstone splinter', 'Breachstone', 'Breachlord Sac'],
+  BreachFragments: ['Breachstone Splinter', 'Breachstone', 'Breachlord Sac'],
 
   // 2 праві слота (2 великих (експедиція))
 
