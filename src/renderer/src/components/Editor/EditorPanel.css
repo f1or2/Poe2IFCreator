@@ -1,5 +1,3 @@
-/* --- EDITOR PANEL STYLES --- */
-
 .editor-panel-container {
   display: flex;
   flex-direction: column;
@@ -42,23 +40,6 @@
   background-color: #1a1a1d;
   color: #aaa;
   border-color: #555;
-}
-
-.editor-panel-nav-btn-save {
-  margin-left: auto;
-  border-color: #2e3b2e;
-  color: #a3c9a8;
-}
-
-.editor-panel-nav-btn-save:hover {
-  background-color: rgba(0, 255, 102, 0.08);
-  border-color: #00ff66;
-  color: #00ff66;
-}
-
-.editor-panel-save-icon {
-  flex-shrink: 0;
-  stroke: currentColor;
 }
 
 .editor-panel-content {

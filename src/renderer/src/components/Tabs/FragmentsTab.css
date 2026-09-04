@@ -10,20 +10,21 @@
   background: radial-gradient(circle at 50% 50%, #222226 0%, #202024 45%, #121215 85%, #08080a 100%);
   box-shadow: inset 0 0 45px rgba(0, 0, 0, 0.85);
   border: 2px solid #362d24;
-  padding: 2vw;
+  padding: 1vw 2vw 2vw 2vw;
   border-radius: 6px;
   box-sizing: border-box;
-  overflow-y: auto;
+  overflow: hidden;
 }
 
 /* ==========================================================================
    ШАПКА ПІДВКЛАДОК
    ========================================================================== */
+
 .fragments-sub-tabs {
   display: flex;
   justify-content: center;
   gap: 8px;
-  padding: 6px 4px 12px 4px;
+  padding: 4px 4px 10px 4px;
   border-bottom: 1px solid #1a1714;
 }
 
@@ -76,6 +77,15 @@
     0 0 8px rgba(160, 80, 20, 0.4);
 }
 
+.fragments-content-area {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
 /* ==========================================================================
    МАКРО-ЛЕЙАУТ (Головні обгортки)
    ========================================================================== */
@@ -83,16 +93,18 @@
 .fragments-layout-wrapper {
   container-type: inline-size; 
   
-  --slot-size: clamp(40px, 7.5cqw, 120px); 
-  --slot-gap: clamp(6px, 1cqw, 16px); 
+  --slot-size: clamp(38px, 6.8cqw, 100px); 
+  --slot-gap: clamp(6px, 1cqw, 14px); 
 
   display: flex;
   flex-direction: column;
   align-items: center; 
-  gap: clamp(16px, 5cqw, 26px); /* Відступи між ярусами */
+  gap: clamp(12px, 3vh, 26px);
   width: 100%;
-  margin-top: clamp(16px, 4cqw, 40px);
-  padding-bottom: 32px;
+  max-width: 100%;
+  margin-top: clamp(8px, 1.5vh, 16px);
+  padding-bottom: 0;
+  box-sizing: border-box;
 }
 
 /* --- ВЕРХНІЙ ЯРУС --- */
@@ -100,7 +112,7 @@
   display: flex;
   justify-content: center;
   align-items: flex-end; 
-  gap: clamp(16px, 6cqw, 64px); /* Гнучка відстань між колонками */
+  gap: clamp(16px, 5cqw, 48px);
   width: 100%;
 }
 
@@ -115,15 +127,15 @@
 .fragments-col-center { align-items: center; }   
 .fragments-col-right { align-items: flex-start; } 
 
-
 /* --- СЕРЕДНІЙ ЯРУС --- */
 .fragments-mid-section {
   display: flex;
-  margin-left: 15vh;
   justify-content: center;
   align-items: flex-start;
-  gap: clamp(16px, 5cqw, 64px); /* Розсуває Ritual, Delirium та Abyssal */
+  gap: clamp(16px, 4.5cqw, 48px);
   width: 100%;
+  box-sizing: border-box;
+  transform: translateX(clamp(16px, 7cqw, 480px));
 }
 
 /* --- НИЖНІЙ ЯРУС --- */
@@ -137,7 +149,6 @@
    ВНУТРІШНІ СІТКИ БЛОКІВ
    ========================================================================== */
 
-/* Блоки на 3 слоти */
 .fragments-row-crisis,
 .fragments-block-delirium,
 .fragments-block-abyssal,
@@ -148,34 +159,31 @@
   width: fit-content; 
 }
 
-/* Блоки на 2 слоти */
 .fragments-block-breach {
   display: grid;
   grid-template-columns: repeat(2, var(--slot-size));
   gap: var(--slot-gap);
-  width: fit-content;
+  width: fit-content; 
 }
 
-/* Блоки на 4 слоти */
 .fragments-block-ritual {
   display: grid;
   grid-template-columns: repeat(4, var(--slot-size));
   gap: var(--slot-gap);
-  width: fit-content;
+  width: fit-content; 
 }
 
-/* Блоки-колонки (Precursor, Expedition) */
 .fragments-block-precursor,
 .fragments-block-expedition {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--slot-gap);
-  width: fit-content;
+  width: fit-content; 
 }
 
 .fragments-block-precursor {
-  margin-top: clamp(16px, 4cqw, 32px);
+  margin-top: clamp(12px, 2.5cqw, 24px);
 }
 
 /* ==========================================================================
@@ -186,20 +194,18 @@
   width: 100%;
 }
 
-/* Precursor */
 .fragments-block-precursor .item-slot-normal { 
   width: var(--slot-size); 
 }
+
 .fragments-block-precursor .item-slot-large { 
   width: calc(var(--slot-size) * 2 + var(--slot-gap)); 
 }
 
-/* Expedition */
 .fragments-block-expedition .item-slot-large { 
   width: calc(var(--slot-size) * 2 + var(--slot-gap)); 
 }
 
-/* Breach */
 .fragments-block-breach .item-slot-large {
   grid-column: span 2;
   width: 100%;
