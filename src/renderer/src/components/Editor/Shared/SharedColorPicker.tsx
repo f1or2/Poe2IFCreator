@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Color } from '../../../Store/useStore';
 import { rgbToHex, hexToRgb } from '@renderer/utils/filterGenerator';
 
@@ -18,6 +18,21 @@ export const SharedColorPicker: React.FC<SharedColorPickerProps> = ({
   const isActive = isOverrideMode ? !!color : true;
   const safeColor = color || { r: 255, g: 255, b: 255, a: 255 };
   const hexColor = rgbToHex(safeColor.r, safeColor.g, safeColor.b);
+
+  // 1. ЛОКАЛЬНИЙ СТАН для повзунка прозорості
+  const [localAlpha, setLocalAlpha] = useState(safeColor.a ?? 255);
+
+  // Синхронізуємо локальний стан, якщо колір змінився ззовні (наприклад, вибрали інший предмет)
+  useEffect(() => {
+    setLocalAlpha(safeColor.a ?? 255);
+  }, [safeColor.a]);
+
+  // Відправляємо значення в глобальний стор ТІЛЬКИ коли відпустили мишку
+  const handleAlphaCommit = () => {
+    if (localAlpha !== safeColor.a) {
+      onChange({ ...safeColor, a: localAlpha });
+    }
+  };
 
   return (
     <div className={`compact-color-card ${!isActive ? 'inactive' : ''}`}>
@@ -44,26 +59,29 @@ export const SharedColorPicker: React.FC<SharedColorPickerProps> = ({
             value={hexColor} 
             onChange={(e) => {
               const { r, g, b } = hexToRgb(e.target.value);
-              onChange({ r, g, b, a: safeColor.a });
+              onChange({ r, g, b, a: localAlpha });
             }} 
             className="compact-color-input" 
             title="Обрати колір"
           />
 
           <div className="compact-alpha-group" title="Прозорість (0-255)">
-  <span className="compact-alpha-icon">α</span>
-  <input 
-    type="range" 
-    min="0" 
-    max="255" 
-    value={safeColor.a ?? 255} 
-    onChange={(e) => onChange({ ...safeColor, a: Number(e.target.value) })} 
-    className="compact-alpha-slider" 
-  />
-  <span className="compact-alpha-val">
-    {safeColor.a ?? 255}
-  </span>
-</div>
+            <span className="compact-alpha-icon">α</span>
+            <input 
+              type="range" 
+              min="0" 
+              max="255" 
+              value={localAlpha} 
+              onChange={(e) => setLocalAlpha(Number(e.target.value))} // Швидке оновлення (60 FPS)
+              onMouseUp={handleAlphaCommit} // Збереження при відпусканні миші
+              onTouchEnd={handleAlphaCommit} // Збереження на сенсорах
+              onKeyUp={handleAlphaCommit} // Збереження при керуванні стрілками клавіатури
+              className="compact-alpha-slider" 
+            />
+            <span className="compact-alpha-val">
+              {localAlpha}
+            </span>
+          </div>
         </div>
       )}
     </div>

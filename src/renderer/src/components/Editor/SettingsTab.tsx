@@ -10,6 +10,41 @@ import './SettingsTab.css';
 
 type SettingsSubTab = 'colors' | 'minimap' | 'beam' | 'sound';
 
+// ==========================================================================
+// Оптимізований повзунок шрифту (Оновлює глобальний стор лише на відпускання)
+// ==========================================================================
+const OptimizedFontSizeSlider: React.FC<{ value: number; onChange: (val: number) => void }> = ({ value, onChange }) => {
+  const [localSize, setLocalSize] = useState(value);
+
+  useEffect(() => {
+    setLocalSize(value);
+  }, [value]);
+
+  const handleCommit = () => {
+    if (localSize !== value) onChange(localSize);
+  };
+
+  return (
+    <div className="settings-block">
+      <div className="settings-block-title">Розмір шрифту: {localSize}</div>
+      <input 
+        type="range" 
+        min="18" 
+        max="45" 
+        value={localSize} 
+        onChange={(e) => setLocalSize(Number(e.target.value))} 
+        onMouseUp={handleCommit}
+        onTouchEnd={handleCommit}
+        onKeyUp={handleCommit}
+        className="settings-range-full" 
+      />
+    </div>
+  );
+};
+
+// ==========================================================================
+// Головний компонент
+// ==========================================================================
 export const SettingsTab: React.FC = () => {
   const { 
     selectedItem, 
@@ -31,7 +66,6 @@ export const SettingsTab: React.FC = () => {
   const [tempTierName, setTempTierName] = useState('');
   const [showItemsList, setShowItemsList] = useState(false);
 
-  // Перевіряємо, чи належить вибраний предмет до якогось тегу
   const parentTier = Object.values(tiers).find((t) => t.items.includes(selectedItem ?? ''));
   const isTierMode = Boolean(parentTier);
 
@@ -42,7 +76,6 @@ export const SettingsTab: React.FC = () => {
     setNewTierName('');
   }, [selectedItem]);
 
-  // Список створених користувачем тегів
   const availableTiers = useMemo(() => {
     return Object.values(tiers);
   }, [tiers]);
@@ -51,7 +84,6 @@ export const SettingsTab: React.FC = () => {
     return <p className="settings-placeholder">Оберіть предмет у лівій панелі.</p>;
   }
 
-  // Отримуємо стиль: з тегу або індивідуальний
   const currentStyle: ItemStyle = parentTier ? parentTier.style : (styles[selectedItem] ?? {});
   const currentRules: RuleOverride[] = currentStyle.rules || [];
 
@@ -374,11 +406,11 @@ export const SettingsTab: React.FC = () => {
           </div>
         </div>
 
-        {/* Розмір шрифту */}
-        <div className="settings-block">
-          <div className="settings-block-title">Розмір шрифту: {currentStyle.fontSize ?? 32}</div>
-          <input type="range" min="18" max="45" value={currentStyle.fontSize ?? 32} onChange={(e) => handleUpdate({ fontSize: Number(e.target.value) })} className="settings-range-full" />
-        </div>
+        {/* ОПТИМІЗОВАНИЙ ПОВЗУНОК РОЗМІРУ ШРИФТУ */}
+        <OptimizedFontSizeSlider 
+          value={currentStyle.fontSize ?? 32} 
+          onChange={(val) => handleUpdate({ fontSize: val })} 
+        />
 
         {/* Вкладки стилів */}
         <div className="settings-subtabs-header">

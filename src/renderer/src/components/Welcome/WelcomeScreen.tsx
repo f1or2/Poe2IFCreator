@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useStore, ItemStyle } from '../../Store/useStore';
+import { useStore, ItemStyle, FilterTier } from '../../Store/useStore';
 import './WelcomeScreen.css';
 
 export interface FilterProjectData {
@@ -7,9 +7,9 @@ export interface FilterProjectData {
   projectName?: string;
   updatedAt: string;
   styles: Record<string, ItemStyle>;
+  tiers?: Record<string, FilterTier>; // Додали tiers сюди
 }
 
-// Декларуємо API Electron для TypeScript
 declare global {
   interface Window {
     api: any;
@@ -17,7 +17,8 @@ declare global {
 }
 
 export const WelcomeScreen: React.FC = () => {
-  const { createNewProject, setAllStyles, setProjectName, setCurrentFilePath, setIsProjectOpen } = useStore();
+  // ЗАМІНЕНО: setAllStyles на setAllStylesAndTiers
+  const { createNewProject, setAllStylesAndTiers, setProjectName, setCurrentFilePath, setIsProjectOpen } = useStore();
   const [newProjectNameInput, setNewProjectNameInput] = useState('');
   const [isCreatingNew, setIsCreatingNew] = useState(false);
 
@@ -31,12 +32,26 @@ export const WelcomeScreen: React.FC = () => {
     try {
       if (window.api?.openProjectFile) {
         const result = await window.api.openProjectFile();
-        if (!result) return; // Користувач скасував вибір
+        if (!result) return; 
 
-        const parsed: FilterProjectData = JSON.parse(result.content);
+        // ЗАХИСТ: Видаляємо невидимий символ BOM, який іноді ламає JSON на Windows
+        const cleanContent = typeof result.content === 'string' 
+          ? result.content.replace(/^\uFEFF/, '') 
+          : result.content;
+          
+        const parsed: FilterProjectData = typeof cleanContent === 'string' 
+          ? JSON.parse(cleanContent) 
+          : cleanContent;
+
         if (parsed && typeof parsed.styles === 'object') {
+          // Очищаємо автозбереження перед відкриттям
+          useStore.persist.clearStorage();
+
           const fileName = result.filePath.split(/[\\/]/).pop()?.replace(/\.(poe2proj|json)$/i, '') || 'Мій фільтр';
-          setAllStyles(parsed.styles);
+          
+          // ЗАМІНЕНО: Тепер завантажуємо і стилі, і теги (tiers)
+          setAllStylesAndTiers(parsed.styles || {}, parsed.tiers || {});
+          
           setProjectName(parsed.projectName || fileName);
           setCurrentFilePath(result.filePath);
           setIsProjectOpen(true);
@@ -44,7 +59,8 @@ export const WelcomeScreen: React.FC = () => {
           throw new Error('Неправильна структура файлу');
         }
       }
-    } catch {
+    } catch (error) {
+      console.error("Помилка читання файлу:", error); // Виведемо реальну помилку в консоль
       alert('Помилка читання файлу проєкту! Переконайтеся, що файл має формат .poe2proj або .json');
     }
   };

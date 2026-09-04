@@ -11,10 +11,11 @@ interface SlotProps {
   isSelected?: boolean;
   isSameTier?: boolean;
   isHidden?: boolean;
-  onClick?: (e: React.MouseEvent<HTMLDivElement>) => void;
+  onClick?: (id: string, e: React.MouseEvent<HTMLDivElement>) => void;
 }
 
-export const Slot: React.FC<SlotProps> = ({
+// Обгортаємо компонент у React.memo, щоб він не перемальовувався без потреби
+export const Slot = React.memo<SlotProps>(({
   id,
   size = 'normal',
   tier,
@@ -32,10 +33,17 @@ export const Slot: React.FC<SlotProps> = ({
     isHidden ? 'is-hidden-item' : '',
   ].filter(Boolean).join(' ');
 
+  // Внутрішній обробник, який прокидає id нагору
+  const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (onClick) {
+      onClick(id, e);
+    }
+  };
+
   return (
     <div 
       className={classes} 
-      onClick={onClick} 
+      onClick={handleClick} 
       title={`${id}`}
     >
       {iconUrl && <img src={iconUrl} alt={id} className="item-slot-icon" />}
@@ -43,4 +51,4 @@ export const Slot: React.FC<SlotProps> = ({
       {isHidden && <span className="item-hidden-indicator" title="Приховано">🙈</span>}
     </div>
   );
-};
+});

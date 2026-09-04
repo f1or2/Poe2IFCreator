@@ -45,7 +45,7 @@ export const FragmentsTab: React.FC = () => {
                       size={index === 2 ? "large" : "normal"}
                       iconUrl={getFragmentIcon(id)}
                       isSelected={selectedItem === id} isHidden={checkIsHidden(id)} isSameTier={checkIsSameTier(id)}
-                      onClick={(e) => handleSlotClick(id, e)}
+                      onClick={handleSlotClick}
                     />
                   ))}
                 </div>
@@ -59,7 +59,7 @@ export const FragmentsTab: React.FC = () => {
                       key={id} id={id} size="normal"
                       iconUrl={getFragmentIcon(id)}
                       isSelected={selectedItem === id} isHidden={checkIsHidden(id)} isSameTier={checkIsSameTier(id)}
-                      onClick={(e) => handleSlotClick(id, e)}
+                      onClick={handleSlotClick}
                     />
                   ))}
                 </div>
@@ -70,7 +70,7 @@ export const FragmentsTab: React.FC = () => {
                       size={index === 1 ? "large" : "normal"}
                       iconUrl={getFragmentIcon(id)}
                       isSelected={selectedItem === id} isHidden={checkIsHidden(id)} isSameTier={checkIsSameTier(id)}
-                      onClick={(e) => handleSlotClick(id, e)}
+                      onClick={handleSlotClick}
                     />
                   ))}
                 </div>
@@ -84,7 +84,7 @@ export const FragmentsTab: React.FC = () => {
                       key={id} id={id} size="large"
                       iconUrl={getFragmentIcon(id)}
                       isSelected={selectedItem === id} isHidden={checkIsHidden(id)} isSameTier={checkIsSameTier(id)}
-                      onClick={(e) => handleSlotClick(id, e)}
+                      onClick={handleSlotClick}
                     />
                   ))}
                 </div>
@@ -101,7 +101,7 @@ export const FragmentsTab: React.FC = () => {
                     size={index === 1 ? "wide" : "normal"}
                     iconUrl={getFragmentIcon(id)}
                     isSelected={selectedItem === id} isHidden={checkIsHidden(id)} isSameTier={checkIsSameTier(id)}
-                    onClick={(e) => handleSlotClick(id, e)}
+                    onClick={handleSlotClick}
                   />
                 ))}
               </div>
@@ -111,7 +111,7 @@ export const FragmentsTab: React.FC = () => {
                     key={id} id={id} size="normal"
                     iconUrl={getFragmentIcon(id)}
                     isSelected={selectedItem === id} isHidden={checkIsHidden(id)} isSameTier={checkIsSameTier(id)}
-                    onClick={(e) => handleSlotClick(id, e)}
+                    onClick={handleSlotClick}
                   />
                 ))}
               </div>
@@ -121,7 +121,7 @@ export const FragmentsTab: React.FC = () => {
                     key={id} id={id} size="normal"
                     iconUrl={getFragmentIcon(id)}
                     isSelected={selectedItem === id} isHidden={checkIsHidden(id)} isSameTier={checkIsSameTier(id)}
-                    onClick={(e) => handleSlotClick(id, e)}
+                    onClick={handleSlotClick}
                   />
                 ))}
               </div>
@@ -135,7 +135,7 @@ export const FragmentsTab: React.FC = () => {
                     key={id} id={id} size="normal"
                     iconUrl={getFragmentIcon(id)}
                     isSelected={selectedItem === id} isHidden={checkIsHidden(id)} isSameTier={checkIsSameTier(id)}
-                    onClick={(e) => handleSlotClick(id, e)}
+                    onClick={handleSlotClick}
                   />
                 ))}
               </div>

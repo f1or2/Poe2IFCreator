@@ -27,7 +27,7 @@ export const CurrencyTab: React.FC = () => {
               isSelected={selectedItem === id} 
               isSameTier={checkIsSameTier(id)} 
               isHidden={checkIsHidden(id)} 
-              onClick={(e) => handleSlotClick(id, e)} 
+              onClick={handleSlotClick} 
             />
           ))}
         </div>
@@ -43,7 +43,7 @@ export const CurrencyTab: React.FC = () => {
                 isSelected={selectedItem === id} 
                 isSameTier={checkIsSameTier(id)} 
                 isHidden={checkIsHidden(id)} 
-                onClick={(e) => handleSlotClick(id, e)} 
+                onClick={handleSlotClick} 
               />
             ))}
           </div>
@@ -55,7 +55,7 @@ export const CurrencyTab: React.FC = () => {
               isSelected={selectedItem === 'Mirror of Kalandra'} 
               isSameTier={checkIsSameTier('Mirror of Kalandra')} 
               isHidden={checkIsHidden('Mirror of Kalandra')} 
-              onClick={(e) => handleSlotClick('Mirror of Kalandra', e)} 
+              onClick={handleSlotClick} 
             />
             <Slot 
               id="Hinekora's Lock" 
@@ -63,7 +63,7 @@ export const CurrencyTab: React.FC = () => {
               isSelected={selectedItem === "Hinekora's Lock"} 
               isSameTier={checkIsSameTier("Hinekora's Lock")} 
               isHidden={checkIsHidden("Hinekora's Lock")} 
-              onClick={(e) => handleSlotClick("Hinekora's Lock", e)} 
+              onClick={handleSlotClick} 
             />
           </div>
         </div>
@@ -79,7 +79,7 @@ export const CurrencyTab: React.FC = () => {
                 isSelected={selectedItem === id} 
                 isSameTier={checkIsSameTier(id)} 
                 isHidden={checkIsHidden(id)} 
-                onClick={(e) => handleSlotClick(id, e)} 
+                onClick={handleSlotClick} 
               />
             ) : (
               <div key={`empty-${index}`} className="item-slot-empty" />
@@ -97,7 +97,7 @@ export const CurrencyTab: React.FC = () => {
                 isSelected={selectedItem === item.id} 
                 isSameTier={checkIsSameTier(item.id)} 
                 isHidden={checkIsHidden(item.id)} 
-                onClick={(e) => handleSlotClick(item.id, e)} 
+                onClick={handleSlotClick} 
               />
             </div>
           ))}
