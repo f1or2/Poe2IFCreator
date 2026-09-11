@@ -1,5 +1,5 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom'; // ДОДАНО
+import { createPortal } from 'react-dom'; 
 import './ItemTooltip.css';
 
 export interface ItemTooltipData {
