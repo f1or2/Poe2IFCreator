@@ -1,0 +1,39 @@
+.poe-item-tooltip {
+  position: fixed; /* Відв'язує від сторінки */
+  z-index: 999999; /* Завжди поверх усього */
+  pointer-events: none; /* Щоб тултіп не блокував мишку і кліки */
+  min-width: 280px;
+  max-width: 420px;
+  background-color: rgba(5, 5, 5, 0.96);
+  border: 1px solid #3c3224;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.9);
+  font-family: serif;
+  user-select: none;
+}
+
+.poe-item-tooltip-header {
+  border-bottom: 1px solid #2b2319;
+  background: radial-gradient(ellipse at center, #1b1712 0%, #080706 100%);
+  padding: 6px 14px;
+  text-align: center;
+}
+
+.poe-item-tooltip-title {
+  color: #c4a169;
+  font-size: 15px;
+  letter-spacing: 0.8px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.poe-item-tooltip-body {
+  padding: 10px 14px;
+  text-align: center;
+}
+
+.poe-item-tooltip-desc {
+  color: #798aff; 
+  line-height: 1.4;
+  font-size: 13.5px;
+  text-shadow: 0 0 4px rgba(121, 138, 255, 0.3);
+}

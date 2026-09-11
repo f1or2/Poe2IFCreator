@@ -1,0 +1,3086 @@
+[
+  {
+    "id": "Blacksmith's Whetstone",
+    "name": "Blacksmith's Whetstone",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/blacksmith_s_whetstone.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Improves the quality of a martial weapon"
+    }
+  },
+  {
+    "id": "Arcanist's Etcher",
+    "name": "Arcanist's Etcher",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/arcanist_s_etcher.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Improves the quality of a wand, staff or sceptre"
+    }
+  },
+  {
+    "id": "Scroll of Wisdom",
+    "name": "Scroll of Wisdom",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/scroll_of_wisdom.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Identifies an item"
+    }
+  },
+  {
+    "id": "Chaos Orb",
+    "name": "Chaos Orb",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/chaos_orb.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new random modifier"
+    }
+  },
+  {
+    "id": "Greater Chaos Orb",
+    "name": "Greater Chaos Orb",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/greater_chaos_orb.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Minimum Modifier Level: 35\nRemoves a random modifier and augments a Rare item with a new random modifier"
+    }
+  },
+  {
+    "id": "Perfect Chaos Orb",
+    "name": "Perfect Chaos Orb",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/perfect_chaos_orb.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Minimum Modifier Level: 50\nRemoves a random modifier and augments a Rare item with a new random modifier"
+    }
+  },
+  {
+    "id": "Armourer's Scrap",
+    "name": "Armourer's Scrap",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/armourer_s_scrap.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Improves the quality of an armour"
+    }
+  },
+  {
+    "id": "Mirror of Kalandra",
+    "name": "Mirror of Kalandra",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/mirror_of_kalandra.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Mirrored copy of an item"
+    }
+  },
+  {
+    "id": "Hinekora's Lock",
+    "name": "Hinekora's Lock",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/hinekora_s_lock.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Allows an item to foresee the result of the next Currency item used on it\nModifying the item in any way removes the ability to foresee"
+    }
+  },
+  {
+    "id": "Orb of Alchemy",
+    "name": "Orb of Alchemy",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/orb_of_alchemy.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Normal or Magic item to a Rare item with 4 random modifiers"
+    }
+  },
+  {
+    "id": "Orb of Chance",
+    "name": "Orb of Chance",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/orb_of_chance.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Unpredictably either upgrades a Normal item to Unique rarity or destroys it"
+    }
+  },
+  {
+    "id": "Orb of Transmutation",
+    "name": "Orb of Transmutation",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/orb_of_transmutation.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Normal item to a Magic item with 1 modifier"
+    }
+  },
+  {
+    "id": "Greater Orb of Transmutation",
+    "name": "Greater Orb of Transmutation",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/greater_orb_of_transmutation.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Minimum Modifier Level: 44\nUpgrades a Normal item to a Magic item with 1 modifier"
+    }
+  },
+  {
+    "id": "Perfect Orb of Transmutation",
+    "name": "Perfect Orb of Transmutation",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/perfect_orb_of_transmutation.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Minimum Modifier Level: 70\nUpgrades a Normal item to a Magic item with 1 modifier"
+    }
+  },
+  {
+    "id": "Exalted Orb",
+    "name": "Exalted Orb",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/exalted_orb.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Augments a Rare item with a new random modifier"
+    }
+  },
+  {
+    "id": "Greater Exalted Orb",
+    "name": "Greater Exalted Orb",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/greater_exalted_orb.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Minimum Modifier Level: 35\nAugments a Rare item with a new random modifier"
+    }
+  },
+  {
+    "id": "Perfect Exalted Orb",
+    "name": "Perfect Exalted Orb",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/perfect_exalted_orb.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Minimum Modifier Level: 50\nAugments a Rare item with a new random modifier"
+    }
+  },
+  {
+    "id": "Regal Orb",
+    "name": "Regal Orb",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/regal_orb.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding 1 modifier"
+    }
+  },
+  {
+    "id": "Greater Regal Orb",
+    "name": "Greater Regal Orb",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/greater_regal_orb.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Minimum Modifier Level: 35\nUpgrades a Magic item to a Rare item, adding 1 modifier"
+    }
+  },
+  {
+    "id": "Perfect Regal Orb",
+    "name": "Perfect Regal Orb",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/perfect_regal_orb.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Minimum Modifier Level: 50\nUpgrades a Magic item to a Rare item, adding 1 modifier"
+    }
+  },
+  {
+    "id": "Orb of Augmentation",
+    "name": "Orb of Augmentation",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/orb_of_augmentation.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Augments a Magic item with a new random modifier"
+    }
+  },
+  {
+    "id": "Greater Orb of Augmentation",
+    "name": "Greater Orb of Augmentation",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/greater_orb_of_augmentation.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Minimum Modifier Level: 44\nAugments a Magic item with a new random modifier"
+    }
+  },
+  {
+    "id": "Perfect Orb of Augmentation",
+    "name": "Perfect Orb of Augmentation",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/perfect_orb_of_augmentation.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Minimum Modifier Level: 70\nAugments a Magic item with a new random modifier"
+    }
+  },
+  {
+    "id": "Glassblower's Bauble",
+    "name": "Glassblower's Bauble",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/glassblower_s_bauble.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Improves the quality of a flask"
+    }
+  },
+  {
+    "id": "Gemcutter's Prism",
+    "name": "Gemcutter's Prism",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/gemcutter_s_prism.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Improves the quality of a Skill Gem"
+    }
+  },
+  {
+    "id": "Lesser Jeweller's Orb",
+    "name": "Lesser Jeweller's Orb",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/lesser_jeweller_s_orb.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Sets a Skill Gem to have 3 Support Gem Sockets"
+    }
+  },
+  {
+    "id": "Greater Jeweller's Orb",
+    "name": "Greater Jeweller's Orb",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/greater_jeweller_s_orb.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Sets a Skill Gem to have 4 Support Gem Sockets"
+    }
+  },
+  {
+    "id": "Perfect Jeweller's Orb",
+    "name": "Perfect Jeweller's Orb",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/perfect_jeweller_s_orb.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Sets a Skill Gem to have 5 Support Gem Sockets"
+    }
+  },
+  {
+    "id": "Artificer's Orb",
+    "name": "Artificer's Orb",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/artificer_s_orb.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds an Augment Socket to a Martial Weapon, wand, staff or Armour"
+    }
+  },
+  {
+    "id": "Divine Orb",
+    "name": "Divine Orb",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/divine_orb.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Randomises the numeric values of modifiers on an item"
+    }
+  },
+  {
+    "id": "Transmutation Shard",
+    "name": "Transmutation Shard",
+    "categoryId": "Currency",
+    "group": "Shards",
+    "iconUrl": "assets/img/currency/transmutation_shard.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {}
+  },
+  {
+    "id": "Chance Shard",
+    "name": "Chance Shard",
+    "categoryId": "Currency",
+    "group": "Shards",
+    "iconUrl": "assets/img/currency/chance_shard.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {}
+  },
+  {
+    "id": "Albino Rhoa Feather",
+    "name": "Albino Rhoa Feather",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/albino_rhoa_feather.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {}
+  },
+  {
+    "id": "Vaal Orb",
+    "name": "Vaal Orb",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/vaal_orb.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Modifies an item unpredictably and Corrupts it"
+    }
+  },
+  {
+    "id": "Architect's Orb",
+    "name": "Architect's Orb",
+    "categoryId": "Currency",
+    "group": "Temple",
+    "iconUrl": "assets/img/currency/architect_s_orb.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Modifies a Corrupted Equipment or Jewel item unpredictably or destroys it"
+    }
+  },
+  {
+    "id": "Crystallised Corruption",
+    "name": "Crystallised Corruption",
+    "categoryId": "Currency",
+    "group": "Temple",
+    "iconUrl": "assets/img/currency/crystallised_corruption.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Modifies a Corrupted Skill Gem unpredictably or destroys it"
+    }
+  },
+  {
+    "id": "Core Destabiliser",
+    "name": "Core Destabiliser",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/core_destabiliser.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Modifies a Soul Core unpredictably, with a chance to destroy it"
+    }
+  },
+  {
+    "id": "Ancient Infuser",
+    "name": "Ancient Infuser",
+    "categoryId": "Currency",
+    "group": "Temple",
+    "iconUrl": "assets/img/currency/ancient_infuser.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Modifies a Tablet unpredictably and Corrupts it"
+    }
+  },
+  {
+    "id": "Vaal Cultivation Orb",
+    "name": "Vaal Cultivation Orb",
+    "categoryId": "Currency",
+    "group": "Temple",
+    "iconUrl": "assets/img/currency/vaal_cultivation_orb.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {}
+  },
+  {
+    "id": "Yaomac's Orb of Sacrifice",
+    "name": "Yaomac's Orb of Sacrifice",
+    "categoryId": "Currency",
+    "group": "Temple",
+    "iconUrl": "assets/img/currency/yaomac_s_orb_of_sacrifice.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Corruption Enchantment on a Rare Weapon or Quiver\nand removes a random Modifier"
+    }
+  },
+  {
+    "id": "Kopec's Orb of Sacrifice",
+    "name": "Kopec's Orb of Sacrifice",
+    "categoryId": "Currency",
+    "group": "Temple",
+    "iconUrl": "assets/img/currency/kopec_s_orb_of_sacrifice.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Corruption Enchantment on a Rare Armour\nand removes a random Modifier"
+    }
+  },
+  {
+    "id": "Kamasa's Orb of Sacrifice",
+    "name": "Kamasa's Orb of Sacrifice",
+    "categoryId": "Currency",
+    "group": "Temple",
+    "iconUrl": "assets/img/currency/kamasa_s_orb_of_sacrifice.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Corruption Enchantment on a Rare Amulet, Ring or Belt\nand removes a random Modifier"
+    }
+  },
+  {
+    "id": "Yugul's Orb of Sacrifice",
+    "name": "Yugul's Orb of Sacrifice",
+    "categoryId": "Currency",
+    "group": "Temple",
+    "iconUrl": "assets/img/currency/yugul_s_orb_of_sacrifice.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Corruption Enchantment on a Rare Jewel\nand removes a random Modifier"
+    }
+  },
+  {
+    "id": "Vaal Armourer's Infuser",
+    "name": "Vaal Armourer's Infuser",
+    "categoryId": "Currency",
+    "group": "Temple",
+    "iconUrl": "assets/img/currency/vaal_armourer_s_infuser.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Improves the quality of an Armour,\nexceeding maximum quality by up to 10% with a chance of Corrupting it"
+    }
+  },
+  {
+    "id": "Vaal Blacksmith's Infuser",
+    "name": "Vaal Blacksmith's Infuser",
+    "categoryId": "Currency",
+    "group": "Temple",
+    "iconUrl": "assets/img/currency/vaal_blacksmith_s_infuser.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Improves the quality of a Martial Weapon,\nexceeding maximum quality by up to 10% with a chance of Corrupting it"
+    }
+  },
+  {
+    "id": "Vaal Arcanist's Infuser",
+    "name": "Vaal Arcanist's Infuser",
+    "categoryId": "Currency",
+    "group": "Temple",
+    "iconUrl": "assets/img/currency/vaal_arcanist_s_infuser.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Improves the quality of a wand, staff or sceptre,\nexceeding maximum quality by up to 10% with a chance of Corrupting it"
+    }
+  },
+  {
+    "id": "Vaal Catalysing Infuser",
+    "name": "Vaal Catalysing Infuser",
+    "categoryId": "Currency",
+    "group": "Temple",
+    "iconUrl": "assets/img/currency/vaal_catalysing_infuser.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Improves the quality of a ring or amulet,\nexceeding maximum quality by up to 10% with a chance of Corrupting it"
+    }
+  },
+  {
+    "id": "Orb of Extraction",
+    "name": "Orb of Extraction",
+    "categoryId": "Currency",
+    "group": "Temple",
+    "iconUrl": "assets/img/currency/orb_of_extraction.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Destroys an Equipment item, returning any non Socket-Bound Augments socketed in it"
+    }
+  },
+  {
+    "id": "Orb of Annulment",
+    "name": "Orb of Annulment",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/orb_of_annulment.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier from an item"
+    }
+  },
+  {
+    "id": "Fracturing Orb",
+    "name": "Fracturing Orb",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/fracturing_orb.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Fracture a random modifier on a rare item with at least 4 modifiers, locking it in place."
+    }
+  },
+  {
+    "id": "Regal Shard",
+    "name": "Regal Shard",
+    "categoryId": "Currency",
+    "group": "Shards",
+    "iconUrl": "assets/img/currency/regal_shard.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {}
+  },
+  {
+    "id": "Artificer's Shard",
+    "name": "Artificer's Shard",
+    "categoryId": "Currency",
+    "group": "Shards",
+    "iconUrl": "assets/img/currency/artificer_s_shard.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {}
+  },
+  {
+    "id": "Diluted Liquid Ire",
+    "name": "Diluted Liquid Ire",
+    "categoryId": "Currency",
+    "group": "Delirium",
+    "iconUrl": "assets/img/currency/diluted_liquid_ire.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a\nnew guaranteed Crafted modifier\nRuby Prefix: (10—20)% increased Armour\nSapphire Prefix: (10—20)% increased maximum Energy Shield\nEmerald Prefix: (10—20)% increased Evasion Rating"
+    }
+  },
+  {
+    "id": "Diluted Liquid Guilt",
+    "name": "Diluted Liquid Guilt",
+    "categoryId": "Currency",
+    "group": "Delirium",
+    "iconUrl": "assets/img/currency/diluted_liquid_guilt.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a\nnew guaranteed Crafted modifier\nRuby Prefix: (5—15)% increased Fire Damage\nSapphire Prefix: (5—15)% increased Cold Damage\nEmerald Prefix: (5—15)% increased Lightning Damage"
+    }
+  },
+  {
+    "id": "Diluted Liquid Greed",
+    "name": "Diluted Liquid Greed",
+    "categoryId": "Currency",
+    "group": "Delirium",
+    "iconUrl": "assets/img/currency/diluted_liquid_greed.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a\nnew guaranteed Crafted modifier\nRuby Prefix: (5—15)% increased Global Physical Damage\nSapphire Prefix: (7—13)% increased Chaos Damage\nEmerald Prefix: (5—15)% increased Elemental Damage"
+    }
+  },
+  {
+    "id": "Liquid Paranoia",
+    "name": "Liquid Paranoia",
+    "categoryId": "Currency",
+    "group": "Delirium",
+    "iconUrl": "assets/img/currency/liquid_paranoia.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a\nnew guaranteed Crafted modifier\nRuby Prefix: (5—15)% increased Attack Damage\nSapphire Suffix: (2—4)% increased Cast Speed\nEmerald Suffix: (2—4)% increased Attack Speed"
+    }
+  },
+  {
+    "id": "Liquid Envy",
+    "name": "Liquid Envy",
+    "categoryId": "Currency",
+    "group": "Delirium",
+    "iconUrl": "assets/img/currency/liquid_envy.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a\nnew guaranteed Crafted modifier\nRuby Suffix: (4—6)% of Skill Mana Costs Converted to Life Costs\nSapphire Prefix: (5—15)% increased Spell Damage\nEmerald Suffix: (3—5)% increased Cooldown Recovery Rate"
+    }
+  },
+  {
+    "id": "Liquid Disgust",
+    "name": "Liquid Disgust",
+    "categoryId": "Currency",
+    "group": "Delirium",
+    "iconUrl": "assets/img/currency/liquid_disgust.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a\nnew guaranteed Crafted modifier\nRuby Suffix: (5—10)% increased Life Regeneration rate\nSapphire Suffix: Recover (1—2)% of maximum Mana on Kill\nEmerald Suffix: Recover (1—2)% of maximum Life on Kill"
+    }
+  },
+  {
+    "id": "Liquid Despair",
+    "name": "Liquid Despair",
+    "categoryId": "Currency",
+    "group": "Delirium",
+    "iconUrl": "assets/img/currency/liquid_despair.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a\nnew guaranteed Crafted modifier\nRuby Suffix: Gain 1 Rage on Melee Hit\nSapphire Suffix: (5—15)% increased Critical Hit Chance for Spells\nEmerald Suffix: (6—16)% increased Critical Hit Chance for Attacks"
+    }
+  },
+  {
+    "id": "Concentrated Liquid Fear",
+    "name": "Concentrated Liquid Fear",
+    "categoryId": "Currency",
+    "group": "Delirium",
+    "iconUrl": "assets/img/currency/concentrated_liquid_fear.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a\nnew guaranteed Crafted modifier\nRuby Suffix: (10—20)% increased Warcry Speed\nSapphire Suffix: (10—20)% increased Critical Spell Damage Bonus\nEmerald Suffix: (10—20)% increased Critical Damage Bonus for Attack Damage"
+    }
+  },
+  {
+    "id": "Concentrated Liquid Suffering",
+    "name": "Concentrated Liquid Suffering",
+    "categoryId": "Currency",
+    "group": "Delirium",
+    "iconUrl": "assets/img/currency/concentrated_liquid_suffering.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a\nnew guaranteed Crafted modifier\nRuby Prefix: +(1—2) to Maximum Rage\nSapphire Prefix: (4—6)% increased Area of Effect\nEmerald Suffix: (1—2)% increased Movement Speed"
+    }
+  },
+  {
+    "id": "Concentrated Liquid Isolation",
+    "name": "Concentrated Liquid Isolation",
+    "categoryId": "Currency",
+    "group": "Delirium",
+    "iconUrl": "assets/img/currency/concentrated_liquid_isolation.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a\nnew guaranteed Crafted modifier\nRuby Suffix: +1% to Maximum Fire Resistance\nSapphire Suffix: +1% to Maximum Cold Resistance\nEmerald Suffix: +1% to Maximum Lightning Resistance\nDiamond Suffix: +1% to Maximum Chaos Resistance"
+    }
+  },
+  {
+    "id": "Ancient Diluted Liquid Ire",
+    "name": "Ancient Diluted Liquid Ire",
+    "categoryId": "Currency",
+    "group": "Delirium",
+    "iconUrl": "assets/img/currency/ancient_diluted_liquid_ire.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a\nnew guaranteed Crafted modifier\nRuby Prefix: Small Passive Skills in Radius also grant (2—3)% increased Armour\nSapphire Prefix: Small Passive Skills in Radius also grant (2—3)% increased maximum Energy Shield\nEmerald Prefix: Small Passive Skills in Radius also grant (2—3)% increased Evasion Rating"
+    }
+  },
+  {
+    "id": "Ancient Diluted Liquid Guilt",
+    "name": "Ancient Diluted Liquid Guilt",
+    "categoryId": "Currency",
+    "group": "Delirium",
+    "iconUrl": "assets/img/currency/ancient_diluted_liquid_guilt.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a\nnew guaranteed Crafted modifier\nRuby Prefix: Small Passive Skills in Radius also grant (1—2)% increased Fire Damage\nSapphire Prefix: Small Passive Skills in Radius also grant (1—2)% increased Cold Damage\nEmerald Prefix: Small Passive Skills in Radius also grant (1—2)% increased Lightning Damage"
+    }
+  },
+  {
+    "id": "Ancient Diluted Liquid Greed",
+    "name": "Ancient Diluted Liquid Greed",
+    "categoryId": "Currency",
+    "group": "Delirium",
+    "iconUrl": "assets/img/currency/ancient_diluted_liquid_greed.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a\nnew guaranteed Crafted modifier\nRuby Prefix: Small Passive Skills in Radius also grant (1—2)% increased Global Physical Damage\nSapphire Prefix: Small Passive Skills in Radius also grant (1—2)% increased Chaos Damage\nEmerald Prefix: Small Passive Skills in Radius also grant (1—2)% increased Elemental Damage"
+    }
+  },
+  {
+    "id": "Ancient Liquid Paranoia",
+    "name": "Ancient Liquid Paranoia",
+    "categoryId": "Currency",
+    "group": "Delirium",
+    "iconUrl": "assets/img/currency/ancient_liquid_paranoia.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a\nnew guaranteed Crafted modifier\nRuby Prefix: Small Passive Skills in Radius also grant (1—2)% increased Attack Damage\nSapphire Suffix: Notable Passive Skills in Radius also grant (1—2)% increased Cast Speed\nEmerald Suffix: Notable Passive Skills in Radius also grant (1—2)% increased Attack Speed"
+    }
+  },
+  {
+    "id": "Ancient Liquid Envy",
+    "name": "Ancient Liquid Envy",
+    "categoryId": "Currency",
+    "group": "Delirium",
+    "iconUrl": "assets/img/currency/ancient_liquid_envy.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a\nnew guaranteed Crafted modifier\nRuby Suffix: Notable Passive Skills in Radius also grant (2—3)% of Skill Mana Costs Converted to Life Costs\nSapphire Prefix: Small Passive Skills in Radius also grant (1—2)% increased Spell Damage\nEmerald Suffix: Notable Passive Skills in Radius also grant (1—3)% increased Cooldown Recovery Rate"
+    }
+  },
+  {
+    "id": "Ancient Liquid Disgust",
+    "name": "Ancient Liquid Disgust",
+    "categoryId": "Currency",
+    "group": "Delirium",
+    "iconUrl": "assets/img/currency/ancient_liquid_disgust.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a\nnew guaranteed Crafted modifier\nRuby Suffix: Notable Passive Skills in Radius also grant (3—5)% increased Life Regeneration rate\nSapphire Suffix: Notable Passive Skills in Radius also grant Recover 1% of maximum Mana on Kill\nEmerald Suffix: Notable Passive Skills in Radius also grant Recover 1% of maximum Life on Kill"
+    }
+  },
+  {
+    "id": "Ancient Liquid Despair",
+    "name": "Ancient Liquid Despair",
+    "categoryId": "Currency",
+    "group": "Delirium",
+    "iconUrl": "assets/img/currency/ancient_liquid_despair.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a\nnew guaranteed Crafted modifier\nRuby Suffix: Notable Passive Skills in Radius also grant Gain 1 Rage on Melee Hit\nSapphire Suffix: Notable Passive Skills in Radius also grant (3—7)% increased Critical Hit Chance for Spells\nEmerald Suffix: Notable Passive Skills in Radius also grant (3—7)% increased Critical Hit Chance for Attacks"
+    }
+  },
+  {
+    "id": "Ancient Concentrated Liquid Fear",
+    "name": "Ancient Concentrated Liquid Fear",
+    "categoryId": "Currency",
+    "group": "Delirium",
+    "iconUrl": "assets/img/currency/ancient_concentrated_liquid_fear.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a\nnew guaranteed Crafted modifier\nRuby Suffix: Small Passive Skills in Radius also grant (2—3)% increased Warcry Speed\nSapphire Suffix: Notable Passive Skills in Radius also grant (5—10)% increased Critical Spell Damage Bonus\nEmerald Suffix: Notable Passive Skills in Radius also grant (5—10)% increased Critical Damage Bonus for Attack Damage"
+    }
+  },
+  {
+    "id": "Ancient Concentrated Liquid Suffering",
+    "name": "Ancient Concentrated Liquid Suffering",
+    "categoryId": "Currency",
+    "group": "Delirium",
+    "iconUrl": "assets/img/currency/ancient_concentrated_liquid_suffering.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a\nnew guaranteed Crafted modifier\nRuby Prefix: Notable Passive Skills in Radius also grant +1 to Maximum Rage\nSapphire Prefix: Notable Passive Skills in Radius also grant (2—3)% increased Area of Effect\nEmerald Suffix: Notable Passive Skills in Radius also grant 1% increased Movement Speed"
+    }
+  },
+  {
+    "id": "Ancient Concentrated Liquid Isolation",
+    "name": "Ancient Concentrated Liquid Isolation",
+    "categoryId": "Currency",
+    "group": "Delirium",
+    "iconUrl": "assets/img/currency/ancient_concentrated_liquid_isolation.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a\nnew guaranteed Crafted modifier\nRuby Prefix: Increases and Reductions to Cold and Lightning Damage in Radius are transformed to apply to Fire Damage\nSapphire Prefix: Increases and Reductions to Fire and Lightning Damage in Radius are transformed to apply to Cold Damage\nEmerald Prefix: Increases and Reductions to Cold and Fire Damage in Radius are transformed to apply to Lightning Damage"
+    }
+  },
+  {
+    "id": "Potent Liquid Melancholy",
+    "name": "Potent Liquid Melancholy",
+    "categoryId": "Currency",
+    "group": "Delirium",
+    "iconUrl": "assets/img/currency/potent_liquid_melancholy.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a\nnew guaranteed Crafted modifier\nRuby Suffix: Debilitate Enemies on Hit while you have an Emerald and a Sapphire socketed in your tree\nSapphire Suffix: Inflict Elemental Exposure on Hit while you have a Ruby and an Emerald socketed in your tree\nEmerald Suffix: Blind Enemies on Hit while you have a Ruby and a Sapphire socketed in your tree"
+    }
+  },
+  {
+    "id": "Potent Liquid Ferocity",
+    "name": "Potent Liquid Ferocity",
+    "categoryId": "Currency",
+    "group": "Delirium",
+    "iconUrl": "assets/img/currency/potent_liquid_ferocity.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a\nnew guaranteed Crafted modifier\nRuby Prefix: (40—60)% increased Effect of Suffixes\nRuby Suffix: (40—60)% increased Effect of Prefixes\nSapphire Prefix: (40—60)% increased Effect of Suffixes\nSapphire Suffix: (40—60)% increased Effect of Prefixes\nEmerald Prefix: (40—60)% increased Effect of Suffixes\nEmerald Suffix: (40—60)% increased Effect of Prefixes\nDiamond Prefix: (40—60)% increased Effect of Suffixes\nDiamond Suffix: (40—60)% increased Effect of Prefixes"
+    }
+  },
+  {
+    "id": "Potent Liquid Contempt",
+    "name": "Potent Liquid Contempt",
+    "categoryId": "Currency",
+    "group": "Delirium",
+    "iconUrl": "assets/img/currency/potent_liquid_contempt.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a\nnew guaranteed Crafted modifier\nRuby Prefix: +1 Suffix Modifier allowed\nRuby Suffix: +1 Prefix Modifier allowed\nSapphire Prefix: +1 Suffix Modifier allowed\nSapphire Suffix: +1 Prefix Modifier allowed\nEmerald Prefix: +1 Suffix Modifier allowed\nEmerald Suffix: +1 Prefix Modifier allowed\nDiamond Prefix: +1 Suffix Modifier allowed\nDiamond Suffix: +1 Prefix Modifier allowed"
+    }
+  },
+  {
+    "id": "Ancient Potent Liquid Melancholy",
+    "name": "Ancient Potent Liquid Melancholy",
+    "categoryId": "Currency",
+    "group": "Delirium",
+    "iconUrl": "assets/img/currency/ancient_potent_liquid_melancholy.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a\nnew guaranteed Crafted modifier\nRuby Prefix: Upgrades Radius to Very Largelocal jewel effect base radius [500]\nSapphire Prefix: Upgrades Radius to Very Largelocal jewel effect base radius [500]\nEmerald Prefix: Upgrades Radius to Very Largelocal jewel effect base radius [500]\nDiamond Prefix: Upgrades Radius to Very Largelocal jewel effect base radius [500]"
+    }
+  },
+  {
+    "id": "Ancient Potent Liquid Ferocity",
+    "name": "Ancient Potent Liquid Ferocity",
+    "categoryId": "Currency",
+    "group": "Delirium",
+    "iconUrl": "assets/img/currency/ancient_potent_liquid_ferocity.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a\nnew guaranteed Crafted modifier\nRuby Suffix: Notable Passive Skills in Radius also grant +(5—7)% to Fire Resistance\nSapphire Suffix: Notable Passive Skills in Radius also grant +(5—7)% to Cold Resistance\nEmerald Suffix: Notable Passive Skills in Radius also grant +(5—7)% to Lightning Resistance\nDiamond Suffix: Notable Passive Skills in Radius also grant +(4—5)% to Chaos Resistance"
+    }
+  },
+  {
+    "id": "Ancient Potent Liquid Contempt",
+    "name": "Ancient Potent Liquid Contempt",
+    "categoryId": "Currency",
+    "group": "Delirium",
+    "iconUrl": "assets/img/currency/ancient_potent_liquid_contempt.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a\nnew guaranteed Crafted modifier\nRuby Prefix: +1 Suffix Modifier allowed\nRuby Suffix: +1 Prefix Modifier allowed\nSapphire Prefix: +1 Suffix Modifier allowed\nSapphire Suffix: +1 Prefix Modifier allowed\nEmerald Prefix: +1 Suffix Modifier allowed\nEmerald Suffix: +1 Prefix Modifier allowed\nDiamond Prefix: +1 Suffix Modifier allowed\nDiamond Suffix: +1 Prefix Modifier allowed"
+    }
+  },
+  {
+    "id": "Rogue's Marker",
+    "name": "Rogue's Marker",
+    "categoryId": "Currency",
+    "group": "Expedition",
+    "iconUrl": "assets/img/currency/rogue_s_marker.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a portal to the Rogue Harbour from a Town or Hideout\nUsed as Currency for services in the Rogue Harbour"
+    }
+  },
+  {
+    "id": "Exotic Coinage",
+    "name": "Exotic Coinage",
+    "categoryId": "Currency",
+    "group": "Expedition",
+    "iconUrl": "assets/img/currency/exotic_coinage.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {}
+  },
+  {
+    "id": "Broken Circle Artifact",
+    "name": "Broken Circle Artifact",
+    "categoryId": "Currency",
+    "group": "Expedition",
+    "iconUrl": "assets/img/currency/broken_circle_artifact.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {}
+  },
+  {
+    "id": "Black Scythe Artifact",
+    "name": "Black Scythe Artifact",
+    "categoryId": "Currency",
+    "group": "Expedition",
+    "iconUrl": "assets/img/currency/black_scythe_artifact.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {}
+  },
+  {
+    "id": "Order Artifact",
+    "name": "Order Artifact",
+    "categoryId": "Currency",
+    "group": "Expedition",
+    "iconUrl": "assets/img/currency/order_artifact.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {}
+  },
+  {
+    "id": "Sun Artifact",
+    "name": "Sun Artifact",
+    "categoryId": "Currency",
+    "group": "Expedition",
+    "iconUrl": "assets/img/currency/sun_artifact.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {}
+  },
+  {
+    "id": "Gold",
+    "name": "Gold",
+    "categoryId": "Currency",
+    "group": "Special",
+    "iconUrl": "assets/img/currency/gold.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Can be spent at Vendors."
+    }
+  },
+  {
+    "id": "Shattered Triskelion",
+    "name": "Shattered Triskelion",
+    "categoryId": "Currency",
+    "group": "Special",
+    "iconUrl": "assets/img/currency/shattered_triskelion.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {}
+  },
+  {
+    "id": "Gnawed Jawbone",
+    "name": "Gnawed Jawbone",
+    "categoryId": "Currency",
+    "group": "Abyssal",
+    "iconUrl": "assets/img/currency/gnawed_jawbone.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Maximum Item Level: 64\nDesecrates a Rare Weapon or Quiver"
+    }
+  },
+  {
+    "id": "Preserved Jawbone",
+    "name": "Preserved Jawbone",
+    "categoryId": "Currency",
+    "group": "Abyssal",
+    "iconUrl": "assets/img/currency/preserved_jawbone.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Desecrates a Rare Weapon or Quiver"
+    }
+  },
+  {
+    "id": "Ancient Jawbone",
+    "name": "Ancient Jawbone",
+    "categoryId": "Currency",
+    "group": "Abyssal",
+    "iconUrl": "assets/img/currency/ancient_jawbone.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Minimum Modifier Level: 40\nDesecrates a Rare Weapon or Quiver"
+    }
+  },
+  {
+    "id": "Gnawed Rib",
+    "name": "Gnawed Rib",
+    "categoryId": "Currency",
+    "group": "Abyssal",
+    "iconUrl": "assets/img/currency/gnawed_rib.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Maximum Item Level: 64\nDesecrates a Rare Armour"
+    }
+  },
+  {
+    "id": "Preserved Rib",
+    "name": "Preserved Rib",
+    "categoryId": "Currency",
+    "group": "Abyssal",
+    "iconUrl": "assets/img/currency/preserved_rib.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Desecrates a Rare Armour"
+    }
+  },
+  {
+    "id": "Ancient Rib",
+    "name": "Ancient Rib",
+    "categoryId": "Currency",
+    "group": "Abyssal",
+    "iconUrl": "assets/img/currency/ancient_rib.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Minimum Modifier Level: 40\nDesecrates a Rare Armour"
+    }
+  },
+  {
+    "id": "Gnawed Collarbone",
+    "name": "Gnawed Collarbone",
+    "categoryId": "Currency",
+    "group": "Abyssal",
+    "iconUrl": "assets/img/currency/gnawed_collarbone.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Maximum Item Level: 64\nDesecrates a Rare Amulet, Ring or Belt"
+    }
+  },
+  {
+    "id": "Preserved Collarbone",
+    "name": "Preserved Collarbone",
+    "categoryId": "Currency",
+    "group": "Abyssal",
+    "iconUrl": "assets/img/currency/preserved_collarbone.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Desecrates a Rare Amulet, Ring or Belt"
+    }
+  },
+  {
+    "id": "Ancient Collarbone",
+    "name": "Ancient Collarbone",
+    "categoryId": "Currency",
+    "group": "Abyssal",
+    "iconUrl": "assets/img/currency/ancient_collarbone.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Minimum Modifier Level: 40\nDesecrates a Rare Amulet, Ring or Belt"
+    }
+  },
+  {
+    "id": "Preserved Cranium",
+    "name": "Preserved Cranium",
+    "categoryId": "Currency",
+    "group": "Ritual",
+    "iconUrl": "assets/img/currency/preserved_cranium.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Desecrates a Rare Jewel"
+    }
+  },
+  {
+    "id": "Preserved Vertebrae",
+    "name": "Preserved Vertebrae",
+    "categoryId": "Currency",
+    "group": "Ritual",
+    "iconUrl": "assets/img/currency/preserved_vertebrae.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Desecrates a Rare Waystone"
+    }
+  },
+  {
+    "id": "Altered Collarbone",
+    "name": "Altered Collarbone",
+    "categoryId": "Currency",
+    "group": "Abyssal",
+    "iconUrl": "assets/img/currency/altered_collarbone.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Desecrates a Rare Amulet, Ring or Belt with a\nchance for otherworldly modifiers"
+    }
+  },
+  {
+    "id": "Thaumaturgic Flux (Level 1)",
+    "name": "Thaumaturgic Flux (Level 1)",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/thaumaturgic_flux__level_1_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Sets a Kalguuran Skill Gem to level 1"
+    }
+  },
+  {
+    "id": "Thaumaturgic Flux (Level 5)",
+    "name": "Thaumaturgic Flux (Level 5)",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/thaumaturgic_flux__level_5_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Kalguuran Skill Gem to level 5"
+    }
+  },
+  {
+    "id": "Thaumaturgic Flux (Level 6)",
+    "name": "Thaumaturgic Flux (Level 6)",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/thaumaturgic_flux__level_6_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Kalguuran Skill Gem to level 6"
+    }
+  },
+  {
+    "id": "Thaumaturgic Flux (Level 7)",
+    "name": "Thaumaturgic Flux (Level 7)",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/thaumaturgic_flux__level_7_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Kalguuran Skill Gem to level 7"
+    }
+  },
+  {
+    "id": "Thaumaturgic Flux (Level 8)",
+    "name": "Thaumaturgic Flux (Level 8)",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/thaumaturgic_flux__level_8_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Kalguuran Skill Gem to level 8"
+    }
+  },
+  {
+    "id": "Thaumaturgic Flux (Level 9)",
+    "name": "Thaumaturgic Flux (Level 9)",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/thaumaturgic_flux__level_9_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Kalguuran Skill Gem to level 9"
+    }
+  },
+  {
+    "id": "Thaumaturgic Flux (Level 10)",
+    "name": "Thaumaturgic Flux (Level 10)",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/thaumaturgic_flux__level_10_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Kalguuran Skill Gem to level 10"
+    }
+  },
+  {
+    "id": "Thaumaturgic Flux (Level 11)",
+    "name": "Thaumaturgic Flux (Level 11)",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/thaumaturgic_flux__level_11_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Kalguuran Skill Gem to level 11"
+    }
+  },
+  {
+    "id": "Thaumaturgic Flux (Level 12)",
+    "name": "Thaumaturgic Flux (Level 12)",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/thaumaturgic_flux__level_12_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Kalguuran Skill Gem to level 12"
+    }
+  },
+  {
+    "id": "Thaumaturgic Flux (Level 13)",
+    "name": "Thaumaturgic Flux (Level 13)",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/thaumaturgic_flux__level_13_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Kalguuran Skill Gem to level 13"
+    }
+  },
+  {
+    "id": "Thaumaturgic Flux (Level 14)",
+    "name": "Thaumaturgic Flux (Level 14)",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/thaumaturgic_flux__level_14_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Kalguuran Skill Gem to level 14"
+    }
+  },
+  {
+    "id": "Thaumaturgic Flux (Level 15)",
+    "name": "Thaumaturgic Flux (Level 15)",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/thaumaturgic_flux__level_15_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Kalguuran Skill Gem to level 15"
+    }
+  },
+  {
+    "id": "Thaumaturgic Flux (Level 16)",
+    "name": "Thaumaturgic Flux (Level 16)",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/thaumaturgic_flux__level_16_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Kalguuran Skill Gem to level 16"
+    }
+  },
+  {
+    "id": "Thaumaturgic Flux (Level 17)",
+    "name": "Thaumaturgic Flux (Level 17)",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/thaumaturgic_flux__level_17_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Kalguuran Skill Gem to level 17"
+    }
+  },
+  {
+    "id": "Thaumaturgic Flux (Level 18)",
+    "name": "Thaumaturgic Flux (Level 18)",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/thaumaturgic_flux__level_18_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Kalguuran Skill Gem to level 18"
+    }
+  },
+  {
+    "id": "Thaumaturgic Flux (Level 19)",
+    "name": "Thaumaturgic Flux (Level 19)",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/thaumaturgic_flux__level_19_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Kalguuran Skill Gem to level 19"
+    }
+  },
+  {
+    "id": "Thaumaturgic Flux (Level 20)",
+    "name": "Thaumaturgic Flux (Level 20)",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/thaumaturgic_flux__level_20_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Kalguuran Skill Gem to level 20"
+    }
+  },
+  {
+    "id": "Red Packet",
+    "name": "Red Packet",
+    "categoryId": "Currency",
+    "group": "Special",
+    "iconUrl": "assets/img/currency/red_packet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Grants an Event Point."
+    }
+  },
+  {
+    "id": "Verisium",
+    "name": "Verisium",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/verisium.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {}
+  },
+  {
+    "id": "Exceptional Verisium",
+    "name": "Exceptional Verisium",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/exceptional_verisium.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {}
+  },
+  {
+    "id": "Mutated Verisium",
+    "name": "Mutated Verisium",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/mutated_verisium.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {}
+  },
+  {
+    "id": "Corrupted Verisium",
+    "name": "Corrupted Verisium",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/corrupted_verisium.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {}
+  },
+  {
+    "id": "Founders Verisium",
+    "name": "Founders Verisium",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/founders_verisium.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {}
+  },
+  {
+    "id": "Medved's Crest of the Circle",
+    "name": "Medved's Crest of the Circle",
+    "categoryId": "Currency",
+    "group": "Expedition",
+    "iconUrl": "assets/img/currency/medved_s_crest_of_the_circle.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {}
+  },
+  {
+    "id": "Vorana's Crest of the Scythe",
+    "name": "Vorana's Crest of the Scythe",
+    "categoryId": "Currency",
+    "group": "Expedition",
+    "iconUrl": "assets/img/currency/vorana_s_crest_of_the_scythe.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {}
+  },
+  {
+    "id": "Uhtred's Crest of the Chalice",
+    "name": "Uhtred's Crest of the Chalice",
+    "categoryId": "Currency",
+    "group": "Expedition",
+    "iconUrl": "assets/img/currency/uhtred_s_crest_of_the_chalice.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {}
+  },
+  {
+    "id": "Olroth's Crest of the Sun",
+    "name": "Olroth's Crest of the Sun",
+    "categoryId": "Currency",
+    "group": "Expedition",
+    "iconUrl": "assets/img/currency/olroth_s_crest_of_the_sun.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {}
+  },
+  {
+    "id": "Runic Alloy",
+    "name": "Runic Alloy",
+    "categoryId": "Currency",
+    "group": "Expedition",
+    "iconUrl": "assets/img/currency/runic_alloy.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nRing: +(37—49) to maximum Runic Ward\nAmulet: (6—10)% increased maximum Runic Ward\nBelt: (15—20)% increased Runic Ward Regeneration Rate"
+    }
+  },
+  {
+    "id": "Adaptive Alloy",
+    "name": "Adaptive Alloy",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/adaptive_alloy.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nStaff: Gain (42—52)% of Damage as Extra Fire Damage while you are missing Runic Ward\nWand: Gain (21—26)% of Damage as Extra Fire Damage while you are missing Runic Ward\nSceptre: (30—50)% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill\nGloves: (10—15)% increased Attack Speed while missing Runic Ward"
+    }
+  },
+  {
+    "id": "Protective Alloy",
+    "name": "Protective Alloy",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/protective_alloy.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nBelt: Recover (32—45) Runic Ward when a Charm is used\nWeapons: +(51—74) to maximum Runic Ward\nShield: Recover (10—15) Runic Ward when you Block"
+    }
+  },
+  {
+    "id": "Expansive Alloy",
+    "name": "Expansive Alloy",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/expansive_alloy.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nGloves: Remnants can be collected from (35—50)% further away\nBody Armour: (35—50)% increased Presence Area of Effect\nHelmet: (18—29)% increased Mana Cost Efficiency\nBoots: Temporary Minion Skills have +(1—2) to Limit of Minions summoned"
+    }
+  },
+  {
+    "id": "Swift Alloy",
+    "name": "Swift Alloy",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/swift_alloy.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nGloves: (9—12)% increased Cast Speed\nRing: (7—9)% increased Attack Speed\nBelt: Flasks gain (0.75—1) charges per Second\nShield or Focus: (30—49)% increased Totem Placement speed"
+    }
+  },
+  {
+    "id": "Cyclonic Alloy",
+    "name": "Cyclonic Alloy",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/cyclonic_alloy.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nBody Armour: (15—30)% reduced Slowing Potency of Debuffs on You\nBoots: (15—19)% increased Skill Effect Duration\nGloves: (20—25)% increased Duration of Damaging Ailments on Enemies\nHelmet: (35—42)% increased Archon Buff duration"
+    }
+  },
+  {
+    "id": "Prismatic Alloy",
+    "name": "Prismatic Alloy",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/prismatic_alloy.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nGloves: Damage Penetrates (9—15)% Elemental Resistances\nMartial Weapon: (20—30)% increased Magnitude of Ailments you inflict\nFocus, Staff or Wand: (40—50)% increased Exposure Effect\nSceptre: Minions have (40—49)% increased Magnitude of Damaging Ailments"
+    }
+  },
+  {
+    "id": "Mystic Alloy",
+    "name": "Mystic Alloy",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/mystic_alloy.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nHelmet: Spell Skills have (10—15)% increased Area of Effect\nGloves: (10—15)% increased Area of Effect for Attacks\nBoots: +(10—15) to Spirit\nQuiver: (25—35)% chance to Chain an additional time\nCaster Weapon: +1 to maximum number of Elemental Infusions"
+    }
+  },
+  {
+    "id": "Sovereign Alloy",
+    "name": "Sovereign Alloy",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/sovereign_alloy.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nWeapons: (20—30)% increased effect of Socketed Augment Items\nArmour: (24—30)% increased Runic Ward\nJewellery or Belt: (20—30)% increased Explicit Resistance Modifier magnitudes"
+    }
+  },
+  {
+    "id": "Celestial Alloy",
+    "name": "Celestial Alloy",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/celestial_alloy.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nStaff or Wand: +(142—188) to maximum Mana+1 to Level of all Spell Skills\nMartial Weapon: +(327—427) to Accuracy Rating(5—8)% increased Attack Speed"
+    }
+  },
+  {
+    "id": "Transcendent Alloy",
+    "name": "Transcendent Alloy",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/transcendent_alloy.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nStaff: (39—47)% increased Cast SpeedGain (11—16)% of Elemental Damage as Extra Cold Damage\nFocus or Wand: (26—31)% increased Cast SpeedGain (7—11)% of Elemental Damage as Extra Cold Damage\nMartial Weapon: (15—20)% increased Physical Damage+(7—10) to all Attributes"
+    }
+  },
+  {
+    "id": "The Runebinder's Alloy",
+    "name": "The Runebinder's Alloy",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/the_runebinder_s_alloy.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nStaff: (25—50)% chance to gain Nature's Archon when your Plants Overgrow\nWand: +1 to Limit for Elemental Skills\nSceptre: +(4—5) maximum stacks of Puppet Master\nCrossbow: +2 to maximum number of Summoned Ballista Totems\nBow: (40—50)% increased Effect of your Mark Skills"
+    }
+  },
+  {
+    "id": "The Runefather's Alloy",
+    "name": "The Runefather's Alloy",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/the_runefather_s_alloy.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nMace: (60—75)% chance for Skills to retain 40% of Glory on use\nQuarterstaff: Tempest Bells are destroyed after an additional (4—5) Hits\nSpear: +(8—10) to Weapon Range\nTalisman: Lightning Damage from Hits also Contributes to Flammability and Ignite Magnitudes"
+    }
+  },
+  {
+    "id": "Venerable Starlit Ore",
+    "name": "Venerable Starlit Ore",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/venerable_starlit_ore.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {}
+  },
+  {
+    "id": "Revered Starlit Ore",
+    "name": "Revered Starlit Ore",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/revered_starlit_ore.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {}
+  },
+  {
+    "id": "Veridical Starlit Ore",
+    "name": "Veridical Starlit Ore",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/veridical_starlit_ore.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {}
+  },
+  {
+    "id": "Warding Starlit Ore",
+    "name": "Warding Starlit Ore",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/warding_starlit_ore.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {}
+  },
+  {
+    "id": "Starlit Ore",
+    "name": "Starlit Ore",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/starlit_ore.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {}
+  },
+  {
+    "id": "Blazing Flux",
+    "name": "Blazing Flux",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/blazing_flux.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Transforms all Cold and Lightning Resistance modifiers on an item to equivalent Fire Resistance modifiers"
+    }
+  },
+  {
+    "id": "Chilling Flux",
+    "name": "Chilling Flux",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/chilling_flux.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Transforms all Fire and Lightning Resistance modifiers on an item to equivalent Cold Resistance modifiers"
+    }
+  },
+  {
+    "id": "Crackling Flux",
+    "name": "Crackling Flux",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/crackling_flux.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Transforms all Fire and Cold Resistance modifiers on an item to equivalent Lightning Resistance modifiers"
+    }
+  },
+  {
+    "id": "Void Flux",
+    "name": "Void Flux",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/void_flux.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Transforms all Fire, Cold and Lightning Resistance modifiers on an item to equivalent Chaos resistance modifiers"
+    }
+  },
+  {
+    "id": "Liquid Verisium",
+    "name": "Liquid Verisium",
+    "categoryId": "Currency",
+    "group": "Delirium",
+    "iconUrl": "assets/img/currency/liquid_verisium.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Immediately start a Runic Remnant Encounter with a random Runic Inscription"
+    }
+  },
+  {
+    "id": "Perfect Flux",
+    "name": "Perfect Flux",
+    "categoryId": "Currency",
+    "group": "Settlement",
+    "iconUrl": "assets/img/currency/perfect_flux.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades the Skills on an item to Level 20"
+    }
+  },
+  {
+    "id": "Cryptic Key",
+    "name": "Cryptic Key",
+    "categoryId": "Currency",
+    "group": "Special",
+    "iconUrl": "assets/img/currency/cryptic_key.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Opens an unopened Strongbox allowing it to be opened an additional time"
+    }
+  },
+  {
+    "id": "Lesser Essence of the Body",
+    "name": "Lesser Essence of the Body",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/lesser_essence_of_the_body.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nArmour or Belt: +(30—39) to maximum Life\nJewellery: +(20—29) to maximum Life"
+    }
+  },
+  {
+    "id": "Lesser Essence of the Mind",
+    "name": "Lesser Essence of the Mind",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/lesser_essence_of_the_mind.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nBelt, Boots, Gloves, Helmet or Jewellery: +(25—34) to maximum Mana"
+    }
+  },
+  {
+    "id": "Lesser Essence of Enhancement",
+    "name": "Lesser Essence of Enhancement",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/lesser_essence_of_enhancement.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nArmour: (27—42)% increased Armour, Evasion and Energy Shield"
+    }
+  },
+  {
+    "id": "Lesser Essence of Abrasion",
+    "name": "Lesser Essence of Abrasion",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/lesser_essence_of_abrasion.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nOne Handed Melee Weapon or Bow: Adds (4—6) to (7—11) Physical Damage\nTwo Handed Melee Weapon or Crossbow: Adds (5—8) to (10—15) Physical Damage"
+    }
+  },
+  {
+    "id": "Lesser Essence of Flames",
+    "name": "Lesser Essence of Flames",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/lesser_essence_of_flames.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nOne Handed Melee Weapon or Bow: Adds (4—6) to (7—10) Fire Damage\nTwo Handed Melee Weapon or Crossbow: Adds (6—9) to (10—16) Fire Damage"
+    }
+  },
+  {
+    "id": "Lesser Essence of Ice",
+    "name": "Lesser Essence of Ice",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/lesser_essence_of_ice.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nOne Handed Melee Weapon or Bow: Adds (3—5) to (6—9) Cold Damage\nTwo Handed Melee Weapon or Crossbow: Adds (5—8) to (9—14) Cold Damage"
+    }
+  },
+  {
+    "id": "Lesser Essence of Electricity",
+    "name": "Lesser Essence of Electricity",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/lesser_essence_of_electricity.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nOne Handed Melee Weapon or Bow: Adds 1 to (13—19) Lightning Damage\nTwo Handed Melee Weapon or Crossbow: Adds (1—2) to (19—27) Lightning Damage"
+    }
+  },
+  {
+    "id": "Lesser Essence of Ruin",
+    "name": "Lesser Essence of Ruin",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/lesser_essence_of_ruin.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nArmour, Belt or Jewellery: +(4—7)% to Chaos Resistance"
+    }
+  },
+  {
+    "id": "Lesser Essence of Battle",
+    "name": "Lesser Essence of Battle",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/lesser_essence_of_battle.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nMartial Weapon: +(61—84) to Accuracy Rating"
+    }
+  },
+  {
+    "id": "Lesser Essence of Sorcery",
+    "name": "Lesser Essence of Sorcery",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/lesser_essence_of_sorcery.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nFocus or Wand: (35—44)% increased Spell Damage\nStaff: (69—88)% increased Spell Damage"
+    }
+  },
+  {
+    "id": "Lesser Essence of Haste",
+    "name": "Lesser Essence of Haste",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/lesser_essence_of_haste.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nMelee Weapon: (11—13)% increased Attack Speed\nBow or Crossbow: (8—10)% increased Attack Speed"
+    }
+  },
+  {
+    "id": "Lesser Essence of the Infinite",
+    "name": "Lesser Essence of the Infinite",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/lesser_essence_of_the_infinite.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nEquipment: +(9—12) to Strength, Dexterity or Intelligence"
+    }
+  },
+  {
+    "id": "Essence of the Body",
+    "name": "Essence of the Body",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/essence_of_the_body.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nBelt, Body Armour, Helmet or Shield: +(85—99) to maximum Life\nAmulet, Boots, Gloves or Ring: +(70—84) to maximum Life"
+    }
+  },
+  {
+    "id": "Essence of the Mind",
+    "name": "Essence of the Mind",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/essence_of_the_mind.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nBelt, Boots, Gloves or Helmet: +(65—79) to maximum Mana\nJewellery: +(80—89) to maximum Mana"
+    }
+  },
+  {
+    "id": "Essence of Enhancement",
+    "name": "Essence of Enhancement",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/essence_of_enhancement.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nArmour: (56—67)% increased Armour, Evasion and Energy Shield"
+    }
+  },
+  {
+    "id": "Essence of Abrasion",
+    "name": "Essence of Abrasion",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/essence_of_abrasion.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nOne Handed Melee Weapon or Bow: Adds (10—15) to (18—26) Physical Damage\nTwo Handed Melee Weapon or Crossbow: Adds (14—21) to (25—37) Physical Damage"
+    }
+  },
+  {
+    "id": "Essence of Flames",
+    "name": "Essence of Flames",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/essence_of_flames.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nOne Handed Melee Weapon or Bow: Adds (20—24) to (32—37) Fire Damage\nTwo Handed Melee Weapon or Crossbow: Adds (30—37) to (45—56) Fire Damage"
+    }
+  },
+  {
+    "id": "Essence of Ice",
+    "name": "Essence of Ice",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/essence_of_ice.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nOne Handed Melee Weapon or Bow: Adds (17—20) to (26—32) Cold Damage\nTwo Handed Melee Weapon or Crossbow: Adds (25—30) to (38—46) Cold Damage"
+    }
+  },
+  {
+    "id": "Essence of Electricity",
+    "name": "Essence of Electricity",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/essence_of_electricity.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nOne Handed Melee Weapon or Bow: Adds (1—3) to (55—60) Lightning Damage\nTwo Handed Melee Weapon or Crossbow: Adds (1—4) to (80—88) Lightning Damage"
+    }
+  },
+  {
+    "id": "Essence of Ruin",
+    "name": "Essence of Ruin",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/essence_of_ruin.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nArmour, Belt or Jewellery: +(8—11)% to Chaos Resistance"
+    }
+  },
+  {
+    "id": "Essence of Battle",
+    "name": "Essence of Battle",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/essence_of_battle.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nMartial Weapon: +(124—167) to Accuracy Rating"
+    }
+  },
+  {
+    "id": "Essence of Sorcery",
+    "name": "Essence of Sorcery",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/essence_of_sorcery.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nFocus or Wand: (55—64)% increased Spell Damage\nStaff: (109—128)% increased Spell Damage"
+    }
+  },
+  {
+    "id": "Essence of Haste",
+    "name": "Essence of Haste",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/essence_of_haste.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nMelee Weapon: (17—19)% increased Attack Speed\nBow or Crossbow: (11—13)% increased Attack Speed"
+    }
+  },
+  {
+    "id": "Essence of the Infinite",
+    "name": "Essence of the Infinite",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/essence_of_the_infinite.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nEquipment: +(17—20) to Strength, Dexterity or Intelligence"
+    }
+  },
+  {
+    "id": "Greater Essence of the Body",
+    "name": "Greater Essence of the Body",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/greater_essence_of_the_body.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nBelt, Body Armour, Helmet or Shield: +(100—119) to maximum Life\nAmulet, Boots or Gloves: +(85—99) to maximum Life"
+    }
+  },
+  {
+    "id": "Greater Essence of the Mind",
+    "name": "Greater Essence of the Mind",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/greater_essence_of_the_mind.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nBelt, Boots, Gloves or Helmet: +(80—89) to maximum Mana\nJewellery: +(90—104) to maximum Mana"
+    }
+  },
+  {
+    "id": "Greater Essence of Enhancement",
+    "name": "Greater Essence of Enhancement",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/greater_essence_of_enhancement.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nArmour: (68—79)% increased Armour, Evasion and Energy Shield"
+    }
+  },
+  {
+    "id": "Greater Essence of Abrasion",
+    "name": "Greater Essence of Abrasion",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/greater_essence_of_abrasion.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nOne Handed Melee Weapon or Bow: Adds (16—24) to (28—42) Physical Damage\nTwo Handed Melee Weapon or Crossbow: Adds (23—35) to (39—59) Physical Damage"
+    }
+  },
+  {
+    "id": "Greater Essence of Flames",
+    "name": "Greater Essence of Flames",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/greater_essence_of_flames.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nOne Handed Melee Weapon or Bow: Adds (35—44) to (56—71) Fire Damage\nTwo Handed Melee Weapon or Crossbow: Adds (56—70) to (84—107) Fire Damage"
+    }
+  },
+  {
+    "id": "Greater Essence of Ice",
+    "name": "Greater Essence of Ice",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/greater_essence_of_ice.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nOne Handed Melee Weapon or Bow: Adds (31—38) to (47—59) Cold Damage\nTwo Handed Melee Weapon or Crossbow: Adds (46—57) to (70—88) Cold Damage"
+    }
+  },
+  {
+    "id": "Greater Essence of Electricity",
+    "name": "Greater Essence of Electricity",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/greater_essence_of_electricity.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nOne Handed Melee Weapon or Bow: Adds (1—6) to (85—107) Lightning Damage\nTwo Handed Melee Weapon or Crossbow: Adds (1—8) to (128—162) Lightning Damage"
+    }
+  },
+  {
+    "id": "Greater Essence of Ruin",
+    "name": "Greater Essence of Ruin",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/greater_essence_of_ruin.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nArmour, Belt or Jewellery: +(16—19)% to Chaos Resistance"
+    }
+  },
+  {
+    "id": "Greater Essence of Battle",
+    "name": "Greater Essence of Battle",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/greater_essence_of_battle.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nMartial Weapon, Gloves or Quiver: +(237—346) to Accuracy Rating"
+    }
+  },
+  {
+    "id": "Greater Essence of Sorcery",
+    "name": "Greater Essence of Sorcery",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/greater_essence_of_sorcery.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nFocus or Wand: (75—89)% increased Spell Damage\nStaff: (149—188)% increased Spell Damage"
+    }
+  },
+  {
+    "id": "Greater Essence of Haste",
+    "name": "Greater Essence of Haste",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/greater_essence_of_haste.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nMelee Weapon: (23—25)% increased Attack Speed\nBow or Crossbow: (14—16)% increased Attack Speed"
+    }
+  },
+  {
+    "id": "Greater Essence of the Infinite",
+    "name": "Greater Essence of the Infinite",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/greater_essence_of_the_infinite.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nEquipment: +(25—27) to Strength, Dexterity or Intelligence"
+    }
+  },
+  {
+    "id": "Perfect Essence of the Body",
+    "name": "Perfect Essence of the Body",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/perfect_essence_of_the_body.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nBody Armour: (8—10)% increased maximum Life"
+    }
+  },
+  {
+    "id": "Perfect Essence of the Mind",
+    "name": "Perfect Essence of the Mind",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/perfect_essence_of_the_mind.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nRing: (4—6)% increased maximum Mana"
+    }
+  },
+  {
+    "id": "Perfect Essence of Enhancement",
+    "name": "Perfect Essence of Enhancement",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/perfect_essence_of_enhancement.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nAmulet: (20—30)% increased Global Armour, Evasion and Energy Shield"
+    }
+  },
+  {
+    "id": "Perfect Essence of Abrasion",
+    "name": "Perfect Essence of Abrasion",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/perfect_essence_of_abrasion.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nOne Handed Melee Weapon or Bow: Gain (15—20)% of Damage as Extra Physical Damage\nTwo Handed Melee Weapon or Crossbow: Gain (25—33)% of Damage as Extra Physical Damage"
+    }
+  },
+  {
+    "id": "Perfect Essence of Flames",
+    "name": "Perfect Essence of Flames",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/perfect_essence_of_flames.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nOne Handed Melee Weapon or Bow: Gain (15—20)% of Damage as Extra Fire Damage\nTwo Handed Melee Weapon or Crossbow: Gain (25—33)% of Damage as Extra Fire Damage"
+    }
+  },
+  {
+    "id": "Perfect Essence of Ice",
+    "name": "Perfect Essence of Ice",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/perfect_essence_of_ice.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nOne Handed Melee Weapon or Bow: Gain (15—20)% of Damage as Extra Cold Damage\nTwo Handed Melee Weapon or Crossbow: Gain (25—33)% of Damage as Extra Cold Damage"
+    }
+  },
+  {
+    "id": "Perfect Essence of Electricity",
+    "name": "Perfect Essence of Electricity",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/perfect_essence_of_electricity.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nOne Handed Melee Weapon or Bow: Gain (15—20)% of Damage as Extra Lightning Damage\nTwo Handed Melee Weapon or Crossbow: Gain (25—33)% of Damage as Extra Lightning Damage"
+    }
+  },
+  {
+    "id": "Perfect Essence of Ruin",
+    "name": "Perfect Essence of Ruin",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/perfect_essence_of_ruin.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nBody Armour: (10—15)% of Physical Damage from Hits taken as Chaos Damage"
+    }
+  },
+  {
+    "id": "Perfect Essence of Battle",
+    "name": "Perfect Essence of Battle",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/perfect_essence_of_battle.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nOne Handed Melee Weapon or Bow: +2 to Level of all Attack Skills\nTwo Handed Melee Weapon or Crossbow: +3 to Level of all Attack Skills"
+    }
+  },
+  {
+    "id": "Perfect Essence of Sorcery",
+    "name": "Perfect Essence of Sorcery",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/perfect_essence_of_sorcery.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nWand: +3 to Level of all Spell Skills\nStaff: +5 to Level of all Spell Skills"
+    }
+  },
+  {
+    "id": "Perfect Essence of Haste",
+    "name": "Perfect Essence of Haste",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/perfect_essence_of_haste.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nMartial Weapon: (20—25)% chance to gain Onslaught on Killing Hits with this Weapon"
+    }
+  },
+  {
+    "id": "Perfect Essence of the Infinite",
+    "name": "Perfect Essence of the Infinite",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/perfect_essence_of_the_infinite.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nAmulet: (7—10)% increased Strength, Dexterity or Intelligence"
+    }
+  },
+  {
+    "id": "Lesser Essence of Seeking",
+    "name": "Lesser Essence of Seeking",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/lesser_essence_of_seeking.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nMartial Weapon: +(1.51—2.1)% to Critical Hit Chance\nFocus or Wand: (34—39)% increased Critical Hit Chance for Spells\nStaff: (50—59)% increased Critical Hit Chance for Spells"
+    }
+  },
+  {
+    "id": "Essence of Seeking",
+    "name": "Essence of Seeking",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/essence_of_seeking.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nMartial Weapon: +(2.11—2.7)% to Critical Hit Chance\nFocus or Wand: (40—46)% increased Critical Hit Chance for Spells\nStaff: (60—69)% increased Critical Hit Chance for Spells"
+    }
+  },
+  {
+    "id": "Greater Essence of Seeking",
+    "name": "Greater Essence of Seeking",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/greater_essence_of_seeking.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nMartial Weapon: +(3.11—3.8)% to Critical Hit Chance\nFocus or Wand: (47—53)% increased Critical Hit Chance for Spells\nStaff: (70—79)% increased Critical Hit Chance for Spells"
+    }
+  },
+  {
+    "id": "Perfect Essence of Seeking",
+    "name": "Perfect Essence of Seeking",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/perfect_essence_of_seeking.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nBody Armour: Hits against you have (40—50)% reduced Critical Damage Bonus"
+    }
+  },
+  {
+    "id": "Essence of Hysteria",
+    "name": "Essence of Hysteria",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/essence_of_hysteria.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nHelmet: +1 to Level of all Minion Skills\nBody Armour: (64—97) to (98—145) Physical Thorns damage\nGloves: (25—29)% increased Critical Damage Bonus\nBoots: 30% increased Movement Speed\nRing: (50—59)% increased Mana Regeneration Rate\nAmulet: (19—21)% of Damage taken Recouped as Life\nBelt: +(254—304) to Stun Threshold\nShield: (20—24)% increased Block chance\nQuiver: (43—50)% increased Damage with Bow Skills\nFocus: (20—23)% increased Energy Shield Recharge Rate"
+    }
+  },
+  {
+    "id": "Essence of Delirium",
+    "name": "Essence of Delirium",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/essence_of_delirium.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nBody Armour: Allocates a random Notable Passive Skill"
+    }
+  },
+  {
+    "id": "Essence of Horror",
+    "name": "Essence of Horror",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/essence_of_horror.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nGloves or Boots: 60% increased effect of Socketed Augment Items"
+    }
+  },
+  {
+    "id": "Essence of Insanity",
+    "name": "Essence of Insanity",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/essence_of_insanity.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nBelt: On Corruption, Item gains two Enchantments"
+    }
+  },
+  {
+    "id": "Essence of the Abyss",
+    "name": "Essence of the Abyss",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/essence_of_the_abyss.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nEquipment: Mark of the Abyssal Lord"
+    }
+  },
+  {
+    "id": "Essence of the Breach",
+    "name": "Essence of the Breach",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/essence_of_the_breach.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nJewellery: +20% to Maximum Quality"
+    }
+  },
+  {
+    "id": "Lesser Essence of Insulation",
+    "name": "Lesser Essence of Insulation",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/lesser_essence_of_insulation.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nArmour, Belt or Jewellery: +(11—15)% to Fire Resistance"
+    }
+  },
+  {
+    "id": "Essence of Insulation",
+    "name": "Essence of Insulation",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/essence_of_insulation.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nArmour, Belt or Jewellery: +(21—25)% to Fire Resistance"
+    }
+  },
+  {
+    "id": "Greater Essence of Insulation",
+    "name": "Greater Essence of Insulation",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/greater_essence_of_insulation.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nArmour, Belt or Jewellery: +(31—35)% to Fire Resistance"
+    }
+  },
+  {
+    "id": "Perfect Essence of Insulation",
+    "name": "Perfect Essence of Insulation",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/perfect_essence_of_insulation.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nBelt: (26—30)% of Fire Damage taken Recouped as Life"
+    }
+  },
+  {
+    "id": "Lesser Essence of Thawing",
+    "name": "Lesser Essence of Thawing",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/lesser_essence_of_thawing.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nArmour, Belt or Jewellery: +(11—15)% to Cold Resistance"
+    }
+  },
+  {
+    "id": "Essence of Thawing",
+    "name": "Essence of Thawing",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/essence_of_thawing.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nArmour, Belt or Jewellery: +(21—25)% to Cold Resistance"
+    }
+  },
+  {
+    "id": "Greater Essence of Thawing",
+    "name": "Greater Essence of Thawing",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/greater_essence_of_thawing.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nArmour, Belt or Jewellery: +(31—35)% to Cold Resistance"
+    }
+  },
+  {
+    "id": "Perfect Essence of Thawing",
+    "name": "Perfect Essence of Thawing",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/perfect_essence_of_thawing.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nHelmet: (26—30)% of Cold Damage taken Recouped as Life"
+    }
+  },
+  {
+    "id": "Lesser Essence of Grounding",
+    "name": "Lesser Essence of Grounding",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/lesser_essence_of_grounding.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nArmour, Belt or Jewellery: +(11—15)% to Lightning Resistance"
+    }
+  },
+  {
+    "id": "Essence of Grounding",
+    "name": "Essence of Grounding",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/essence_of_grounding.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nArmour, Belt or Jewellery: +(21—25)% to Lightning Resistance"
+    }
+  },
+  {
+    "id": "Greater Essence of Grounding",
+    "name": "Greater Essence of Grounding",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/greater_essence_of_grounding.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nArmour, Belt or Jewellery: +(31—35)% to Lightning Resistance"
+    }
+  },
+  {
+    "id": "Perfect Essence of Grounding",
+    "name": "Perfect Essence of Grounding",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/perfect_essence_of_grounding.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nGloves: (26—30)% of Lightning Damage taken Recouped as Life"
+    }
+  },
+  {
+    "id": "Lesser Essence of Alacrity",
+    "name": "Lesser Essence of Alacrity",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/lesser_essence_of_alacrity.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nFocus or Wand: (13—16)% increased Cast Speed\nStaff: (20—25)% increased Cast Speed"
+    }
+  },
+  {
+    "id": "Essence of Alacrity",
+    "name": "Essence of Alacrity",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/essence_of_alacrity.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nFocus or Wand: (17—20)% increased Cast Speed\nStaff: (26—31)% increased Cast Speed"
+    }
+  },
+  {
+    "id": "Greater Essence of Alacrity",
+    "name": "Greater Essence of Alacrity",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/greater_essence_of_alacrity.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nFocus or Wand: (25—28)% increased Cast Speed\nStaff: (38—43)% increased Cast Speed"
+    }
+  },
+  {
+    "id": "Perfect Essence of Alacrity",
+    "name": "Perfect Essence of Alacrity",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/perfect_essence_of_alacrity.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nFocus or Wand: (18—20)% increased Mana Cost Efficiency\nStaff: (28—32)% increased Mana Cost Efficiency"
+    }
+  },
+  {
+    "id": "Lesser Essence of Opulence",
+    "name": "Lesser Essence of Opulence",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/lesser_essence_of_opulence.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nBoots, Gloves, Helmet or Jewellery: (6—10)% increased Rarity of Items found"
+    }
+  },
+  {
+    "id": "Essence of Opulence",
+    "name": "Essence of Opulence",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/essence_of_opulence.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nBoots, Gloves, Helmet or Jewellery: (11—14)% increased Rarity of Items found"
+    }
+  },
+  {
+    "id": "Greater Essence of Opulence",
+    "name": "Greater Essence of Opulence",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/greater_essence_of_opulence.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nBoots, Gloves, Helmet or Jewellery: (15—18)% increased Rarity of Items found"
+    }
+  },
+  {
+    "id": "Perfect Essence of Opulence",
+    "name": "Perfect Essence of Opulence",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/perfect_essence_of_opulence.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nGloves: (10—15)% increased Quantity of Gold Dropped by Slain Enemies"
+    }
+  },
+  {
+    "id": "Lesser Essence of Command",
+    "name": "Lesser Essence of Command",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/lesser_essence_of_command.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nSceptre: Allies in your Presence deal (35—44)% increased Damage"
+    }
+  },
+  {
+    "id": "Essence of Command",
+    "name": "Essence of Command",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/essence_of_command.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nSceptre: Allies in your Presence deal (55—64)% increased Damage"
+    }
+  },
+  {
+    "id": "Greater Essence of Command",
+    "name": "Greater Essence of Command",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/greater_essence_of_command.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier\nSceptre: Allies in your Presence deal (75—89)% increased Damage"
+    }
+  },
+  {
+    "id": "Perfect Essence of Command",
+    "name": "Perfect Essence of Command",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/perfect_essence_of_command.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nSceptre: Aura Skills have (15—20)% increased Magnitudes"
+    }
+  },
+  {
+    "id": "Breach Splinter",
+    "name": "Breach Splinter",
+    "categoryId": "Currency",
+    "group": "Breach",
+    "iconUrl": "assets/img/currency/breach_splinter.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {}
+  },
+  {
+    "id": "Simulacrum Splinter",
+    "name": "Simulacrum Splinter",
+    "categoryId": "Currency",
+    "group": "Delirium",
+    "iconUrl": "assets/img/currency/simulacrum_splinter.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {}
+  },
+  {
+    "id": "Petition Splinter",
+    "name": "Petition Splinter",
+    "categoryId": "Currency",
+    "group": "Ritual",
+    "iconUrl": "assets/img/currency/petition_splinter.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {}
+  },
+  {
+    "id": "Runic Splinter",
+    "name": "Runic Splinter",
+    "categoryId": "Currency",
+    "group": "Expedition",
+    "iconUrl": "assets/img/currency/runic_splinter.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {}
+  },
+  {
+    "id": "Flesh Catalyst",
+    "name": "Flesh Catalyst",
+    "categoryId": "Currency",
+    "group": "Breach",
+    "iconUrl": "assets/img/currency/flesh_catalyst.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds quality that enhances Life modifiers on a ring or amulet\nReplaces other quality types"
+    }
+  },
+  {
+    "id": "Neural Catalyst",
+    "name": "Neural Catalyst",
+    "categoryId": "Currency",
+    "group": "Breach",
+    "iconUrl": "assets/img/currency/neural_catalyst.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds quality that enhances Mana modifiers on a ring or amulet\nReplaces other quality types"
+    }
+  },
+  {
+    "id": "Carapace Catalyst",
+    "name": "Carapace Catalyst",
+    "categoryId": "Currency",
+    "group": "Breach",
+    "iconUrl": "assets/img/currency/carapace_catalyst.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds quality that enhances Armour, Evasion and Energy Shield modifiers on a ring or amulet\nReplaces other quality types"
+    }
+  },
+  {
+    "id": "Uul-Netol's Catalyst",
+    "name": "Uul-Netol's Catalyst",
+    "categoryId": "Currency",
+    "group": "Breach",
+    "iconUrl": "assets/img/currency/uul_netol_s_catalyst.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds quality that enhances Physical modifiers on a ring or amulet\nReplaces other quality types"
+    }
+  },
+  {
+    "id": "Xoph's Catalyst",
+    "name": "Xoph's Catalyst",
+    "categoryId": "Currency",
+    "group": "Breach",
+    "iconUrl": "assets/img/currency/xoph_s_catalyst.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds quality that enhances Fire modifiers on a ring or amulet\nReplaces other quality types"
+    }
+  },
+  {
+    "id": "Tul's Catalyst",
+    "name": "Tul's Catalyst",
+    "categoryId": "Currency",
+    "group": "Breach",
+    "iconUrl": "assets/img/currency/tul_s_catalyst.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds quality that enhances Cold modifiers on a ring or amulet\nReplaces other quality types"
+    }
+  },
+  {
+    "id": "Esh's Catalyst",
+    "name": "Esh's Catalyst",
+    "categoryId": "Currency",
+    "group": "Breach",
+    "iconUrl": "assets/img/currency/esh_s_catalyst.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds quality that enhances Lightning modifiers on a ring or amulet\nReplaces other quality types"
+    }
+  },
+  {
+    "id": "Chayula's Catalyst",
+    "name": "Chayula's Catalyst",
+    "categoryId": "Currency",
+    "group": "Breach",
+    "iconUrl": "assets/img/currency/chayula_s_catalyst.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds quality that enhances Chaos modifiers on a ring or amulet\nReplaces other quality types"
+    }
+  },
+  {
+    "id": "Reaver Catalyst",
+    "name": "Reaver Catalyst",
+    "categoryId": "Currency",
+    "group": "Breach",
+    "iconUrl": "assets/img/currency/reaver_catalyst.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds quality that enhances Attack modifiers on a ring or amulet\nReplaces other quality types"
+    }
+  },
+  {
+    "id": "Sibilant Catalyst",
+    "name": "Sibilant Catalyst",
+    "categoryId": "Currency",
+    "group": "Breach",
+    "iconUrl": "assets/img/currency/sibilant_catalyst.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds quality that enhances Caster modifiers on a ring or amulet\nReplaces other quality types"
+    }
+  },
+  {
+    "id": "Skittering Catalyst",
+    "name": "Skittering Catalyst",
+    "categoryId": "Currency",
+    "group": "Breach",
+    "iconUrl": "assets/img/currency/skittering_catalyst.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds quality that enhances Speed modifiers on a ring or amulet\nReplaces other quality types"
+    }
+  },
+  {
+    "id": "Adaptive Catalyst",
+    "name": "Adaptive Catalyst",
+    "categoryId": "Currency",
+    "group": "Breach",
+    "iconUrl": "assets/img/currency/adaptive_catalyst.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds quality that enhances Attribute modifiers on a ring or amulet\nReplaces other quality types"
+    }
+  },
+  {
+    "id": "Necrotic Catalyst",
+    "name": "Necrotic Catalyst",
+    "categoryId": "Currency",
+    "group": "Breach",
+    "iconUrl": "assets/img/currency/necrotic_catalyst.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds quality that enhances Minion modifiers on a ring or amulet\nReplaces other quality types"
+    }
+  },
+  {
+    "id": "Refined Flesh Catalyst",
+    "name": "Refined Flesh Catalyst",
+    "categoryId": "Currency",
+    "group": "Breach",
+    "iconUrl": "assets/img/currency/refined_flesh_catalyst.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds quality that enhances Life modifiers on a jewel\nReplaces other quality types"
+    }
+  },
+  {
+    "id": "Refined Neural Catalyst",
+    "name": "Refined Neural Catalyst",
+    "categoryId": "Currency",
+    "group": "Breach",
+    "iconUrl": "assets/img/currency/refined_neural_catalyst.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds quality that enhances Mana modifiers on a jewel\nReplaces other quality types"
+    }
+  },
+  {
+    "id": "Refined Carapace Catalyst",
+    "name": "Refined Carapace Catalyst",
+    "categoryId": "Currency",
+    "group": "Breach",
+    "iconUrl": "assets/img/currency/refined_carapace_catalyst.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds quality that enhances Armour, Evasion and Energy Shield modifiers on a jewel\nReplaces other quality types"
+    }
+  },
+  {
+    "id": "Refined Uul-Netol's Catalyst",
+    "name": "Refined Uul-Netol's Catalyst",
+    "categoryId": "Currency",
+    "group": "Breach",
+    "iconUrl": "assets/img/currency/refined_uul_netol_s_catalyst.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds quality that enhances Physical modifiers on a jewel\nReplaces other quality types"
+    }
+  },
+  {
+    "id": "Refined Xoph's Catalyst",
+    "name": "Refined Xoph's Catalyst",
+    "categoryId": "Currency",
+    "group": "Breach",
+    "iconUrl": "assets/img/currency/refined_xoph_s_catalyst.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds quality that enhances Fire modifiers on a jewel\nReplaces other quality types"
+    }
+  },
+  {
+    "id": "Refined Tul's Catalyst",
+    "name": "Refined Tul's Catalyst",
+    "categoryId": "Currency",
+    "group": "Breach",
+    "iconUrl": "assets/img/currency/refined_tul_s_catalyst.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds quality that enhances Cold modifiers on a jewel\nReplaces other quality types"
+    }
+  },
+  {
+    "id": "Refined Esh's Catalyst",
+    "name": "Refined Esh's Catalyst",
+    "categoryId": "Currency",
+    "group": "Breach",
+    "iconUrl": "assets/img/currency/refined_esh_s_catalyst.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds quality that enhances Lightning modifiers on a jewel\nReplaces other quality types"
+    }
+  },
+  {
+    "id": "Refined Chayula's Catalyst",
+    "name": "Refined Chayula's Catalyst",
+    "categoryId": "Currency",
+    "group": "Breach",
+    "iconUrl": "assets/img/currency/refined_chayula_s_catalyst.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds quality that enhances Chaos modifiers on a jewel\nReplaces other quality types"
+    }
+  },
+  {
+    "id": "Refined Reaver Catalyst",
+    "name": "Refined Reaver Catalyst",
+    "categoryId": "Currency",
+    "group": "Breach",
+    "iconUrl": "assets/img/currency/refined_reaver_catalyst.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds quality that enhances Attack modifiers on a jewel\nReplaces other quality types"
+    }
+  },
+  {
+    "id": "Refined Sibilant Catalyst",
+    "name": "Refined Sibilant Catalyst",
+    "categoryId": "Currency",
+    "group": "Breach",
+    "iconUrl": "assets/img/currency/refined_sibilant_catalyst.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds quality that enhances Caster modifiers on a jewel\nReplaces other quality types"
+    }
+  },
+  {
+    "id": "Refined Skittering Catalyst",
+    "name": "Refined Skittering Catalyst",
+    "categoryId": "Currency",
+    "group": "Breach",
+    "iconUrl": "assets/img/currency/refined_skittering_catalyst.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds quality that enhances Speed modifiers on a jewel\nReplaces other quality types"
+    }
+  },
+  {
+    "id": "Refined Adaptive Catalyst",
+    "name": "Refined Adaptive Catalyst",
+    "categoryId": "Currency",
+    "group": "Breach",
+    "iconUrl": "assets/img/currency/refined_adaptive_catalyst.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds quality that enhances Attribute modifiers on a jewel\nReplaces other quality types"
+    }
+  },
+  {
+    "id": "Refined Necrotic Catalyst",
+    "name": "Refined Necrotic Catalyst",
+    "categoryId": "Currency",
+    "group": "Breach",
+    "iconUrl": "assets/img/currency/refined_necrotic_catalyst.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds quality that enhances Minion modifiers on a jewel\nReplaces other quality types"
+    }
+  }
+]

@@ -1,5 +1,5 @@
 import { ItemStyle } from '../Store/useStore';
-import { generateFilterText } from './filterUtils';
+import { generateFilterText } from './filterGenerator';
 
 export interface FilterProjectData {
   version: string;

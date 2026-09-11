@@ -1,5 +1,5 @@
 // src/types/stash.ts
-export type TabId = 'currency' | 'fragment' | 'maps' | 'gem' | 'unique';
+export type TabId = 'currency' | 'Breach';
 
 export interface TabConfig {
   id: TabId;
