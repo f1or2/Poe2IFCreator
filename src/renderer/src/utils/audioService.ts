@@ -1,3 +1,5 @@
+import i18n from '../i18n';
+
 // Скануємо всі аудіофайли в папці alert-sounds (піднімаємося на 1 рівень з utils до src)
 const audioFiles = import.meta.glob('../assets/audio/alert-sounds/*.{mp3,wav,ogg}', {
   eager: true,
@@ -32,8 +34,8 @@ class SoundService {
     const soundUrl = this.getSoundUrl(soundId);
 
     if (!soundUrl) {
-      console.warn(`[SoundService] Аудіофайл для звуку №${soundId} не знайдено в папці assets/audio/alert-sounds/`);
-      console.log('Доступні файли в Vite:', Object.keys(audioFiles));
+      console.warn(i18n.t('soundService.notFoundWarn', { id: soundId }));
+      console.log(i18n.t('soundService.availableFilesLog'), Object.keys(audioFiles));
       return;
     }
 
@@ -41,14 +43,13 @@ class SoundService {
       const audio = new Audio(soundUrl);
       audio.volume = this.normalizeVolume(volume);
       audio.play().catch((err) => {
-        console.error(`[SoundService] Помилка відтворення звуку №${soundId}:`, err);
+        console.error(i18n.t('soundService.playAlertError', { id: soundId }), err);
       });
     } catch (err) {
-      console.error(`[SoundService] Не вдалося створити аудіо елемент:`, err);
+      console.error(i18n.t('soundService.createAudioError'), err);
     }
   }
 
-  // Додайте до класу SoundService:
   playCustomSound(soundUrlOrDataUrl: string, volume = 300): void {
     if (!soundUrlOrDataUrl) return;
 
@@ -56,10 +57,10 @@ class SoundService {
       const audio = new Audio(soundUrlOrDataUrl);
       audio.volume = this.normalizeVolume(volume);
       audio.play().catch((err) => {
-        console.error(`[SoundService] Помилка відтворення кастомного звуку:`, err);
+        console.error(i18n.t('soundService.playCustomError'), err);
       });
     } catch (err) {
-      console.error(`[SoundService] Не вдалося створити аудіо елемент:`, err);
+      console.error(i18n.t('soundService.createAudioError'), err);
     }
   }
 }

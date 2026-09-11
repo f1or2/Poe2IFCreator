@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import './CodeTab.css'; 
 
 interface CodeTabProps {
@@ -6,17 +7,19 @@ interface CodeTabProps {
 }
 
 export const CodeTab: React.FC<CodeTabProps> = ({ filterText }) => {
+  const { t } = useTranslation();
+
   return (
     <div className="code-tab-container">
       <div className="code-tab-header">
-        <h3 className="code-tab-title">Згенерований код фільтра</h3>
+        <h3 className="code-tab-title">{t('codeTab.title')}</h3>
       </div>
 
       <textarea
         value={filterText}
         readOnly
         spellCheck={false}
-        placeholder="Фільтр ще не створено..."
+        placeholder={t('codeTab.placeholder')}
         className="code-tab-textarea"
       />
     </div>

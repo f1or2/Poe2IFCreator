@@ -1,0 +1,237 @@
+{
+  "settings": {
+    "placeholder": "Оберіть предмет у лівій панелі.",
+    "fontSize": "Розмір шрифту",
+    "resetConfirm": "Скинути налаштування для \"{{item}}\" до стандартних?",
+    "defaultRuleName": "Правило",
+    "tagPrefix": "Тег",
+    "renameTagTooltip": "Натисніть, щоб змінити назву тегу",
+    "showTaggedItemsTooltip": "Показати всі предмети під цим тегом",
+    "itemsShort": "предм.",
+    "itemsWithTag": "Предмети з тегом",
+    "goToItemTooltip": "Перейти до {{item}}",
+    "removeItemFromTagTooltip": "Вилучити {{item}} з тегу",
+    "removeTagTooltip": "Прибрати цей тег з предмета",
+    "removeBtn": "Вилучити",
+    "settingsTitle": "Налаштування",
+    "newTagPlaceholder": "Назва тегу (напр. T1)",
+    "okBtn": "OK",
+    "newTagBtn": "Новий тег",
+    "newTagTooltip": "Створити новий тег для цього предмета",
+    "addTagSelect": "Додати тег",
+    "resetTooltip": "Скинути до початкових",
+    "resetBtn": "Скинути",
+    "hiddenStatus": "Сховано",
+    "visibleStatus": "Показувати",
+    "tagStatusDesc": "Всі предмети з цим тегом матимуть такий статус",
+    "itemHiddenDesc": "Предмет буде невидимим",
+    "itemVisibleDesc": "Предмет відображатиметься",
+    "showCheckbox": "Показувати",
+    "tabColors": "Кольори",
+    "tabMinimap": "Міні-карта",
+    "tabBeam": "Промінь",
+    "tabSound": "Звук",
+    "textColor": "Колір тексту",
+    "bgColor": "Колір фону",
+    "borderColor": "Колір рамки",
+    "minimapIcon": "Іконка на міні-карті",
+    "beamEffect": "Промінь світла",
+    "rulesTitle": "Додаткові правила",
+    "addRuleBtn": "Додати правило"
+  },
+
+    "codeTab": {
+    "title": "Згенерований код фільтра",
+    "placeholder": "Фільтр ще не створено..."
+  },
+
+  "editorPanel": {
+    "settingsTab": "Налаштування",
+    "tiersTab": "Теги",
+    "codeTab": "Фільтр"
+  },
+
+  "common": {
+    "holdToDeleteTooltip": "Затисніть на {{seconds}} секунд для видалення"
+  },
+
+  "beamIcon": {
+    "notFound": "Зображення не знайдено",
+    "alt": "Промінь {{color}}"
+  },
+
+  "minimapIcon": {
+    "tooltip": "Форма: {{shape}}, Колір: {{color}} | PosX: {{posX}}, PosY: {{posY}}"
+  },
+
+  "ruleCard": {
+    "ruleNamePlaceholder": "Назва правила",
+    "showOnCondition": "Показувати предмет за цієї умови"
+  },
+
+  "ruleConditionEditor": {
+    "triggerCondition": "Умова спрацьовування",
+    "areaLevel": "Рівень зони",
+    "stackSize": "Розмір стаку"
+  },
+
+  "ruleOverrides": {
+    "title": "Перевизначення стилю",
+    "description": "Увімкніть параметри нижче, якщо хочете, щоб за цієї умови предмет виглядав інакше.",
+    "changeFontSize": "Змінити розмір шрифту",
+    "tabColors": "Кольори",
+    "tabMinimap": "Міні-карта",
+    "tabBeam": "Промінь",
+    "tabSound": "Звук",
+    "textColor": "Колір тексту",
+    "bgColor": "Колір фону",
+    "borderColor": "Колір рамки",
+    "overrideMinimap": "Змінити іконку на міні-карті",
+    "overrideBeam": "Змінити промінь світла"
+  },
+
+  "tiersTab": {
+    "categoryAll": "Всі",
+    "searchPlaceholder": "Пошук тегу чи предмета...",
+    "emptyCategory": "Немає тегів у цій категорії",
+    "pcsShort": "шт.",
+    "hiddenTooltip": "Сховано",
+    "renameTagTooltip": "Натисніть, щоб перейменувати",
+    "statusHidden": "Сховано",
+    "statusVisible": "Показується",
+    "itemsSectionHeader": "Предмети під цим тегом ({{count}})",
+    "selectItemTooltip": "Вибрати для редагування в панелі налаштувань",
+    "removeItemFromTagTooltip": "Видалити \"{{item}}\" з цього тегу",
+    "emptySelectionHint": "Оберіть тег зі списку ліворуч"
+  },
+
+  "sharedBeam": {
+    "color": "Колір",
+    "style": "Стиль",
+    "temp": "Зникаючий"
+  },
+
+  "sharedColorPicker": {
+    "pickColorTooltip": "Обрати колір",
+    "alphaTooltip": "Прозорість (0-255)"
+  },
+
+  "sharedMinimap": {
+    "size": "Розмір",
+    "sizeLarge": "Великий",
+    "sizeMedium": "Середній",
+    "sizeSmall": "Малий",
+    "color": "Колір",
+    "shape": "Форма"
+  },
+
+  "sharedSound": {
+    "changeAlertSound": "Змінити звук сповіщення",
+    "alertSoundTitle": "Звук сповіщення",
+    "modeBuiltin": "Вбудований (1-16)",
+    "modeCustom": "Кастомний (.mp3)",
+    "soundNumber": "Звук №:",
+    "testBtn": "Тест",
+    "volume": "Гучність:",
+    "chooseFileBtn": "Обрати файл",
+    "fileNotLoadedAlert": "Файл \"{{file}}\" не завантажено...",
+    "optional": "Опціональний",
+    "changeDropSound": "Змінити налаштування звуку падіння",
+    "dropSound": "Звук падіння",
+    "dropSoundTooltip": "Коли увімкнено, предмет зберігає свій стандартний звук падіння.",
+    "enableDefaultDropSound": "Увімкнути стандартний звук падіння"
+  },
+
+  "slot": {
+    "hiddenTooltip": "Приховано"
+  },
+
+  "stashContainer": {
+    "tabCurrency": "Валюта",
+    "tabBreach": "Розлом",
+    "inDevelopment": "Вкладка {{tab}} в розробці..."
+  },
+
+  "welcome": {
+    "defaultProjectName": "Мій фільтр PoE2",
+    "defaultFallbackName": "Мій фільтр",
+    "readErrorAlert": "Помилка читання файлу проєкту! Переконайтеся, що файл має формат .poe2proj або .json",
+    "subtitle": "Створюйте та налаштовуйте фільтри луту для Path of Exile 2",
+    "createNewTitle": "Створити новий проєкт",
+    "createNewDesc": "Почати з чистого шаблону фільтра",
+    "openFileTitle": "Відкрити проєкт з файлу",
+    "openFileDesc": "Завантажити збережений .poe2proj",
+    "projectNameLabel": "Введіть назву проєкту:",
+    "projectNamePlaceholder": "Наприклад: Endgame League Filter",
+    "cancelBtn": "Скасувати",
+    "startBtn": "Почати"
+  },
+
+  "constants": {
+    "colors": {
+      "Red": "Червоний",
+      "Green": "Зелений",
+      "Blue": "Синій",
+      "Brown": "Коричневий",
+      "White": "Білий",
+      "Yellow": "Жовтий",
+      "Cyan": "Блакитний",
+      "Grey": "Сірий",
+      "Orange": "Помаранчевий",
+      "Pink": "Рожевий",
+      "Purple": "Фіолетовий"
+    },
+    "shapes": {
+      "Circle": "Коло",
+      "Diamond": "Ромб",
+      "Hexagon": "Шестикутник",
+      "Square": "Квадрат",
+      "Star": "Зірка",
+      "Triangle": "Трикутник",
+      "Cross": "Хрест",
+      "Moon": "Місяць",
+      "Raindrop": "Крапля",
+      "Kite": "Повітряний змій",
+      "Pentagon": "П’ятикутник",
+      "UpsideDownHouse": "Перевернутий будинок"
+    }
+  },
+
+  "store": {
+    "defaultProjectName": "Новий фільтр",
+    "defaultTierName": "Новий Тір"
+  },
+
+  "soundService": {
+    "notFoundWarn": "[SoundService] Аудіофайл для звуку №{{id}} не знайдено в папці assets/audio/alert-sounds/",
+    "availableFilesLog": "Доступні файли в Vite:",
+    "playAlertError": "[SoundService] Помилка відтворення звуку №{{id}}:",
+    "playCustomError": "[SoundService] Помилка відтворення кастомного звуку:",
+    "createAudioError": "[SoundService] Не вдалося створити аудіо елемент:"
+  },
+
+  "projectFileManager": {
+    "invalidFileStructure": "Неправильна структура файлу",
+    "readErrorDetail": "Не вдалося зчитати файл проєкту. Переконайтеся, що це коректний .poe2proj",
+    "readErrorSimple": "Не вдалося зчитати файл проєкту!"
+  },
+
+  "app": {
+    "confirmUnsavedOpen": "У вас є незбережені зміни. Відкрити інший проєкт без збереження?",
+    "defaultFileName": "Мій фільтр",
+    "invalidProjectFileFormat": "Невірний формат файлу проєкту!",
+    "readProjectFileError": "Помилка читання файлу проєкту!",
+    "confirmUnsavedHome": "У вас є незбережені зміни! Ви впевнені, що хочете вийти на головну?",
+    "homeBtnTitle": "Вийти на головну",
+    "homeBtn": "Головна",
+    "editProjectNameTooltip": "Натисніть, щоб змінити назву проєкту",
+    "unsavedBadge": "Не збережено",
+    "fileMenu": "Файл",
+    "openProject": "Відкрити проєкт",
+    "save": "Зберегти",
+    "saveAs": "Зберегти як...",
+    "exportFilterTooltip": "Згенерувати файл .filter для гри",
+    "exportFilter": "Експорт .filter",
+    "toggleLanguageTooltip": "Перемкнути мову (UA / EN)"
+  }
+}

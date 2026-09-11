@@ -1,13 +1,15 @@
+/* Підключаємо красивий фентезі-шрифт у стилі PoE */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap');
+
 .poe-item-tooltip {
-  position: fixed; /* Відв'язує від сторінки */
-  z-index: 999999; /* Завжди поверх усього */
-  pointer-events: none; /* Щоб тултіп не блокував мишку і кліки */
+  position: fixed;
+  z-index: 999999;
+  pointer-events: none;
   min-width: 280px;
   max-width: 420px;
   background-color: rgba(5, 5, 5, 0.96);
   border: 1px solid #3c3224;
   box-shadow: 0 0 20px rgba(0, 0, 0, 0.9);
-  font-family: serif;
   user-select: none;
 }
 
@@ -20,10 +22,12 @@
 
 .poe-item-tooltip-title {
   color: #c4a169;
-  font-size: 15px;
-  letter-spacing: 0.8px;
-  font-weight: bold;
+  font-family: 'Cinzel', 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+  font-size: 14px;
+  letter-spacing: 1.2px;
+  font-weight: 700;
   text-transform: uppercase;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
 }
 
 .poe-item-tooltip-body {
@@ -32,8 +36,10 @@
 }
 
 .poe-item-tooltip-desc {
+  /* Для тексту опису краще читається системний гротеск */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   color: #798aff; 
   line-height: 1.4;
-  font-size: 13.5px;
+  font-size: 13px;
   text-shadow: 0 0 4px rgba(121, 138, 255, 0.3);
 }

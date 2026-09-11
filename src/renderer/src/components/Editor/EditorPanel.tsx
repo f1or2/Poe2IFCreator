@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useStore } from '../../Store/useStore';
 import { generateFilterText } from '../../utils/filterGenerator';
 import { SettingsTab } from './SettingsTab';
@@ -9,6 +10,7 @@ import './EditorPanel.css';
 type EditorTabId = 'settings' | 'tiers' | 'code';
 
 export const EditorPanel: React.FC = () => {
+  const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState<EditorTabId>('settings');
   const { styles, tiers } = useStore();
 
@@ -30,7 +32,7 @@ export const EditorPanel: React.FC = () => {
           onClick={() => handleTabChange('settings')} 
           className={getNavBtnClass('settings')}
         >
-          ⚙️ Налаштування
+          ⚙️ {t('editorPanel.settingsTab')}
         </button>
 
         <button 
@@ -38,7 +40,7 @@ export const EditorPanel: React.FC = () => {
           onClick={() => handleTabChange('tiers')} 
           className={getNavBtnClass('tiers')}
         >
-          🏷️ Теги
+          🏷️ {t('editorPanel.tiersTab')}
         </button>
 
         <button 
@@ -46,7 +48,7 @@ export const EditorPanel: React.FC = () => {
           onClick={() => handleTabChange('code')} 
           className={getNavBtnClass('code')}
         >
-          📝 Фільтр
+          📝 {t('editorPanel.codeTab')}
         </button>
       </div>
 

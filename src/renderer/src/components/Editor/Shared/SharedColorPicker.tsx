@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Color } from '../../../Store/useStore';
 import { rgbToHex, hexToRgb } from '@renderer/utils/filterGenerator';
 
@@ -15,6 +16,7 @@ export const SharedColorPicker: React.FC<SharedColorPickerProps> = ({
   onChange, 
   isOverrideMode 
 }) => {
+  const { t } = useTranslation();
   const isActive = isOverrideMode ? !!color : true;
   const safeColor = color || { r: 255, g: 255, b: 255, a: 255 };
   const hexColor = rgbToHex(safeColor.r, safeColor.g, safeColor.b);
@@ -62,10 +64,10 @@ export const SharedColorPicker: React.FC<SharedColorPickerProps> = ({
               onChange({ r, g, b, a: localAlpha });
             }} 
             className="compact-color-input" 
-            title="Обрати колір"
+            title={t('sharedColorPicker.pickColorTooltip')}
           />
 
-          <div className="compact-alpha-group" title="Прозорість (0-255)">
+          <div className="compact-alpha-group" title={t('sharedColorPicker.alphaTooltip')}>
             <span className="compact-alpha-icon">α</span>
             <input 
               type="range" 

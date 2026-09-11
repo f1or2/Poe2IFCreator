@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { EffectColor } from '../../../Store/useStore';
 import { EFFECT_COLORS, EFFECT_COLOR_TRANSLATIONS } from '../../../constants/filterConstants';
 import { PoeBeamIcon } from '../PoeBeamIcon';
@@ -11,6 +12,7 @@ interface SharedBeamEditorProps {
 }
 
 export const SharedBeamEditor: React.FC<SharedBeamEditorProps> = ({ label, beam, onChange, isOverrideMode }) => {
+  const { t } = useTranslation();
   const isActive = !!beam;
   const containerStyle = isOverrideMode ? { backgroundColor: '#121215', padding: '12px', borderRadius: '6px', border: '1px solid #262626' } : {};
 
@@ -34,16 +36,16 @@ export const SharedBeamEditor: React.FC<SharedBeamEditorProps> = ({ label, beam,
         <div className="settings-preview-card" style={isOverrideMode ? { marginTop: '12px' } : {}}>
           <div className="settings-preview-controls">
             <div className="settings-control-row">
-              <span className="settings-control-label">Колір</span>
+              <span className="settings-control-label">{t('sharedBeam.color')}</span>
               <select value={beam.color} onChange={(e) => onChange({ ...beam, color: e.target.value as EffectColor })} className="settings-select">
                 {EFFECT_COLORS.map(c => <option key={c} value={c}>{EFFECT_COLOR_TRANSLATIONS[c]}</option>)}
               </select>
             </div>
             <div className="settings-control-row">
-              <span className="settings-control-label">Стиль</span>
+              <span className="settings-control-label">{t('sharedBeam.style')}</span>
               <label className="settings-checkbox-label-small" style={{ margin: 0 }}>
                 <input type="checkbox" checked={beam.temp ?? false} onChange={(e) => onChange({ ...beam, temp: e.target.checked })} className="settings-checkbox" />
-                Зникаючий
+                {t('sharedBeam.temp')}
               </label>
             </div>
           </div>

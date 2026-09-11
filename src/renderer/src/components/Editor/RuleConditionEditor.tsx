@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { RuleOverride, FilterCondition, ConditionType, ComparisonOp } from '../../Store/useStore';
 
 interface RuleConditionEditorProps {
@@ -10,9 +11,11 @@ export const RuleConditionEditor: React.FC<RuleConditionEditorProps> = ({
   activeRule, 
   onConditionChange 
 }) => {
+  const { t } = useTranslation();
+
   return (
     <div>
-      <div className="settings-block-title">Умова спрацьовування</div>
+      <div className="settings-block-title">{t('ruleConditionEditor.triggerCondition')}</div>
       {activeRule.conditions.map(cond => (
         <div key={cond.id} className="rule-condition-wrapper" style={{ marginBottom: '8px' }}>
           <div className="rule-condition-row">
@@ -22,8 +25,8 @@ export const RuleConditionEditor: React.FC<RuleConditionEditorProps> = ({
               className="settings-select"
               style={{ flex: 1 }}
             >
-              <option value="AreaLevel">Рівень зони</option>
-              <option value="StackSize">Розмір стаку</option>
+              <option value="AreaLevel">{t('ruleConditionEditor.areaLevel')}</option>
+              <option value="StackSize">{t('ruleConditionEditor.stackSize')}</option>
             </select>
 
             <select 

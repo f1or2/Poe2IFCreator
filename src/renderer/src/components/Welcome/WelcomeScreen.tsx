@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useStore, ItemStyle, FilterTier } from '../../Store/useStore';
 import './WelcomeScreen.css';
 
@@ -7,7 +8,7 @@ export interface FilterProjectData {
   projectName?: string;
   updatedAt: string;
   styles: Record<string, ItemStyle>;
-  tiers?: Record<string, FilterTier>; // Додали tiers сюди
+  tiers?: Record<string, FilterTier>;
 }
 
 declare global {
@@ -17,14 +18,14 @@ declare global {
 }
 
 export const WelcomeScreen: React.FC = () => {
-  // ЗАМІНЕНО: setAllStyles на setAllStylesAndTiers
+  const { t } = useTranslation();
   const { createNewProject, setAllStylesAndTiers, setProjectName, setCurrentFilePath, setIsProjectOpen } = useStore();
   const [newProjectNameInput, setNewProjectNameInput] = useState('');
   const [isCreatingNew, setIsCreatingNew] = useState(false);
 
   const handleStartNew = (e: React.FormEvent) => {
     e.preventDefault();
-    const name = newProjectNameInput.trim() || 'Мій фільтр PoE2';
+    const name = newProjectNameInput.trim() || t('welcome.defaultProjectName');
     createNewProject(name);
   };
 
@@ -34,7 +35,6 @@ export const WelcomeScreen: React.FC = () => {
         const result = await window.api.openProjectFile();
         if (!result) return; 
 
-        // ЗАХИСТ: Видаляємо невидимий символ BOM, який іноді ламає JSON на Windows
         const cleanContent = typeof result.content === 'string' 
           ? result.content.replace(/^\uFEFF/, '') 
           : result.content;
@@ -44,24 +44,21 @@ export const WelcomeScreen: React.FC = () => {
           : cleanContent;
 
         if (parsed && typeof parsed.styles === 'object') {
-          // Очищаємо автозбереження перед відкриттям
           useStore.persist.clearStorage();
 
-          const fileName = result.filePath.split(/[\\/]/).pop()?.replace(/\.(poe2proj|json)$/i, '') || 'Мій фільтр';
+          const fileName = result.filePath.split(/[\\/]/).pop()?.replace(/\.(poe2proj|json)$/i, '') || t('welcome.defaultFallbackName');
           
-          // ЗАМІНЕНО: Тепер завантажуємо і стилі, і теги (tiers)
           setAllStylesAndTiers(parsed.styles || {}, parsed.tiers || {});
-          
           setProjectName(parsed.projectName || fileName);
           setCurrentFilePath(result.filePath);
           setIsProjectOpen(true);
         } else {
-          throw new Error('Неправильна структура файлу');
+          throw new Error('Invalid file structure');
         }
       }
     } catch (error) {
-      console.error("Помилка читання файлу:", error); // Виведемо реальну помилку в консоль
-      alert('Помилка читання файлу проєкту! Переконайтеся, що файл має формат .poe2proj або .json');
+      console.error("Помилка читання файлу:", error);
+      alert(t('welcome.readErrorAlert'));
     }
   };
 
@@ -71,7 +68,7 @@ export const WelcomeScreen: React.FC = () => {
         <div className="welcome-icon">⚔️</div>
         <h1 className="welcome-title">PoE2 Item Filter Creator</h1>
         <p className="welcome-subtitle">
-          Створюйте та налаштовуйте фільтри луту для Path of Exile 2
+          {t('welcome.subtitle')}
         </p>
 
         {!isCreatingNew ? (
@@ -83,8 +80,8 @@ export const WelcomeScreen: React.FC = () => {
             >
               <span className="welcome-btn-icon">✨</span>
               <div className="welcome-btn-text">
-                <div className="welcome-btn-title">Створити новий проєкт</div>
-                <div className="welcome-btn-desc">Почати з чистого шаблону фільтра</div>
+                <div className="welcome-btn-title">{t('welcome.createNewTitle')}</div>
+                <div className="welcome-btn-desc">{t('welcome.createNewDesc')}</div>
               </div>
             </button>
 
@@ -95,21 +92,21 @@ export const WelcomeScreen: React.FC = () => {
             >
               <span className="welcome-btn-icon">📂</span>
               <div className="welcome-btn-text">
-                <div className="welcome-btn-title">Відкрити проєкт з файлу</div>
-                <div className="welcome-btn-desc">Завантажити збережений .poe2proj</div>
+                <div className="welcome-btn-title">{t('welcome.openFileTitle')}</div>
+                <div className="welcome-btn-desc">{t('welcome.openFileDesc')}</div>
               </div>
             </button>
           </div>
         ) : (
           <form onSubmit={handleStartNew} className="welcome-form">
             <div className="welcome-input-group">
-              <label className="welcome-label">Введіть назву проєкту:</label>
+              <label className="welcome-label">{t('welcome.projectNameLabel')}</label>
               <input
                 type="text"
                 autoFocus
                 value={newProjectNameInput}
                 onChange={(e) => setNewProjectNameInput(e.target.value)}
-                placeholder="Наприклад: Endgame League Filter"
+                placeholder={t('welcome.projectNamePlaceholder')}
                 className="welcome-input"
               />
             </div>
@@ -120,10 +117,10 @@ export const WelcomeScreen: React.FC = () => {
                 onClick={() => setIsCreatingNew(false)}
                 className="welcome-cancel-btn"
               >
-                Скасувати
+                {t('welcome.cancelBtn')}
               </button>
               <button type="submit" className="welcome-submit-btn">
-                Почати 🚀
+                {t('welcome.startBtn')} 🚀
               </button>
             </div>
           </form>

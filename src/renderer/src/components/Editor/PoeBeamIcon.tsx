@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { EffectColor } from '../../Store/useStore';
 import './PoeBeamIcon.css'; // Підключаємо стилі
 
@@ -13,17 +14,19 @@ interface Props {
 }
 
 export const PoeBeamIcon: React.FC<Props> = ({ color }) => {
+  const { t } = useTranslation();
+
   // Формуємо шлях до конкретного кольору
   const src = beamIcons[`../../assets/img/beams/${color}_Beam.png`];
 
   if (!src) {
-    return <div className="beam-icon-fallback">Зображення не знайдено</div>;
+    return <div className="beam-icon-fallback">{t('beamIcon.notFound')}</div>;
   }
 
   return (
     <img
       src={src}
-      alt={`${color} Beam`}
+      alt={t('beamIcon.alt', { color })}
       className="beam-icon-img"
     />
   );

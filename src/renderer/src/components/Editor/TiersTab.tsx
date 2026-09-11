@@ -1,9 +1,11 @@
 import React, { useState, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useStore, FilterTier } from '../../Store/useStore';
 import { toRgbaString } from '../../utils/filterGenerator';
 import './TiersTab.css';
 
 export const TiersTab: React.FC = () => {
+  const { t } = useTranslation();
   const { tiers, setSelectedItem, selectedItem, renameTier, removeItemFromTier } = useStore();
   const [search, setSearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
@@ -61,7 +63,7 @@ export const TiersTab: React.FC = () => {
               className={`tier-cat-pill ${selectedCategory === cat ? 'active' : ''}`}
               onClick={() => setSelectedCategory(cat)}
             >
-              {cat}
+              {cat === 'All' ? t('tiersTab.categoryAll') : cat}
             </button>
           ))}
         </div>
@@ -69,7 +71,7 @@ export const TiersTab: React.FC = () => {
         <div className="tiers-search-box">
           <input
             type="text"
-            placeholder="Пошук тегу чи предмета..."
+            placeholder={t('tiersTab.searchPlaceholder')}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="tiers-search-input"
@@ -79,7 +81,7 @@ export const TiersTab: React.FC = () => {
 
         <div className="tiers-scrollable-list">
           {filteredTiers.length === 0 ? (
-            <div className="tiers-empty-hint">Немає тегів у цій категорії</div>
+            <div className="tiers-empty-hint">{t('tiersTab.emptyCategory')}</div>
           ) : (
             filteredTiers.map((tier) => {
               const isSelected = activeTier?.id === tier.id;
@@ -91,9 +93,15 @@ export const TiersTab: React.FC = () => {
                 >
                   <div className="tier-item-info">
                     <span className="tier-item-name">{tier.name}</span>
-                    <span className="tier-badge">{tier.items.length} шт.</span>
+                    <span className="tier-badge">
+                      {tier.items.length} {t('tiersTab.pcsShort')}
+                    </span>
                   </div>
-                  {tier.style.hidden && <span className="tier-hidden-mark" title="Сховано">🙈</span>}
+                  {tier.style.hidden && (
+                    <span className="tier-hidden-mark" title={t('tiersTab.hiddenTooltip')}>
+                      🙈
+                    </span>
+                  )}
                 </div>
               );
             })
@@ -121,7 +129,7 @@ export const TiersTab: React.FC = () => {
                     className="rule-card-name-input"
                   />
                 ) : (
-                  <h3 onClick={() => handleStartRename(activeTier)} title="Натисніть, щоб перейменувати">
+                  <h3 onClick={() => handleStartRename(activeTier)} title={t('tiersTab.renameTagTooltip')}>
                     🏷️ {activeTier.name} ✏️
                   </h3>
                 )}
@@ -131,7 +139,7 @@ export const TiersTab: React.FC = () => {
                     <span className="tier-cat-tag">{activeTier.category}</span>
                   )}
                   <span className={`settings-status-text ${activeTier.style.hidden ? 'settings-status-hidden' : 'settings-status-visible'}`}>
-                    {activeTier.style.hidden ? '🙈 Сховано' : '👁️ Показується'}
+                    {activeTier.style.hidden ? `🙈 ${t('tiersTab.statusHidden')}` : `👁️ ${t('tiersTab.statusVisible')}`}
                   </span>
                 </div>
               </div>
@@ -155,7 +163,7 @@ export const TiersTab: React.FC = () => {
             {/* Список предметів під цим тегом */}
             <div className="tier-items-section">
               <div className="tier-items-header">
-                <span>Предмети під цим тегом ({activeTier.items.length}):</span>
+                <span>{t('tiersTab.itemsSectionHeader', { count: activeTier.items.length })}:</span>
               </div>
 
               <div className="tier-items-grid">
@@ -167,7 +175,7 @@ export const TiersTab: React.FC = () => {
                     <span
                       className="tier-chip-label"
                       onClick={() => setSelectedItem(itemName)}
-                      title="Вибрати для редагування в панелі налаштувань"
+                      title={t('tiersTab.selectItemTooltip')}
                     >
                       {itemName}
                     </span>
@@ -175,7 +183,7 @@ export const TiersTab: React.FC = () => {
                       type="button"
                       className="tier-chip-remove"
                       onClick={() => removeItemFromTier(activeTier.id, itemName)}
-                      title={`Видалити "${itemName}" з цього тегу`}
+                      title={t('tiersTab.removeItemFromTagTooltip', { item: itemName })}
                     >
                       ×
                     </button>
@@ -185,7 +193,7 @@ export const TiersTab: React.FC = () => {
             </div>
           </>
         ) : (
-          <div className="tiers-empty-hint">Оберіть тег зі списку ліворуч</div>
+          <div className="tiers-empty-hint">{t('tiersTab.emptySelectionHint')}</div>
         )}
       </div>
     </div>

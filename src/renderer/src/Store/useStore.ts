@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
+import i18n from '../i18n';
 
 export interface Color { r: number; g: number; b: number; a?: number; }
 export type MinimapColor = 'Red' | 'Green' | 'Blue' | 'Brown' | 'White' | 'Yellow' | 'Cyan' | 'Grey' | 'Orange' | 'Pink' | 'Purple';
@@ -83,7 +84,7 @@ interface AppState {
 export const useStore = create<AppState>()(
   persist(
     (set) => ({
-      projectName: 'Новий фільтр',
+      projectName: i18n.t('store.defaultProjectName'),
       setProjectName: (name) => set({ projectName: name, isDirty: true }),
       
       currentFilePath: null,
@@ -172,7 +173,7 @@ export const useStore = create<AppState>()(
               ...updatedTiers,
               [tierId]: {
                 id: tierId,
-                name: tierName.trim() || 'Новий Тір',
+                name: tierName.trim() || i18n.t('store.defaultTierName'),
                 category,
                 items: [initialItem],
                 style: baseStyle
@@ -263,10 +264,9 @@ export const useStore = create<AppState>()(
       markAsSaved: () => set({ isDirty: false }),
 
       createNewProject: (name) => {
-        // Очищаємо автозбереження у localStorage при створенні нового проєкту
         useStore.persist.clearStorage();
         set({
-          projectName: name.trim() || 'Мій фільтр PoE2',
+          projectName: name.trim() || i18n.t('store.defaultProjectName'),
           currentFilePath: null,
           styles: {},
           tiers: {},

@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import './HoldDeleteButton.css';
 
 interface HoldDeleteButtonProps {
@@ -10,6 +11,7 @@ export const HoldDeleteButton: React.FC<HoldDeleteButtonProps> = ({
   onDelete, 
   holdDuration = 5000 
 }) => {
+  const { t } = useTranslation();
   const [isHolding, setIsHolding] = useState(false);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -37,6 +39,8 @@ export const HoldDeleteButton: React.FC<HoldDeleteButtonProps> = ({
     };
   }, []);
 
+  const seconds = Math.round(holdDuration / 1000);
+
   return (
     <button
       type="button"
@@ -45,7 +49,7 @@ export const HoldDeleteButton: React.FC<HoldDeleteButtonProps> = ({
       onMouseUp={cancelHold}
       onMouseLeave={cancelHold}
       onClick={(e) => e.stopPropagation()}
-      title="Затисніть на 5 секунд для видалення"
+      title={t('common.holdToDeleteTooltip', { seconds })}
       style={{ '--hold-time': `${holdDuration}ms` } as React.CSSProperties}
     >
       {/* Індикатор заповнення */}

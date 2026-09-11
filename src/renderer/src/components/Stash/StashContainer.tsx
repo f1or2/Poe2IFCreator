@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { TabConfig, TabId } from '../../types/stash';
 import { CurrencyTab } from '../Tabs/CurrencyTab';
 import { BreachTab } from '../Tabs/BreachTab';
@@ -6,12 +7,12 @@ import { Slot } from './Slot';
 import './StashContainer.css';
 
 const TABS: TabConfig[] = [
-  { id: 'currency', label: 'Currency', color: '#c58b2b' },
-  { id: 'Breach', label: 'Breach', color: '#6816b6' },
-
+  { id: 'currency', label: 'stashContainer.tabCurrency', color: '#c58b2b' },
+  { id: 'Breach', label: 'stashContainer.tabBreach', color: '#6816b6' }
 ];
 
 export const StashContainer: React.FC = () => {
+  const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState<TabId>('currency');
 
   return (
@@ -27,7 +28,7 @@ export const StashContainer: React.FC = () => {
               className={`stash-tab-btn ${isActive ? 'stash-tab-btn-active' : 'stash-tab-btn-inactive'}`}
               style={isActive ? { backgroundColor: tab.color, borderColor: tab.color } : undefined}
             >
-              {tab.label}
+              {t(tab.label)}
             </button>
           );
         })}
@@ -41,7 +42,7 @@ export const StashContainer: React.FC = () => {
           <BreachTab />
         ) : (
           <div className="stash-placeholder-message">
-            Вкладка <strong>{activeTab}</strong> в розробці...
+            {t('stashContainer.inDevelopment', { tab: activeTab })}
           </div>
         )}
       </div>

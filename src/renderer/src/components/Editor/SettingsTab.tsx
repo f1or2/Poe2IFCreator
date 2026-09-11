@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useStore, RuleOverride, FilterCondition, ItemStyle } from '../../Store/useStore';
 import { toRgbaString } from '../../utils/filterGenerator';
 import { SharedColorPicker } from './Shared/SharedColorPicker';
@@ -14,6 +15,7 @@ type SettingsSubTab = 'colors' | 'minimap' | 'beam' | 'sound';
 // Оптимізований повзунок шрифту (Оновлює глобальний стор лише на відпускання)
 // ==========================================================================
 const OptimizedFontSizeSlider: React.FC<{ value: number; onChange: (val: number) => void }> = ({ value, onChange }) => {
+  const { t } = useTranslation();
   const [localSize, setLocalSize] = useState(value);
 
   useEffect(() => {
@@ -26,7 +28,9 @@ const OptimizedFontSizeSlider: React.FC<{ value: number; onChange: (val: number)
 
   return (
     <div className="settings-block">
-      <div className="settings-block-title">Розмір шрифту: {localSize}</div>
+      <div className="settings-block-title">
+        {t('settings.fontSize')}: {localSize}
+      </div>
       <input 
         type="range" 
         min="18" 
@@ -46,6 +50,7 @@ const OptimizedFontSizeSlider: React.FC<{ value: number; onChange: (val: number)
 // Головний компонент
 // ==========================================================================
 export const SettingsTab: React.FC = () => {
+  const { t } = useTranslation();
   const { 
     selectedItem, 
     styles, 
@@ -81,14 +86,14 @@ export const SettingsTab: React.FC = () => {
   }, [tiers]);
 
   if (!selectedItem) {
-    return <p className="settings-placeholder">Оберіть предмет у лівій панелі.</p>;
+    return <p className="settings-placeholder">{t('settings.placeholder')}</p>;
   }
 
   const currentStyle: ItemStyle = parentTier ? parentTier.style : (styles[selectedItem] ?? {});
   const currentRules: RuleOverride[] = currentStyle.rules || [];
 
   const handleReset = () => {
-    if (window.confirm(`Скинути налаштування для "${selectedItem}" до стандартних?`)) {
+    if (window.confirm(t('settings.resetConfirm', { item: selectedItem }))) {
       resetItemStyle(selectedItem);
     }
   };
@@ -104,7 +109,7 @@ export const SettingsTab: React.FC = () => {
   const handleAddRule = () => {
     const newRule: RuleOverride = {
       id: `rule_${Date.now()}`,
-      name: `Правило ${currentRules.length + 1}`,
+      name: `${t('settings.defaultRuleName')} ${currentRules.length + 1}`,
       conditions: [{ id: `cond_${Date.now()}`, type: 'AreaLevel', operator: '<=', value: 64 }],
       style: { hidden: false }
     };
@@ -168,7 +173,7 @@ export const SettingsTab: React.FC = () => {
           <div className="settings-header-title">
             {isTierMode && parentTier ? (
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', position: 'relative' }}>
-                <span>Тег:</span>
+                <span>{t('settings.tagPrefix')}:</span>
                 {isEditingTierName ? (
                   <input
                     type="text"
@@ -191,7 +196,7 @@ export const SettingsTab: React.FC = () => {
                       setIsEditingTierName(true);
                     }}
                     style={{ cursor: 'pointer' }}
-                    title="Натисніть, щоб змінити назву тегу"
+                    title={t('settings.renameTagTooltip')}
                   >
                     🏷️ {parentTier.name} ✏️
                   </strong>
@@ -212,9 +217,9 @@ export const SettingsTab: React.FC = () => {
                       alignItems: 'center',
                       gap: '4px'
                     }}
-                    title="Показати всі предмети під цим тегом"
+                    title={t('settings.showTaggedItemsTooltip')}
                   >
-                    {parentTier.items.length} предм. ▾
+                    {parentTier.items.length} {t('settings.itemsShort')} ▾
                   </button>
 
                   {showItemsList && (
@@ -238,7 +243,7 @@ export const SettingsTab: React.FC = () => {
                       }}
                     >
                       <div style={{ fontSize: '11px', color: '#888', paddingBottom: '4px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-                        Предмети з тегом <strong>{parentTier.name}</strong>:
+                        {t('settings.itemsWithTag')}: <strong>{parentTier.name}</strong>:
                       </div>
                       {parentTier.items.map((itemName) => (
                         <div
@@ -260,7 +265,7 @@ export const SettingsTab: React.FC = () => {
                               setShowItemsList(false);
                             }}
                             style={{ cursor: 'pointer', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
-                            title={`Перейти до ${itemName}`}
+                            title={t('settings.goToItemTooltip', { item: itemName })}
                           >
                             {itemName === selectedItem ? '👉 ' : ''}{itemName}
                           </span>
@@ -276,7 +281,7 @@ export const SettingsTab: React.FC = () => {
                               padding: '0 2px',
                               lineHeight: 1
                             }}
-                            title={`Вилучити ${itemName} з тегу`}
+                            title={t('settings.removeItemFromTagTooltip', { item: itemName })}
                           >
                             ×
                           </button>
@@ -291,14 +296,14 @@ export const SettingsTab: React.FC = () => {
                   onClick={() => removeItemFromTier(parentTier.id, selectedItem)}
                   className="settings-reset-btn"
                   style={{ padding: '2px 8px', fontSize: '11px', color: '#ff7777', borderColor: 'rgba(255, 119, 119, 0.3)' }}
-                  title="Прибрати цей тег з предмета"
+                  title={t('settings.removeTagTooltip')}
                 >
-                  Вилучити
+                  {t('settings.removeBtn')}
                 </button>
               </div>
             ) : (
               <div>
-                Налаштування: <strong className="settings-header-highlight">{selectedItem}</strong>
+                {t('settings.settingsTitle')}: <strong className="settings-header-highlight">{selectedItem}</strong>
               </div>
             )}
           </div>
@@ -310,7 +315,7 @@ export const SettingsTab: React.FC = () => {
                   <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                     <input
                       type="text"
-                      placeholder="Назва тегу (напр. T1)"
+                      placeholder={t('settings.newTagPlaceholder')}
                       value={newTierName}
                       onChange={(e) => setNewTierName(e.target.value)}
                       onKeyDown={(e) => {
@@ -327,7 +332,7 @@ export const SettingsTab: React.FC = () => {
                       className="settings-sound-btn"
                       style={{ padding: '4px 8px', fontSize: '11px' }}
                     >
-                      OK
+                      {t('settings.okBtn')}
                     </button>
                   </div>
                 ) : (
@@ -336,9 +341,9 @@ export const SettingsTab: React.FC = () => {
                     onClick={() => setIsCreatingTier(true)}
                     className="settings-sound-btn"
                     style={{ padding: '4px 8px', fontSize: '11px' }}
-                    title="Створити новий тег для цього предмета"
+                    title={t('settings.newTagTooltip')}
                   >
-                    + Новий тег
+                    + {t('settings.newTagBtn')}
                   </button>
                 )}
 
@@ -355,7 +360,7 @@ export const SettingsTab: React.FC = () => {
                       }
                     }}
                   >
-                    <option value="" disabled>+ Додати тег...</option>
+                    <option value="" disabled>+ {t('settings.addTagSelect')}...</option>
                     {availableTiers.map((t) => (
                       <option key={t.id} value={t.id}>
                         {t.name}
@@ -366,9 +371,9 @@ export const SettingsTab: React.FC = () => {
               </>
             )}
 
-            <button type="button" onClick={handleReset} className="settings-reset-btn" title="Скинути до початкових">
+            <button type="button" onClick={handleReset} className="settings-reset-btn" title={t('settings.resetTooltip')}>
               <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></svg>
-              Скинути
+              {t('settings.resetBtn')}
             </button>
           </div>
         </div>
@@ -377,10 +382,12 @@ export const SettingsTab: React.FC = () => {
         <div className="settings-row-between">
           <div>
             <span className={`settings-status-text ${currentStyle.hidden ? 'settings-status-hidden' : 'settings-status-visible'}`}>
-              {currentStyle.hidden ? '🙈 Сховано' : '👁️ Показувати'}
+              {currentStyle.hidden ? `🙈 ${t('settings.hiddenStatus')}` : `👁️ ${t('settings.visibleStatus')}`}
             </span>
             <div className="settings-description">
-              {isTierMode ? 'Всі предмети з цим тегом матимуть такий статус' : (currentStyle.hidden ? 'Предмет буде невидимим' : 'Предмет відображатиметься')}
+              {isTierMode 
+                ? t('settings.tagStatusDesc') 
+                : (currentStyle.hidden ? t('settings.itemHiddenDesc') : t('settings.itemVisibleDesc'))}
             </div>
           </div>
           <label className="settings-checkbox-label">
@@ -390,7 +397,7 @@ export const SettingsTab: React.FC = () => {
               onChange={(e) => handleUpdate({ hidden: !e.target.checked })} 
               className="settings-checkbox-green" 
             />
-            Показувати
+            {t('settings.showCheckbox')}
           </label>
         </div>
 
@@ -419,28 +426,28 @@ export const SettingsTab: React.FC = () => {
             className={`settings-subtab-btn ${activeSubTab === 'colors' ? 'active' : ''}`}
             onClick={() => setActiveSubTab('colors')}
           >
-            🎨 Кольори
+            🎨 {t('settings.tabColors')}
           </button>
           <button 
             type="button" 
             className={`settings-subtab-btn ${activeSubTab === 'minimap' ? 'active' : ''}`}
             onClick={() => setActiveSubTab('minimap')}
           >
-            📍 Міні-карта {currentStyle.minimapIcon && '•'}
+            📍 {t('settings.tabMinimap')} {currentStyle.minimapIcon && '•'}
           </button>
           <button 
             type="button" 
             className={`settings-subtab-btn ${activeSubTab === 'beam' ? 'active' : ''}`}
             onClick={() => setActiveSubTab('beam')}
           >
-            ✨ Промінь {currentStyle.playEffect && '•'}
+            ✨ {t('settings.tabBeam')} {currentStyle.playEffect && '•'}
           </button>
           <button 
             type="button" 
             className={`settings-subtab-btn ${activeSubTab === 'sound' ? 'active' : ''}`}
             onClick={() => setActiveSubTab('sound')}
           >
-            🔊 Звук {(currentStyle.alertSound || currentStyle.customSound) && '•'}
+            🔊 {t('settings.tabSound')} {(currentStyle.alertSound || currentStyle.customSound) && '•'}
           </button>
         </div>
 
@@ -448,22 +455,22 @@ export const SettingsTab: React.FC = () => {
           {activeSubTab === 'colors' && (
             <div className="settings-tab-pane">
               <div className="settings-colors-grid">
-                <SharedColorPicker label="Колір тексту" color={currentStyle.textColor} onChange={(c) => handleUpdate({ textColor: c })} />
-                <SharedColorPicker label="Колір фону" color={currentStyle.backgroundColor} onChange={(c) => handleUpdate({ backgroundColor: c })} />
-                <SharedColorPicker label="Колір рамки" color={currentStyle.borderColor} onChange={(c) => handleUpdate({ borderColor: c })} />
+                <SharedColorPicker label={t('settings.textColor')} color={currentStyle.textColor} onChange={(c) => handleUpdate({ textColor: c })} />
+                <SharedColorPicker label={t('settings.bgColor')} color={currentStyle.backgroundColor} onChange={(c) => handleUpdate({ backgroundColor: c })} />
+                <SharedColorPicker label={t('settings.borderColor')} color={currentStyle.borderColor} onChange={(c) => handleUpdate({ borderColor: c })} />
               </div>
             </div>
           )}
 
           {activeSubTab === 'minimap' && (
             <div className="settings-tab-pane">
-              <SharedMinimapEditor label="Іконка на міні-карті" icon={currentStyle.minimapIcon} onChange={(i) => handleUpdate({ minimapIcon: i })} />
+              <SharedMinimapEditor label={t('settings.minimapIcon')} icon={currentStyle.minimapIcon} onChange={(i) => handleUpdate({ minimapIcon: i })} />
             </div>
           )}
 
           {activeSubTab === 'beam' && (
             <div className="settings-tab-pane">
-              <SharedBeamEditor label="Промінь світла" beam={currentStyle.playEffect} onChange={(b) => handleUpdate({ playEffect: b })} />
+              <SharedBeamEditor label={t('settings.beamEffect')} beam={currentStyle.playEffect} onChange={(b) => handleUpdate({ playEffect: b })} />
             </div>
           )}
 
@@ -483,7 +490,7 @@ export const SettingsTab: React.FC = () => {
         {/* Додаткові правила */}
         <div className="rules-section-container">
           <div className="rules-section-title">
-            <span>⚙️ Додаткові правила ({currentRules.length})</span>
+            <span>⚙️ {t('settings.rulesTitle')} ({currentRules.length})</span>
           </div>
 
           <div className="rules-cards-list">
@@ -505,7 +512,7 @@ export const SettingsTab: React.FC = () => {
               className="rule-add-card-btn"
             >
               <span className="rule-add-icon">+</span>
-              <span className="rule-add-label">Додати правило</span>
+              <span className="rule-add-label">{t('settings.addRuleBtn')}</span>
             </button>
           </div>
         </div>

@@ -1,3 +1,4 @@
+import i18n from '../i18n';
 import { ItemStyle } from '../Store/useStore';
 import { generateFilterText } from './filterGenerator';
 
@@ -37,11 +38,12 @@ export const loadProjectFile = (
       if (parsed && typeof parsed.styles === 'object') {
         onSuccess(parsed.styles);
       } else {
-        throw new Error('Неправильна структура файлу');
+        throw new Error(i18n.t('projectFileManager.invalidFileStructure'));
       }
     } catch (err) {
-      if (onError) onError('Не вдалося зчитати файл проєкту. Переконайтеся, що це коректний .poe2proj');
-      else alert('Не вдалося зчитати файл проєкту!');
+      const errorMsg = i18n.t('projectFileManager.readErrorDetail');
+      if (onError) onError(errorMsg);
+      else alert(i18n.t('projectFileManager.readErrorSimple'));
     }
   };
   reader.readAsText(file);

@@ -1,0 +1,238 @@
+{
+  "settings": {
+    "placeholder": "Select an item in the left panel.",
+    "fontSize": "Font size",
+    "resetConfirm": "Reset settings for \"{{item}}\" to default?",
+    "defaultRuleName": "Rule",
+    "tagPrefix": "Tag",
+    "renameTagTooltip": "Click to rename tag",
+    "showTaggedItemsTooltip": "Show all items with this tag",
+    "itemsShort": "items",
+    "itemsWithTag": "Items with tag",
+    "goToItemTooltip": "Go to {{item}}",
+    "removeItemFromTagTooltip": "Remove {{item}} from tag",
+    "removeTagTooltip": "Remove this tag from item",
+    "removeBtn": "Remove",
+    "settingsTitle": "Settings",
+    "newTagPlaceholder": "Tag name (e.g. T1)",
+    "okBtn": "OK",
+    "newTagBtn": "New tag",
+    "newTagTooltip": "Create new tag for this item",
+    "addTagSelect": "Add tag",
+    "resetTooltip": "Reset to default",
+    "resetBtn": "Reset",
+    "hiddenStatus": "Hidden",
+    "visibleStatus": "Show",
+    "tagStatusDesc": "All items with this tag will share this visibility",
+    "itemHiddenDesc": "Item will be hidden",
+    "itemVisibleDesc": "Item will be shown",
+    "showCheckbox": "Show",
+    "tabColors": "Colors",
+    "tabMinimap": "Minimap",
+    "tabBeam": "Beam",
+    "tabSound": "Sound",
+    "textColor": "Text color",
+    "bgColor": "Background color",
+    "borderColor": "Border color",
+    "minimapIcon": "Minimap icon",
+    "beamEffect": "Light beam",
+    "rulesTitle": "Additional rules",
+    "addRuleBtn": "Add rule"
+  },
+
+  "codeTab": {
+    "title": "Generated Filter Code",
+    "placeholder": "Filter has not been generated yet..."
+  },
+
+  "editorPanel": {
+    "settingsTab": "Settings",
+    "tiersTab": "Tags",
+    "codeTab": "Filter"
+  },
+
+  "common": {
+    "holdToDeleteTooltip": "Hold for {{seconds}} seconds to delete"
+  },
+
+  "beamIcon": {
+    "notFound": "Image not found",
+    "alt": "{{color}} Beam"
+  },
+
+  "minimapIcon": {
+    "tooltip": "Shape: {{shape}}, Color: {{color}} | PosX: {{posX}}, PosY: {{posY}}"
+  },
+
+  "ruleCard": {
+    "ruleNamePlaceholder": "Rule name",
+    "showOnCondition": "Show item under this condition"
+  },
+
+  "ruleConditionEditor": {
+    "triggerCondition": "Trigger condition",
+    "areaLevel": "Area Level",
+    "stackSize": "Stack Size"
+  },
+
+  "ruleOverrides": {
+    "title": "Style Overrides",
+    "description": "Enable settings below if you want the item to appear differently under this condition.",
+    "changeFontSize": "Change font size",
+    "tabColors": "Colors",
+    "tabMinimap": "Minimap",
+    "tabBeam": "Beam",
+    "tabSound": "Sound",
+    "textColor": "Text color",
+    "bgColor": "Background color",
+    "borderColor": "Border color",
+    "overrideMinimap": "Override minimap icon",
+    "overrideBeam": "Override light beam"
+  },
+
+  "tiersTab": {
+    "categoryAll": "All",
+    "searchPlaceholder": "Search tag or item...",
+    "emptyCategory": "No tags in this category",
+    "pcsShort": "pcs.",
+    "hiddenTooltip": "Hidden",
+    "renameTagTooltip": "Click to rename",
+    "statusHidden": "Hidden",
+    "statusVisible": "Shown",
+    "itemsSectionHeader": "Items under this tag ({{count}})",
+    "selectItemTooltip": "Select for editing in settings panel",
+    "removeItemFromTagTooltip": "Remove \"{{item}}\" from this tag",
+    "emptySelectionHint": "Select a tag from the list on the left"
+  },
+
+  "sharedBeam": {
+    "color": "Color",
+    "style": "Style",
+    "temp": "Temporary"
+  },
+
+  "sharedColorPicker": {
+    "pickColorTooltip": "Pick color",
+    "alphaTooltip": "Opacity (0-255)"
+  },
+
+  "sharedMinimap": {
+    "size": "Size",
+    "sizeLarge": "Large",
+    "sizeMedium": "Medium",
+    "sizeSmall": "Small",
+    "color": "Color",
+    "shape": "Shape"
+  },
+
+  "sharedSound": {
+    "changeAlertSound": "Change alert sound",
+    "alertSoundTitle": "Alert sound",
+    "modeBuiltin": "Built-in (1-16)",
+    "modeCustom": "Custom (.mp3)",
+    "soundNumber": "Sound #:",
+    "testBtn": "Test",
+    "volume": "Volume:",
+    "chooseFileBtn": "Choose file",
+    "fileNotLoadedAlert": "File \"{{file}}\" is not loaded...",
+    "optional": "Optional",
+    "changeDropSound": "Change drop sound settings",
+    "dropSound": "Drop sound",
+    "dropSoundTooltip": "When enabled, the item keeps its default drop sound.",
+    "enableDefaultDropSound": "Enable default drop sound"
+  },
+
+  "slot": {
+    "hiddenTooltip": "Hidden"
+  },
+
+  "stashContainer": {
+    "tabCurrency": "Currency",
+    "tabBreach": "Breach",
+    "inDevelopment": "Tab {{tab}} is under development..."
+  },
+
+  "welcome": {
+    "defaultProjectName": "My PoE2 Filter",
+    "defaultFallbackName": "My Filter",
+    "readErrorAlert": "Project file reading error! Make sure the file is in .poe2proj or .json format",
+    "subtitle": "Create and customize loot filters for Path of Exile 2",
+    "createNewTitle": "Create New Project",
+    "createNewDesc": "Start with a clean filter template",
+    "openFileTitle": "Open Project from File",
+    "openFileDesc": "Load a saved .poe2proj file",
+    "projectNameLabel": "Enter project name:",
+    "projectNamePlaceholder": "e.g., Endgame League Filter",
+    "cancelBtn": "Cancel",
+    "startBtn": "Start"
+  },
+
+  "constants": {
+    "colors": {
+      "Red": "Red",
+      "Green": "Green",
+      "Blue": "Blue",
+      "Brown": "Brown",
+      "White": "White",
+      "Yellow": "Yellow",
+      "Cyan": "Cyan",
+      "Grey": "Grey",
+      "Orange": "Orange",
+      "Pink": "Pink",
+      "Purple": "Purple"
+    },
+    "shapes": {
+      "Circle": "Circle",
+      "Diamond": "Diamond",
+      "Hexagon": "Hexagon",
+      "Square": "Square",
+      "Star": "Star",
+      "Triangle": "Triangle",
+      "Cross": "Cross",
+      "Moon": "Moon",
+      "Raindrop": "Raindrop",
+      "Kite": "Kite",
+      "Pentagon": "Pentagon",
+      "UpsideDownHouse": "Upside-down House"
+    }
+  },
+
+  "store": {
+    "defaultProjectName": "New Filter",
+    "defaultTierName": "New Tier"
+  },
+
+  "soundService": {
+    "notFoundWarn": "[SoundService] Audio file for sound #{{id}} was not found in assets/audio/alert-sounds/",
+    "availableFilesLog": "Available files in Vite:",
+    "playAlertError": "[SoundService] Error playing sound #{{id}}:",
+    "playCustomError": "[SoundService] Error playing custom sound:",
+    "createAudioError": "[SoundService] Failed to create audio element:"
+  },
+
+  "projectFileManager": {
+    "invalidFileStructure": "Invalid file structure",
+    "readErrorDetail": "Failed to read project file. Make sure it is a valid .poe2proj file",
+    "readErrorSimple": "Failed to read project file!"
+  },
+
+  "app": {
+    "confirmUnsavedOpen": "You have unsaved changes. Open another project without saving?",
+    "defaultFileName": "My Filter",
+    "invalidProjectFileFormat": "Invalid project file format!",
+    "readProjectFileError": "Error reading project file!",
+    "confirmUnsavedHome": "You have unsaved changes! Are you sure you want to return to the home screen?",
+    "homeBtnTitle": "Return to home",
+    "homeBtn": "Home",
+    "editProjectNameTooltip": "Click to rename project",
+    "unsavedBadge": "Unsaved",
+    "fileMenu": "File",
+    "openProject": "Open project",
+    "save": "Save",
+    "saveAs": "Save as...",
+    "exportFilterTooltip": "Generate .filter file for the game",
+    "exportFilter": "Export .filter",
+    "toggleLanguageTooltip": "Switch language"
+  }
+
+}

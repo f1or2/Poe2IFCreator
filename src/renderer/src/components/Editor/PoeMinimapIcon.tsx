@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { MinimapColor, MinimapShape } from '../../Store/useStore';
 import { MINIMAP_COLOR_INDEX, MINIMAP_SHAPE_INDEX } from '../../constants/filterConstants';
 import './PoeMinimapIcon.css';
@@ -10,6 +11,7 @@ interface Props {
 }
 
 export const PoeMinimapIcon: React.FC<Props> = ({ shape, color, size }) => {
+  const { t } = useTranslation();
   const safeColor = color || 'Red';
   const safeShape = shape || 'Star';
   const safeSize = size ?? 0;
@@ -39,7 +41,7 @@ export const PoeMinimapIcon: React.FC<Props> = ({ shape, color, size }) => {
         width: `${displayPx}px`, 
         height: `${displayPx}px`
       }}
-      title={`Форма: ${safeShape}, Колір: ${safeColor} | PosX: ${posX}, PosY: ${posY}`}
+      title={t('minimapIcon.tooltip', { shape: safeShape, color: safeColor, posX, posY })}
     >
       <div
         className="minimap-icon-sprite"

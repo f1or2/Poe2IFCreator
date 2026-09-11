@@ -1,4 +1,5 @@
 import { useEffect, useState, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { StashContainer } from './components/Stash/StashContainer';
 import { EditorPanel } from './components/Editor/EditorPanel'; 
 import { WelcomeScreen } from './components/Welcome/WelcomeScreen';
@@ -21,6 +22,7 @@ declare global {
 }
 
 function App() {
+  const { t, i18n } = useTranslation();
   const { 
     isProjectOpen, setIsProjectOpen, 
     projectName, setProjectName, 
@@ -83,6 +85,16 @@ function App() {
     return JSON.stringify(data, null, 2);
   };
 
+const handleToggleLanguage = () => {
+  const currentLang = i18n.resolvedLanguage || i18n.language || 'uk';
+  const nextLang = currentLang.startsWith('uk') ? 'en' : 'uk';
+  i18n.changeLanguage(nextLang);
+  localStorage.setItem('app_language', nextLang);
+};
+
+  const currentLang = i18n.resolvedLanguage || i18n.language || 'uk';
+  const isUkrainian = currentLang.startsWith('uk');
+
   // 1. ЗБЕРЕГТИ ЯК...
   const handleSaveAs = async () => {
     setIsMenuOpen(false);
@@ -112,7 +124,7 @@ function App() {
   const handleOpen = async () => {
     setIsMenuOpen(false);
     if (isDirty) {
-      const confirmOpen = window.confirm('У вас є незбережені зміни. Відкрити інший проєкт без збереження?');
+      const confirmOpen = window.confirm(t('app.confirmUnsavedOpen'));
       if (!confirmOpen) return;
     }
 
@@ -122,18 +134,17 @@ function App() {
       try {
         const parsed: FilterProjectData = JSON.parse(result.content);
         if (parsed && typeof parsed.styles === 'object') {
-          // Очищаємо попередній автозвіт перед завантаженням нового файлу
           useStore.persist.clearStorage();
           
-          const fileName = result.filePath.split(/[\\/]/).pop()?.replace(/\.(poe2proj|json)$/i, '') || 'Мій фільтр';
+          const fileName = result.filePath.split(/[\\/]/).pop()?.replace(/\.(poe2proj|json)$/i, '') || t('app.defaultFileName');
           setAllStylesAndTiers(parsed.styles || {}, parsed.tiers || {});
           setProjectName(parsed.projectName || fileName);
           setCurrentFilePath(result.filePath);
         } else {
-          alert('Невірний формат файлу проєкту!');
+          alert(t('app.invalidProjectFileFormat'));
         }
       } catch {
-        alert('Помилка читання файлу проєкту!');
+        alert(t('app.readProjectFileError'));
       }
     }
   };
@@ -147,7 +158,7 @@ function App() {
 
   const handleCloseProject = () => {
     if (isDirty) {
-      const confirmClose = window.confirm('У вас є незбережені зміни! Ви впевнені, що хочете вийти на головну?');
+      const confirmClose = window.confirm(t('app.confirmUnsavedHome'));
       if (!confirmClose) return;
     }
     setIsProjectOpen(false);
@@ -166,8 +177,8 @@ function App() {
     <div className="app-container">
       <header className="app-header">
         <div className="app-header-left">
-          <button type="button" onClick={handleCloseProject} className="app-home-btn" title="Вийти на головну">
-            🏠 Головна
+          <button type="button" onClick={handleCloseProject} className="app-home-btn" title={t('app.homeBtnTitle')}>
+            🏠 {t('app.homeBtn')}
           </button>
           <span className="app-header-divider">|</span>
           {isEditingName ? (
@@ -187,41 +198,51 @@ function App() {
               className="app-name-input"
             />
           ) : (
-            <div onClick={() => setIsEditingName(true)} className="app-project-name-badge" title="Натисніть, щоб змінити назву проєкту">
+            <div onClick={() => setIsEditingName(true)} className="app-project-name-badge" title={t('app.editProjectNameTooltip')}>
               <span className="app-project-title">📁 {projectName}</span>
               <span className="app-edit-icon">✏️</span>
             </div>
           )}
-          {isDirty && <span className="app-unsaved-badge">● Не збережено</span>}
+          {isDirty && <span className="app-unsaved-badge">● {t('app.unsavedBadge')}</span>}
         </div>
 
         <div className="app-header-right">
+          {/* Кнопка перемикання мови перед кнопкою меню "Файл" */}
+          <button
+            type="button"
+            onClick={handleToggleLanguage}
+            className="app-btn app-lang-btn"
+            title={t('app.toggleLanguageTooltip')}
+          >
+            {isUkrainian ? '🇺🇦 UA' : '🇬🇧 EN'}
+          </button>
+
           <div className="app-dropdown-container" ref={dropdownRef}>
             <button 
               type="button" 
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              onClick={() => setIsMenuOpen(!isMenuOpen)} 
               className={`app-btn ${isMenuOpen ? 'app-btn-active' : ''}`}
             >
-              📁 Файл <span style={{ fontSize: '10px', marginLeft: '2px' }}>{isMenuOpen ? '▲' : '▼'}</span>
+              📁 {t('app.fileMenu')} <span style={{ fontSize: '10px', marginLeft: '2px' }}>{isMenuOpen ? '▲' : '▼'}</span>
             </button>
 
             {isMenuOpen && (
               <div className="app-dropdown-menu">
                 <button type="button" onClick={handleOpen} className="app-dropdown-item">
-                  <span>📂</span> Відкрити проєкт
+                  <span>📂</span> {t('app.openProject')}
                 </button>
                 <button type="button" onClick={handleSave} className="app-dropdown-item">
-                  <span>💾</span> Зберегти
+                  <span>💾</span> {t('app.save')}
                 </button>
                 <button type="button" onClick={handleSaveAs} className="app-dropdown-item">
-                  <span>📋</span> Зберегти як...
+                  <span>📋</span> {t('app.saveAs')}
                 </button>
               </div>
             )}
           </div>
 
-          <button type="button" onClick={handleExportFilter} className="app-btn app-btn-primary" title="Згенерувати файл .filter для гри">
-            📥 Експорт .filter
+          <button type="button" onClick={handleExportFilter} className="app-btn app-btn-primary" title={t('app.exportFilterTooltip')}>
+            📥 {t('app.exportFilter')}
           </button>
         </div>
       </header>

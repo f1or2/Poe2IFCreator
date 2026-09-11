@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ItemStyle } from '../../../Store/useStore';
 import { soundService } from '../../../utils/audioService';
 
@@ -17,6 +18,7 @@ interface SharedSoundEditorProps {
 export const SharedSoundEditor: React.FC<SharedSoundEditorProps> = ({
   alertSound, customSound, enableDropSound, onChange, isOverrideMode, itemKey
 }) => {
+  const { t } = useTranslation();
   const soundInputRef = useRef<HTMLInputElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -104,11 +106,11 @@ export const SharedSoundEditor: React.FC<SharedSoundEditorProps> = ({
           {isOverrideMode ? (
             <label className="settings-checkbox-label" style={{ fontSize: '14px', color: hasAnySound ? '#e5a93c' : '#ccc', margin: 0, width: '100%', cursor: 'pointer' }}>
               <input type="checkbox" checked={hasAnySound} onChange={(e) => handleSoundCheckbox(e.target.checked)} className="settings-checkbox-green" />
-              Змінити звук сповіщення
+              {t('sharedSound.changeAlertSound')}
             </label>
           ) : (
             <>
-              <span className="settings-block-title" style={{ marginBottom: 0 }}>Звук сповіщення</span>
+              <span className="settings-block-title" style={{ marginBottom: 0 }}>{t('sharedSound.alertSoundTitle')}</span>
               <input type="checkbox" checked={hasAnySound} onChange={(e) => handleSoundCheckbox(e.target.checked)} className="settings-checkbox" />
             </>
           )}
@@ -117,19 +119,25 @@ export const SharedSoundEditor: React.FC<SharedSoundEditorProps> = ({
         {hasAnySound && (
           <div className="settings-sound-group" style={isOverrideMode ? { marginTop: '12px' } : {}}>
             <div className="settings-sound-mode-toggle">
-              <button type="button" className={`settings-sound-mode-btn ${soundMode === 'builtin' ? 'settings-sound-mode-btn-active' : ''}`} onClick={() => handleModeSwitch('builtin')}>Вбудований (1-16)</button>
-              <button type="button" className={`settings-sound-mode-btn ${soundMode === 'custom' ? 'settings-sound-mode-btn-active' : ''}`} onClick={() => handleModeSwitch('custom')}>Кастомний (.mp3)</button>
+              <button type="button" className={`settings-sound-mode-btn ${soundMode === 'builtin' ? 'settings-sound-mode-btn-active' : ''}`} onClick={() => handleModeSwitch('builtin')}>
+                {t('sharedSound.modeBuiltin')}
+              </button>
+              <button type="button" className={`settings-sound-mode-btn ${soundMode === 'custom' ? 'settings-sound-mode-btn-active' : ''}`} onClick={() => handleModeSwitch('custom')}>
+                {t('sharedSound.modeCustom')}
+              </button>
             </div>
 
             {soundMode === 'builtin' && alertSound && (
               <>
                 <div className="settings-sound-row">
-                  <span className="settings-sound-label">Звук №:</span>
+                  <span className="settings-sound-label">{t('sharedSound.soundNumber')}</span>
                   <input ref={soundInputRef} type="number" min="1" max="16" value={alertSound.id} onChange={(e) => onChange({ alertSound: { ...alertSound, id: Math.max(1, Math.min(16, Number(e.target.value))) } })} className="settings-select settings-sound-input" />
-                  <button type="button" onClick={() => soundService.playAlertSound(alertSound.id, alertSound.volume)} className="settings-select settings-sound-btn">🔊 Тест</button>
+                  <button type="button" onClick={() => soundService.playAlertSound(alertSound.id, alertSound.volume)} className="settings-select settings-sound-btn">
+                    🔊 {t('sharedSound.testBtn')}
+                  </button>
                 </div>
                 <div className="settings-sound-row">
-                  <span className="settings-sound-label">Гучність:</span>
+                  <span className="settings-sound-label">{t('sharedSound.volume')}</span>
                   <input type="range" min="0" max="300" value={alertSound.volume} onChange={(e) => onChange({ alertSound: { ...alertSound, volume: Number(e.target.value) } })} className="settings-range-flex" />
                   <span className="settings-value-display" style={{ width: '35px' }}>{alertSound.volume}</span>
                 </div>
@@ -140,23 +148,27 @@ export const SharedSoundEditor: React.FC<SharedSoundEditorProps> = ({
               <>
                 <div className="settings-sound-row">
                   <input type="file" ref={fileInputRef} accept=".mp3,.wav,.ogg,audio/*" style={{ display: 'none' }} onChange={handleFileUpload} />
-                  <button type="button" onClick={() => fileInputRef.current?.click()} className="settings-select settings-sound-btn">📁 Обрати файл</button>
+                  <button type="button" onClick={() => fileInputRef.current?.click()} className="settings-select settings-sound-btn">
+                    📁 {t('sharedSound.chooseFileBtn')}
+                  </button>
                   <span className="settings-file-name" title={customSound.soundFile}>{customSound.soundFile}</span>
                   <button type="button" onClick={() => {
                     const dataUrl = customSound.soundDataUrl || customSoundFileCache[customSound.soundFile];
                     if (dataUrl) soundService.playCustomSound(dataUrl, customSound.volume);
-                    else alert(`Файл "${customSound.soundFile}" не завантажено...`);
-                  }} className="settings-select settings-sound-btn">🔊 Тест</button>
+                    else alert(t('sharedSound.fileNotLoadedAlert', { file: customSound.soundFile }));
+                  }} className="settings-select settings-sound-btn">
+                    🔊 {t('sharedSound.testBtn')}
+                  </button>
                 </div>
                 <div className="settings-sound-row">
-                  <span className="settings-sound-label">Гучність:</span>
+                  <span className="settings-sound-label">{t('sharedSound.volume')}</span>
                   <input type="range" min="0" max="300" value={customSound.volume} onChange={(e) => onChange({ customSound: { ...customSound, volume: Number(e.target.value) } })} className="settings-range-flex" />
                   <span className="settings-value-display" style={{ width: '35px' }}>{customSound.volume}</span>
                 </div>
                 <div className="settings-sub-row" style={{ borderTop: 'none', paddingTop: 0 }}>
                   <input id={`opt-snd-${itemKey}`} type="checkbox" checked={customSound.optional ?? false} onChange={(e) => onChange({ customSound: { ...customSound, optional: e.target.checked } })} className="settings-checkbox-sub" />
                   <label htmlFor={`opt-snd-${itemKey}`} style={{ display: 'flex', alignItems: 'center', cursor: 'pointer' }}>
-                    <span style={{ fontSize: '13px', color: '#b0b0b0' }}>Опціональний</span>
+                    <span style={{ fontSize: '13px', color: '#b0b0b0' }}>{t('sharedSound.optional')}</span>
                   </label>
                 </div>
               </>
@@ -170,15 +182,15 @@ export const SharedSoundEditor: React.FC<SharedSoundEditorProps> = ({
           {isOverrideMode ? (
             <label className="settings-checkbox-label" style={{ fontSize: '14px', color: enableDropSound !== undefined ? '#e5a93c' : '#ccc', margin: 0, width: '100%', cursor: 'pointer' }}>
               <input type="checkbox" checked={enableDropSound !== undefined} onChange={(e) => onChange({ enableDropSound: e.target.checked ? true : undefined })} className="settings-checkbox-green" />
-              Змінити налаштування звуку падіння
+              {t('sharedSound.changeDropSound')}
             </label>
           ) : (
             <label className="settings-checkbox-label" style={{ fontSize: '13px', color: '#b0b0b0', width: '100%', cursor: 'pointer' }}>
               <input type="checkbox" checked={enableDropSound ?? true} onChange={(e) => onChange({ enableDropSound: e.target.checked })} className="settings-checkbox-sub" />
-              <span style={{ marginLeft: '4px' }}>Звук падіння</span>
+              <span style={{ marginLeft: '4px' }}>{t('sharedSound.dropSound')}</span>
               <div className="settings-tooltip-container">
                 <span className="settings-tooltip-icon">?</span>
-                <div className="settings-tooltip-text">Коли увімкнено, предмет зберігає свій стандартний звук падіння.</div>
+                <div className="settings-tooltip-text">{t('sharedSound.dropSoundTooltip')}</div>
               </div>
             </label>
           )}
@@ -188,7 +200,7 @@ export const SharedSoundEditor: React.FC<SharedSoundEditorProps> = ({
           <div style={{ marginTop: '12px', paddingLeft: '28px' }}>
             <label className="settings-checkbox-label" style={{ fontSize: '14px', margin: 0, cursor: 'pointer' }}>
               <input type="checkbox" checked={enableDropSound} onChange={(e) => onChange({ enableDropSound: e.target.checked })} className="settings-checkbox-green" />
-              Увімкнути стандартний звук падіння
+              {t('sharedSound.enableDefaultDropSound')}
             </label>
           </div>
         )}

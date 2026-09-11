@@ -12,6 +12,9 @@ interface ItemRecord {
   iconUrl: string;
   width?: number;
   height?: number;
+  tooltip?: {
+    description?: string;
+  };
 }
 
 const getIcon = (id: string) => {
@@ -22,7 +25,7 @@ const getIcon = (id: string) => {
 export const BreachTab: React.FC = () => {
   const { selectedItem, checkIsHidden, checkIsSameTier, handleSlotClick } = useStashSlotSelection();
 
-  // Беремо виключно базову валюту (Basic)
+  // Беремо виключно предмети групи Breach з категорії Currency
   const basicCurrencyItems = React.useMemo(() => {
     return (itemsData as ItemRecord[]).filter(
       (item) => item.categoryId === 'Currency' && item.group === 'Breach'
@@ -39,6 +42,7 @@ export const BreachTab: React.FC = () => {
             width={item.width}
             height={item.height}
             iconUrl={getIcon(item.id)}
+            tooltip={item.tooltip}
             isSelected={selectedItem === item.id}
             isSameTier={checkIsSameTier(item.id)}
             isHidden={checkIsHidden(item.id)}

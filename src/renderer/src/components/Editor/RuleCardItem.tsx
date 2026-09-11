@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { RuleOverride, FilterCondition, ItemStyle } from '../../Store/useStore';
 import { RuleConditionEditor } from './RuleConditionEditor';
 import { RuleStyleOverrides } from './RuleStyleOverrides';
-import { HoldDeleteButton } from './HoldDeleteButton'; // Імпортуємо нову кнопку
+import { HoldDeleteButton } from './HoldDeleteButton';
 
 interface RuleCardItemProps {
   rule: RuleOverride;
@@ -21,6 +22,7 @@ export const RuleCardItem: React.FC<RuleCardItemProps> = ({
   onConditionChange,
   onRuleStyleUpdate,
 }) => {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -38,7 +40,7 @@ export const RuleCardItem: React.FC<RuleCardItemProps> = ({
             onChange={(e) => onNameChange(rule.id, e.target.value)} 
             onClick={(e) => e.stopPropagation()} 
             className="rule-card-name-input"
-            placeholder="Назва правила"
+            placeholder={t('ruleCard.ruleNamePlaceholder')}
           />
         </div>
 
@@ -68,7 +70,7 @@ export const RuleCardItem: React.FC<RuleCardItemProps> = ({
                 onChange={(e) => onRuleStyleUpdate(rule.id, { hidden: !e.target.checked })}
                 className="settings-checkbox-green"
               />
-              Показувати предмет за цієї умови
+              {t('ruleCard.showOnCondition')}
             </label>
           </div>
 

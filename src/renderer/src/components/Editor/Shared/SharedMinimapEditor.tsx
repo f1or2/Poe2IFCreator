@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { MinimapColor, MinimapShape } from '../../../Store/useStore';
 import { MINIMAP_COLORS, MINIMAP_SHAPES, ICON_COLOR_TRANSLATIONS, SHAPE_TRANSLATIONS } from '../../../constants/filterConstants';
 import { PoeMinimapIcon } from '../PoeMinimapIcon';
@@ -11,6 +12,7 @@ interface SharedMinimapEditorProps {
 }
 
 export const SharedMinimapEditor: React.FC<SharedMinimapEditorProps> = ({ label, icon, onChange, isOverrideMode }) => {
+  const { t } = useTranslation();
   const isActive = !!icon;
   const containerStyle = isOverrideMode ? { backgroundColor: '#121215', padding: '12px', borderRadius: '6px', border: '1px solid #262626' } : {};
 
@@ -34,19 +36,21 @@ export const SharedMinimapEditor: React.FC<SharedMinimapEditorProps> = ({ label,
         <div className="settings-preview-card" style={isOverrideMode ? { marginTop: '12px' } : {}}>
           <div className="settings-preview-controls">
             <div className="settings-control-row">
-              <span className="settings-control-label">Розмір</span>
+              <span className="settings-control-label">{t('sharedMinimap.size')}</span>
               <select value={icon.size} onChange={(e) => onChange({ ...icon, size: Number(e.target.value) as 0 | 1 | 2 })} className="settings-select">
-                <option value={0}>Великий</option><option value={1}>Середній</option><option value={2}>Малий</option>
+                <option value={0}>{t('sharedMinimap.sizeLarge')}</option>
+                <option value={1}>{t('sharedMinimap.sizeMedium')}</option>
+                <option value={2}>{t('sharedMinimap.sizeSmall')}</option>
               </select>
             </div>
             <div className="settings-control-row">
-              <span className="settings-control-label">Колір</span>
+              <span className="settings-control-label">{t('sharedMinimap.color')}</span>
               <select value={icon.color} onChange={(e) => onChange({ ...icon, color: e.target.value as MinimapColor })} className="settings-select">
                 {MINIMAP_COLORS.map(c => <option key={c} value={c}>{ICON_COLOR_TRANSLATIONS[c]}</option>)}
               </select>
             </div>
             <div className="settings-control-row">
-              <span className="settings-control-label">Форма</span>
+              <span className="settings-control-label">{t('sharedMinimap.shape')}</span>
               <select value={icon.shape} onChange={(e) => onChange({ ...icon, shape: e.target.value as MinimapShape })} className="settings-select">
                 {MINIMAP_SHAPES.map(s => <option key={s} value={s}>{SHAPE_TRANSLATIONS[s]}</option>)}
               </select>

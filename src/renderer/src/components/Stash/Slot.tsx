@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ItemTooltip, ItemTooltipData } from '../../ItemTooltip';
 import './Slot.css';
 
@@ -27,6 +28,7 @@ export const Slot = React.memo<SlotProps>(({
   tooltip,
   onClick
 }) => {
+  const { t } = useTranslation();
   const [isHovered, setIsHovered] = useState(false);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
@@ -71,7 +73,7 @@ export const Slot = React.memo<SlotProps>(({
       >
         {iconUrl && <img src={iconUrl} alt={id} className="item-slot-icon" />}
         {tier && <span className="item-slot-tier">{tier}</span>}
-        {isHidden && <span className="item-hidden-indicator" title="Приховано">🙈</span>}
+        {isHidden && <span className="item-hidden-indicator" title={t('slot.hiddenTooltip')}>🙈</span>}
       </div>
 
       {isHovered && (
