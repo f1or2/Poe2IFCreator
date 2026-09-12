@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { StashContainer } from './components/Stash/StashContainer';
 import { EditorPanel } from './components/Editor/EditorPanel'; 
 import { WelcomeScreen } from './components/Welcome/WelcomeScreen';
-import { useStore, ItemStyle, FilterTier } from './Store/useStore';
+import { useStore, ItemStyle, FilterTag } from './Store/useStore';
 import { generateFilterText } from './utils/filterGenerator';
 import './App.css';
 
@@ -12,7 +12,8 @@ export interface FilterProjectData {
   projectName: string;
   updatedAt: string;
   styles: Record<string, ItemStyle>;
-  tiers?: Record<string, FilterTier>;
+  tags?: Record<string, FilterTag>;
+  tiers?: Record<string, FilterTag>; // Для зворотної сумісності зі старими збереженнями
 }
 
 declare global {
@@ -28,7 +29,7 @@ function App() {
     projectName, setProjectName, 
     currentFilePath, setCurrentFilePath,
     isAdvancedOpen, isDirty, 
-    styles, tiers, setAllStylesAndTiers, markAsSaved 
+    styles, tags, setAllStylesAndTags, markAsSaved 
   } = useStore();
 
   const [isEditingName, setIsEditingName] = useState(false);
@@ -80,17 +81,17 @@ function App() {
       projectName: projectName.trim() || 'my_filter_project',
       updatedAt: new Date().toISOString(),
       styles,
-      tiers
+      tags
     };
     return JSON.stringify(data, null, 2);
   };
 
-const handleToggleLanguage = () => {
-  const currentLang = i18n.resolvedLanguage || i18n.language || 'uk';
-  const nextLang = currentLang.startsWith('uk') ? 'en' : 'uk';
-  i18n.changeLanguage(nextLang);
-  localStorage.setItem('app_language', nextLang);
-};
+  const handleToggleLanguage = () => {
+    const currentLang = i18n.resolvedLanguage || i18n.language || 'uk';
+    const nextLang = currentLang.startsWith('uk') ? 'en' : 'uk';
+    i18n.changeLanguage(nextLang);
+    localStorage.setItem('app_language', nextLang);
+  };
 
   const currentLang = i18n.resolvedLanguage || i18n.language || 'uk';
   const isUkrainian = currentLang.startsWith('uk');
@@ -120,7 +121,7 @@ const handleToggleLanguage = () => {
     }
   };
 
-  // 3. ВІДКРИТИ ПРОЄКТ (з очищенням старого сховища)
+  // 3. ВІДКРИТИ ПРОЄКТ (з підтримкою як нових tags, так і старих tiers)
   const handleOpen = async () => {
     setIsMenuOpen(false);
     if (isDirty) {
@@ -137,7 +138,9 @@ const handleToggleLanguage = () => {
           useStore.persist.clearStorage();
           
           const fileName = result.filePath.split(/[\\/]/).pop()?.replace(/\.(poe2proj|json)$/i, '') || t('app.defaultFileName');
-          setAllStylesAndTiers(parsed.styles || {}, parsed.tiers || {});
+          const loadedTags = parsed.tags || parsed.tiers || {};
+          
+          setAllStylesAndTags(parsed.styles || {}, loadedTags);
           setProjectName(parsed.projectName || fileName);
           setCurrentFilePath(result.filePath);
         } else {
@@ -152,7 +155,7 @@ const handleToggleLanguage = () => {
   // 4. ЕКСПОРТ .FILTER
   const handleExportFilter = async () => {
     if (!window.api?.exportGameFilter) return;
-    const content = generateFilterText(styles, tiers);
+    const content = generateFilterText(styles, tags);
     await window.api.exportGameFilter(projectName, content);
   };
 
@@ -207,7 +210,6 @@ const handleToggleLanguage = () => {
         </div>
 
         <div className="app-header-right">
-          {/* Кнопка перемикання мови перед кнопкою меню "Файл" */}
           <button
             type="button"
             onClick={handleToggleLanguage}

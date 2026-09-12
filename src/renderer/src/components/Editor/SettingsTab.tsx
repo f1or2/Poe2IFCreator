@@ -54,42 +54,42 @@ export const SettingsTab: React.FC = () => {
   const { 
     selectedItem, 
     styles, 
-    tiers, 
+    tags, 
     updateItemStyle, 
-    updateTierStyle, 
+    updateTagStyle, 
     resetItemStyle,
-    createTierWithItem,
-    addItemToTier,
-    removeItemFromTier,
-    renameTier
+    createTagWithItem,
+    addItemToTag,
+    removeItemFromTag,
+    renameTag
   } = useStore();
 
   const [activeSubTab, setActiveSubTab] = useState<SettingsSubTab>('colors');
-  const [isCreatingTier, setIsCreatingTier] = useState(false);
-  const [newTierName, setNewTierName] = useState('');
-  const [isEditingTierName, setIsEditingTierName] = useState(false);
-  const [tempTierName, setTempTierName] = useState('');
+  const [isCreatingTag, setIsCreatingTag] = useState(false);
+  const [newTagName, setNewTagName] = useState('');
+  const [isEditingTagName, setIsEditingTagName] = useState(false);
+  const [tempTagName, setTempTagName] = useState('');
   const [showItemsList, setShowItemsList] = useState(false);
 
-  const parentTier = Object.values(tiers).find((t) => t.items.includes(selectedItem ?? ''));
-  const isTierMode = Boolean(parentTier);
+  const parentTag = Object.values(tags).find((t) => t.items.includes(selectedItem ?? ''));
+  const isTagMode = Boolean(parentTag);
 
   useEffect(() => {
-    setIsCreatingTier(false);
-    setIsEditingTierName(false);
+    setIsCreatingTag(false);
+    setIsEditingTagName(false);
     setShowItemsList(false);
-    setNewTierName('');
+    setNewTagName('');
   }, [selectedItem]);
 
-  const availableTiers = useMemo(() => {
-    return Object.values(tiers);
-  }, [tiers]);
+  const availableTags = useMemo(() => {
+    return Object.values(tags);
+  }, [tags]);
 
   if (!selectedItem) {
     return <p className="settings-placeholder">{t('settings.placeholder')}</p>;
   }
 
-  const currentStyle: ItemStyle = parentTier ? parentTier.style : (styles[selectedItem] ?? {});
+  const currentStyle: ItemStyle = parentTag ? parentTag.style : (styles[selectedItem] ?? {});
   const currentRules: RuleOverride[] = currentStyle.rules || [];
 
   const handleReset = () => {
@@ -99,8 +99,8 @@ export const SettingsTab: React.FC = () => {
   };
 
   const handleUpdate = (updates: Partial<ItemStyle>) => {
-    if (isTierMode && parentTier) {
-      updateTierStyle(parentTier.id, updates);
+    if (isTagMode && parentTag) {
+      updateTagStyle(parentTag.id, updates);
     } else {
       updateItemStyle(selectedItem, updates);
     }
@@ -149,19 +149,19 @@ export const SettingsTab: React.FC = () => {
     handleUpdate({ rules: updated });
   };
 
-  const handleCreateTier = () => {
-    if (newTierName.trim()) {
-      createTierWithItem(newTierName.trim(), selectedItem, 'Currency');
-      setNewTierName('');
-      setIsCreatingTier(false);
+  const handleCreateTag = () => {
+    if (newTagName.trim()) {
+      createTagWithItem(newTagName.trim(), selectedItem);
+      setNewTagName('');
+      setIsCreatingTag(false);
     }
   };
 
-  const handleRenameTierSubmit = () => {
-    if (parentTier && tempTierName.trim()) {
-      renameTier(parentTier.id, tempTierName.trim());
+  const handleRenameTagSubmit = () => {
+    if (parentTag && tempTagName.trim()) {
+      renameTag(parentTag.id, tempTagName.trim());
     }
-    setIsEditingTierName(false);
+    setIsEditingTagName(false);
   };
 
   return (
@@ -171,18 +171,18 @@ export const SettingsTab: React.FC = () => {
         {/* Шапка */}
         <div className="settings-top-header">
           <div className="settings-header-title">
-            {isTierMode && parentTier ? (
+            {isTagMode && parentTag ? (
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', position: 'relative' }}>
                 <span>{t('settings.tagPrefix')}:</span>
-                {isEditingTierName ? (
+                {isEditingTagName ? (
                   <input
                     type="text"
-                    value={tempTierName}
-                    onChange={(e) => setTempTierName(e.target.value)}
-                    onBlur={handleRenameTierSubmit}
+                    value={tempTagName}
+                    onChange={(e) => setTempTagName(e.target.value)}
+                    onBlur={handleRenameTagSubmit}
                     onKeyDown={(e) => {
-                      if (e.key === 'Enter') handleRenameTierSubmit();
-                      if (e.key === 'Escape') setIsEditingTierName(false);
+                      if (e.key === 'Enter') handleRenameTagSubmit();
+                      if (e.key === 'Escape') setIsEditingTagName(false);
                     }}
                     autoFocus
                     className="rule-card-name-input"
@@ -192,13 +192,13 @@ export const SettingsTab: React.FC = () => {
                   <strong 
                     className="settings-header-highlight" 
                     onClick={() => {
-                      setTempTierName(parentTier.name);
-                      setIsEditingTierName(true);
+                      setTempTagName(parentTag.name);
+                      setIsEditingTagName(true);
                     }}
                     style={{ cursor: 'pointer' }}
                     title={t('settings.renameTagTooltip')}
                   >
-                    🏷️ {parentTier.name} ✏️
+                    🏷️ {parentTag.name} ✏️
                   </strong>
                 )}
 
@@ -219,7 +219,7 @@ export const SettingsTab: React.FC = () => {
                     }}
                     title={t('settings.showTaggedItemsTooltip')}
                   >
-                    {parentTier.items.length} {t('settings.itemsShort')} ▾
+                    {parentTag.items.length} {t('settings.itemsShort')} ▾
                   </button>
 
                   {showItemsList && (
@@ -243,9 +243,9 @@ export const SettingsTab: React.FC = () => {
                       }}
                     >
                       <div style={{ fontSize: '11px', color: '#888', paddingBottom: '4px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-                        {t('settings.itemsWithTag')}: <strong>{parentTier.name}</strong>:
+                        {t('settings.itemsWithTag')}: <strong>{parentTag.name}</strong>:
                       </div>
-                      {parentTier.items.map((itemName) => (
+                      {parentTag.items.map((itemName) => (
                         <div
                           key={itemName}
                           style={{
@@ -271,7 +271,7 @@ export const SettingsTab: React.FC = () => {
                           </span>
                           <button
                             type="button"
-                            onClick={() => removeItemFromTier(parentTier.id, itemName)}
+                            onClick={() => removeItemFromTag(parentTag.id, itemName)}
                             style={{
                               background: 'none',
                               border: 'none',
@@ -293,7 +293,7 @@ export const SettingsTab: React.FC = () => {
 
                 <button
                   type="button"
-                  onClick={() => removeItemFromTier(parentTier.id, selectedItem)}
+                  onClick={() => removeItemFromTag(parentTag.id, selectedItem)}
                   className="settings-reset-btn"
                   style={{ padding: '2px 8px', fontSize: '11px', color: '#ff7777', borderColor: 'rgba(255, 119, 119, 0.3)' }}
                   title={t('settings.removeTagTooltip')}
@@ -309,18 +309,18 @@ export const SettingsTab: React.FC = () => {
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            {!isTierMode && (
+            {!isTagMode && (
               <>
-                {isCreatingTier ? (
+                {isCreatingTag ? (
                   <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                     <input
                       type="text"
                       placeholder={t('settings.newTagPlaceholder')}
-                      value={newTierName}
-                      onChange={(e) => setNewTierName(e.target.value)}
+                      value={newTagName}
+                      onChange={(e) => setNewTagName(e.target.value)}
                       onKeyDown={(e) => {
-                        if (e.key === 'Enter') handleCreateTier();
-                        if (e.key === 'Escape') setIsCreatingTier(false);
+                        if (e.key === 'Enter') handleCreateTag();
+                        if (e.key === 'Escape') setIsCreatingTag(false);
                       }}
                       autoFocus
                       className="rule-card-name-input"
@@ -328,7 +328,7 @@ export const SettingsTab: React.FC = () => {
                     />
                     <button
                       type="button"
-                      onClick={handleCreateTier}
+                      onClick={handleCreateTag}
                       className="settings-sound-btn"
                       style={{ padding: '4px 8px', fontSize: '11px' }}
                     >
@@ -338,7 +338,7 @@ export const SettingsTab: React.FC = () => {
                 ) : (
                   <button
                     type="button"
-                    onClick={() => setIsCreatingTier(true)}
+                    onClick={() => setIsCreatingTag(true)}
                     className="settings-sound-btn"
                     style={{ padding: '4px 8px', fontSize: '11px' }}
                     title={t('settings.newTagTooltip')}
@@ -348,20 +348,20 @@ export const SettingsTab: React.FC = () => {
                 )}
 
                 {/* Додати до вже створених власних тегів */}
-                {availableTiers.length > 0 && (
+                {availableTags.length > 0 && (
                   <select
                     className="settings-select"
                     style={{ fontSize: '11px', padding: '4px 6px', maxWidth: '140px' }}
                     defaultValue=""
                     onChange={(e) => {
                       if (e.target.value) {
-                        addItemToTier(e.target.value, selectedItem);
+                        addItemToTag(e.target.value, selectedItem);
                         e.target.value = '';
                       }
                     }}
                   >
                     <option value="" disabled>+ {t('settings.addTagSelect')}...</option>
-                    {availableTiers.map((t) => (
+                    {availableTags.map((t) => (
                       <option key={t.id} value={t.id}>
                         {t.name}
                       </option>
@@ -385,7 +385,7 @@ export const SettingsTab: React.FC = () => {
               {currentStyle.hidden ? `🙈 ${t('settings.hiddenStatus')}` : `👁️ ${t('settings.visibleStatus')}`}
             </span>
             <div className="settings-description">
-              {isTierMode 
+              {isTagMode 
                 ? t('settings.tagStatusDesc') 
                 : (currentStyle.hidden ? t('settings.itemHiddenDesc') : t('settings.itemVisibleDesc'))}
             </div>

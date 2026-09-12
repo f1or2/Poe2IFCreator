@@ -29,6 +29,10 @@ function getItemDimensions(name) {
   return { width: 1, height: 1 };
 }
 
+// ============================================================================
+// Відсіювання предметів з PoE 1
+// ============================================================================
+
 function isLegacyPoE1Item(name, description = '') {
   const lowerName = name.toLowerCase();
   const lowerDesc = description.toLowerCase();
@@ -42,6 +46,8 @@ function isLegacyPoE1Item(name, description = '') {
     'to the goddess',
     'fragment of the',
     'scarab',
+    'homogenising',
+    'dnt-unused'
   ];
 
   if (poe1Keywords.some((kw) => lowerName.includes(kw))) {
@@ -63,9 +69,9 @@ function isLegacyPoE1Item(name, description = '') {
 // ============================================================================
 
 const SCRAPE_TARGETS = [
-  //////////////////////////////
+  //==========================
   //        Currency
-  //////////////////////////////
+  //==========================
   {
     url: '/us/Stackable_Currency',
     categoryId: 'Currency',
@@ -104,16 +110,13 @@ const SCRAPE_TARGETS = [
         lower.includes('extraction')
       ) return 'Temple';
       if (
-        lower.includes('ritual') ||
-        lower.includes('omen') ||
-        lower.includes('cranium') ||
-        lower.includes('vertebrae') ||
-        lower.includes('petition')
+        lower.includes('ritual') 
       ) return 'Ritual';
       if (
         lower.includes('jawbone') ||
         lower.includes('rib') ||
-        lower.includes('collarbone')
+        lower.includes('collarbone')||
+        lower.includes('preserved')
       ) return 'Abyssal';
       if (
         lower === 'gold' ||
@@ -125,9 +128,9 @@ const SCRAPE_TARGETS = [
     }
   },
 
-  //////////////////////////////
+  //=============================
   //        Rings
-  //////////////////////////////
+  //=============================
   {
     url: '/us/Rings',
     categoryId: 'Ring',
@@ -149,9 +152,9 @@ const SCRAPE_TARGETS = [
     }
   },
 
-  //////////////////////////////
+  //==============================
   //        Fragments
-  //////////////////////////////
+  //==============================
   {
     url: '/us/Map_Fragments',
     categoryId: 'Map Fragments',
@@ -165,17 +168,111 @@ const SCRAPE_TARGETS = [
     }
   },
 
-  //////////////////////////////
+  //===============================
   //        Breachstone
-  //////////////////////////////
+  //===============================
   {
     url: '/us/Breachstone',
     categoryId: 'Breachstone',
     folder: 'breachstone',
     getGroup: () => 'Breach',
     filterItem: (name) => name.trim().toLowerCase() === 'breachstone'
-  }
+  },
+
+  //==============================
+  //        Wombgifts
+  //==============================
+  {
+    url: '/us/Wombgifts',
+    categoryId: 'Wombgifts',
+    folder: 'wombgifts',
+    getGroup: () => 'Breach',
+  },
+
+  //==============================
+  //        Omen (РОЗКОМЕНТОВАНО)
+  //==============================
+  {
+    url: '/us/Omen',
+    categoryId: 'Omen',
+    folder: 'omens',
+    filterItem: (name) => {
+      const lower = name.toLowerCase();
+      return !lower.includes('homogenising');
+    },
+    getGroup: (name, description = '') => {
+      const lowerName = name.toLowerCase();
+      const lowerDesc = description.toLowerCase();
+
+      if (
+        lowerDesc.includes('desecrat') || 
+        lowerName.includes('abyssal')
+      ) {
+        return 'Abyssal';
+      }
+
+      if (lowerName.includes('saga')) {
+        return 'Expedition';
+      }
+
+      return 'Ritual';
+    } 
+  },
+
+  //==============================
+  //        Augment
+  //==============================
+  {
+    url: '/us/Augment',
+    categoryId: 'Augment',
+    folder: 'augments',
+    getGroup: (name = '') => {
+      const lowerName = name.toLowerCase();
+
+      if (lowerName.includes('gaze')) {
+        return 'Abyssal';
+      }
+
+      if (lowerName.includes('idol')) {
+        return 'Idol';
+      }
+
+      if (lowerName.includes('soul core')) {
+        return 'Soul Core';
+      }
+
+      if (lowerName.includes('thesis') || lowerName.includes('emergent') || lowerName.includes('carved')) {
+        return 'Ancient Augment';
+      }
+
+      if (lowerName.includes('raven')) {
+        return 'Delirium';
+      }
+
+      if (
+        lowerName.includes('aldur') || 
+        lowerName.includes('legacy') ||
+        lowerName.includes('serle') ||
+        lowerName.includes('cadigan') ||
+        lowerName.includes('astrid') ||
+        lowerName.includes('uhtred') ||
+        lowerName.includes('kolr') ||
+        lowerName.includes('vorana') ||
+        lowerName.includes('thrud') ||
+        lowerName.includes('medved') ||
+        lowerName.includes('katla')
+      ) {
+        return 'Expedition';
+      }
+
+      return 'Rune';
+    } 
+  },
 ];
+
+// ===============================================
+//        Завантаження картинки з PoeDB
+// ===============================================
 
 async function downloadImage(url, itemName, subFolder) {
   const safeName = itemName.replace(/[^a-zA-Z0-9]/g, '_').toLowerCase();
@@ -209,6 +306,10 @@ async function downloadImage(url, itemName, subFolder) {
   }
 }
 
+// ========================================================
+//        Отримання сторінки та ініціалізація Cheerio
+// ========================================================
+
 async function fetchPage(urlPath, retries = 3) {
   const fullUrl = `${BASE_URL}${urlPath}`;
   console.log(`Завантаження: ${fullUrl}...`);
@@ -239,6 +340,10 @@ async function fetchPage(urlPath, retries = 3) {
   throw new Error(`Не вдалося завантажити сторінку ${fullUrl} після ${retries} спроб.`);
 }
 
+// =========================================
+//        Парсинг підказок до предметів
+// =========================================
+
 async function fetchItemTooltip(hoverUrl) {
   if (!hoverUrl) return null;
 
@@ -263,42 +368,77 @@ async function fetchItemTooltip(hoverUrl) {
       '';
 
     let description = '';
+    
     const descCandidates = $h(
-      '.explicitMod, .implicitMod, .stats, .item_format .text-magic, .item_format .magic, .property'
+      '.explicitMod, .implicitMod, .stats, .item_format .text-magic, .item_format .magic, .property, .descrText, .text-default, .text-normal'
     );
     const descList = [];
 
     descCandidates.each((_, el) => {
-      const text = $h(el).text().trim();
+      // 1. Замінюємо <br> на пробіл, щоб не розривати речення оменів
+      $h(el).find('br').replaceWith(' ');
+
+      // 2. Нормалізуємо внутрішні пробіли та переноси в один пробіл
+      let text = $h(el).text().replace(/\s+/g, ' ').trim();
+
       if (
         text &&
         !text.toLowerCase().includes('stack size') &&
         !text.toLowerCase().includes('requires') &&
-        !text.toLowerCase().includes('item class') &&
-        !descList.includes(text)
+        !text.toLowerCase().includes('item class')
       ) {
-        descList.push(text);
+        if (!descList.includes(text)) {
+          descList.push(text);
+        }
       }
     });
 
-    description = descList.join('\n');
+    // 3. З'єднуємо всі частини тексту в одне суцільне речення через пробіл
+    description = descList.join(' ').replace(/\s+/g, ' ').trim();
 
+    // 4. Додатковий fallback, якщо descCandidates не спрацював
     if (!description) {
       description = $h('span[style*="color"], span.magic, span.text-magic')
         .not(':contains("Stack Size")')
         .first()
         .text()
+        .replace(/\s+/g, ' ')
         .trim();
     }
 
     if (description) {
+      // 5. Очищення від назв ігрових класів та службових категорій
       description = description.replace(/Stackable Currency/gi, '').trim();
       description = description.replace(/Rings/gi, '').trim();
       description = description.replace(/Map Fragments/gi, '').trim();
-      description = description.replace('s Quest Items'/gi, '').trim();
+      description = description.replace(/['’]?s Quest Items/gi, '').trim();
+      description = description.replace(/Quest Items/gi, '').trim();
+      description = description.replace(/Breachstones?/gi, '').trim();
+      description = description.replace(/Wombgifts/gi, '').trim();
+      description = description.replace(/Omen/gi, '').trim();
+      description = description.replace(/Abyssal Eye/gi, '').trim();
+
+      // 6. Очищення від залишкових маркерів "---"
+      description = description
+        .replace(/^(?:\s*---\s*)+/g, '')
+        .replace(/(?:\s*---\s*)+$/g, '')
+        .trim();
+
+      // 7. Форматуємо перенесення рядків ТІЛЬКИ перед назвами слотів екіпірування
+      description = description
+        .replace(/\s*(Helmets?:)/gi, '\n\n$1')
+        .replace(/\s*(Body Armours?:)/gi, '\n\n$1')
+        .replace(/\s*(Boots?:)/gi, '\n\n$1')
+        .replace(/\s*(Gloves?:)/gi, '\n\n$1')
+        .replace(/\s*(Weapons?:|Bows?:|Wands?:)/gi, '\n\n$1')
+        .replace(/\s*(Shields?:|Quivers?:)/gi, '\n\n$1')
+        .replace(/\s*(Amulets?:|Rings?:|Belts?:)/gi, '\n\n$1')
+        .replace(/\s*(Limited to:)/gi, '\n$1')
+        .replace(/(%)\s*([A-Z])/g, '$1\n$2')
+        .trim();
     }
 
-    const instructions = $h('i, em, .text-muted i, .instruction').text().trim();
+    const instructions = $h('i, em, .text-muted i, .instruction, .flavourText').text().replace(/\s+/g, ' ').trim();
 
     return {
       description: description || undefined,
@@ -364,7 +504,7 @@ async function scrapeItemClass({ url, categoryId, folder, getGroup, filterItem }
         if (!currentDesc.includes(tooltipData.description)) {
           existingItem.tooltip = existingItem.tooltip || {};
           existingItem.tooltip.description = currentDesc
-            ? `${currentDesc}\n---\n${tooltipData.description}`
+            ? `${currentDesc}\n\n${tooltipData.description}`
             : tooltipData.description;
         }
       }
@@ -405,16 +545,17 @@ async function scrapeItemClass({ url, categoryId, folder, getGroup, filterItem }
     }
 
     const { width, height } = getItemDimensions(name);
+    const hasTooltip = tooltipData && (tooltipData.description || tooltipData.instructions);
 
     items.push({
       id: name,
       name: name,
       categoryId: categoryId,
-      group: getGroup ? getGroup(name) : 'Basic',
+      group: getGroup ? getGroup(name, tooltipData?.description) : 'Basic',
       iconUrl: localPath,
       width: width,
       height: height,
-      tooltip: tooltipData
+      tooltip: hasTooltip
         ? {
             description: tooltipData.description,
             instructions: tooltipData.instructions

@@ -1,4 +1,4 @@
-import { ItemStyle, FilterTier, FilterCondition, MinimapColor, MinimapShape, EffectColor, ComparisonOp } from '../Store/useStore';
+import { ItemStyle, FilterTag, FilterCondition, MinimapColor, MinimapShape, EffectColor, ComparisonOp } from '../Store/useStore';
 
 const detectCategory = (section: string, blockText: string, items: string[]): string => {
   const lowerSec = section.toLowerCase();
@@ -35,9 +35,9 @@ const detectCategory = (section: string, blockText: string, items: string[]): st
 
 export const parseFilterText = (
   text: string
-): { styles: Record<string, ItemStyle>; tiers: Record<string, FilterTier> } => {
+): { styles: Record<string, ItemStyle>; tags: Record<string, FilterTag> } => {
   const newStyles: Record<string, ItemStyle> = {};
-  const newTiers: Record<string, FilterTier> = {};
+  const newTags: Record<string, FilterTag> = {};
 
   const normalizedText = text.replace(/\r\n/g, '\n');
   const lines = normalizedText.split('\n');
@@ -133,34 +133,34 @@ export const parseFilterText = (
 
     const category = detectCategory(section, blockText, items);
 
-    let tierName = '';
+    let tagName = '';
     if (tierTag) {
-      tierName = `[${category}] Tier: ${tierTag}`;
+      tagName = `[${category}] Tag: ${tierTag}`;
     } else {
       for (let i = comments.length - 1; i >= 0; i--) {
         const c = comments[i];
         const waypointMatch = c.match(/"([^"]+)"/);
         if (waypointMatch && waypointMatch[1]) {
-          tierName = `[${category}] ${waypointMatch[1].trim()}`;
+          tagName = `[${category}] ${waypointMatch[1].trim()}`;
           break;
         }
         const bracketsMatch = c.match(/\[\[\d+\]\]\s*(.*)/);
         if (bracketsMatch && bracketsMatch[1]) {
-          tierName = `[${category}] ${bracketsMatch[1].replace(/={3,}/g, '').trim()}`;
+          tagName = `[${category}] ${bracketsMatch[1].replace(/={3,}/g, '').trim()}`;
           break;
         }
       }
     }
 
-    if (!tierName) {
-      tierName = items.length > 1 ? `[${category}] Група ${blockCounter++}` : items[0];
+    if (!tagName) {
+      tagName = items.length > 1 ? `[${category}] Група ${blockCounter++}` : items[0];
     }
 
-    if (items.length > 1 || (items.length === 1 && (tierTag || tierName.includes(':')))) {
-      const tierId = `tier_${Date.now()}_${blockCounter++}`;
-      newTiers[tierId] = {
-        id: tierId,
-        name: tierName,
+    if (items.length > 1 || (items.length === 1 && (tierTag || tagName.includes(':')))) {
+      const tagId = `tag_${Date.now()}_${blockCounter++}`;
+      newTags[tagId] = {
+        id: tagId,
+        name: tagName,
         category,
         items,
         style: parsedStyle
@@ -216,5 +216,5 @@ export const parseFilterText = (
     processBlock(currentBlockLines, pendingComments, currentSection);
   }
 
-  return { styles: newStyles, tiers: newTiers };
+  return { styles: newStyles, tags: newTags };
 };

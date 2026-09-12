@@ -1,54 +1,54 @@
 import React, { useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useStore, FilterTier } from '../../Store/useStore';
+import { useStore, FilterTag } from '../../Store/useStore';
 import { toRgbaString } from '../../utils/filterGenerator';
-import './TiersTab.css';
+import './TagsTab.css';
 
-export const TiersTab: React.FC = () => {
+export const TagsTab: React.FC = () => {
   const { t } = useTranslation();
-  const { tiers, setSelectedItem, selectedItem, renameTier, removeItemFromTier } = useStore();
+  const { tags = {}, setSelectedItem, selectedItem, renameTag, removeItemFromTag } = useStore();
   const [search, setSearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
-  const [selectedTierId, setSelectedTierId] = useState<string | null>(null);
-  const [editingTierId, setEditingTierId] = useState<string | null>(null);
+  const [selectedTagId, setSelectedTagId] = useState<string | null>(null);
+  const [editingTagId, setEditingTagId] = useState<string | null>(null);
   const [editingName, setEditingName] = useState('');
 
   const categories = useMemo(() => {
     const set = new Set<string>();
-    Object.values(tiers).forEach((t) => {
+    Object.values(tags || {}).forEach((t) => {
       if (t.category) set.add(t.category);
     });
     return ['All', ...Array.from(set).sort()];
-  }, [tiers]);
+  }, [tags]);
 
-  const filteredTiers = useMemo(() => {
-    return Object.values(tiers).filter((tier) => {
-      const matchesCategory = selectedCategory === 'All' || tier.category === selectedCategory;
+  const filteredTags = useMemo(() => {
+    return Object.values(tags || {}).filter((tag) => {
+      const matchesCategory = selectedCategory === 'All' || tag.category === selectedCategory;
       const matchesSearch = 
-        tier.name.toLowerCase().includes(search.toLowerCase()) ||
-        tier.items.some((it) => it.toLowerCase().includes(search.toLowerCase()));
+        tag.name.toLowerCase().includes(search.toLowerCase()) ||
+        tag.items.some((it) => it.toLowerCase().includes(search.toLowerCase()));
 
       return matchesCategory && matchesSearch;
     });
-  }, [tiers, selectedCategory, search]);
+  }, [tags, selectedCategory, search]);
 
-  const activeTier: FilterTier | undefined = useMemo(() => {
-    if (selectedTierId && tiers[selectedTierId]) {
-      return tiers[selectedTierId];
+  const activeTag: FilterTag | undefined = useMemo(() => {
+    if (selectedTagId && tags[selectedTagId]) {
+      return tags[selectedTagId];
     }
-    return filteredTiers[0];
-  }, [selectedTierId, tiers, filteredTiers]);
+    return filteredTags[0];
+  }, [selectedTagId, tags, filteredTags]);
 
-  const handleStartRename = (tier: FilterTier) => {
-    setEditingTierId(tier.id);
-    setEditingName(tier.name);
+  const handleStartRename = (tag: FilterTag) => {
+    setEditingTagId(tag.id);
+    setEditingName(tag.name);
   };
 
-  const handleFinishRename = (tierId: string) => {
+  const handleFinishRename = (tagId: string) => {
     if (editingName.trim()) {
-      renameTier(tierId, editingName.trim());
+      renameTag(tagId, editingName.trim());
     }
-    setEditingTierId(null);
+    setEditingTagId(null);
   };
 
   return (
@@ -76,28 +76,28 @@ export const TiersTab: React.FC = () => {
             onChange={(e) => setSearch(e.target.value)}
             className="tiers-search-input"
           />
-          <span className="tiers-counter">{filteredTiers.length}</span>
+          <span className="tiers-counter">{filteredTags.length}</span>
         </div>
 
         <div className="tiers-scrollable-list">
-          {filteredTiers.length === 0 ? (
+          {filteredTags.length === 0 ? (
             <div className="tiers-empty-hint">{t('tiersTab.emptyCategory')}</div>
           ) : (
-            filteredTiers.map((tier) => {
-              const isSelected = activeTier?.id === tier.id;
+            filteredTags.map((tag) => {
+              const isSelected = activeTag?.id === tag.id;
               return (
                 <div
-                  key={tier.id}
+                  key={tag.id}
                   className={`tier-list-item ${isSelected ? 'active' : ''}`}
-                  onClick={() => setSelectedTierId(tier.id)}
+                  onClick={() => setSelectedTagId(tag.id)}
                 >
                   <div className="tier-item-info">
-                    <span className="tier-item-name">{tier.name}</span>
+                    <span className="tier-item-name">{tag.name}</span>
                     <span className="tier-badge">
-                      {tier.items.length} {t('tiersTab.pcsShort')}
+                      {tag.items.length} {t('tiersTab.pcsShort')}
                     </span>
                   </div>
-                  {tier.style.hidden && (
+                  {tag.style.hidden && (
                     <span className="tier-hidden-mark" title={t('tiersTab.hiddenTooltip')}>
                       🙈
                     </span>
@@ -111,35 +111,35 @@ export const TiersTab: React.FC = () => {
 
       {/* Права колонка: Деталі вибраного тегу */}
       <div className="tiers-detail-column">
-        {activeTier ? (
+        {activeTag ? (
           <>
             <div className="tier-detail-header">
               <div className="tier-detail-title-row">
-                {editingTierId === activeTier.id ? (
+                {editingTagId === activeTag.id ? (
                   <input
                     type="text"
                     value={editingName}
                     onChange={(e) => setEditingName(e.target.value)}
-                    onBlur={() => handleFinishRename(activeTier.id)}
+                    onBlur={() => handleFinishRename(activeTag.id)}
                     onKeyDown={(e) => {
-                      if (e.key === 'Enter') handleFinishRename(activeTier.id);
-                      if (e.key === 'Escape') setEditingTierId(null);
+                      if (e.key === 'Enter') handleFinishRename(activeTag.id);
+                      if (e.key === 'Escape') setEditingTagId(null);
                     }}
                     autoFocus
                     className="rule-card-name-input"
                   />
                 ) : (
-                  <h3 onClick={() => handleStartRename(activeTier)} title={t('tiersTab.renameTagTooltip')}>
-                    🏷️ {activeTier.name} ✏️
+                  <h3 onClick={() => handleStartRename(activeTag)} title={t('tiersTab.renameTagTooltip')}>
+                    🏷️ {activeTag.name} ✏️
                   </h3>
                 )}
 
                 <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                  {activeTier.category && (
-                    <span className="tier-cat-tag">{activeTier.category}</span>
+                  {activeTag.category && (
+                    <span className="tier-cat-tag">{activeTag.category}</span>
                   )}
-                  <span className={`settings-status-text ${activeTier.style.hidden ? 'settings-status-hidden' : 'settings-status-visible'}`}>
-                    {activeTier.style.hidden ? `🙈 ${t('tiersTab.statusHidden')}` : `👁️ ${t('tiersTab.statusVisible')}`}
+                  <span className={`settings-status-text ${activeTag.style.hidden ? 'settings-status-hidden' : 'settings-status-visible'}`}>
+                    {activeTag.style.hidden ? `🙈 ${t('tiersTab.statusHidden')}` : `👁️ ${t('tiersTab.statusVisible')}`}
                   </span>
                 </div>
               </div>
@@ -149,13 +149,13 @@ export const TiersTab: React.FC = () => {
                 <div
                   className="settings-preview-text"
                   style={{
-                    color: toRgbaString(activeTier.style.textColor, { r: 255, g: 255, b: 255, a: 255 }),
-                    backgroundColor: toRgbaString(activeTier.style.backgroundColor, { r: 0, g: 0, b: 0, a: 200 }),
-                    border: `1.5px solid ${toRgbaString(activeTier.style.borderColor, { r: 120, g: 120, b: 120, a: 255 })}`,
-                    fontSize: `${(activeTier.style.fontSize ?? 32) * 0.6}px`
+                    color: toRgbaString(activeTag.style.textColor, { r: 255, g: 255, b: 255, a: 255 }),
+                    backgroundColor: toRgbaString(activeTag.style.backgroundColor, { r: 0, g: 0, b: 0, a: 200 }),
+                    border: `1.5px solid ${toRgbaString(activeTag.style.borderColor, { r: 120, g: 120, b: 120, a: 255 })}`,
+                    fontSize: `${(activeTag.style.fontSize ?? 32) * 0.6}px`
                   }}
                 >
-                  {activeTier.items[0] || activeTier.name}
+                  {activeTag.items[0] || activeTag.name}
                 </div>
               </div>
             </div>
@@ -163,11 +163,11 @@ export const TiersTab: React.FC = () => {
             {/* Список предметів під цим тегом */}
             <div className="tier-items-section">
               <div className="tier-items-header">
-                <span>{t('tiersTab.itemsSectionHeader', { count: activeTier.items.length })}:</span>
+                <span>{t('tiersTab.itemsSectionHeader', { count: activeTag.items.length })}:</span>
               </div>
 
               <div className="tier-items-grid">
-                {activeTier.items.map((itemName) => (
+                {activeTag.items.map((itemName) => (
                   <div
                     key={itemName}
                     className={`tier-item-chip ${selectedItem === itemName ? 'selected' : ''}`}
@@ -182,7 +182,7 @@ export const TiersTab: React.FC = () => {
                     <button
                       type="button"
                       className="tier-chip-remove"
-                      onClick={() => removeItemFromTier(activeTier.id, itemName)}
+                      onClick={() => removeItemFromTag(activeTag.id, itemName)}
                       title={t('tiersTab.removeItemFromTagTooltip', { item: itemName })}
                     >
                       ×

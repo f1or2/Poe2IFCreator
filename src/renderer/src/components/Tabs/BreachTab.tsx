@@ -30,12 +30,15 @@ const getIcon = (id: string, categoryId: string) => {
     else if (categoryId === 'Breachstone'){
       folder = "breachstone"
   }
+    else if (categoryId === 'Wombgifts') {
+      folder = 'wombgifts'
+    }
 
   return new URL(`../../assets/img/${folder}/${fileName}.webp`, import.meta.url).href;
 };
 
 export const BreachTab: React.FC = () => {
-  const { selectedItem, checkIsHidden, checkIsSameTier, handleSlotClick } = useStashSlotSelection();
+  const { selectedItem, checkIsHidden, checkIsSameTag, handleSlotClick } = useStashSlotSelection();
 
 // 1. Валюта Breach (Breach Splinter, потім Breachstone, далі каталізатори тощо)
   const breachCurrency = React.useMemo(() => {
@@ -76,6 +79,13 @@ export const BreachTab: React.FC = () => {
     );
   }, []);
 
+    // 4. wombgifts
+  const wombgifts  = React.useMemo(() => {
+    return (itemsData as ItemRecord[]).filter(
+      (item) => (item.categoryId === 'Wombgifts') && item.group === 'Breach'
+    );
+  }, []);
+
   // Хелпер для рендеру слота
   const renderSlot = (item: ItemRecord) => (
     <Slot
@@ -86,7 +96,7 @@ export const BreachTab: React.FC = () => {
       iconUrl={getIcon(item.id, item.categoryId)}
       tooltip={item.tooltip}
       isSelected={selectedItem === item.id}
-      isSameTier={checkIsSameTier(item.id)}
+      isSameTier={checkIsSameTag(item.id)}
       isHidden={checkIsHidden(item.id)}
       onClick={handleSlotClick}
     />
@@ -106,8 +116,18 @@ export const BreachTab: React.FC = () => {
       {breachRings.length > 0 && (
         <div className="breach-section">
           <h3 className="breach-section-title">Breach Rings</h3>
-          <div className="breach-tab-grid breach-rings-grid">
+          <div className="breach-tab-grid">
             {breachRings.map(renderSlot)}
+          </div>
+        </div>
+      )}
+
+      {/* Секція wombgifts */}
+      {wombgifts.length > 0 && (
+        <div className="breach-section">
+          <h3 className="breach-section-title">Wombgifts</h3>
+          <div className="breach-tab-grid">
+            {wombgifts.map(renderSlot)}
           </div>
         </div>
       )}
@@ -116,7 +136,7 @@ export const BreachTab: React.FC = () => {
       {breachFragment.length > 0 && (
         <div className="breach-section">
           <h3 className="breach-section-title">Breach Fragment</h3>
-          <div className="breach-tab-grid breach-rings-grid">
+          <div className="breach-tab-grid">
             {breachFragment.map(renderSlot)}
           </div>
         </div>

@@ -29,7 +29,7 @@ const getIcon = (id: string) => {
 };
 
 export const CurrencyTab: React.FC = () => {
-  const { selectedItem, checkIsHidden, checkIsSameTier, handleSlotClick } = useStashSlotSelection();
+  const { selectedItem, checkIsHidden, checkIsSameTag, handleSlotClick } = useStashSlotSelection();
 
 const basicCurrencyItems = React.useMemo(() => {
     // 1. Беремо всі предмети категорії Currency
@@ -56,7 +56,7 @@ const basicCurrencyItems = React.useMemo(() => {
             iconUrl={getIcon(item.id)}
             tooltip={item.tooltip}
             isSelected={selectedItem === item.id}
-            isSameTier={checkIsSameTier(item.id)}
+            isSameTier={checkIsSameTag(item.id)}
             isHidden={checkIsHidden(item.id)}
             onClick={handleSlotClick}
           />

@@ -3,12 +3,14 @@ import { useTranslation } from 'react-i18next';
 import { TabConfig, TabId } from '../../types/stash';
 import { CurrencyTab } from '../Tabs/CurrencyTab';
 import { BreachTab } from '../Tabs/BreachTab';
-import { Slot } from './Slot';
+import { AbyssalTab } from '../Tabs/AbyssalTab';
+
 import './StashContainer.css';
 
 const TABS: TabConfig[] = [
   { id: 'currency', label: 'stashContainer.tabCurrency', color: '#c58b2b' },
-  { id: 'Breach', label: 'stashContainer.tabBreach', color: '#6816b6' }
+  { id: 'Breach', label: 'stashContainer.tabBreach', color: '#6816b6' },
+  { id: 'Abyss', label: 'stashContainer.tabAbyss', color: '#0a7c1d' }
 ];
 
 export const StashContainer: React.FC = () => {
@@ -40,6 +42,8 @@ export const StashContainer: React.FC = () => {
           <CurrencyTab />
         ) : activeTab === 'Breach' ? (
           <BreachTab />
+        ) : activeTab === 'Abyss' ? (
+          <AbyssalTab />
         ) : (
           <div className="stash-placeholder-message">
             {t('stashContainer.inDevelopment', { tab: activeTab })}

@@ -3,16 +3,16 @@ import { useTranslation } from 'react-i18next';
 import { useStore } from '../../Store/useStore';
 import { generateFilterText } from '../../utils/filterGenerator';
 import { SettingsTab } from './SettingsTab';
-import { TiersTab } from './TiersTab';
+import { TagsTab } from './TagsTab';
 import { CodeTab } from './CodeTab';
 import './EditorPanel.css';
 
-type EditorTabId = 'settings' | 'tiers' | 'code';
+type EditorTabId = 'settings' | 'tags' | 'code';
 
 export const EditorPanel: React.FC = () => {
   const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState<EditorTabId>('settings');
-  const { styles, tiers } = useStore();
+  const { styles, tags } = useStore();
 
   const handleTabChange = (tab: EditorTabId) => {
     setActiveTab(tab);
@@ -22,7 +22,7 @@ export const EditorPanel: React.FC = () => {
     return `editor-panel-nav-btn ${activeTab === tab ? 'editor-panel-nav-btn-active' : 'editor-panel-nav-btn-inactive'}`;
   };
 
-  const currentFilterText = activeTab === 'code' ? generateFilterText(styles, tiers) : '';
+  const currentFilterText = activeTab === 'code' ? generateFilterText(styles, tags) : '';
 
   return (
     <div className="editor-panel-container">
@@ -37,10 +37,10 @@ export const EditorPanel: React.FC = () => {
 
         <button 
           type="button" 
-          onClick={() => handleTabChange('tiers')} 
-          className={getNavBtnClass('tiers')}
+          onClick={() => handleTabChange('tags')} 
+          className={getNavBtnClass('tags')}
         >
-          🏷️ {t('editorPanel.tiersTab')}
+          🏷️ {t('editorPanel.tagsTab', { defaultValue: t('editorPanel.tiersTab') })}
         </button>
 
         <button 
@@ -54,7 +54,7 @@ export const EditorPanel: React.FC = () => {
 
       <div className="editor-panel-content">
         {activeTab === 'settings' && <SettingsTab />}
-        {activeTab === 'tiers' && <TiersTab />}
+        {activeTab === 'tags' && <TagsTab />}
         {activeTab === 'code' && (
           <CodeTab filterText={currentFilterText} />
         )}

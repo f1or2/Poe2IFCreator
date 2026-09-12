@@ -149,6 +149,7 @@
   "stashContainer": {
     "tabCurrency": "Валюта",
     "tabBreach": "Розлом",
+    "tabAbyss": "Безодня",
     "inDevelopment": "Вкладка {{tab}} в розробці..."
   },
 

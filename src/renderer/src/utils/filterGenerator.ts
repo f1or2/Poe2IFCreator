@@ -1,4 +1,4 @@
-import { ItemStyle, FilterTier, Color } from '../Store/useStore';
+import { ItemStyle, FilterTag, Color } from '../Store/useStore';
 
 export const rgbToHex = (r: number, g: number, b: number) => {
   return '#' + ((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1);
@@ -19,20 +19,29 @@ export const toRgbaString = (color?: Color, defaultColor = { r: 255, g: 255, b: 
   return `rgba(${c.r}, ${c.g}, ${c.b}, ${alpha})`;
 };
 
+const DEFAULT_COLOR: Color = { r: 255, g: 255, b: 255, a: 255 };
+
 const generateStyleCommands = (style: ItemStyle) => {
   let text = '';
-  if (style.textColor) {
-    text += `    SetTextColor ${style.textColor.r} ${style.textColor.g} ${style.textColor.b} ${style.textColor.a ?? 255}\n`;
+
+  // Перевіряємо, чи користувач налаштовував хоча б один із кольорів
+  const hasCustomColor = Boolean(
+    style.textColor || style.backgroundColor || style.borderColor
+  );
+
+  if (hasCustomColor) {
+    const textColor = style.textColor ?? DEFAULT_COLOR;
+    const backgroundColor = style.backgroundColor ?? DEFAULT_COLOR;
+    const borderColor = style.borderColor ?? DEFAULT_COLOR;
+
+    text += `    SetTextColor ${textColor.r} ${textColor.g} ${textColor.b} ${textColor.a ?? 255}\n`;
+    text += `    SetBackgroundColor ${backgroundColor.r} ${backgroundColor.g} ${backgroundColor.b} ${backgroundColor.a ?? 255}\n`;
+    text += `    SetBorderColor ${borderColor.r} ${borderColor.g} ${borderColor.b} ${borderColor.a ?? 255}\n`;
   }
-  if (style.backgroundColor) {
-    text += `    SetBackgroundColor ${style.backgroundColor.r} ${style.backgroundColor.g} ${style.backgroundColor.b} ${style.backgroundColor.a ?? 255}\n`;
-  }
-  if (style.borderColor) {
-    text += `    SetBorderColor ${style.borderColor.r} ${style.borderColor.g} ${style.borderColor.b} ${style.borderColor.a ?? 255}\n`;
-  }
+
   const fontSize = style.fontSize ?? 32;
   text += `    SetFontSize ${fontSize}\n`;
-  
+
   if (style.minimapIcon) {
     text += `    MinimapIcon ${style.minimapIcon.size} ${style.minimapIcon.color} ${style.minimapIcon.shape}\n`;
   }
@@ -56,36 +65,36 @@ const generateStyleCommands = (style: ItemStyle) => {
 
 export const generateFilterText = (
   styles: Record<string, ItemStyle>, 
-  tiers: Record<string, FilterTier> = {}
+  tags: Record<string, FilterTag> = {}
 ) => {
   let text = '';
 
   // 1. Спочатку Тіри / Теги
-  Object.values(tiers).forEach((tier) => {
-    if (!tier.items || tier.items.length === 0) return;
+  Object.values(tags).forEach((tags) => {
+    if (!tags.items || tags.items.length === 0) return;
 
     text += `# =========================================\n`;
-    text += `# [[${tier.name}]]\n`;
+    text += `# [[${tags.name}]]\n`;
     text += `# =========================================\n`;
 
-    const baseTypesString = tier.items.map(item => `"${item}"`).join(' ');
+    const baseTypesString = tags.items.map(item => `"${item}"`).join(' ');
 
-    if (tier.style.rules && tier.style.rules.length > 0) {
-      tier.style.rules.forEach((rule) => {
-        const isHide = rule.style.hidden !== undefined ? rule.style.hidden : tier.style.hidden;
+    if (tags.style.rules && tags.style.rules.length > 0) {
+      tags.style.rules.forEach((rule) => {
+        const isHide = rule.style.hidden !== undefined ? rule.style.hidden : tags.style.hidden;
         text += `${isHide ? 'Hide' : 'Show'}\n`;
         text += `    BaseType ${baseTypesString}\n`;
         rule.conditions.forEach(cond => {
           text += `    ${cond.type} ${cond.operator} ${cond.value}\n`;
         });
-        text += generateStyleCommands({ ...tier.style, ...rule.style });
+        text += generateStyleCommands({ ...tags.style, ...rule.style });
         text += '\n';
       });
     }
 
-    text += `${tier.style.hidden ? 'Hide' : 'Show'}\n`;
+    text += `${tags.style.hidden ? 'Hide' : 'Show'}\n`;
     text += `    BaseType ${baseTypesString}\n`;
-    text += generateStyleCommands(tier.style);
+    text += generateStyleCommands(tags.style);
     text += '\n';
   });
 

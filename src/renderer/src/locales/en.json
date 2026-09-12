@@ -149,6 +149,7 @@
   "stashContainer": {
     "tabCurrency": "Currency",
     "tabBreach": "Breach",
+    "tabAbyss": "Abyssal",
     "inDevelopment": "Tab {{tab}} is under development..."
   },
 
