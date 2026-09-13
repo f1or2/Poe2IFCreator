@@ -426,13 +426,13 @@ async function fetchItemTooltip(hoverUrl) {
 
       // 7. Форматуємо перенесення рядків ТІЛЬКИ перед назвами слотів екіпірування
       description = description
-        .replace(/\s*(Helmets?:)/gi, '\n\n$1')
-        .replace(/\s*(Body Armours?:)/gi, '\n\n$1')
-        .replace(/\s*(Boots?:)/gi, '\n\n$1')
-        .replace(/\s*(Gloves?:)/gi, '\n\n$1')
-        .replace(/\s*(Weapons?:|Bows?:|Wands?:)/gi, '\n\n$1')
-        .replace(/\s*(Shields?:|Quivers?:)/gi, '\n\n$1')
-        .replace(/\s*(Amulets?:|Rings?:|Belts?:)/gi, '\n\n$1')
+        .replace(/\s*(Helmets?:)/gi, '\n$1')
+        .replace(/\s*(Body Armours?:)/gi, '\n$1')
+        .replace(/\s*(Boots?:)/gi, '\n$1')
+        .replace(/\s*(Gloves?:)/gi, '\n$1')
+        .replace(/\s*(Weapons?:|Bows?:|Wands?:)/gi, '\n$1')
+        .replace(/\s*(Shields?:|Quivers?:)/gi, '\n$1')
+        .replace(/\s*(Amulets?:|Rings?:|Belts?:)/gi, '\n$1')
         .replace(/\s*(Limited to:)/gi, '\n$1')
         .replace(/(%)\s*([A-Z])/g, '$1\n$2')
         .trim();
