@@ -2,20 +2,9 @@ import React from 'react';
 import { Slot } from '../Stash/Slot';
 import { useStashSlotSelection } from '../../hooks/useStashSlotSelection';
 import itemsData from '../../../../data/itemsDb.json';
-import './AbyssalTab.css';
+import { ItemRecord } from '../../types/Item';
+import './TabStyle.css';
 
-interface ItemRecord {
-  id: string;
-  name: string;
-  categoryId: string;
-  group: string;
-  iconUrl: string;
-  width?: number;
-  height?: number;
-  tooltip?: {
-    description?: string;
-  };
-}
 
 const getIcon = (id: string, categoryId: string) => {
   const fileName = id.replace(/[^a-zA-Z0-9]/g, '_').toLowerCase();
@@ -23,6 +12,7 @@ const getIcon = (id: string, categoryId: string) => {
   let folder = 'currency';
        if (categoryId === 'Omen') { folder = 'omens'; }
   else if (categoryId === 'Augment'){ folder = 'augments'; }
+  else if (categoryId === 'Map Fragments') { folder = 'mapFragments'}
 
 
   return new URL(`../../assets/img/${folder}/${fileName}.webp`, import.meta.url).href;
@@ -52,6 +42,13 @@ export const AbyssalTab: React.FC = () => {
     );
   }, []);
 
+        // 3. Fragment Abyss
+  const abyssFragment  = React.useMemo(() => {
+    return (itemsData as ItemRecord[]).filter(
+      (item) => item.categoryId === 'Map Fragments' && item.group === 'Abyssal'
+    );
+  }, []);
+
   // Хелпер для рендеру слота
   const renderSlot = (item: ItemRecord) => (
     <Slot
@@ -69,31 +66,38 @@ export const AbyssalTab: React.FC = () => {
   );
 
   return (
-    <div className="abyss-tab-container">
+    <div className="tab-container">
       {/* Секція валюти */}
-      <div className="abyss-section">
-        <h3 className="abyss-section-title">Abyss Currency</h3>
-        <div className="abyss-tab-grid">
+      <div className="section">
+        <h3 className="section-title">Abyss Currency</h3>
+        <div className="tab-grid">
           {abyssCurrency.map(renderSlot)}
         </div>
       </div>
 
       {/* Секція Оменів */}
-      <div className="abyss-section">
-        <h3 className="abyss-section-title">Abyss Omens</h3>
-        <div className="abyss-tab-grid">
+      <div className="section">
+        <h3 className="section-title">Abyss Omens</h3>
+        <div className="tab-grid">
           {abyssOmens.map(renderSlot)}
         </div>
       </div>
 
       {/* Секція Augments */}
-      <div className="abyss-section">
-        <h3 className="abyss-section-title">Abyss Omens</h3>
-        <div className="abyss-tab-grid">
+      <div className="section">
+        <h3 className="section-title">Abyss Omens</h3>
+        <div className="tab-grid">
           {abyssAugment.map(renderSlot)}
         </div>
       </div>
 
+      {/* Секція Fragments */}
+      <div className="section">
+        <h3 className="section-title">Abyss Fragment</h3>
+        <div className="tab-grid">
+          {abyssFragment.map(renderSlot)}
+        </div>
+      </div>
     </div>
   );
 };

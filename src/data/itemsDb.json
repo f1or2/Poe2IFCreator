@@ -453,7 +453,10 @@
     "group": "Temple",
     "iconUrl": "assets/img/currency/vaal_cultivation_orb.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "Replaces up to 2 modifiers on a Corrupted Vaal Unique Replaces other Uniques with a Corrupted Unique of the same Item Class"
+    }
   },
   {
     "id": "Yaomac's Orb of Sacrifice",
@@ -726,114 +729,6 @@
     }
   },
   {
-    "id": "Ancient Diluted Liquid Ire",
-    "name": "Ancient Diluted Liquid Ire",
-    "categoryId": "Currency",
-    "group": "Delirium",
-    "iconUrl": "assets/img/currency/ancient_diluted_liquid_ire.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier Ruby Prefix: Small Passive Skills in Radius also grant (2—3)% increased Armour Sapphire Prefix: Small Passive Skills in Radius also grant (2—3)% increased maximum Energy Shield Emerald Prefix: Small Passive Skills in Radius also grant (2—3)% increased Evasion Rating"
-    }
-  },
-  {
-    "id": "Ancient Diluted Liquid Guilt",
-    "name": "Ancient Diluted Liquid Guilt",
-    "categoryId": "Currency",
-    "group": "Delirium",
-    "iconUrl": "assets/img/currency/ancient_diluted_liquid_guilt.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier Ruby Prefix: Small Passive Skills in Radius also grant (1—2)% increased Fire Damage Sapphire Prefix: Small Passive Skills in Radius also grant (1—2)% increased Cold Damage Emerald Prefix: Small Passive Skills in Radius also grant (1—2)% increased Lightning Damage"
-    }
-  },
-  {
-    "id": "Ancient Diluted Liquid Greed",
-    "name": "Ancient Diluted Liquid Greed",
-    "categoryId": "Currency",
-    "group": "Delirium",
-    "iconUrl": "assets/img/currency/ancient_diluted_liquid_greed.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier Ruby Prefix: Small Passive Skills in Radius also grant (1—2)% increased Global Physical Damage Sapphire Prefix: Small Passive Skills in Radius also grant (1—2)% increased Chaos Damage Emerald Prefix: Small Passive Skills in Radius also grant (1—2)% increased Elemental Damage"
-    }
-  },
-  {
-    "id": "Ancient Liquid Paranoia",
-    "name": "Ancient Liquid Paranoia",
-    "categoryId": "Currency",
-    "group": "Delirium",
-    "iconUrl": "assets/img/currency/ancient_liquid_paranoia.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier Ruby Prefix: Small Passive Skills in Radius also grant (1—2)% increased Attack Damage Sapphire Suffix: Notable Passive Skills in Radius also grant (1—2)% increased Cast Speed Emerald Suffix: Notable Passive Skills in Radius also grant (1—2)% increased Attack Speed"
-    }
-  },
-  {
-    "id": "Ancient Liquid Envy",
-    "name": "Ancient Liquid Envy",
-    "categoryId": "Currency",
-    "group": "Delirium",
-    "iconUrl": "assets/img/currency/ancient_liquid_envy.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier Ruby Suffix: Notable Passive Skills in Radius also grant (2—3)% of Skill Mana Costs Converted to Life Costs Sapphire Prefix: Small Passive Skills in Radius also grant (1—2)% increased Spell Damage Emerald Suffix: Notable Passive Skills in Radius also grant (1—3)% increased Cooldown Recovery Rate"
-    }
-  },
-  {
-    "id": "Ancient Liquid Disgust",
-    "name": "Ancient Liquid Disgust",
-    "categoryId": "Currency",
-    "group": "Delirium",
-    "iconUrl": "assets/img/currency/ancient_liquid_disgust.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier Ruby Suffix: Notable Passive Skills in Radius also grant (3—5)% increased Life Regeneration rate Sapphire Suffix: Notable Passive Skills in Radius also grant Recover 1% of maximum Mana on Kill Emerald Suffix: Notable Passive Skills in Radius also grant Recover 1% of maximum Life on Kill"
-    }
-  },
-  {
-    "id": "Ancient Liquid Despair",
-    "name": "Ancient Liquid Despair",
-    "categoryId": "Currency",
-    "group": "Delirium",
-    "iconUrl": "assets/img/currency/ancient_liquid_despair.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier Ruby Suffix: Notable Passive Skills in Radius also grant Gain 1 Rage on Melee Hit Sapphire Suffix: Notable Passive Skills in Radius also grant (3—7)% increased Critical Hit Chance for Spells Emerald Suffix: Notable Passive Skills in Radius also grant (3—7)% increased Critical Hit Chance for Attacks"
-    }
-  },
-  {
-    "id": "Ancient Concentrated Liquid Fear",
-    "name": "Ancient Concentrated Liquid Fear",
-    "categoryId": "Currency",
-    "group": "Delirium",
-    "iconUrl": "assets/img/currency/ancient_concentrated_liquid_fear.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier Ruby Suffix: Small Passive Skills in Radius also grant (2—3)% increased Warcry Speed Sapphire Suffix: Notable Passive Skills in Radius also grant (5—10)% increased Critical Spell Damage Bonus Emerald Suffix: Notable Passive Skills in Radius also grant (5—10)% increased Critical Damage Bonus for Attack Damage"
-    }
-  },
-  {
-    "id": "Ancient Concentrated Liquid Suffering",
-    "name": "Ancient Concentrated Liquid Suffering",
-    "categoryId": "Currency",
-    "group": "Delirium",
-    "iconUrl": "assets/img/currency/ancient_concentrated_liquid_suffering.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier Ruby Prefix: Notable Passive Skills in Radius also grant +1 to Maximum Rage Sapphire Prefix: Notable Passive Skills in Radius also grant (2—3)% increased Area of Effect Emerald Suffix: Notable Passive Skills in Radius also grant 1% increased Movement Speed"
-    }
-  },
-  {
     "id": "Ancient Concentrated Liquid Isolation",
     "name": "Ancient Concentrated Liquid Isolation",
     "categoryId": "Currency",
@@ -891,18 +786,6 @@
     "height": 1,
     "tooltip": {
       "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier Ruby Prefix: Upgrades Radius to Very Large local jewel effect base radius [500] Sapphire Prefix: Upgrades Radius to Very Large local jewel effect base radius [500] Emerald Prefix: Upgrades Radius to Very Large local jewel effect base radius [500] Diamond Prefix: Upgrades Radius to Very Large local jewel effect base radius [500]"
-    }
-  },
-  {
-    "id": "Ancient Potent Liquid Ferocity",
-    "name": "Ancient Potent Liquid Ferocity",
-    "categoryId": "Currency",
-    "group": "Delirium",
-    "iconUrl": "assets/img/currency/ancient_potent_liquid_ferocity.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier Ruby Suffix: Notable Passive Skills in Radius also grant +(5—7)% to Fire Resistance Sapphire Suffix: Notable Passive Skills in Radius also grant +(5—7)% to Cold Resistance Emerald Suffix: Notable Passive Skills in Radius also grant +(5—7)% to Lightning Resistance Diamond Suffix: Notable Passive Skills in Radius also grant +(4—5)% to Chaos Resistance"
     }
   },
   {
@@ -2358,18 +2241,6 @@
     }
   },
   {
-    "id": "Essence of Delirium",
-    "name": "Essence of Delirium",
-    "categoryId": "Currency",
-    "group": "Essence",
-    "iconUrl": "assets/img/currency/essence_of_delirium.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nBody Armour: Allocates a random Notable Passive Skill"
-    }
-  },
-  {
     "id": "Essence of Horror",
     "name": "Essence of Horror",
     "categoryId": "Augment",
@@ -2727,7 +2598,7 @@
     "id": "Petition Splinter",
     "name": "Petition Splinter",
     "categoryId": "Currency",
-    "group": "Basic",
+    "group": "Ritual",
     "iconUrl": "assets/img/currency/petition_splinter.webp",
     "width": 1,
     "height": 1
@@ -3378,7 +3249,7 @@
     "id": "Head of the King",
     "name": "Head of the King",
     "categoryId": "Map Fragments",
-    "group": "Base",
+    "group": "Ritual",
     "iconUrl": "assets/img/mapFragments/head_of_the_king.webp",
     "width": 2,
     "height": 1
@@ -3396,7 +3267,7 @@
     "id": "An Audience with the King",
     "name": "An Audience with the King",
     "categoryId": "Map Fragments",
-    "group": "Base",
+    "group": "Ritual",
     "iconUrl": "assets/img/mapFragments/an_audience_with_the_king.webp",
     "width": 1,
     "height": 1
@@ -3405,7 +3276,7 @@
     "id": "Kulemak's Invitation",
     "name": "Kulemak's Invitation",
     "categoryId": "Map Fragments",
-    "group": "Base",
+    "group": "Abyssal",
     "iconUrl": "assets/img/mapFragments/kulemak_s_invitation.webp",
     "width": 1,
     "height": 1
@@ -3474,14 +3345,83 @@
     "group": "Base",
     "iconUrl": "assets/img/mapFragments/simulacrum.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "Adds the Simulacrum to a Map"
+    }
   },
   {
     "id": "Sacred Bloom",
     "name": "Sacred Bloom",
     "categoryId": "Map Fragments",
     "group": "Base",
-    "iconUrl": "",
+    "iconUrl": "assets/img/mapFragments/sacred_bloom.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds a Viridian Wildwood to a Map and all Maps connected to it"
+    }
+  },
+  {
+    "id": "Ancient Crisis Fragment",
+    "name": "Ancient Crisis Fragment",
+    "categoryId": "Pinnacle Keys",
+    "group": "Pinnacle Keys",
+    "iconUrl": "assets/img/pinnacleKeys/ancient_crisis_fragment.webp",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "id": "Faded Crisis Fragment",
+    "name": "Faded Crisis Fragment",
+    "categoryId": "Pinnacle Keys",
+    "group": "Pinnacle Keys",
+    "iconUrl": "assets/img/pinnacleKeys/faded_crisis_fragment.webp",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "id": "Weathered Crisis Fragment",
+    "name": "Weathered Crisis Fragment",
+    "categoryId": "Pinnacle Keys",
+    "group": "Pinnacle Keys",
+    "iconUrl": "assets/img/pinnacleKeys/weathered_crisis_fragment.webp",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "id": "Origin Cradle",
+    "name": "Origin Cradle",
+    "categoryId": "Pinnacle Keys",
+    "group": "Pinnacle Keys",
+    "iconUrl": "assets/img/pinnacleKeys/origin_cradle.webp",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "id": "Origin Spark",
+    "name": "Origin Spark",
+    "categoryId": "Pinnacle Keys",
+    "group": "Pinnacle Keys",
+    "iconUrl": "assets/img/pinnacleKeys/origin_spark.webp",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "id": "Origin Core",
+    "name": "Origin Core",
+    "categoryId": "Pinnacle Keys",
+    "group": "Pinnacle Keys",
+    "iconUrl": "assets/img/pinnacleKeys/origin_core.webp",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "id": "Call of the Shadows",
+    "name": "Call of the Shadows",
+    "categoryId": "Pinnacle Keys",
+    "group": "Ritual",
+    "iconUrl": "assets/img/pinnacleKeys/call_of_the_shadows.webp",
     "width": 1,
     "height": 1
   },
@@ -3551,7 +3491,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Can grow into a  on the Genesis Tree"
+      "description": "Can grow into a Breachstone on the Genesis Tree"
     }
   },
   {
@@ -3875,7 +3815,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "While this item is active in your inventory your next Gamble purchase will have a 50% chance of costing no Gold and not consuming this"
+      "description": "While this item is active in your inventory your next Gamble purchase will have a 50% chance of costing no Gold and not consuming this Omen"
     }
   },
   {
@@ -3889,15 +3829,6 @@
     "tooltip": {
       "description": "While this item is active in your inventory your next sold item's Gold value will be incorrectly assessed by the Vendor"
     }
-  },
-  {
-    "id": "Omen of Recombination",
-    "name": "Omen of Recombination",
-    "categoryId": "Omen",
-    "group": "Ritual",
-    "iconUrl": "assets/img/omens/omen_of_recombination.webp",
-    "width": 1,
-    "height": 1
   },
   {
     "id": "Omen of the Blessed",
@@ -3978,7 +3909,10 @@
     "group": "Ritual",
     "iconUrl": "assets/img/omens/omen_of_the_ancients.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "While this item is active in your inventory your next Orb of Chance will upgrade the Item to a random Unique of the same Item Class"
+    }
   },
   {
     "id": "Omen of Sanctification",
@@ -5521,162 +5455,216 @@
     "name": "Jiquani's Soul Core of Automation",
     "categoryId": "Augment",
     "group": "Soul Core",
-    "iconUrl": "",
+    "iconUrl": "assets/img/augments/jiquani_s_soul_core_of_automation.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "Weapon: +1 to Level of all Totem Skill Gems"
+    }
   },
   {
     "id": "Jiquani's Soul Core of Malediction",
     "name": "Jiquani's Soul Core of Malediction",
     "categoryId": "Augment",
     "group": "Soul Core",
-    "iconUrl": "",
+    "iconUrl": "assets/img/augments/jiquani_s_soul_core_of_malediction.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "Weapon: +1 to Level of all Curse Skills"
+    }
   },
   {
     "id": "Jiquani's Soul Core of Targeting",
     "name": "Jiquani's Soul Core of Targeting",
     "categoryId": "Augment",
     "group": "Soul Core",
-    "iconUrl": "",
+    "iconUrl": "assets/img/augments/jiquani_s_soul_core_of_targeting.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "Weapon: +1 to Level of all Mark Skills"
+    }
   },
   {
     "id": "Jiquani's Soul Core of Rallying",
     "name": "Jiquani's Soul Core of Rallying",
     "categoryId": "Augment",
     "group": "Soul Core",
-    "iconUrl": "",
+    "iconUrl": "assets/img/augments/jiquani_s_soul_core_of_rallying.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "Weapon: +1 to Level of all Warcry Skill Gems"
+    }
   },
   {
     "id": "Jiquani's Soul Core of Radiance",
     "name": "Jiquani's Soul Core of Radiance",
     "categoryId": "Augment",
     "group": "Soul Core",
-    "iconUrl": "",
+    "iconUrl": "assets/img/augments/jiquani_s_soul_core_of_radiance.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "Weapon: +1 to Level of all Herald Skill Gems"
+    }
   },
   {
     "id": "Jiquani's Soul Core of Severing",
     "name": "Jiquani's Soul Core of Severing",
     "categoryId": "Augment",
     "group": "Soul Core",
-    "iconUrl": "",
+    "iconUrl": "assets/img/augments/jiquani_s_soul_core_of_severing.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "Weapon: +1 to Level of all Strike Skill Gems"
+    }
   },
   {
     "id": "Jiquani's Soul Core of Rippling",
     "name": "Jiquani's Soul Core of Rippling",
     "categoryId": "Augment",
     "group": "Soul Core",
-    "iconUrl": "",
+    "iconUrl": "assets/img/augments/jiquani_s_soul_core_of_rippling.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "Weapon: +1 to Level of all Nova Skill Gems"
+    }
   },
   {
     "id": "Jiquani's Soul Core of Quaking",
     "name": "Jiquani's Soul Core of Quaking",
     "categoryId": "Augment",
     "group": "Soul Core",
-    "iconUrl": "",
+    "iconUrl": "assets/img/augments/jiquani_s_soul_core_of_quaking.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "Weapon: +1 to Level of all Slam Skill Gems"
+    }
   },
   {
     "id": "Jiquani's Soul Core of Munitions",
     "name": "Jiquani's Soul Core of Munitions",
     "categoryId": "Augment",
     "group": "Soul Core",
-    "iconUrl": "",
+    "iconUrl": "assets/img/augments/jiquani_s_soul_core_of_munitions.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "Weapon: +1 to Level of all Grenade Skill Gems"
+    }
   },
   {
     "id": "Jiquani's Soul Core of Snares",
     "name": "Jiquani's Soul Core of Snares",
     "categoryId": "Augment",
     "group": "Soul Core",
-    "iconUrl": "",
+    "iconUrl": "assets/img/augments/jiquani_s_soul_core_of_snares.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "Weapon: +1 to Level of all Hazard Skill Gems"
+    }
   },
   {
     "id": "Jiquani's Soul Core of Abundance",
     "name": "Jiquani's Soul Core of Abundance",
     "categoryId": "Augment",
     "group": "Soul Core",
-    "iconUrl": "",
+    "iconUrl": "assets/img/augments/jiquani_s_soul_core_of_abundance.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "Weapon: +1 to Level of all Plant Skill Gems"
+    }
   },
   {
     "id": "Jiquani's Soul Core of Squalls",
     "name": "Jiquani's Soul Core of Squalls",
     "categoryId": "Augment",
     "group": "Soul Core",
-    "iconUrl": "",
+    "iconUrl": "assets/img/augments/jiquani_s_soul_core_of_squalls.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "Weapon: +1 to Level of all Wind Skill Gems"
+    }
   },
   {
     "id": "Jiquani's Soul Core of Thundering",
     "name": "Jiquani's Soul Core of Thundering",
     "categoryId": "Augment",
     "group": "Soul Core",
-    "iconUrl": "",
+    "iconUrl": "assets/img/augments/jiquani_s_soul_core_of_thundering.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "Weapon: +1 to Level of all Storm Skill Gems"
+    }
   },
   {
     "id": "Atziri's Soul Core of Devotion",
     "name": "Atziri's Soul Core of Devotion",
     "categoryId": "Augment",
     "group": "Soul Core",
-    "iconUrl": "",
+    "iconUrl": "assets/img/augments/atziri_s_soul_core_of_devotion.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "Helmets: 1% increased Spirit for each Corrupted Item Equipped, Corrupting will always result in change"
+    }
   },
   {
     "id": "Atziri's Soul Core of Vitality",
     "name": "Atziri's Soul Core of Vitality",
     "categoryId": "Augment",
     "group": "Soul Core",
-    "iconUrl": "",
+    "iconUrl": "assets/img/augments/atziri_s_soul_core_of_vitality.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "Body Armours: 1% increased Maximum Life for each Corrupted Item Equipped, Corrupting will always result in change"
+    }
   },
   {
     "id": "Atziri's Soul Core of Alacrity",
     "name": "Atziri's Soul Core of Alacrity",
     "categoryId": "Augment",
     "group": "Soul Core",
-    "iconUrl": "",
+    "iconUrl": "assets/img/augments/atziri_s_soul_core_of_alacrity.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "Gloves: 1% increased Skill Speed for each Corrupted Item Equipped, Corrupting will always result in change"
+    }
   },
   {
     "id": "Atziri's Soul Core of Inoculation",
     "name": "Atziri's Soul Core of Inoculation",
     "categoryId": "Augment",
     "group": "Soul Core",
-    "iconUrl": "",
+    "iconUrl": "assets/img/augments/atziri_s_soul_core_of_inoculation.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "Boots: +2% to Chaos Resistance for each Corrupted Item Equipped, Corrupting will always result in change"
+    }
   },
   {
     "id": "Soul Core of Vizoma",
     "name": "Soul Core of Vizoma",
     "categoryId": "Augment",
     "group": "Soul Core",
-    "iconUrl": "",
+    "iconUrl": "assets/img/augments/soul_core_of_vizoma.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "Martial\nWeapon: +150 to Accuracy Rating"
+    }
   },
   {
     "id": "Soul Core of Tacati",
@@ -6059,7 +6047,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1 Ancient Augment\nBody Armours: You Recoup 50% of Damage taken by your Offe as Life\nGloves: One of your Persistent Minions revives when an Offering expires\nBoots: Sacrifice 10% of maximum Life to gain that much Guard when you Dodge Roll"
+      "description": "Soul Core\nLimited to: 1 Ancient Augment\nBody Armours: You Recoup 50% of Damage taken by your Offerings as Life\nGloves: One of your Persistent Minions revives when an Offering expires\nBoots: Sacrifice 10% of maximum Life to gain that much Guard when you Dodge Roll"
     }
   },
   {
@@ -7728,6 +7716,750 @@
     "height": 1,
     "tooltip": {
       "description": "Rune\nLimited to: 1 Aldur's Legacy\nGloves: +1 to Armour per Strength"
+    }
+  },
+  {
+    "id": "Blackheart Iron Ring",
+    "name": "Blackheart Iron Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/blackheart_iron_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds 1 to 4 Physical Damage to Attacks (3—6) Life Regeneration per second Adds (4—6) to (8—10) Chaos Damage to Attacks +(10—20)% of Armour also applies to Chaos Damage 25% chance to Intimidate Enemies for 4 seconds on Hit"
+    }
+  },
+  {
+    "id": "Icefang Orbit Iron Ring",
+    "name": "Icefang Orbit Iron Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/icefang_orbit_iron_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds 1 to 4 Physical Damage to Attacks Adds (5—7) to (9—13) Physical Damage to Attacks +(20—30) to Dexterity (10—20)% chance to Poison on Hit All Damage taken from Hits while Poisoned Contributes to Magnitude of Chill on you All Damage from Hits against Poisoned targets Contributes to Chill Magnitude (15—25)% increased Magnitude of Poison you inflict"
+    }
+  },
+  {
+    "id": "Prized Pain Iron Ring",
+    "name": "Prized Pain Iron Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/prized_pain_iron_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds 1 to 4 Physical Damage to Attacks +(20—30) to Strength Skills Gain 10% of Mana Cost as Extra Life Cost (24—35) to (36—53) Physical Thorns damage (15—25)% chance to deal your Thorns Damage to Enemies you Hit with Melee Attacks"
+    }
+  },
+  {
+    "id": "Venopuncture Iron Ring",
+    "name": "Venopuncture Iron Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/venopuncture_iron_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds 1 to 4 Physical Damage to Attacks Adds (5—7) to (9—13) Physical Damage to Attacks +(20—30) to Strength All Damage taken from Hits while Bleeding Contributes to Magnitude of Chill on you All Damage from Hits against Bleeding targets Contributes to Chill Magnitude (10—20)% chance to inflict Bleeding on Hit (15—25)% increased Magnitude of Bleeding you inflict"
+    }
+  },
+  {
+    "id": "Doedre's Damning Lazuli Ring",
+    "name": "Doedre's Damning Lazuli Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/doedre_s_damning_lazuli_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(20—30) to maximum Mana +(5—15)% to all Elemental Resistances Gain (1—10) Mana per enemy killed You can apply an additional Curse"
+    }
+  },
+  {
+    "id": "Glowswarm Lazuli Ring",
+    "name": "Glowswarm Lazuli Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/glowswarm_lazuli_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(20—30) to maximum Mana +(40—60) to maximum Mana (20—30)% increased Flask Mana Recovery rate Mana Flasks gain (0.17—0.25) charges per Second Using a Mana Flask grants Guard equal to 100% of Flask's recovery amount for 4 seconds"
+    }
+  },
+  {
+    "id": "Seed of Cataclysm Lazuli Ring",
+    "name": "Seed of Cataclysm Lazuli Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/seed_of_cataclysm_lazuli_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(20—30) to maximum Mana (30—50)% increased Critical Hit Chance for Spells 5% reduced Critical Spell Damage Bonus per Critical Hit you've dealt with Spells Recently +(13—17)% to Chaos Resistance 10% increased Mana Cost of Skills (15—30)% chance for Spell Damage with Critical Hits to be Lucky"
+    }
+  },
+  {
+    "id": "Cracklecreep Ruby Ring",
+    "name": "Cracklecreep Ruby Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/cracklecreep_ruby_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(20—30)% to Fire Resistance (20—30)% increased Fire Damage (3.1—6) Life Regeneration per second (20—30)% increased Mana Regeneration Rate Ignites you inflict spread to other Enemies that stay within 1.5 metres for 1 second"
+    }
+  },
+  {
+    "id": "Blistering Bond Ruby Ring",
+    "name": "Blistering Bond Ruby Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/blistering_bond_ruby_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(20—30)% to Fire Resistance +(40—60) to maximum Life (-15—-10)% to Cold Resistance You take Fire Damage instead of Physical Damage from Bleeding Fire Damage also Contributes to Bleeding Magnitude Bleeding you inflict deals Fire Damage instead of Physical Damage"
+    }
+  },
+  {
+    "id": "Polcirkeln Sapphire Ring",
+    "name": "Polcirkeln Sapphire Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/polcirkeln_sapphire_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(20—30)% to Cold Resistance (20—30)% increased Cold Damage +(40—60) to maximum Mana +(10—15) to Strength Enemies Chilled by your Hits can be Shattered as though Frozen"
+    }
+  },
+  {
+    "id": "Dream Fragments Sapphire Ring",
+    "name": "Dream Fragments Sapphire Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/dream_fragments_sapphire_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Vaal Rings +(20—30)% to Cold Resistance (10—15)% increased maximum Mana (30—50)% increased Mana Regeneration Rate You cannot be Chilled or Frozen"
+    }
+  },
+  {
+    "id": "Whisper of the Brotherhood Sapphire Ring",
+    "name": "Whisper of the Brotherhood Sapphire Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/whisper_of_the_brotherhood_sapphire_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(20—30)% to Cold Resistance (5—10)% increased Skill Speed +(10—20) to Dexterity (25—35)% increased Mana Regeneration Rate 100% of Cold Damage Converted to Lightning Damage"
+    }
+  },
+  {
+    "id": "The Burrower Topaz Ring",
+    "name": "The Burrower Topaz Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/the_burrower_topaz_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(20—30)% to Lightning Resistance -10% to Cold Resistance (30—50)% increased Mana Regeneration Rate Lightning Damage of Enemies Hitting you is Unlucky"
+    }
+  },
+  {
+    "id": "Call of the Brotherhood Topaz Ring",
+    "name": "Call of the Brotherhood Topaz Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/call_of_the_brotherhood_topaz_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(20—30)% to Lightning Resistance +(10—20) to Intelligence (25—35)% increased Mana Regeneration Rate (20—30)% increased Freeze Buildup 100% of Lightning Damage Converted to Cold Damage"
+    }
+  },
+  {
+    "id": "Levinstone Topaz Ring",
+    "name": "Levinstone Topaz Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/levinstone_topaz_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(20—30)% to Lightning Resistance +(40—60) to maximum Mana (10—20)% increased chance to Shock Lightning Skills Chain +1 times (10—20)% increased Magnitude of Shock you inflict"
+    }
+  },
+  {
+    "id": "Ming's Heart Amethyst Ring",
+    "name": "Ming's Heart Amethyst Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/ming_s_heart_amethyst_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(7—13)% to Chaos Resistance 20% reduced maximum Life Gain (30—40)% of Damage as Extra Chaos Damage 30% reduced Global Armour, Evasion and Energy Shield"
+    }
+  },
+  {
+    "id": "Original Sin Amethyst Ring",
+    "name": "Original Sin Amethyst Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/original_sin_amethyst_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(7—13)% to Chaos Resistance +(17—23)% to Chaos Resistance 100% of Elemental Damage Converted to Chaos Damage"
+    }
+  },
+  {
+    "id": "Blackflame Amethyst Ring",
+    "name": "Blackflame Amethyst Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/blackflame_amethyst_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(7—13)% to Chaos Resistance (15—30)% increased Mana Regeneration Rate Ignite you inflict deals Chaos Damage instead of Fire Damage (80—100)% increased Ignite Magnitude (60—75)% reduced Ignite Duration on Enemies Withered you inflict also increases Fire Damage taken Withered does not expire on Enemies Ignited by you use unique blackflame ignite effect [1]"
+    }
+  },
+  {
+    "id": "Veilpiercer Amethyst Ring",
+    "name": "Veilpiercer Amethyst Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/veilpiercer_amethyst_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(7—13)% to Chaos Resistance +(60—100) to maximum Mana +(15—25) to Intelligence Curses you inflict can affect Hexproof Enemies Curses you inflict spread to enemies within 3 metres when Cursed enemy dies Gain 1 Dark Whisper every second there is a Cursed Enemy in your Presence (20—40)% increased Damage with Hits against targets in your Presence"
+    }
+  },
+  {
+    "id": "Vigilant View Emerald Ring",
+    "name": "Vigilant View Emerald Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/vigilant_view_emerald_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(120—160) to Accuracy Rating +(100—150) to Accuracy Rating +(100—150) to Evasion Rating (10—20)% increased Rarity of Items found +(20—30) to Dexterity Enemies have an Accuracy Penalty against you based on Distance Maximum Chance to Evade is 50%"
+    }
+  },
+  {
+    "id": "Death Rush Emerald Ring",
+    "name": "Death Rush Emerald Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/death_rush_emerald_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(120—160) to Accuracy Rating +(75—125) to Accuracy Rating +(75—125) to Evasion Rating Leech 5% of Physical Attack Damage as Life You gain Onslaught for 4 seconds on Kill"
+    }
+  },
+  {
+    "id": "Thief's Torment Emerald Ring",
+    "name": "Thief's Torment Emerald Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/thief_s_torment_emerald_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(120—160) to Accuracy Rating (30—40)% increased Rarity of Items found +(10—15)% to all Elemental Resistances Gain 25 Life per Enemy Hit with Attacks Can't use other Rings Gain 15 Mana per Enemy Hit with Attacks 50% reduced Duration of Curses on you"
+    }
+  },
+  {
+    "id": "Evergrasping Ring Pearl Ring",
+    "name": "Evergrasping Ring Pearl Ring",
+    "categoryId": "Ring",
+    "group": "Breach",
+    "iconUrl": "assets/img/rings/evergrasping_ring_pearl_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "(7—10)% increased Cast Speed +(60—100) to maximum Mana Allies in your Presence Gain (15—25)% of Damage as Extra Chaos Damage Enemies in your Presence Gain (6—12)% of Damage as Extra Chaos Damage"
+    }
+  },
+  {
+    "id": "Snakepit Pearl Ring",
+    "name": "Snakepit Pearl Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/snakepit_pearl_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Vaal Rings (7—10)% increased Cast Speed (20—30)% increased Spell Damage (10—15)% increased Cast Speed Left ring slot: Projectiles from Spells cannot Chain Left ring slot: Projectiles from Spells Fork Right ring slot: Projectiles from Spells Chain +1 times Right ring slot: Projectiles from Spells cannot Fork Projectiles from Spells cannot Pierce"
+    }
+  },
+  {
+    "id": "Heartbound Loop Pearl Ring",
+    "name": "Heartbound Loop Pearl Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/heartbound_loop_pearl_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "(7—10)% increased Cast Speed Minions have (10—15)% increased maximum Life (10—15) Life Regeneration per second (20—40)% increased Mana Regeneration Rate 300 Physical Damage taken on Minion Death Minions Revive (10—15)% faster"
+    }
+  },
+  {
+    "id": "Gifts from Above Prismatic Ring",
+    "name": "Gifts from Above Prismatic Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/gifts_from_above_prismatic_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(7—10)% to all Elemental Resistances (20—30)% increased Critical Hit Chance (20—30)% increased Light Radius (20—30)% increased Rarity of Items Dropped by Enemies killed with a Critical Hit You have Consecrated Ground around you while stationary"
+    }
+  },
+  {
+    "id": "The Taming Prismatic Ring",
+    "name": "The Taming Prismatic Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/the_taming_prismatic_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(7—10)% to all Elemental Resistances +(10—20)% to all Elemental Resistances (10—20)% increased Damage for each type of Elemental Ailment on Enemy Wind Skills which can be boosted by Elemental Ground Surfaces can be boosted by multiple Elemental Ground Surfaces Wind Skills which can be boosted by Elemental Ground Surfaces count as being boosted by Ignited, Shocked, and Chilled Ground"
+    }
+  },
+  {
+    "id": "Perandus Seal Gold Ring",
+    "name": "Perandus Seal Gold Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/perandus_seal_gold_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "(6—15)% increased Rarity of Items found +(30—50) to maximum Mana +(5—10) to all Attributes (10—15)% increased Quantity of Gold Dropped by Slain Enemies"
+    }
+  },
+  {
+    "id": "Andvarius Gold Ring",
+    "name": "Andvarius Gold Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/andvarius_gold_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "(6—15)% increased Rarity of Items found (50—70)% increased Rarity of Items found +10 to Dexterity -20% to all Elemental Resistances"
+    }
+  },
+  {
+    "id": "Ventor's Gamble Gold Ring",
+    "name": "Ventor's Gamble Gold Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/ventor_s_gamble_gold_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "(6—15)% increased Rarity of Items found +(0—80) to maximum Life +(0—20) to Spirit (-25—25)% reduced Rarity of Items found (-40—40)% to Fire Resistance (-40—40)% to Cold Resistance (-40—40)% to Lightning Resistance"
+    }
+  },
+  {
+    "id": "Bursting Decay Unset Ring",
+    "name": "Bursting Decay Unset Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/bursting_decay_unset_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Grants 1 additional Skill Slots (15—25)% increased Rarity of Items found +(17—23)% to Chaos Resistance Lose 5% of maximum Life per second Attacks have added Physical damage equal to 3% of maximum Life"
+    }
+  },
+  {
+    "id": "Grip of Kulemak Abyssal Signet",
+    "name": "Grip of Kulemak Abyssal Signet",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/grip_of_kulemak_abyssal_signet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Inflict Abyssal Wasting on Hit (20—30)% reduced Presence Area of Effect (20—30)% reduced Light Radius"
+    }
+  },
+  {
+    "id": "Berek's Pass Two-Stone Ring",
+    "name": "Berek's Pass Two-Stone Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/berek_s_pass_two_stone_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(12—16)% to Fire and Cold Resistances +(10—20) to Strength and Intelligence +(10—20)% to Fire and Cold Resistances Regenerate (1—2)% of maximum Life per second while Ignited Wind Skills which can be boosted by Elemental Ground Surfaces count as being boosted by Chilled Ground"
+    }
+  },
+  {
+    "id": "Berek's Respite Two-Stone Ring",
+    "name": "Berek's Respite Two-Stone Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/berek_s_respite_two_stone_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(12—16)% to Fire and Lightning Resistances +(10—20) to Strength and Dexterity +(10—20)% to Fire and Lightning Resistances (15—25)% increased Critical Damage Bonus while Shocked Wind Skills which can be boosted by Elemental Ground Surfaces count as being boosted by Ignited Ground"
+    }
+  },
+  {
+    "id": "Berek's Grip Two-Stone Ring",
+    "name": "Berek's Grip Two-Stone Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/berek_s_grip_two_stone_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(12—16)% to Cold and Lightning Resistances +(10—20) to Dexterity and Intelligence +(10—20)% to Cold and Lightning Resistances Hits against you have (35—50)% reduced Critical Hit Chance while you are Chilled Wind Skills which can be boosted by Elemental Ground Surfaces count as being boosted by Shocked Ground"
+    }
+  },
+  {
+    "id": "Kalandra's Touch Ring",
+    "name": "Kalandra's Touch Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/kalandra_s_touch_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Reflects opposite Ring"
+    }
+  },
+  {
+    "id": "Safrin's Resolve Ring",
+    "name": "Safrin's Resolve Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/safrin_s_resolve_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "You can only Socket Ruby Jewels in this item (10—20)% increased Rarity of Items found +(10—20) to all Attributes +(5—10)% to Cold and Lightning Resistances per Equipped Item with a Fire Resistance Modifier Has 1 Jewel Socket (Hidden)"
+    }
+  },
+  {
+    "id": "Eshtera's Path Ring",
+    "name": "Eshtera's Path Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/eshtera_s_path_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "You can only Socket Sapphire Jewels in this item (10—20)% increased Rarity of Items found +(10—20) to all Attributes +(5—10)% to Fire and Cold Resistances per Equipped Item with a Lightning Resistance Modifier Has 1 Jewel Socket (Hidden)"
+    }
+  },
+  {
+    "id": "Zaida's Longevity Ring",
+    "name": "Zaida's Longevity Ring",
+    "categoryId": "Ring",
+    "group": "Base",
+    "iconUrl": "assets/img/rings/zaida_s_longevity_ring.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "You can only Socket Emerald Jewels in this item (10—20)% increased Rarity of Items found +(10—20) to all Attributes +(5—10)% to Fire and Lightning Resistances per Equipped Item with a Cold Resistance Modifier Has 1 Jewel Socket (Hidden)"
+    }
+  },
+  {
+    "id": "The Reliquary Vault",
+    "name": "The Reliquary Vault",
+    "categoryId": "Map Fragments",
+    "group": "Base",
+    "iconUrl": "assets/img/mapFragments/the_reliquary_vault.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Id: MapVoidReliquary Act: Endgame Area Level: 65 map is quest area [1]"
+    }
+  },
+  {
+    "id": "Glacial Lance",
+    "name": "Glacial Lance",
+    "categoryId": "Map Fragments",
+    "group": "Base",
+    "iconUrl": "assets/img/mapFragments/glacial_lance.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "AoE, Projectile, Cold, Duration, Repeatable Tier: 7 Level: (1—20) Cost: (8—55) Mana Attack Speed: 60% of base Attack Damage: (130—405)% of base Projectile Speed: 32.5 metres per Second Converts 80% of Physical damage to Cold damage Number of Projectiles cannot be modified (100—157)% more Magnitude of Chill inflicted (100—157)% more Freeze Buildup Pierces all Targets Projectiles cannot Fork Projectiles cannot Split Chilling radius is 1.2 metres Frenzy-Charged fragment duration is 1 second Fragment duration is 6 seconds Converts 100% of Physical damage to Cold damage 50% more Magnitude of Chill inflicted 50% more Freeze Buildup Explosion length is 2.6 metres"
+    }
+  },
+  {
+    "id": "Escape Shot",
+    "name": "Escape Shot",
+    "categoryId": "Map Fragments",
+    "group": "Base",
+    "iconUrl": "assets/img/mapFragments/escape_shot.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "AoE, Projectile, Trigger, Cold Tier: 1 Level: (1—20) Cost: (11—74) Mana Attack Damage: (65—265)% of base Projectile Speed: 30 metres per Second Converts 80% of Physical damage to Cold damage Number of Projectiles cannot be modified +0.7 seconds to Total Attack Time (300—585)% more Magnitude of Chill inflicted (300—585)% more Freeze Buildup Impact radius is 2.4 metres Detonation Time is 2.5 seconds 80% more Projectile Speed Converts 100% of Physical damage to Cold damage Fires (7—11) Projectiles Explosion radius is 2 metres"
+    }
+  },
+  {
+    "id": "Scavenged Plating",
+    "name": "Scavenged Plating",
+    "categoryId": "Map Fragments",
+    "group": "Base",
+    "iconUrl": "assets/img/mapFragments/scavenged_plating.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Persistent, Physical, Duration Tier: 4 Level: (1—20) Reservation: 30 Spirit Scavenged Plating duration is 8 seconds 4% more Armour per Scavenged Plating Maximum 10 Scavenged Plating (2—43) to (2—64) Thorns per Scavenged Plating"
+    }
+  },
+  {
+    "id": "Fragmentation Rounds",
+    "name": "Fragmentation Rounds",
+    "categoryId": "Map Fragments",
+    "group": "Base",
+    "iconUrl": "assets/img/mapFragments/fragmentation_rounds.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "AoE, Ammunition, Projectile, Payoff, Merging Tier: 1 Level: (1—20) Cost: (7—53) Mana +1 Bolt loaded per clip Consume Freeze on Hit Overwhelm %\nPhysical Damage Reduction Fires 10 fragments per shot Bolts Pierce (2—4) Targets Converts 100% of Physical damage to Cold damage Explosion radius is 2 metres 50% more damage with Hits for explosions originating from a Unique enemy Consumes Freeze on enemies Hit to trigger a secondary explosion at their location Secondary explosions cannot Consume Freeze"
+    }
+  },
+  {
+    "id": "Incendiary Shot",
+    "name": "Incendiary Shot",
+    "categoryId": "Map Fragments",
+    "group": "Base",
+    "iconUrl": "assets/img/mapFragments/incendiary_shot.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "AoE, Ammunition, Projectile, Fire, Merging Tier: 3 Level: (1—20) Cost: (6—44) Mana +1 Bolt loaded per clip Converts 80% of Physical damage to Fire damage Ignites you inflict with this skill deal Damage 200% faster Inflicts 300% more Flammability Magnitude Consumes 15 Heat if possible to gain 100% more Ignite Magnitude Bolts shatter on impact, dealing Damage in a 1.9 metre cone Fires 10 fragments per shot 30% increased Ignite duration for each Fragment in a single hit"
+    }
+  },
+  {
+    "id": "Permafrost Bolts",
+    "name": "Permafrost Bolts",
+    "categoryId": "Map Fragments",
+    "group": "Base",
+    "iconUrl": "assets/img/mapFragments/permafrost_bolts.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "AoE, Ammunition, Projectile, Cold, Merging Tier: 1 Level: (1—20) Cost: (6—44) Mana +1 Bolt loaded per clip Converts 80% of Physical damage to Cold damage Pierces (2—4) targets (200—504)% more Magnitude of Chill inflicted (200—504)% more Freeze Buildup Bolts shatter on impact, dealing Damage in a 2.7 metre cone Fires 10 fragments per shot"
+    }
+  },
+  {
+    "id": "Galvanic Shards",
+    "name": "Galvanic Shards",
+    "categoryId": "Map Fragments",
+    "group": "Base",
+    "iconUrl": "assets/img/mapFragments/galvanic_shards.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Ammunition, Projectile, Lightning, Chaining, Merging Tier: 5 Level: (1—20) Cost: (6—44) Mana 1 Bolt loaded per clip Converts 60% of Physical damage to Lightning damage Fires 8 fragments per shot Converts 100% of Physical damage to Lightning damage Beam Chains to 1 enemies"
+    }
+  },
+  {
+    "id": "Freezing Salvo",
+    "name": "Freezing Salvo",
+    "categoryId": "Map Fragments",
+    "group": "Base",
+    "iconUrl": "assets/img/mapFragments/freezing_salvo.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "AoE, Projectile, Cold, Repeatable Tier: 3 Level: (1—20) Cost: (15—105) Mana Attack Damage: (48—150)% of base Projectile Speed: 7.5 metres per Second Supported Skills Repeat 1 time per Seal broken Converts 80% of Physical damage to Cold damage Modifiers to number of Projectiles instead apply to the number of times this skill Repeats (30—68)% more Magnitude of Chill inflicted (30—68)% more Freeze Buildup Maximum 10 Seals Gains a Seal every 0.75 seconds Impact radius is 1.2 metres"
+    }
+  },
+  {
+    "id": "Righteous Descent",
+    "name": "Righteous Descent",
+    "categoryId": "Map Fragments",
+    "group": "Base",
+    "iconUrl": "assets/img/mapFragments/righteous_descent.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "AoE, Melee, Slam, Physical, Lightning, Travel Level: (1—20) Cost: 0 Mana Cooldown Time: 10.00 s Attack Damage: (200—724)% of base Converts 40% of Physical damage to Lightning damage +2 seconds to Total Attack Time Impact radius is 2.5 metres Will Consume a Fragment of Divinity within 3 metres of you or targeted location when you leap to become Empowered Converts 80% of Physical damage to Lightning damage Impact radius is 4 metres Does not consume a Cooldown Use Recover 10% of maximum Life over 2 seconds Recover 10% of maximum Mana over 2 seconds"
+    }
+  },
+  {
+    "id": "Ice Fragments",
+    "name": "Ice Fragments",
+    "categoryId": "Map Fragments",
+    "group": "Base",
+    "iconUrl": "assets/img/mapFragments/ice_fragments.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "AoE, Projectile, Trigger, Cold Level: (1—20) Attack Damage: (45—140)% of base Projectile Speed: 3.2 metres per Second Detonation Time is 2.5 seconds 60% more Projectile Speed Converts 100% of Physical damage to Cold damage Fires 3 Projectiles Explosion radius is 1.8 metres"
+    }
+  },
+  {
+    "id": "Shred",
+    "name": "Shred",
+    "categoryId": "Map Fragments",
+    "group": "Base",
+    "iconUrl": "assets/img/mapFragments/shred.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Shapeshift, Werewolf, AoE, Melee, Strike, Projectile, Trigger, Cold, Payoff Level: (1—20) Cost: 0 Mana Attack Speed: 200% of base Attack Damage: (40—125)% of base Triggers Ice Fragments on Hit against Frozen enemies, no more than once per use 35% more Attack Speed 55% less Attack Speed +0.6 metres to Melee Strike Range Detonation Time is 2.5 seconds 60% more Projectile Speed Converts 100% of Physical damage to Cold damage Fires 3 Projectiles Explosion radius is 1.8 metres"
+    }
+  },
+  {
+    "id": "Cross Slash",
+    "name": "Cross Slash",
+    "categoryId": "Map Fragments",
+    "group": "Base",
+    "iconUrl": "assets/img/mapFragments/cross_slash.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Shapeshift, Werewolf, AoE, Melee Tier: 7 Level: (1—20) Cost: (10—67) Mana Cooldown Time: 2.00 s Attack Speed: 110% of base Attack Damage: (65—235)% of base Gouge length is 4.7 metres Gouge width is 1.6 metres Flings Ice Fragments within 7 metres Gouge length is 2.4 metres"
+    }
+  },
+  {
+    "id": "Ice-Tipped Arrows",
+    "name": "Ice-Tipped Arrows",
+    "categoryId": "Map Fragments",
+    "group": "Base",
+    "iconUrl": "assets/img/mapFragments/ice_tipped_arrows.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Attack, Buff, AoE, Projectile, Trigger, Cold, Duration Tier: 5 Level: (1—20) Cost: (14—63) Mana Cooldown Time: 12.00 s Cast Time: 0.70 sec Maximum Buff duration is 20 seconds Empowers 4 Attacks Detonation Time is 2.5 seconds 50% more Projectile Speed Converts 100% of Physical damage to Cold damage Fires 5 Projectiles Explosion radius is 1.8 metres"
+    }
+  },
+  {
+    "id": "Fragments Of The Past",
+    "name": "Fragments Of The Past",
+    "categoryId": "Map Fragments",
+    "group": "Base",
+    "iconUrl": "assets/img/mapFragments/fragments_of_the_past.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "AoE, Projectile, Trigger, Sustained, Cold, Duration Level: (1—20) Cost: (11—59) Ward Attack Speed: 60% of base Attack Damage: (50—204)% of base Projectile Speed: 3.2 metres per Second Eruption radius is 1.2 metres Limit 1 Volcanoes Volcano duration is 8 seconds Initial eruption Triggers Ice Fragments with 2 additional Projectiles Triggers Ice Fragments every 0.5 seconds Detonation Time is 2.5 seconds 60% more Projectile Speed Converts 100% of Physical damage to Cold damage Fires 2 Projectiles Explosion radius is 1.8 metres"
+    }
+  },
+  {
+    "id": "Frozen Spite",
+    "name": "Frozen Spite",
+    "categoryId": "Map Fragments",
+    "group": "Base",
+    "iconUrl": "assets/img/mapFragments/frozen_spite.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "AoE, Projectile, Trigger, Cold Category: Frozen Spite Tier: 2 Supported Skills trigger Ice Fragments on killing Frozen Enemies Detonation Time is 1.5 seconds Deals 10% of Frozen target's Maximum Life as Cold Damage Cannot Freeze Fires 3 Projectiles Explosion radius is 1.5 metres"
+    }
+  },
+  {
+    "id": "Trickster's Shard",
+    "name": "Trickster's Shard",
+    "categoryId": "Map Fragments",
+    "group": "Base",
+    "iconUrl": "assets/img/mapFragments/trickster_s_shard.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Lineage, Spell, AoE, Trigger, Duration Category: Spell Echo Supported Spells Trigger Fragment Self Supported Spells deal 50% less Damage when cast by Fractured Mimics Fractured Mimics are created within 1.5 metres Fractured Mimic duration is 5 seconds Limit 4 Fractured Mimics"
+    }
+  },
+  {
+    "id": "Vruun's Aftermath",
+    "name": "Vruun's Aftermath",
+    "categoryId": "Map Fragments",
+    "group": "Base",
+    "iconUrl": "assets/img/mapFragments/vruun_s_aftermath.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Lineage, Warcry Category: Vruun's Aftermath Supported Warcries cause Ice Crystals to explode Supported Warcries Detonate your Ice Fragments Supported Warcries Empower 3 additional Attacks if they destroy at least 5 total Ice Crystals and Ice Fragments"
+    }
+  },
+  {
+    "id": "The Ordained Grand Spear",
+    "name": "The Ordained Grand Spear",
+    "categoryId": "Map Fragments",
+    "group": "Base",
+    "iconUrl": "assets/img/mapFragments/the_ordained_grand_spear.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Spears Physical Damage: (140-196) to (210-294) Critical Hit Chance: 5%\nAttacks per Second: 1.4 Weapon Range: 1.5 Lightning Damage: 1 to (200-300) Grants Skill: Spear Throw Grants Skill: Level 18 Righteous Descent 25% increased Melee Strike Range with this weapon (150—250)% increased Physical Damage Adds 1 to (200—300) Lightning Damage +(5—8)% to Critical Hit Chance Life Leech recovers based on your Lightning damage as well as Physical damage Create a Fragment of Divinity in your Presence every 4 seconds"
+    }
+  },
+  {
+    "id": "Spear Throw",
+    "name": "Spear Throw",
+    "categoryId": "Map Fragments",
+    "group": "Base",
+    "iconUrl": "assets/img/mapFragments/spear_throw.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "AoE, Projectile, Repeatable Level: (1—20) Attack Speed: 70% of base Attack Damage: (125—390)% of base Projectile Speed: 37 metres per Second Explosion radius is 2 metres"
+    }
+  },
+  {
+    "id": "Darkness Enthroned Fine Belt",
+    "name": "Darkness Enthroned Fine Belt",
+    "categoryId": "Augment",
+    "group": "Rune",
+    "iconUrl": "assets/img/augments/darkness_enthroned_fine_belt.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Belts Has (1—3) Charm Slots Flasks gain 0.17 charges per Second (50—100)% increased effect of Socketed Augment Items This item gains bonuses from Socketed Items as though it was a Body Armour Has 2 Augment Sockets (Hidden)"
+    }
+  },
+  {
+    "id": "Spirit Walker",
+    "name": "Spirit Walker",
+    "categoryId": "Augment",
+    "group": "Rune",
+    "iconUrl": "assets/img/augments/spirit_walker.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Character: Huntress"
+    }
+  },
+  {
+    "id": "Huntress",
+    "name": "Huntress",
+    "categoryId": "Augment",
+    "group": "Rune",
+    "iconUrl": "assets/img/augments/huntress.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Gender: F Strength: 7 Dexterity: 15 Intelligence: 7\nWeapon: Spear"
     }
   }
 ]

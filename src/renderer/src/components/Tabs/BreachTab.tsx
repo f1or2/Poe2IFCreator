@@ -2,20 +2,10 @@ import React from 'react';
 import { Slot } from '../Stash/Slot';
 import { useStashSlotSelection } from '../../hooks/useStashSlotSelection';
 import itemsData from '../../../../data/itemsDb.json';
-import './BreachTab.css';
+import { ItemRecord } from '../../types/Item';
+import './TabStyle.css';
 
-interface ItemRecord {
-  id: string;
-  name: string;
-  categoryId: string;
-  group: string;
-  iconUrl: string;
-  width?: number;
-  height?: number;
-  tooltip?: {
-    description?: string;
-  };
-}
+
 
 // Динамічно визначаємо папку залежно від categoryId
 const getIcon = (id: string, categoryId: string) => {
@@ -103,20 +93,20 @@ export const BreachTab: React.FC = () => {
   );
 
   return (
-    <div className="breach-tab-container">
+    <div className="tab-container">
       {/* Секція валюти */}
-      <div className="breach-section">
-        <h3 className="breach-section-title">Breach Currency</h3>
-        <div className="breach-tab-grid">
+      <div className="section">
+        <h3 className="section-title">Breach Currency</h3>
+        <div className="tab-grid">
           {breachCurrency.map(renderSlot)}
         </div>
       </div>
 
       {/* Секція кілець */}
       {breachRings.length > 0 && (
-        <div className="breach-section">
-          <h3 className="breach-section-title">Breach Rings</h3>
-          <div className="breach-tab-grid">
+        <div className="section">
+          <h3 className="section-title">Breach Rings</h3>
+          <div className="tab-grid">
             {breachRings.map(renderSlot)}
           </div>
         </div>
@@ -124,9 +114,9 @@ export const BreachTab: React.FC = () => {
 
       {/* Секція wombgifts */}
       {wombgifts.length > 0 && (
-        <div className="breach-section">
-          <h3 className="breach-section-title">Wombgifts</h3>
-          <div className="breach-tab-grid">
+        <div className="section">
+          <h3 className="section-title">Wombgifts</h3>
+          <div className="tab-grid">
             {wombgifts.map(renderSlot)}
           </div>
         </div>
@@ -134,9 +124,9 @@ export const BreachTab: React.FC = () => {
 
       {/* Секція фрагментів */}
       {breachFragment.length > 0 && (
-        <div className="breach-section">
-          <h3 className="breach-section-title">Breach Fragment</h3>
-          <div className="breach-tab-grid">
+        <div className="section">
+          <h3 className="section-title">Breach Fragment</h3>
+          <div className="tab-grid">
             {breachFragment.map(renderSlot)}
           </div>
         </div>

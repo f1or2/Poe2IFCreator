@@ -2,19 +2,8 @@ import React from 'react';
 import { Slot } from '../Stash/Slot';
 import { useStashSlotSelection } from '../../hooks/useStashSlotSelection';
 import itemsData from '../../../../data/itemsDb.json';
-import './CurrencyTab.css';
-interface ItemRecord {
-  id: string;
-  name: string;
-  categoryId: string;
-  group: string;
-  iconUrl: string;
-  width?: number;
-  height?: number;
-  tooltip?: {
-    description?: string;
-  };
-}
+import { ItemRecord } from '../../types/Item';
+import './TabStyle.css';
 
 const getTierBadge = (name: string): string | undefined => {
   const lower = name.toLowerCase();
@@ -44,8 +33,8 @@ const basicCurrencyItems = React.useMemo(() => {
   }, []);
 
   return (
-    <div className="currency-tab-container">
-      <div className="currency-tab-grid">
+    <div className="tab-container">
+      <div className="tab-grid">
         {basicCurrencyItems.map((item) => (
           <Slot
             key={item.id}

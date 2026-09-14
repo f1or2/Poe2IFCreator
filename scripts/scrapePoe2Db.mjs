@@ -2,19 +2,29 @@ import fs from 'fs';
 import path from 'path';
 import * as cheerio from 'cheerio';
 
-const BASE_URL = 'https://poe2db.tw';
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+// ============================================================================
+// КОНФІГУРАЦІЯ ТА КОНСТАНТИ
+// ============================================================================
 
-const BROWSER_HEADERS = {
-  'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
-  'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
-  'Accept-Language': 'en-US,en;q=0.9',
-  'Referer': 'https://poe2db.tw/'
+const CONFIG = {
+  baseUrl: 'https://poe2db.tw',
+  outputPath: path.resolve('./src/data/itemsDb.json'),
+  assetsBaseDir: './src/renderer/src/assets/img',
+  delays: {
+    downloadImage: 150,
+    pageRetry: 3000,
+    betweenItems: 350,
+    betweenTargets: 1000
+  },
+  headers: {
+    'User-Agent':
+      'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+    'Accept':
+      'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
+    'Accept-Language': 'en-US,en;q=0.9',
+    'Referer': 'https://poe2db.tw/'
+  }
 };
-
-// ============================================================================
-// НАЛАШТУВАННЯ РОЗМІРІВ ТА ФІЛЬТРАЦІЇ
-// ============================================================================
 
 const CUSTOM_DIMENSIONS = {
   'Head of the King': { width: 2, height: 1 },
@@ -22,35 +32,59 @@ const CUSTOM_DIMENSIONS = {
   'The Triskelion Reforged': { width: 2, height: 2 }
 };
 
-function getItemDimensions(name) {
-  if (CUSTOM_DIMENSIONS[name]) {
-    return CUSTOM_DIMENSIONS[name];
-  }
-  return { width: 1, height: 1 };
-}
+const SCARAB_TIERS = ['rusted', 'polished', 'gilded', 'winged'];
+
+const DISALLOWED_KEYWORDS = [
+  'to the goddess',
+  'fragment of the',
+  'scarab',
+  'homogenising',
+  'dnt-unused',
+  'calamity',
+  'of recombination',
+  'subtree',
+  'sub-tree',
+  'passive skill',
+  'keystone',
+  'notable'
+];
+
+const DESC_SELECTORS = [
+  '.explicitMod',
+  '.implicitMod',
+  '.stats',
+  '.item_format .text-magic',
+  '.item_format .magic',
+  '.property',
+  '.descrText',
+  '.text-default',
+  '.text-normal',
+  '.text-unique',
+  '.unique',
+  '.text-white',
+  'a.unique',
+  '.mod-title'
+].join(', ');
 
 // ============================================================================
-// Відсіювання предметів з PoE 1
+// УТИЛІТИ ТА ВАЛІДАЦІЯ
 // ============================================================================
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+function getItemDimensions(name) {
+  return CUSTOM_DIMENSIONS[name] || { width: 1, height: 1 };
+}
 
 function isLegacyPoE1Item(name, description = '') {
   const lowerName = name.toLowerCase();
   const lowerDesc = description.toLowerCase();
 
-  const scarabTiers = ['rusted', 'polished', 'gilded', 'winged'];
-  if (scarabTiers.some((tier) => lowerName.startsWith(tier))) {
+  if (SCARAB_TIERS.some((tier) => lowerName.startsWith(tier))) {
     return true;
   }
 
-  const poe1Keywords = [
-    'to the goddess',
-    'fragment of the',
-    'scarab',
-    'homogenising',
-    'dnt-unused'
-  ];
-
-  if (poe1Keywords.some((kw) => lowerName.includes(kw))) {
+  if (DISALLOWED_KEYWORDS.some((kw) => lowerName.includes(kw))) {
     return true;
   }
 
@@ -61,17 +95,72 @@ function isLegacyPoE1Item(name, description = '') {
     return true;
   }
 
+  if (DISALLOWED_KEYWORDS.some((kw) => lowerDesc.includes(kw))) {
+    return true;
+  }
+
   return false;
 }
 
 // ============================================================================
-// КОНФІГ ТА ФЕТЧИНГ
+// ОБРОБКА ТА ОЧИЩЕННЯ ТЕКСТУ ПІДКАЗОК
+// ============================================================================
+
+function formatTooltipDescription(rawDescription) {
+  if (!rawDescription) return '';
+
+  let description = rawDescription;
+
+  // Очищення тільки на початку та в кінці рядка
+  description = description
+    .replace(/^Stackable Currency\s*/gi, '')
+    .replace(/^Rings\s*/gi, '')
+    .replace(/^Map Fragments?\s*/gi, '')
+    .replace(/^['’]?s Quest Items\s*/gi, '')
+    .replace(/^Quest Items\s*/gi, '')
+    .replace(/^Breachstones?\s*/gi, '')
+    .replace(/^Wombgifts\s*/gi, '')
+    .replace(/^Omen\s*/gi, '')
+    .replace(/^Abyssal Eye\s*/gi, '')
+    .replace(/^Pinnacle Keys\s*/gi, '')
+    .replace(/^(?:\s*---\s*)+/g, '')
+    .replace(/(?:\s*---\s*)+$/g, '')
+    .trim();
+
+  // Форматування перенесення рядків перед слотами екіпірування
+  description = description
+    .replace(/\s*(Helmets?:)/gi, '\n$1')
+    .replace(/\s*(Body Armours?:)/gi, '\n$1')
+    .replace(/\s*(Boots?:)/gi, '\n$1')
+    .replace(/\s*(Gloves?:)/gi, '\n$1')
+    .replace(/\s*(Weapons?:|Bows?:|Wands?:)/gi, '\n$1')
+    .replace(/\s*(Shields?:|Quivers?:)/gi, '\n$1')
+    .replace(/\s*(Amulets?:|Rings?:|Belts?:)/gi, '\n$1')
+    .replace(/\s*(Limited to:)/gi, '\n$1')
+    .replace(/(%)\s*([A-Z])/g, '$1\n$2')
+    .trim();
+
+  return description;
+}
+
+function extractFallbackDescription($h) {
+  return $h('span[style*="color"], span.magic, span.text-magic')
+    .not(':contains("Stack Size")')
+    .first()
+    .text()
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+// ============================================================================
+// КОНФІГУРАЦІЯ ЦІЛЕЙ (SCRAPE TARGETS)
 // ============================================================================
 
 const SCRAPE_TARGETS = [
   //==========================
   //        Currency
   //==========================
+/*
   {
     url: '/us/Stackable_Currency',
     categoryId: 'Currency',
@@ -110,12 +199,13 @@ const SCRAPE_TARGETS = [
         lower.includes('extraction')
       ) return 'Temple';
       if (
-        lower.includes('ritual') 
+        lower.includes('ritual') ||
+        lower.includes('petition')
       ) return 'Ritual';
       if (
         lower.includes('jawbone') ||
         lower.includes('rib') ||
-        lower.includes('collarbone')||
+        lower.includes('collarbone') ||
         lower.includes('preserved')
       ) return 'Abyssal';
       if (
@@ -150,7 +240,7 @@ const SCRAPE_TARGETS = [
       }
       return 'Base';
     }
-  },
+  },*/
 
   //==============================
   //        Fragments
@@ -161,10 +251,26 @@ const SCRAPE_TARGETS = [
     folder: 'mapFragments',
     getGroup: (name) => {
       const lower = name.toLowerCase();
-      if (lower.includes('breachlord')) {
-        return 'Breach';
-      }
+      if (lower.includes('breachlord')) return 'Breach';
+      if (lower.includes('king')) return 'Ritual';
+      if (lower.includes('kulemak')) return 'Abyssal';
       return 'Base';
+    }
+  },
+/*
+  //==============================
+  //        Pinnacle Keys
+  //==============================
+  {
+    url: '/us/Pinnacle_Keys',
+    categoryId: 'Pinnacle Keys',
+    folder: 'pinnacleKeys',
+    getGroup: (name) => {
+      const lower = name.toLowerCase();
+      if (lower.includes('Crisis')) return 'The Arbiter of Ash';
+      if (lower.includes('Origin')) return 'The Arbiter of Divinity';
+      if (lower.includes('call of the shadow')) return 'Ritual';
+      return 'Pinnacle Keys';
     }
   },
 
@@ -186,12 +292,13 @@ const SCRAPE_TARGETS = [
     url: '/us/Wombgifts',
     categoryId: 'Wombgifts',
     folder: 'wombgifts',
-    getGroup: () => 'Breach',
+    getGroup: () => 'Breach'
   },
-
+*/
   //==============================
-  //        Omen (РОЗКОМЕНТОВАНО)
+  //        Omen
   //==============================
+  /*
   {
     url: '/us/Omen',
     categoryId: 'Omen',
@@ -204,21 +311,16 @@ const SCRAPE_TARGETS = [
       const lowerName = name.toLowerCase();
       const lowerDesc = description.toLowerCase();
 
-      if (
-        lowerDesc.includes('desecrat') || 
-        lowerName.includes('abyssal')
-      ) {
+      if (lowerDesc.includes('desecrat') || lowerName.includes('abyssal')) {
         return 'Abyssal';
       }
-
       if (lowerName.includes('saga')) {
         return 'Expedition';
       }
-
       return 'Ritual';
-    } 
-  },
-
+    }
+  },*/
+/*
   //==============================
   //        Augment
   //==============================
@@ -229,56 +331,41 @@ const SCRAPE_TARGETS = [
     getGroup: (name = '') => {
       const lowerName = name.toLowerCase();
 
-      if (lowerName.includes('gaze')) {
-        return 'Abyssal';
-      }
-
-      if (lowerName.includes('idol')) {
-        return 'Idol';
-      }
-
-      if (lowerName.includes('soul core')) {
-        return 'Soul Core';
-      }
-
-      if (lowerName.includes('thesis') || lowerName.includes('emergent') || lowerName.includes('carved')) {
+      if (lowerName.includes('gaze')) return 'Abyssal';
+      if (lowerName.includes('idol')) return 'Idol';
+      if (lowerName.includes('soul core')) return 'Soul Core';
+      if (
+        lowerName.includes('thesis') ||
+        lowerName.includes('emergent') ||
+        lowerName.includes('carved')
+      ) {
         return 'Ancient Augment';
       }
+      if (lowerName.includes('raven')) return 'Delirium';
 
-      if (lowerName.includes('raven')) {
-        return 'Delirium';
-      }
+      const expeditionPrefixes = [
+        'aldur', 'legacy', 'serle', 'cadigan', 'astrid',
+        'uhtred', 'kolr', 'vorana', 'thrud', 'medved', 'katla'
+      ];
 
-      if (
-        lowerName.includes('aldur') || 
-        lowerName.includes('legacy') ||
-        lowerName.includes('serle') ||
-        lowerName.includes('cadigan') ||
-        lowerName.includes('astrid') ||
-        lowerName.includes('uhtred') ||
-        lowerName.includes('kolr') ||
-        lowerName.includes('vorana') ||
-        lowerName.includes('thrud') ||
-        lowerName.includes('medved') ||
-        lowerName.includes('katla')
-      ) {
+      if (expeditionPrefixes.some((prefix) => lowerName.includes(prefix))) {
         return 'Expedition';
       }
 
       return 'Rune';
-    } 
-  },
+    }
+  }*/
 ];
 
 // ===============================================
-//        Завантаження картинки з PoeDB
+//        МЕРЕЖЕВІ ЗАПИТИ ТА АСЕТИ
 // ===============================================
 
 async function downloadImage(url, itemName, subFolder) {
   const safeName = itemName.replace(/[^a-zA-Z0-9]/g, '_').toLowerCase();
   const fileName = `${safeName}.webp`;
 
-  const dirPath = path.resolve(`./src/renderer/src/assets/img/${subFolder}`);
+  const dirPath = path.resolve(path.join(CONFIG.assetsBaseDir, subFolder));
   fs.mkdirSync(dirPath, { recursive: true });
 
   const filePath = path.join(dirPath, fileName);
@@ -289,7 +376,7 @@ async function downloadImage(url, itemName, subFolder) {
   }
 
   try {
-    const response = await fetch(url, { headers: BROWSER_HEADERS });
+    const response = await fetch(url, { headers: CONFIG.headers });
 
     if (!response.ok) {
       console.warn(`\nПомилка завантаження для: ${itemName} (${response.status})`);
@@ -298,7 +385,7 @@ async function downloadImage(url, itemName, subFolder) {
 
     const arrayBuffer = await response.arrayBuffer();
     fs.writeFileSync(filePath, Buffer.from(arrayBuffer));
-    await sleep(150);
+    await sleep(CONFIG.delays.downloadImage);
     return localDbPath;
   } catch (err) {
     console.warn(`\nПомилка мережі при завантаженні ${itemName}:`, err.message);
@@ -306,18 +393,14 @@ async function downloadImage(url, itemName, subFolder) {
   }
 }
 
-// ========================================================
-//        Отримання сторінки та ініціалізація Cheerio
-// ========================================================
-
 async function fetchPage(urlPath, retries = 3) {
-  const fullUrl = `${BASE_URL}${urlPath}`;
+  const fullUrl = `${CONFIG.baseUrl}${urlPath}`;
   console.log(`Завантаження: ${fullUrl}...`);
 
   for (let attempt = 1; attempt <= retries; attempt++) {
     try {
       const response = await fetch(fullUrl, {
-        headers: BROWSER_HEADERS,
+        headers: CONFIG.headers,
         signal: AbortSignal.timeout(10000)
       });
 
@@ -331,7 +414,7 @@ async function fetchPage(urlPath, retries = 3) {
     }
 
     if (attempt < retries) {
-      const delay = attempt * 3000;
+      const delay = attempt * CONFIG.delays.pageRetry;
       console.log(`Очікування ${delay / 1000}с перед наступною спробою...`);
       await sleep(delay);
     }
@@ -340,20 +423,16 @@ async function fetchPage(urlPath, retries = 3) {
   throw new Error(`Не вдалося завантажити сторінку ${fullUrl} після ${retries} спроб.`);
 }
 
-// =========================================
-//        Парсинг підказок до предметів
-// =========================================
-
 async function fetchItemTooltip(hoverUrl) {
   if (!hoverUrl) return null;
 
   try {
     const fullHoverUrl = hoverUrl.startsWith('http')
       ? hoverUrl
-      : `${BASE_URL}${hoverUrl.startsWith('/') ? '' : '/'}${hoverUrl}`;
+      : `${CONFIG.baseUrl}${hoverUrl.startsWith('/') ? '' : '/'}${hoverUrl}`;
 
     const response = await fetch(fullHoverUrl, {
-      headers: BROWSER_HEADERS,
+      headers: CONFIG.headers,
       signal: AbortSignal.timeout(5000)
     });
 
@@ -367,25 +446,23 @@ async function fetchItemTooltip(hoverUrl) {
       $h('img[src*="item/"]').first().attr('src') ||
       '';
 
-    let description = '';
-    
-    const descCandidates = $h(
-      '.explicitMod, .implicitMod, .stats, .item_format .text-magic, .item_format .magic, .property, .descrText, .text-default, .text-normal'
-    );
+    const descCandidates = $h(DESC_SELECTORS);
     const descList = [];
 
     descCandidates.each((_, el) => {
-      // 1. Замінюємо <br> на пробіл, щоб не розривати речення оменів
-      $h(el).find('br').replaceWith(' ');
+      const $el = $h(el).clone();
+      $el.find('br').replaceWith(' ');
 
-      // 2. Нормалізуємо внутрішні пробіли та переноси в один пробіл
-      let text = $h(el).text().replace(/\s+/g, ' ').trim();
+      const text = $el.text().replace(/\s+/g, ' ').trim();
+      const lowerText = text.toLowerCase();
+      const isClassHeader = /^(Omen|Stackable Currency|Currency|Quest Items?|Map Fragments?)$/i.test(text);
 
       if (
         text &&
-        !text.toLowerCase().includes('stack size') &&
-        !text.toLowerCase().includes('requires') &&
-        !text.toLowerCase().includes('item class')
+        !isClassHeader &&
+        !lowerText.includes('stack size') &&
+        !lowerText.includes('requires') &&
+        !lowerText.includes('item class')
       ) {
         if (!descList.includes(text)) {
           descList.push(text);
@@ -393,52 +470,18 @@ async function fetchItemTooltip(hoverUrl) {
       }
     });
 
-    // 3. З'єднуємо всі частини тексту в одне суцільне речення через пробіл
-    description = descList.join(' ').replace(/\s+/g, ' ').trim();
+    let description = descList.join(' ').replace(/\s+/g, ' ').trim();
 
-    // 4. Додатковий fallback, якщо descCandidates не спрацював
     if (!description) {
-      description = $h('span[style*="color"], span.magic, span.text-magic')
-        .not(':contains("Stack Size")')
-        .first()
-        .text()
-        .replace(/\s+/g, ' ')
-        .trim();
+      description = extractFallbackDescription($h);
     }
 
-    if (description) {
-      // 5. Очищення від назв ігрових класів та службових категорій
-      description = description.replace(/Stackable Currency/gi, '').trim();
-      description = description.replace(/Rings/gi, '').trim();
-      description = description.replace(/Map Fragments/gi, '').trim();
-      description = description.replace(/['’]?s Quest Items/gi, '').trim();
-      description = description.replace(/Quest Items/gi, '').trim();
-      description = description.replace(/Breachstones?/gi, '').trim();
-      description = description.replace(/Wombgifts/gi, '').trim();
-      description = description.replace(/Omen/gi, '').trim();
-      description = description.replace(/Abyssal Eye/gi, '').trim();
+    description = formatTooltipDescription(description);
 
-      // 6. Очищення від залишкових маркерів "---"
-      description = description
-        .replace(/^(?:\s*---\s*)+/g, '')
-        .replace(/(?:\s*---\s*)+$/g, '')
-        .trim();
-
-      // 7. Форматуємо перенесення рядків ТІЛЬКИ перед назвами слотів екіпірування
-      description = description
-        .replace(/\s*(Helmets?:)/gi, '\n$1')
-        .replace(/\s*(Body Armours?:)/gi, '\n$1')
-        .replace(/\s*(Boots?:)/gi, '\n$1')
-        .replace(/\s*(Gloves?:)/gi, '\n$1')
-        .replace(/\s*(Weapons?:|Bows?:|Wands?:)/gi, '\n$1')
-        .replace(/\s*(Shields?:|Quivers?:)/gi, '\n$1')
-        .replace(/\s*(Amulets?:|Rings?:|Belts?:)/gi, '\n$1')
-        .replace(/\s*(Limited to:)/gi, '\n$1')
-        .replace(/(%)\s*([A-Z])/g, '$1\n$2')
-        .trim();
-    }
-
-    const instructions = $h('i, em, .text-muted i, .instruction, .flavourText').text().replace(/\s+/g, ' ').trim();
+    const instructions = $h('i, em, .text-muted i, .instruction, .flavourText')
+      .text()
+      .replace(/\s+/g, ' ')
+      .trim();
 
     return {
       description: description || undefined,
@@ -450,18 +493,71 @@ async function fetchItemTooltip(hoverUrl) {
   }
 }
 
+function resolveImageSource($el, tooltipData) {
+  let $img = $el.find('img').first();
+
+  if (!$img.length) {
+    const prevEl = $el.prev('a');
+    if (prevEl.length) $img = prevEl.find('img').first();
+  }
+  if (!$img.length) {
+    const $cell = $el.closest('td');
+    if ($cell.length) $img = $cell.find('img').first();
+  }
+  if (!$img.length) {
+    const $row = $el.closest('tr');
+    if ($row.length) $img = $row.find('img').first();
+  }
+  if (!$img.length) {
+    const $col = $el.closest('.col, .d-flex');
+    if ($col.length) $img = $col.find('img').first();
+  }
+
+  let imgSrc =
+    $img.attr('src') ||
+    $img.attr('data-src') ||
+    $img.attr('data-lazy-src') ||
+    '';
+
+  if ((!imgSrc || /site|logo/i.test(imgSrc)) && tooltipData?.fallbackIcon) {
+    imgSrc = tooltipData.fallbackIcon;
+  }
+
+  return imgSrc;
+}
+
 // ============================================================================
 // ГОЛОВНИЙ ЦИКЛ ПАРСИНГУ
 // ============================================================================
 
 async function scrapeItemClass({ url, categoryId, folder, getGroup, filterItem }) {
   const items = [];
-  const targetDir = path.resolve(`./src/renderer/src/assets/img/${folder}`);
+  const targetDir = path.resolve(path.join(CONFIG.assetsBaseDir, folder));
   fs.mkdirSync(targetDir, { recursive: true });
 
   const $ = await fetchPage(url);
-  const rawLinks = $('a[data-hover*="BaseItemTypes"]')
-    .filter((_, el) => $(el).text().trim().length > 0)
+
+  // Знаходимо посилання на предмети, відсікаючи пасивні вміння та KeywordPopups
+  const rawLinks = $('a[data-hover]')
+    .not('.KeywordPopups')
+    .filter((_, el) => {
+      const hover = $(el).attr('data-hover') || '';
+      const href = $(el).attr('href') || '';
+      const text = $(el).text().trim();
+
+      // Відсікаємо пасивні ноди атласу за URL
+      const isPassive = /passivetree|passiveskill|subtree|keystone|notable/i.test(hover + href);
+      if (isPassive) return false;
+
+      // Приймаємо цільові предмети
+      const isTargetItem =
+        hover.includes('BaseItemTypes') ||
+        hover.includes('Omen') ||
+        href.includes('Omen_') ||
+        href.includes('/us/');
+
+      return text.length > 0 && isTargetItem;
+    })
     .toArray();
 
   const seenUrls = new Set();
@@ -490,11 +586,31 @@ async function scrapeItemClass({ url, categoryId, folder, getGroup, filterItem }
 
     const hoverUrl = $el.attr('data-hover') || '';
     processedCount++;
-    process.stdout.write(`\r[${categoryId}] Обробка (${processedCount}/${itemLinks.length}): ${name}...      `);
+    process.stdout.write(
+      `\r[${categoryId}] Обробка (${processedCount}/${itemLinks.length}): ${name}...      `
+    );
 
-    const tooltipData = await fetchItemTooltip(hoverUrl);
-    await sleep(350);
+    let tooltipData = await fetchItemTooltip(hoverUrl);
+    await sleep(CONFIG.delays.betweenItems);
 
+    // Fallback: якщо запит hover не дав опису, беремо його з батьківської картки
+    if (!tooltipData?.description) {
+      const $card = $el.closest('.col, tr, .d-flex');
+      if ($card.length) {
+        const $mod = $card.find('.explicitMod, .implicitMod, .stats, .descrText').first();
+        if ($mod.length) {
+          const clone = $mod.clone();
+          clone.find('br').replaceWith(' ');
+          const inlineText = formatTooltipDescription(clone.text().replace(/\s+/g, ' ').trim());
+          if (inlineText && inlineText.length > 5) {
+            tooltipData = tooltipData || {};
+            tooltipData.description = inlineText;
+          }
+        }
+      }
+    }
+
+    // Перевірка назви та опису на пасивні ноди / спадщину PoE 1
     if (isLegacyPoE1Item(name, tooltipData?.description)) continue;
 
     const existingItem = items.find((i) => i.id === name);
@@ -511,41 +627,19 @@ async function scrapeItemClass({ url, categoryId, folder, getGroup, filterItem }
       continue;
     }
 
-    let $img = $el.find('img').first();
-    if (!$img.length) {
-      const prevEl = $el.prev('a');
-      if (prevEl.length) $img = prevEl.find('img').first();
-    }
-    if (!$img.length) {
-      const $cell = $el.closest('td');
-      if ($cell.length) $img = $cell.find('img').first();
-    }
-    if (!$img.length) {
-      const $row = $el.closest('tr');
-      if ($row.length) $img = $row.find('img').first();
-    }
-
-    let imgSrc =
-      $img.attr('src') ||
-      $img.attr('data-src') ||
-      $img.attr('data-lazy-src') ||
-      '';
-
-    if ((!imgSrc || /site|logo/i.test(imgSrc)) && tooltipData?.fallbackIcon) {
-      imgSrc = tooltipData.fallbackIcon;
-    }
-
+    const imgSrc = resolveImageSource($el, tooltipData);
     let localPath = '';
+
     if (imgSrc && !/site|logo/i.test(imgSrc)) {
       const remoteIconUrl = imgSrc.startsWith('http')
         ? imgSrc
-        : `${BASE_URL}${imgSrc.startsWith('/') ? '' : '/'}${imgSrc}`;
+        : `${CONFIG.baseUrl}${imgSrc.startsWith('/') ? '' : '/'}${imgSrc}`;
 
       localPath = await downloadImage(remoteIconUrl, name, folder);
     }
 
     const { width, height } = getItemDimensions(name);
-    const hasTooltip = tooltipData && (tooltipData.description || tooltipData.instructions);
+    const hasTooltip = Boolean(tooltipData && (tooltipData.description || tooltipData.instructions));
 
     items.push({
       id: name,
@@ -568,13 +662,16 @@ async function scrapeItemClass({ url, categoryId, folder, getGroup, filterItem }
   return items;
 }
 
+// ============================================================================
+// ТОЧКА ВХОДУ (RUN)
+// ============================================================================
+
 async function run() {
   try {
-    const outputPath = path.resolve('./src/data/itemsDb.json');
-
     let existingItems = [];
-    if (fs.existsSync(outputPath)) {
-      const fileContent = fs.readFileSync(outputPath, 'utf-8').trim();
+
+    if (fs.existsSync(CONFIG.outputPath)) {
+      const fileContent = fs.readFileSync(CONFIG.outputPath, 'utf-8').trim();
       if (fileContent.length > 0) {
         try {
           existingItems = JSON.parse(fileContent);
@@ -585,22 +682,27 @@ async function run() {
       }
     }
 
-    const itemsMap = new Map(existingItems.map((item) => [item.id, item]));
+    // Очищаємо завантажені раніше пасивні ноди атласу з поточної пам'яті бази
+    const filteredExisting = existingItems.filter(
+      (item) => !isLegacyPoE1Item(item.name, item.tooltip?.description)
+    );
+
+    const itemsMap = new Map(filteredExisting.map((item) => [item.id, item]));
 
     for (const target of SCRAPE_TARGETS) {
       const targetItems = await scrapeItemClass(target);
       for (const item of targetItems) {
         itemsMap.set(item.id, item);
       }
-      await sleep(1000);
+      await sleep(CONFIG.delays.betweenTargets);
     }
 
     const allItems = Array.from(itemsMap.values());
 
-    fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-    fs.writeFileSync(outputPath, JSON.stringify(allItems, null, 2), 'utf-8');
+    fs.mkdirSync(path.dirname(CONFIG.outputPath), { recursive: true });
+    fs.writeFileSync(CONFIG.outputPath, JSON.stringify(allItems, null, 2), 'utf-8');
 
-    console.log(`\nВсього збережено: ${allItems.length} предметів у ${outputPath}`);
+    console.log(`\nВсього збережено: ${allItems.length} предметів у ${CONFIG.outputPath}`);
   } catch (error) {
     console.error('Помилка парсингу:', error);
   }
