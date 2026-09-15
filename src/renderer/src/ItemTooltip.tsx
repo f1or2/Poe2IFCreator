@@ -13,39 +13,71 @@ export interface ItemTooltipProps {
 }
 
 // ============================================================================
-// Хелпер для красивого форматування описів предметів (виділяє слоти)
+// Розширений регулярний вираз для слотів броні та префіксів/суфіксів самоцвітів
 // ============================================================================
+const KEYWORD_REGEX = /(Ruby Prefix:|Ruby Suffix:|Sapphire Prefix:|Sapphire Suffix:|Emerald Prefix:|Emerald Suffix:|Diamond Prefix:|Diamond Suffix:|Helmets?:|Body Armours?:|Boots?:|Gloves?:|Weapons?:|Bows?:|Wands?:|Shields?:|Quivers?:|Amulets?:|Rings?:|Belts?:|Limited to:)/gi;
+
+const getLabelColor = (label: string) => {
+  const lower = label.toLowerCase();
+  if (lower.includes('ruby')) return '#ff5555';    // Червоний для Ruby
+  if (lower.includes('sapphire')) return '#4da6ff'; // Синій для Sapphire
+  if (lower.includes('emerald')) return '#44dd77';  // Зелений для Emerald
+  if (lower.includes('diamond')) return '#e0e0ff';  // Білий/Кришталевий для Diamond
+  return '#e5a93c'; // Золотистий колір для стандартних слотів броні та "Limited to"
+};
+
 export const FormattedTooltipDescription: React.FC<{ text: string }> = ({ text }) => {
-  // Очищаємо текст від випадкових потрійних розривів рядків та зайвих пробілів
+  // Очищаємо текст
   const cleanText = text
     .replace(/\r\n/g, '\n')
     .replace(/\n\s*\n\s*\n+/g, '\n\n')
     .trim();
 
-  // Розбиваємо текст за ключовими словами слотів екіпірування
-  const slotRegex = /(Helmets?:|Body Armours?:|Boots?:|Gloves?:|Weapons?:|Bows?:|Wands?:|Shields?:|Quivers?:|Amulets?:|Rings?:|Belts?:|Limited to:)/gi;
-  const parts = cleanText.split(slotRegex);
+  // split з регулярним виразом у дужках зберігає самі роздільники у масиві
+  const parts = cleanText.split(KEYWORD_REGEX);
+  
+  // Перший елемент масиву — це завжди текст ДО першого знайденого тегу
+  const intro = parts[0]?.trim();
+
+  // Збираємо пари "Тег" -> "Текст значення"
+  const mods: { label: string; value: string }[] = [];
+  for (let i = 1; i < parts.length; i += 2) {
+    mods.push({
+      label: parts[i],
+      value: parts[i + 1]?.replace(/^\s+/, '') || '' // Прибираємо зайвий пробіл на початку
+    });
+  }
 
   return (
-    <div className="tooltip-description-text" style={{ whiteSpace: 'pre-line', lineHeight: '1.45' }}>
-      {parts.map((part, index) => {
-        if (slotRegex.test(part)) {
-          return (
-            <span 
-              key={index} 
-              style={{ 
-                color: '#e5a93c', // Золотистий колір для назв частин броні
-                fontWeight: 600,
-                display: 'inline-block',
-                marginTop: index > 0 ? '6px' : '0px'
-              }}
-            >
-              {part}{' '}
-            </span>
-          );
-        }
-        return <span key={index}>{part}</span>;
-      })}
+    <div className="tooltip-description-text">
+      {/* Базовий опис предмета (якщо є) */}
+      {intro && (
+        <div className="poe-tooltip-intro">
+          {intro}
+        </div>
+      )}
+
+      {/* Список властивостей/слотів */}
+      {mods.length > 0 && (
+        <div className="poe-tooltip-mods">
+          {mods.map((mod, index) => (
+            <div key={index} className="poe-mod-row">
+              <span 
+                style={{ 
+                  color: getLabelColor(mod.label), 
+                  fontWeight: 600,
+                  marginRight: '4px' // Пробіл між тегом та значенням
+                }}
+              >
+                {mod.label}
+              </span>
+              <span className="poe-mod-value">
+                {mod.value}
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 };
@@ -77,7 +109,6 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({ name, tooltip, mousePo
 
   if (typeof document === 'undefined') return null;
 
-  // Використовуємо createPortal, щоб рендерити тултіп у <body>, а не в Grid-сітці
   return createPortal(
     <div
       ref={tooltipRef}
@@ -93,9 +124,7 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({ name, tooltip, mousePo
 
       {tooltip?.description && (
         <div className="poe-item-tooltip-body">
-          <div className="poe-item-tooltip-desc">
-            <FormattedTooltipDescription text={tooltip.description} />
-          </div>
+          <FormattedTooltipDescription text={tooltip.description} />
         </div>
       )}
     </div>,

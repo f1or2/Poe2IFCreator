@@ -44,9 +44,6 @@ const DISALLOWED_KEYWORDS = [
   'of recombination',
   'subtree',
   'sub-tree',
-  'passive skill',
-  'keystone',
-  'notable'
 ];
 
 const DESC_SELECTORS = [
@@ -160,7 +157,7 @@ const SCRAPE_TARGETS = [
   //==========================
   //        Currency
   //==========================
-/*
+
   {
     url: '/us/Stackable_Currency',
     categoryId: 'Currency',
@@ -171,24 +168,21 @@ const SCRAPE_TARGETS = [
       if (lower.includes('essence')) return 'Essence';
       if (lower.includes('catalyst') || lower.includes('breach')) return 'Breach';
       if (
+        lower.includes('artifact') ||
+        lower.includes('coinage') ||
+        lower.includes('marker') ||
+        lower.includes('crest of the') ||
+        lower.includes('runic') ||
+        lower.includes('alloy') ||
+        lower.includes('flux') ||
+        lower.includes('verisium')
+      ) return 'Expedition';
+      if (
         lower.includes('liquid') ||
         lower.includes('distillation') ||
         lower.includes('delirium') ||
         lower.includes('simulacrum')
       ) return 'Delirium';
-      if (
-        lower.includes('artifact') ||
-        lower.includes('coinage') ||
-        lower.includes('marker') ||
-        lower.includes('crest of the') ||
-        lower.includes('runic')
-      ) return 'Expedition';
-      if (
-        lower.includes('alloy') ||
-        lower.includes('ore') ||
-        lower.includes('flux') ||
-        lower.includes('verisium')
-      ) return 'Settlement';
       if (
         lower.includes('infuser') ||
         lower.includes('sacrifice') ||
@@ -218,6 +212,7 @@ const SCRAPE_TARGETS = [
     }
   },
 
+
   //=============================
   //        Rings
   //=============================
@@ -240,7 +235,7 @@ const SCRAPE_TARGETS = [
       }
       return 'Base';
     }
-  },*/
+  },
 
   //==============================
   //        Fragments
@@ -254,13 +249,15 @@ const SCRAPE_TARGETS = [
       if (lower.includes('breachlord')) return 'Breach';
       if (lower.includes('king')) return 'Ritual';
       if (lower.includes('kulemak')) return 'Abyssal';
+      if (lower.includes('simulacrum') || lower.includes('raven')) return 'Delirium';
       return 'Base';
     }
   },
-/*
+
   //==============================
   //        Pinnacle Keys
   //==============================
+  
   {
     url: '/us/Pinnacle_Keys',
     categoryId: 'Pinnacle Keys',
@@ -294,11 +291,11 @@ const SCRAPE_TARGETS = [
     folder: 'wombgifts',
     getGroup: () => 'Breach'
   },
-*/
+
   //==============================
   //        Omen
   //==============================
-  /*
+  
   {
     url: '/us/Omen',
     categoryId: 'Omen',
@@ -319,8 +316,8 @@ const SCRAPE_TARGETS = [
       }
       return 'Ritual';
     }
-  },*/
-/*
+  },
+
   //==============================
   //        Augment
   //==============================
@@ -354,7 +351,7 @@ const SCRAPE_TARGETS = [
 
       return 'Rune';
     }
-  }*/
+  }
 ];
 
 // ===============================================

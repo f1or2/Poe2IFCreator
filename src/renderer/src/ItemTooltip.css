@@ -3,7 +3,7 @@
   z-index: 999999;
   pointer-events: none;
   min-width: 280px;
-  max-width: 420px;
+  max-width: 440px;
   background-color: rgba(5, 5, 5, 0.96);
   border: 1px solid #3c3224;
   box-shadow: 0 0 20px rgba(0, 0, 0, 0.9);
@@ -32,11 +32,35 @@
   text-align: center;
 }
 
-.poe-item-tooltip-desc {
-  /* Для тексту опису краще читається системний гротеск */
+.tooltip-description-text {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   color: #798aff; 
-  line-height: 1.4;
+  line-height: 1.45;
   font-size: 13px;
   text-shadow: 0 0 4px rgba(121, 138, 255, 0.3);
+}
+
+.poe-tooltip-intro {
+  white-space: pre-line;
+}
+
+.poe-tooltip-mods {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* Якщо базового опису немає, прибираємо відступ зверху */
+.poe-tooltip-intro:empty + .poe-tooltip-mods {
+  margin-top: 0;
+}
+
+.poe-mod-row {
+  text-align: center;
+  white-space: pre-line; /* Забезпечує коректні переноси рядків всередині опису */
+}
+
+.poe-mod-value {
+  color: #798aff;
 }

@@ -5,19 +5,21 @@ import { CurrencyTab } from '../Tabs/CurrencyTab';
 import { BreachTab } from '../Tabs/BreachTab';
 import { AbyssalTab } from '../Tabs/AbyssalTab';
 import { RitualTab } from '../Tabs/RitualTab';
+import { DeliriumTab } from '../Tabs/DeliriumTab';
 
 import './StashContainer.css';
 
 const TABS: TabConfig[] = [
-  { id: 'currency', label: 'stashContainer.tabCurrency', color: '#c58b2b' },
+  { id: 'Currency', label: 'stashContainer.tabCurrency', color: '#c58b2b' },
   { id: 'Breach', label: 'stashContainer.tabBreach', color: '#6816b6' },
   { id: 'Abyss', label: 'stashContainer.tabAbyss', color: '#0a7c1d' },
-  { id: 'Ritual', label: 'stashContainer.tabRitual', color: '#7e3d1ffb'}
+  { id: 'Ritual', label: 'stashContainer.tabRitual', color: '#7e3d1ffb'},
+  { id: 'Delirium', label: 'stashContainer.tabDelirium', color: '#a7babbfb'}
 ];
 
 export const StashContainer: React.FC = () => {
   const { t } = useTranslation();
-  const [activeTab, setActiveTab] = useState<TabId>('currency');
+  const [activeTab, setActiveTab] = useState<TabId>('Currency');
 
   return (
     <div className="stash-container">
@@ -40,7 +42,7 @@ export const StashContainer: React.FC = () => {
 
       {/* Вміст активної вкладки */}
       <div className="stash-content-area">
-        {activeTab === 'currency' ? (
+        {activeTab === 'Currency' ? (
           <CurrencyTab />
         ) : activeTab === 'Breach' ? (
           <BreachTab />
@@ -48,7 +50,9 @@ export const StashContainer: React.FC = () => {
           <AbyssalTab />
         ) : activeTab === 'Ritual' ? (
           <RitualTab />
-        ) : (
+        ) : activeTab === 'Delirium' ? (
+          <DeliriumTab />
+        ) :(
           <div className="stash-placeholder-message">
             {t('stashContainer.inDevelopment', { tab: activeTab })}
           </div>
