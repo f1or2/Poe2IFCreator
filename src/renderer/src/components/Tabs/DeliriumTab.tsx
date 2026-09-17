@@ -8,7 +8,7 @@ import './TabStyle.css';
 const getIcon = (id: string, categoryId: string) => {
   const fileName = id.replace(/[^a-zA-Z0-9]/g, '_').toLowerCase();
 
-  let folder = 'omens';
+  let folder;
   if (categoryId === 'Map Fragments' || categoryId === 'Map Fragment') {
     folder = 'mapFragments';
   } else if (categoryId === 'Currency') {

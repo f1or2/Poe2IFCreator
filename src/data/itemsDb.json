@@ -338,9 +338,9 @@
   {
     "id": "Artificer's Orb",
     "name": "Artificer's Orb",
-    "categoryId": "Augment",
-    "group": "Rune",
-    "iconUrl": "assets/img/augments/artificer_s_orb.webp",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/artificer_s_orb.webp",
     "width": 1,
     "height": 1,
     "tooltip": {
@@ -557,9 +557,9 @@
   {
     "id": "Orb of Extraction",
     "name": "Orb of Extraction",
-    "categoryId": "Augment",
-    "group": "Rune",
-    "iconUrl": "assets/img/augments/orb_of_extraction.webp",
+    "categoryId": "Currency",
+    "group": "Temple",
+    "iconUrl": "assets/img/currency/orb_of_extraction.webp",
     "width": 1,
     "height": 1,
     "tooltip": {
@@ -919,63 +919,6 @@
     "tooltip": {
       "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier Ruby Prefix: +1 Suffix Modifier allowed Ruby Suffix: +1 Prefix Modifier allowed Sapphire Prefix: +1 Suffix Modifier allowed Sapphire Suffix: +1 Prefix Modifier allowed Emerald Prefix: +1 Suffix Modifier allowed Emerald Suffix: +1 Prefix Modifier allowed Diamond Prefix: +1 Suffix Modifier allowed Diamond Suffix: +1 Prefix Modifier allowed"
     }
-  },
-  {
-    "id": "Rogue's Marker",
-    "name": "Rogue's Marker",
-    "categoryId": "Currency",
-    "group": "Expedition",
-    "iconUrl": "assets/img/currency/rogue_s_marker.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Creates a portal to the Rogue Harbour from a Town or Hideout Used as Currency for services in the Rogue Harbour"
-    }
-  },
-  {
-    "id": "Exotic Coinage",
-    "name": "Exotic Coinage",
-    "categoryId": "Currency",
-    "group": "Expedition",
-    "iconUrl": "assets/img/currency/exotic_coinage.webp",
-    "width": 1,
-    "height": 1
-  },
-  {
-    "id": "Broken Circle Artifact",
-    "name": "Broken Circle Artifact",
-    "categoryId": "Currency",
-    "group": "Expedition",
-    "iconUrl": "assets/img/currency/broken_circle_artifact.webp",
-    "width": 1,
-    "height": 1
-  },
-  {
-    "id": "Black Scythe Artifact",
-    "name": "Black Scythe Artifact",
-    "categoryId": "Currency",
-    "group": "Expedition",
-    "iconUrl": "assets/img/currency/black_scythe_artifact.webp",
-    "width": 1,
-    "height": 1
-  },
-  {
-    "id": "Order Artifact",
-    "name": "Order Artifact",
-    "categoryId": "Currency",
-    "group": "Expedition",
-    "iconUrl": "assets/img/currency/order_artifact.webp",
-    "width": 1,
-    "height": 1
-  },
-  {
-    "id": "Sun Artifact",
-    "name": "Sun Artifact",
-    "categoryId": "Currency",
-    "group": "Expedition",
-    "iconUrl": "assets/img/currency/sun_artifact.webp",
-    "width": 1,
-    "height": 1
   },
   {
     "id": "Gold",
@@ -1538,9 +1481,9 @@
   {
     "id": "Sovereign Alloy",
     "name": "Sovereign Alloy",
-    "categoryId": "Augment",
-    "group": "Rune",
-    "iconUrl": "assets/img/augments/sovereign_alloy.webp",
+    "categoryId": "Currency",
+    "group": "Expedition",
+    "iconUrl": "assets/img/currency/sovereign_alloy.webp",
     "width": 1,
     "height": 1,
     "tooltip": {
@@ -1599,7 +1542,7 @@
     "id": "Venerable Starlit Ore",
     "name": "Venerable Starlit Ore",
     "categoryId": "Currency",
-    "group": "Basic",
+    "group": "Expedition",
     "iconUrl": "assets/img/currency/venerable_starlit_ore.webp",
     "width": 1,
     "height": 1
@@ -1608,7 +1551,7 @@
     "id": "Revered Starlit Ore",
     "name": "Revered Starlit Ore",
     "categoryId": "Currency",
-    "group": "Basic",
+    "group": "Expedition",
     "iconUrl": "assets/img/currency/revered_starlit_ore.webp",
     "width": 1,
     "height": 1
@@ -1617,7 +1560,7 @@
     "id": "Veridical Starlit Ore",
     "name": "Veridical Starlit Ore",
     "categoryId": "Currency",
-    "group": "Basic",
+    "group": "Expedition",
     "iconUrl": "assets/img/currency/veridical_starlit_ore.webp",
     "width": 1,
     "height": 1
@@ -1626,7 +1569,7 @@
     "id": "Warding Starlit Ore",
     "name": "Warding Starlit Ore",
     "categoryId": "Currency",
-    "group": "Basic",
+    "group": "Expedition",
     "iconUrl": "assets/img/currency/warding_starlit_ore.webp",
     "width": 1,
     "height": 1
@@ -1635,7 +1578,7 @@
     "id": "Starlit Ore",
     "name": "Starlit Ore",
     "categoryId": "Currency",
-    "group": "Basic",
+    "group": "Expedition",
     "iconUrl": "assets/img/currency/starlit_ore.webp",
     "width": 1,
     "height": 1
@@ -2375,9 +2318,9 @@
   {
     "id": "Essence of Horror",
     "name": "Essence of Horror",
-    "categoryId": "Augment",
-    "group": "Rune",
-    "iconUrl": "assets/img/augments/essence_of_horror.webp",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/essence_of_horror.webp",
     "width": 1,
     "height": 1,
     "tooltip": {
@@ -8592,6 +8535,18 @@
     "height": 1,
     "tooltip": {
       "description": "Gender: F Strength: 7 Dexterity: 15 Intelligence: 7\nWeapon: Spear"
+    }
+  },
+  {
+    "id": "Rogue's Marker",
+    "name": "Rogue's Marker",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/rogue_s_marker.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a portal to the Rogue Harbour from a Town or Hideout Used as Currency for services in the Rogue Harbour"
     }
   }
 ]

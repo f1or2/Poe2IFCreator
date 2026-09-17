@@ -44,6 +44,8 @@ const DISALLOWED_KEYWORDS = [
   'of recombination',
   'subtree',
   'sub-tree',
+  'artifact',
+  'coinage'
 ];
 
 const DESC_SELECTORS = [
@@ -170,12 +172,12 @@ const SCRAPE_TARGETS = [
       if (
         lower.includes('artifact') ||
         lower.includes('coinage') ||
-        lower.includes('marker') ||
         lower.includes('crest of the') ||
         lower.includes('runic') ||
         lower.includes('alloy') ||
         lower.includes('flux') ||
-        lower.includes('verisium')
+        lower.includes('verisium')||
+        lower.includes(' ore')
       ) return 'Expedition';
       if (
         lower.includes('liquid') ||
@@ -212,7 +214,7 @@ const SCRAPE_TARGETS = [
     }
   },
 
-
+/*
   //=============================
   //        Rings
   //=============================
@@ -351,7 +353,7 @@ const SCRAPE_TARGETS = [
 
       return 'Rune';
     }
-  }
+  }*/
 ];
 
 // ===============================================
