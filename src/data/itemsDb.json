@@ -338,9 +338,9 @@
   {
     "id": "Artificer's Orb",
     "name": "Artificer's Orb",
-    "categoryId": "Currency",
-    "group": "Basic",
-    "iconUrl": "assets/img/currency/artificer_s_orb.webp",
+    "categoryId": "Augment",
+    "group": "Rune",
+    "iconUrl": "assets/img/augments/artificer_s_orb.webp",
     "width": 1,
     "height": 1,
     "tooltip": {
@@ -557,9 +557,9 @@
   {
     "id": "Orb of Extraction",
     "name": "Orb of Extraction",
-    "categoryId": "Currency",
-    "group": "Temple",
-    "iconUrl": "assets/img/currency/orb_of_extraction.webp",
+    "categoryId": "Augment",
+    "group": "Rune",
+    "iconUrl": "assets/img/augments/orb_of_extraction.webp",
     "width": 1,
     "height": 1,
     "tooltip": {
@@ -921,6 +921,18 @@
     }
   },
   {
+    "id": "Rogue's Marker",
+    "name": "Rogue's Marker",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/rogue_s_marker.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a portal to the Rogue Harbour from a Town or Hideout Used as Currency for services in the Rogue Harbour"
+    }
+  },
+  {
     "id": "Gold",
     "name": "Gold",
     "categoryId": "Currency",
@@ -936,10 +948,10 @@
     "id": "Shattered Triskelion",
     "name": "Shattered Triskelion",
     "categoryId": "Currency",
-    "group": "Special",
+    "group": "Expedition",
     "iconUrl": "assets/img/currency/shattered_triskelion.webp",
-    "width": 1,
-    "height": 1
+    "width": 2,
+    "height": 2
   },
   {
     "id": "Gnawed Jawbone",
@@ -1083,18 +1095,6 @@
     "height": 1,
     "tooltip": {
       "description": "Desecrates a Rare Amulet, Ring or Belt with a chance for otherworldly modifiers"
-    }
-  },
-  {
-    "id": "Thaumaturgic Flux (Level 1)",
-    "name": "Thaumaturgic Flux (Level 1)",
-    "categoryId": "Currency",
-    "group": "Expedition",
-    "iconUrl": "assets/img/currency/thaumaturgic_flux__level_1_.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Sets a Kalguuran Skill Gem to level 1"
     }
   },
   {
@@ -1290,18 +1290,6 @@
     }
   },
   {
-    "id": "Red Packet",
-    "name": "Red Packet",
-    "categoryId": "Currency",
-    "group": "Special",
-    "iconUrl": "assets/img/currency/red_packet.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Grants an Event Point."
-    }
-  },
-  {
     "id": "Verisium",
     "name": "Verisium",
     "categoryId": "Currency",
@@ -1316,33 +1304,6 @@
     "categoryId": "Currency",
     "group": "Expedition",
     "iconUrl": "assets/img/currency/exceptional_verisium.webp",
-    "width": 1,
-    "height": 1
-  },
-  {
-    "id": "Mutated Verisium",
-    "name": "Mutated Verisium",
-    "categoryId": "Currency",
-    "group": "Expedition",
-    "iconUrl": "assets/img/currency/mutated_verisium.webp",
-    "width": 1,
-    "height": 1
-  },
-  {
-    "id": "Corrupted Verisium",
-    "name": "Corrupted Verisium",
-    "categoryId": "Currency",
-    "group": "Expedition",
-    "iconUrl": "assets/img/currency/corrupted_verisium.webp",
-    "width": 1,
-    "height": 1
-  },
-  {
-    "id": "Founders Verisium",
-    "name": "Founders Verisium",
-    "categoryId": "Currency",
-    "group": "Expedition",
-    "iconUrl": "assets/img/currency/founders_verisium.webp",
     "width": 1,
     "height": 1
   },
@@ -1481,9 +1442,9 @@
   {
     "id": "Sovereign Alloy",
     "name": "Sovereign Alloy",
-    "categoryId": "Currency",
-    "group": "Expedition",
-    "iconUrl": "assets/img/currency/sovereign_alloy.webp",
+    "categoryId": "Augment",
+    "group": "Rune",
+    "iconUrl": "assets/img/augments/sovereign_alloy.webp",
     "width": 1,
     "height": 1,
     "tooltip": {
@@ -2318,9 +2279,9 @@
   {
     "id": "Essence of Horror",
     "name": "Essence of Horror",
-    "categoryId": "Currency",
-    "group": "Essence",
-    "iconUrl": "assets/img/currency/essence_of_horror.webp",
+    "categoryId": "Augment",
+    "group": "Rune",
+    "iconUrl": "assets/img/augments/essence_of_horror.webp",
     "width": 1,
     "height": 1,
     "tooltip": {
@@ -3000,6 +2961,18 @@
     }
   },
   {
+    "id": "Expedition Logbook",
+    "name": "Expedition Logbook",
+    "categoryId": "Expedition Logbook",
+    "group": "Expedition",
+    "iconUrl": "assets/img/expedition_logbook/expedition_logbook.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Expedition Logbook Reveals an Ocean Biome on the Atlas"
+    }
+  },
+  {
     "id": "Blackheart Iron Ring",
     "name": "Blackheart Iron Ring",
     "categoryId": "Ring",
@@ -3296,7 +3269,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "(7—10)% increased Cast Speed"
+      "description": "(7—10)% increased Cast Speed Minions have (10—15)% increased maximum Life (10—15) Life Regeneration per second (20—40)% increased Mana Regeneration Rate 300 Physical Damage taken on Minion Death Minions Revive (10—15)% faster"
     }
   },
   {
@@ -3416,7 +3389,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "+(12—16)% to Cold and Lightning Resistances"
+      "description": "+(12—16)% to Cold and Lightning Resistances +(10—20) to Dexterity and Intelligence +(10—20)% to Cold and Lightning Resistances Hits against you have (35—50)% reduced Critical Hit Chance while you are Chilled Wind Skills which can be boosted by Elemental Ground Surfaces count as being boosted by Shocked Ground"
     }
   },
   {
@@ -3837,7 +3810,7 @@
     "id": "The Triskelion Reforged",
     "name": "The Triskelion Reforged",
     "categoryId": "Map Fragments",
-    "group": "Base",
+    "group": "Expedition",
     "iconUrl": "assets/img/mapFragments/the_triskelion_reforged.webp",
     "width": 2,
     "height": 2
@@ -4574,7 +4547,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "While this item is active in your inventory the next Possessed monster you kill will release its Azmeri Spirit"
+      "description": "While this item is active in your inventory the next Possessed monster you kill will Release and manifest all Azmeri Spirits"
     }
   },
   {
@@ -5402,7 +5375,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "All Equipment: +12 to Dexterity"
+      "description": "Rune All Equipment: +12 to Dexterity"
     }
   },
   {
@@ -5534,7 +5507,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: 8% increased Skill Speed"
+      "description": "Rune Martial\nWeapon: 8% increased Skill Speed Armour: Debuffs on you expire 8% faster"
     }
   },
   {
@@ -5726,7 +5699,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Wand or Staff: 25% chance for Spell Skills to fire 2 additional Projectiles"
+      "description": "Rune\nLimited to: 1 Wand or Staff: 25% chance for Spell Skills to fire 2 additional Projectiles"
     }
   },
   {
@@ -5966,7 +5939,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Gloves: 15% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge"
+      "description": "Idol\nLimited to: 1\nGloves: 15% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge Sceptres: If you would gain a Frenzy Charge, Allies in your Presence gain that Charge instead"
     }
   },
   {
@@ -6098,7 +6071,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1\nBody Armours: Gain additional Ailment Threshold equal to 15% of maximum Energy Shield, Gain additional Stun Threshold equal to 15% of maximum Energy Shield Foci: Gain additional Ailment Threshold equal to 15% of maximum Energy Shield, Gain additional Stun Threshold equal to 15% of maximum Energy Shield"
+      "description": "Soul Core\nLimited to: 1\nBody Armours: 40% increased Energy Shield from Equipped Focus Foci: 30% increased Energy Shield from Equipped Body Armour"
     }
   },
   {
@@ -6134,7 +6107,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1\nBoots: 15% increased Curse Duration, 15% increased Poison Duration"
+      "description": "Soul Core\nLimited to: 1\nBoots: 20% increased Curse Duration, 20% increased Poison Duration"
     }
   },
   {
@@ -6182,7 +6155,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1\nBoots: 12% increased speed of Recoup Effects\nHelmets: 8% of Damage taken Recouped as Life"
+      "description": "Soul Core\nLimited to: 1\nBoots: 15% increased speed of Recoup Effects\nHelmets: 10% of Damage taken Recouped as Life"
     }
   },
   {
@@ -6206,7 +6179,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1\nBows: 20% increased Projectile Speed"
+      "description": "Soul Core\nLimited to: 1\nBows: Projectiles have 20% chance to Chain an additional time from terrain"
     }
   },
   {
@@ -6242,7 +6215,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Weapon: +1 to Level of all Totem Skill Gems"
+      "description": "Soul Core\nLimited to: 1\nWeapon: +1 to Level of all Totem Skill Gems"
     }
   },
   {
@@ -6254,7 +6227,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Weapon: +1 to Level of all Curse Skills"
+      "description": "Soul Core\nLimited to: 1\nWeapon: +1 to Level of all Curse Skills"
     }
   },
   {
@@ -6266,7 +6239,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Weapon: +1 to Level of all Mark Skills"
+      "description": "Soul Core\nLimited to: 1\nWeapon: +1 to Level of all Mark Skills"
     }
   },
   {
@@ -6278,7 +6251,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Weapon: +1 to Level of all Warcry Skill Gems"
+      "description": "Soul Core\nLimited to: 1\nWeapon: +1 to Level of all Warcry Skill Gems"
     }
   },
   {
@@ -6290,7 +6263,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Weapon: +1 to Level of all Herald Skill Gems"
+      "description": "Soul Core\nLimited to: 1\nWeapon: +1 to Level of all Herald Skill Gems"
     }
   },
   {
@@ -6302,7 +6275,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Weapon: +1 to Level of all Strike Skill Gems"
+      "description": "Soul Core\nLimited to: 1\nWeapon: +1 to Level of all Strike Skill Gems"
     }
   },
   {
@@ -6314,7 +6287,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Weapon: +1 to Level of all Nova Skill Gems"
+      "description": "Soul Core\nLimited to: 1\nWeapon: +1 to Level of all Nova Skill Gems"
     }
   },
   {
@@ -6326,7 +6299,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Weapon: +1 to Level of all Slam Skill Gems"
+      "description": "Soul Core\nLimited to: 1\nWeapon: +1 to Level of all Slam Skill Gems"
     }
   },
   {
@@ -6338,7 +6311,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Weapon: +1 to Level of all Grenade Skill Gems"
+      "description": "Soul Core\nLimited to: 1\nWeapon: +1 to Level of all Grenade Skill Gems"
     }
   },
   {
@@ -6350,7 +6323,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Weapon: +1 to Level of all Hazard Skill Gems"
+      "description": "Soul Core\nLimited to: 1\nWeapon: +1 to Level of all Hazard Skill Gems"
     }
   },
   {
@@ -6362,7 +6335,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Weapon: +1 to Level of all Plant Skill Gems"
+      "description": "Soul Core\nLimited to: 1\nWeapon: +1 to Level of all Plant Skill Gems"
     }
   },
   {
@@ -6374,7 +6347,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Weapon: +1 to Level of all Wind Skill Gems"
+      "description": "Soul Core\nLimited to: 1\nWeapon: +1 to Level of all Wind Skill Gems"
     }
   },
   {
@@ -6386,7 +6359,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Weapon: +1 to Level of all Storm Skill Gems"
+      "description": "Soul Core\nLimited to: 1\nWeapon: +1 to Level of all Storm Skill Gems"
     }
   },
   {
@@ -6398,7 +6371,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Helmets: 1% increased Spirit for each Corrupted Item Equipped, Corrupting will always result in change"
+      "description": "Soul Core\nLimited to: 1\nHelmets: 1% increased Spirit for each Corrupted Item Equipped, Corrupting will always result in change"
     }
   },
   {
@@ -6410,7 +6383,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Body Armours: 1% increased Maximum Life for each Corrupted Item Equipped, Corrupting will always result in change"
+      "description": "Soul Core\nLimited to: 1\nBody Armours: 1% increased Maximum Life for each Corrupted Item Equipped, Corrupting will always result in change"
     }
   },
   {
@@ -6422,7 +6395,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Gloves: 1% increased Skill Speed for each Corrupted Item Equipped, Corrupting will always result in change"
+      "description": "Soul Core\nLimited to: 1\nGloves: 1% increased Skill Speed for each Corrupted Item Equipped, Corrupting will always result in change"
     }
   },
   {
@@ -6434,7 +6407,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Boots: +2% to Chaos Resistance for each Corrupted Item Equipped, Corrupting will always result in change"
+      "description": "Soul Core\nLimited to: 1\nBoots: +2% to Chaos Resistance for each Corrupted Item Equipped, Corrupting will always result in change"
     }
   },
   {
@@ -6446,7 +6419,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: +150 to Accuracy Rating"
+      "description": "Soul Core\nLimited to: 1 Martial\nWeapon: +150 to Accuracy Rating Wand or Staff: 30% increased Critical Hit Chance for Spells"
     }
   },
   {
@@ -6458,7 +6431,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core Martial\nWeapon: 15% chance to Poison on Hit with this weapon Armour: +11% to Chaos Resistance"
+      "description": "Soul Core Martial\nWeapon: 25% increased Magnitude of Poison you inflict Armour: +13% to Chaos Resistance"
     }
   },
   {
@@ -6470,7 +6443,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core Martial\nWeapon: 15% chance to cause Bleeding on Hit\nHelmets: 20% increased Charm Charges gained"
+      "description": "Soul Core\nLimited to: 1 Martial\nWeapon: 40% increased Magnitude of Bleeding you inflict\nHelmets: 25% increased Pin duration"
     }
   },
   {
@@ -6482,7 +6455,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core Martial\nWeapon: Recover 2% of maximum Life on Kill\nBody Armours: 3% increased maximum Life"
+      "description": "Soul Core\nLimited to: 1 Martial\nWeapon: Recover 5% of maximum Life on Kill\nBody Armours: 5% increased maximum Life"
     }
   },
   {
@@ -6494,7 +6467,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core Martial\nWeapon: Recover 2% of maximum Mana on Kill\nHelmets: 3% increased maximum Mana"
+      "description": "Soul Core\nLimited to: 1 Martial\nWeapon: Recover 4% of maximum Mana on Kill\nHelmets: 5% increased maximum Mana"
     }
   },
   {
@@ -6506,7 +6479,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core Martial\nWeapon: 30% increased Elemental Damage with Attacks Armour: +5% to all Elemental Resistances"
+      "description": "Soul Core Martial\nWeapon: 40% increased Elemental Damage with Attacks Armour: +6% to all Elemental Resistances"
     }
   },
   {
@@ -6518,7 +6491,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core Martial\nWeapon: 30% increased Flammability Magnitude\nGloves: +1% to Maximum Fire Resistance"
+      "description": "Soul Core\nLimited to: 1 Martial\nWeapon: 40% increased Ignite Magnitude\nGloves: +2% to Maximum Fire Resistance"
     }
   },
   {
@@ -6530,7 +6503,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core Martial\nWeapon: 30% increased Freeze Buildup\nHelmets: +1% to Maximum Cold Resistance"
+      "description": "Soul Core\nLimited to: 1 Martial\nWeapon: 60% increased Freeze Buildup\nHelmets: +2% to Maximum Cold Resistance"
     }
   },
   {
@@ -6542,7 +6515,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core Martial\nWeapon: 30% increased chance to Shock\nBoots: +1% to Maximum Lightning Resistance"
+      "description": "Soul Core\nLimited to: 1 Martial\nWeapon: 25% increased Magnitude of Shock you inflict\nBoots: +2% to Maximum Lightning Resistance"
     }
   },
   {
@@ -6566,7 +6539,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core Martial\nWeapon: Attacks with this Weapon Penetrate 15%\nElemental Resistances\nBoots: 25% increased Elemental Ailment Threshold"
+      "description": "Soul Core\nLimited to: 1 Martial\nWeapon: Attacks with this Weapon Penetrate 25%\nElemental Resistances\nBoots: 25% reduced Effect of Non-Damaging Ailments on you"
     }
   },
   {
@@ -6590,7 +6563,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core Martial\nWeapon: +5% to Critical Damage Bonus\nBody Armours: Hits against you have 20% reduced Critical Damage Bonus Shields and Bucklers: Hits against you have 20% reduced Critical Damage Bonus"
+      "description": "Soul Core\nLimited to: 1 Martial\nWeapon: +5% to Critical Damage Bonus\nBody Armours: Hits against you have 50% reduced Critical Damage Bonus Shields and Bucklers: Hits against you have 50% reduced Critical Damage Bonus"
     }
   },
   {
@@ -6602,7 +6575,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core Martial\nWeapon: Convert 20% of Requirements to Strength Armour: Convert 20% of Requirements to Strength"
+      "description": "Soul Core Martial\nWeapon: Convert 40% of Requirements to Strength Armour: Convert 40% of Requirements to Strength"
     }
   },
   {
@@ -6614,7 +6587,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core Martial\nWeapon: Convert 20% of Requirements to Dexterity Armour: Convert 20% of Requirements to Dexterity"
+      "description": "Soul Core Martial\nWeapon: Convert 40% of Requirements to Dexterity Armour: Convert 40% of Requirements to Dexterity"
     }
   },
   {
@@ -6626,7 +6599,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core Martial\nWeapon: Convert 20% of Requirements to Intelligence Armour: Convert 20% of Requirements to Intelligence"
+      "description": "Soul Core Martial\nWeapon: Convert 40% of Requirements to Intelligence Armour: Convert 40% of Requirements to Intelligence"
     }
   },
   {
@@ -6638,7 +6611,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Gloves: 8% increased Curse Magnitudes"
+      "description": "Idol\nGloves: 8% increased Curse Magnitudes Sceptres: Allies in your Presence have 10% increased Attack Speed"
     }
   },
   {
@@ -6842,7 +6815,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1 Ancient Augment\nHelmets: +1 to maximum Mana per 2 Item Energy Shield on Equipped Helmet\nGloves: Energy Shield Recharge starts after spending a total of 2000 Mana, no more than once every 2 seconds\nBoots: Increases and Reductions to Movement Speed also apply to Energy Shield Recharge Rate"
+      "description": "Soul Core\nLimited to: 1 Ancient Augment\nHelmets: +1 to maximum Mana per 3 Item Armour on Equipped Helmet\nGloves: Energy Shield Recharge starts after spending a total of 2000 Mana, no more than once every 2 seconds\nBoots: Increases and Reductions to Movement Speed also apply to Energy Shield Recharge Rate"
     }
   },
   {
@@ -6878,7 +6851,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Ancient Augment\nBody Armours: 15% of Chaos Damage from Hits taken as a Damage of a random Element\nGloves: Gain 1% of Damage as Extra Damage of a random Element per Rune Socketed in Equipped Items\nBoots: 50% increased Runic Ward Regeneration Rate while Sprinting"
+      "description": "Rune\nLimited to: 1 Ancient Augment\nBody Armours: 15% of Chaos Damage from Hits taken as Damage of a random Element\nGloves: Gain 1% of Damage as Extra Damage of a random Element per Rune Socketed in Equipped Items\nBoots: 50% increased Runic Ward Regeneration Rate while Sprinting"
     }
   },
   {
@@ -7478,7 +7451,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Weapon: +80 to maximum Life"
+      "description": "Rune\nLimited to: 1\nWeapon: +80 to maximum Life Shields and Bucklers: Recover 15 Life when you Block"
     }
   },
   {
@@ -7562,7 +7535,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Body Armours: -10% to all Maximum Elemental Resistances, +20% to all Elemental Resistances"
+      "description": "Rune\nLimited to: 1\nBody Armours: -10% to all Maximum Elemental Resistances, +20% to all Elemental Resistances"
     }
   },
   {
@@ -7802,7 +7775,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nBody Armours: Gain 5 Rage when Hit by an Enemy, Gain 10 Rage when Critically Hit by an Enemy"
+      "description": "Rune\nLimited to: 1 Aldur's Legacy\nBody Armours: Gain 10 Rage when Critically Hit by an Enemy, Gain 5 Rage when Hit by an Enemy"
     }
   },
   {
@@ -8535,18 +8508,6 @@
     "height": 1,
     "tooltip": {
       "description": "Gender: F Strength: 7 Dexterity: 15 Intelligence: 7\nWeapon: Spear"
-    }
-  },
-  {
-    "id": "Rogue's Marker",
-    "name": "Rogue's Marker",
-    "categoryId": "Currency",
-    "group": "Basic",
-    "iconUrl": "assets/img/currency/rogue_s_marker.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Creates a portal to the Rogue Harbour from a Town or Hideout Used as Currency for services in the Rogue Harbour"
     }
   }
 ]

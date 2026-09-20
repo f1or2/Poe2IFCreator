@@ -29,7 +29,8 @@ const CONFIG = {
 const CUSTOM_DIMENSIONS = {
   'Head of the King': { width: 2, height: 1 },
   'Breachlord Sac': { width: 2, height: 2 },
-  'The Triskelion Reforged': { width: 2, height: 2 }
+  'The Triskelion Reforged': { width: 2, height: 2 },
+  'Shattered Triskelion': { width: 2, height: 2 }
 };
 
 const SCARAB_TIERS = ['rusted', 'polished', 'gilded', 'winged'];
@@ -177,6 +178,7 @@ const SCRAPE_TARGETS = [
         lower.includes('alloy') ||
         lower.includes('flux') ||
         lower.includes('verisium')||
+        lower.includes('triskelion') ||
         lower.includes(' ore')
       ) return 'Expedition';
       if (
@@ -207,15 +209,27 @@ const SCRAPE_TARGETS = [
       if (
         lower === 'gold' ||
         lower.includes('packet') ||
-        lower.includes('triskelion') ||
         lower.includes('key')
       ) return 'Special';
       return 'Basic';
     }
   },
 
-/*
-  //=============================
+  //==============================
+  //        Expedition Logbook
+  //==============================
+  {
+    url: '/us/Expedition_Logbook',
+    categoryId: 'Expedition Logbook',
+    folder: 'expedition_logbook',
+    filterItem: (name) => {
+      return name.trim().toLowerCase() === 'expedition logbook';
+    },
+    getGroup: () => 'Expedition'
+  },
+  
+
+  //============================
   //        Rings
   //=============================
   {
@@ -237,7 +251,7 @@ const SCRAPE_TARGETS = [
       }
       return 'Base';
     }
-  },
+  }, 
 
   //==============================
   //        Fragments
@@ -252,6 +266,7 @@ const SCRAPE_TARGETS = [
       if (lower.includes('king')) return 'Ritual';
       if (lower.includes('kulemak')) return 'Abyssal';
       if (lower.includes('simulacrum') || lower.includes('raven')) return 'Delirium';
+      if (lower.includes('triskelion')) return 'Expedition'
       return 'Base';
     }
   },
@@ -353,7 +368,7 @@ const SCRAPE_TARGETS = [
 
       return 'Rune';
     }
-  }*/
+  }
 ];
 
 // ===============================================
