@@ -56,7 +56,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Minimum Modifier Level: 35 Removes a random modifier and augments a Rare item with a new random modifier"
+      "description": "Removes a random modifier and augments a Rare item with a new random modifier"
     }
   },
   {
@@ -68,7 +68,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Minimum Modifier Level: 50 Removes a random modifier and augments a Rare item with a new random modifier"
+      "description": "Removes a random modifier and augments a Rare item with a new random modifier"
     }
   },
   {
@@ -152,7 +152,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Minimum Modifier Level: 44 Upgrades a Normal item to a Magic item with 1 modifier"
+      "description": "Upgrades a Normal item to a Magic item with 1 modifier"
     }
   },
   {
@@ -164,7 +164,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Minimum Modifier Level: 70 Upgrades a Normal item to a Magic item with 1 modifier"
+      "description": "Upgrades a Normal item to a Magic item with 1 modifier"
     }
   },
   {
@@ -188,7 +188,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Minimum Modifier Level: 35 Augments a Rare item with a new random modifier"
+      "description": "Augments a Rare item with a new random modifier"
     }
   },
   {
@@ -200,7 +200,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Minimum Modifier Level: 50 Augments a Rare item with a new random modifier"
+      "description": "Augments a Rare item with a new random modifier"
     }
   },
   {
@@ -224,7 +224,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Minimum Modifier Level: 35 Upgrades a Magic item to a Rare item, adding 1 modifier"
+      "description": "Upgrades a Magic item to a Rare item, adding 1 modifier"
     }
   },
   {
@@ -236,7 +236,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Minimum Modifier Level: 50 Upgrades a Magic item to a Rare item, adding 1 modifier"
+      "description": "Upgrades a Magic item to a Rare item, adding 1 modifier"
     }
   },
   {
@@ -260,7 +260,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Minimum Modifier Level: 44 Augments a Magic item with a new random modifier"
+      "description": "Augments a Magic item with a new random modifier"
     }
   },
   {
@@ -272,7 +272,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Minimum Modifier Level: 70 Augments a Magic item with a new random modifier"
+      "description": "Augments a Magic item with a new random modifier"
     }
   },
   {
@@ -338,9 +338,9 @@
   {
     "id": "Artificer's Orb",
     "name": "Artificer's Orb",
-    "categoryId": "Augment",
-    "group": "Rune",
-    "iconUrl": "assets/img/augments/artificer_s_orb.webp",
+    "categoryId": "Currency",
+    "group": "Basic",
+    "iconUrl": "assets/img/currency/artificer_s_orb.webp",
     "width": 1,
     "height": 1,
     "tooltip": {
@@ -557,9 +557,9 @@
   {
     "id": "Orb of Extraction",
     "name": "Orb of Extraction",
-    "categoryId": "Augment",
-    "group": "Rune",
-    "iconUrl": "assets/img/augments/orb_of_extraction.webp",
+    "categoryId": "Currency",
+    "group": "Temple",
+    "iconUrl": "assets/img/currency/orb_of_extraction.webp",
     "width": 1,
     "height": 1,
     "tooltip": {
@@ -617,7 +617,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Prefix: (10—20)% increased Armour Sapphire Prefix: (10—20)% increased maximum Energy Shield Emerald Prefix: (10—20)% increased Evasion Rating"
+      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier"
     }
   },
   {
@@ -629,7 +629,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Prefix: (5—15)% increased Fire Damage Sapphire Prefix: (5—15)% increased Cold Damage Emerald Prefix: (5—15)% increased Lightning Damage"
+      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier"
     }
   },
   {
@@ -641,7 +641,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Prefix: (5—15)% increased Global Physical Damage Sapphire Prefix: (7—13)% increased Chaos Damage Emerald Prefix: (5—15)% increased Elemental Damage"
+      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier"
     }
   },
   {
@@ -653,7 +653,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Prefix: (5—15)% increased Attack Damage Sapphire Suffix: (2—4)% increased Cast Speed Emerald Suffix: (2—4)% increased Attack Speed"
+      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier"
     }
   },
   {
@@ -665,7 +665,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Suffix: (4—6)% of Skill Mana Costs Converted to Life Costs Sapphire Prefix: (5—15)% increased Spell Damage Emerald Suffix: (3—5)% increased Cooldown Recovery Rate"
+      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier"
     }
   },
   {
@@ -677,7 +677,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Suffix: (5—10)% increased Life Regeneration rate Sapphire Suffix: Recover (1—2)% of maximum Mana on Kill Emerald Suffix: Recover (1—2)% of maximum Life on Kill"
+      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier"
     }
   },
   {
@@ -689,7 +689,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Suffix: Gain 1 Rage on Melee Hit Sapphire Suffix: (5—15)% increased Critical Hit Chance for Spells Emerald Suffix: (6—16)% increased Critical Hit Chance for Attacks"
+      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier"
     }
   },
   {
@@ -701,7 +701,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Suffix: (10—20)% increased Warcry Speed Sapphire Suffix: (10—20)% increased Critical Spell Damage Bonus Emerald Suffix: (10—20)% increased Critical Damage Bonus for Attack Damage"
+      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier"
     }
   },
   {
@@ -713,7 +713,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Prefix: +(1—2) to Maximum Rage Sapphire Prefix: (4—6)% increased Area of Effect Emerald Suffix: (1—2)% increased Movement Speed"
+      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier"
     }
   },
   {
@@ -725,7 +725,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Suffix: +1% to Maximum Fire Resistance Sapphire Suffix: +1% to Maximum Cold Resistance Emerald Suffix: +1% to Maximum Lightning Resistance Diamond Suffix: +1% to Maximum Chaos Resistance"
+      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier"
     }
   },
   {
@@ -737,7 +737,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier Ruby Prefix: Small Passive Skills in Radius also grant (2—3)% increased Armour Sapphire Prefix: Small Passive Skills in Radius also grant (2—3)% increased maximum Energy Shield Emerald Prefix: Small Passive Skills in Radius also grant (2—3)% increased Evasion Rating"
+      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier"
     }
   },
   {
@@ -749,7 +749,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier Ruby Prefix: Small Passive Skills in Radius also grant (1—2)% increased Fire Damage Sapphire Prefix: Small Passive Skills in Radius also grant (1—2)% increased Cold Damage Emerald Prefix: Small Passive Skills in Radius also grant (1—2)% increased Lightning Damage"
+      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier"
     }
   },
   {
@@ -761,7 +761,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier Ruby Prefix: Small Passive Skills in Radius also grant (1—2)% increased Global Physical Damage Sapphire Prefix: Small Passive Skills in Radius also grant (1—2)% increased Chaos Damage Emerald Prefix: Small Passive Skills in Radius also grant (1—2)% increased Elemental Damage"
+      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier"
     }
   },
   {
@@ -773,7 +773,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier Ruby Prefix: Small Passive Skills in Radius also grant (1—2)% increased Attack Damage Sapphire Suffix: Notable Passive Skills in Radius also grant (1—2)% increased Cast Speed Emerald Suffix: Notable Passive Skills in Radius also grant (1—2)% increased Attack Speed"
+      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier"
     }
   },
   {
@@ -785,7 +785,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier Ruby Suffix: Notable Passive Skills in Radius also grant (2—3)% of Skill Mana Costs Converted to Life Costs Sapphire Prefix: Small Passive Skills in Radius also grant (1—2)% increased Spell Damage Emerald Suffix: Notable Passive Skills in Radius also grant (1—3)% increased Cooldown Recovery Rate"
+      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier"
     }
   },
   {
@@ -797,7 +797,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier Ruby Suffix: Notable Passive Skills in Radius also grant (3—5)% increased Life Regeneration rate Sapphire Suffix: Notable Passive Skills in Radius also grant Recover 1% of maximum Mana on Kill Emerald Suffix: Notable Passive Skills in Radius also grant Recover 1% of maximum Life on Kill"
+      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier"
     }
   },
   {
@@ -809,7 +809,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier Ruby Suffix: Notable Passive Skills in Radius also grant Gain 1 Rage on Melee Hit Sapphire Suffix: Notable Passive Skills in Radius also grant (3—7)% increased Critical Hit Chance for Spells Emerald Suffix: Notable Passive Skills in Radius also grant (3—7)% increased Critical Hit Chance for Attacks"
+      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier"
     }
   },
   {
@@ -821,7 +821,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier Ruby Suffix: Small Passive Skills in Radius also grant (2—3)% increased Warcry Speed Sapphire Suffix: Notable Passive Skills in Radius also grant (5—10)% increased Critical Spell Damage Bonus Emerald Suffix: Notable Passive Skills in Radius also grant (5—10)% increased Critical Damage Bonus for Attack Damage"
+      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier"
     }
   },
   {
@@ -833,7 +833,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier Ruby Prefix: Notable Passive Skills in Radius also grant +1 to Maximum Rage Sapphire Prefix: Notable Passive Skills in Radius also grant (2—3)% increased Area of Effect Emerald Suffix: Notable Passive Skills in Radius also grant 1% increased Movement Speed"
+      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier"
     }
   },
   {
@@ -845,7 +845,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier Ruby Prefix: Increases and Reductions to Cold and Lightning Damage in Radius are transformed to apply to Fire Damage Sapphire Prefix: Increases and Reductions to Fire and Lightning Damage in Radius are transformed to apply to Cold Damage Emerald Prefix: Increases and Reductions to Cold and Fire Damage in Radius are transformed to apply to Lightning Damage"
+      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier"
     }
   },
   {
@@ -857,7 +857,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Suffix: Debilitate Enemies on Hit while you have an Emerald and a Sapphire socketed in your tree Sapphire Suffix: Inflict Elemental Exposure on Hit while you have a Ruby and an Emerald socketed in your tree Emerald Suffix: Blind Enemies on Hit while you have a Ruby and a Sapphire socketed in your tree"
+      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier"
     }
   },
   {
@@ -869,7 +869,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Prefix: (40—60)% increased Effect of Suffixes Ruby Suffix: (40—60)% increased Effect of Prefixes Sapphire Prefix: (40—60)% increased Effect of Suffixes Sapphire Suffix: (40—60)% increased Effect of Prefixes Emerald Prefix: (40—60)% increased Effect of Suffixes Emerald Suffix: (40—60)% increased Effect of Prefixes Diamond Prefix: (40—60)% increased Effect of Suffixes Diamond Suffix: (40—60)% increased Effect of Prefixes"
+      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier"
     }
   },
   {
@@ -881,7 +881,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Prefix: +1 Suffix Modifier allowed Ruby Suffix: +1 Prefix Modifier allowed Sapphire Prefix: +1 Suffix Modifier allowed Sapphire Suffix: +1 Prefix Modifier allowed Emerald Prefix: +1 Suffix Modifier allowed Emerald Suffix: +1 Prefix Modifier allowed Diamond Prefix: +1 Suffix Modifier allowed Diamond Suffix: +1 Prefix Modifier allowed"
+      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier"
     }
   },
   {
@@ -893,7 +893,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier Ruby Prefix: Upgrades Radius to Very Large local jewel effect base radius [500] Sapphire Prefix: Upgrades Radius to Very Large local jewel effect base radius [500] Emerald Prefix: Upgrades Radius to Very Large local jewel effect base radius [500] Diamond Prefix: Upgrades Radius to Very Large local jewel effect base radius [500]"
+      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier"
     }
   },
   {
@@ -905,7 +905,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier Ruby Suffix: Notable Passive Skills in Radius also grant +(5—7)% to Fire Resistance Sapphire Suffix: Notable Passive Skills in Radius also grant +(5—7)% to Cold Resistance Emerald Suffix: Notable Passive Skills in Radius also grant +(5—7)% to Lightning Resistance Diamond Suffix: Notable Passive Skills in Radius also grant +(4—5)% to Chaos Resistance"
+      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier"
     }
   },
   {
@@ -917,19 +917,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier Ruby Prefix: +1 Suffix Modifier allowed Ruby Suffix: +1 Prefix Modifier allowed Sapphire Prefix: +1 Suffix Modifier allowed Sapphire Suffix: +1 Prefix Modifier allowed Emerald Prefix: +1 Suffix Modifier allowed Emerald Suffix: +1 Prefix Modifier allowed Diamond Prefix: +1 Suffix Modifier allowed Diamond Suffix: +1 Prefix Modifier allowed"
-    }
-  },
-  {
-    "id": "Rogue's Marker",
-    "name": "Rogue's Marker",
-    "categoryId": "Currency",
-    "group": "Basic",
-    "iconUrl": "assets/img/currency/rogue_s_marker.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Creates a portal to the Rogue Harbour from a Town or Hideout Used as Currency for services in the Rogue Harbour"
+      "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier"
     }
   },
   {
@@ -962,7 +950,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Maximum Item Level: 64 Desecrates a Rare Weapon or Quiver"
+      "description": "Desecrates a Rare Weapon or Quiver"
     }
   },
   {
@@ -986,7 +974,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Minimum Modifier Level: 40 Desecrates a Rare Weapon or Quiver"
+      "description": "Desecrates a Rare Weapon or Quiver"
     }
   },
   {
@@ -998,7 +986,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Maximum Item Level: 64 Desecrates a Rare Armour"
+      "description": "Desecrates a Rare Armour"
     }
   },
   {
@@ -1022,7 +1010,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Minimum Modifier Level: 40 Desecrates a Rare Armour"
+      "description": "Desecrates a Rare Armour"
     }
   },
   {
@@ -1034,7 +1022,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Maximum Item Level: 64 Desecrates a Rare Amulet, Ring or Belt"
+      "description": "Desecrates a Rare Amulet, Ring or Belt"
     }
   },
   {
@@ -1058,7 +1046,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Minimum Modifier Level: 40 Desecrates a Rare Amulet, Ring or Belt"
+      "description": "Desecrates a Rare Amulet, Ring or Belt"
     }
   },
   {
@@ -1352,7 +1340,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nRing: +(37—49) to maximum Runic Ward\nAmulet: (6—10)% increased maximum Runic Ward\nBelt: (15—20)% increased Runic Ward Regeneration Rate"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -1364,7 +1352,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier Staff: Gain (42—52)% of Damage as Extra Fire Damage while you are missing Runic Ward\nWand: Gain (21—26)% of Damage as Extra Fire Damage while you are missing Runic Ward Sceptre: (30—50)%\nSurpassing Chance to gain a Puppet Master stack whenever you use a Command Skill\nGloves: (10—15)% increased Attack Speed while missing Runic Ward"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -1376,7 +1364,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nBelt: Recover (32—45) Runic Ward when a Charm is used\nWeapons: +(51—74) to maximum Runic Ward\nShield: Recover (10—15) Runic Ward when you Block"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -1388,7 +1376,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nGloves: Remnants can be collected from (35—50)% further away\nBody Armour: (35—50)% increased Presence Area of Effect\nHelmet: (18—29)% increased Mana Cost Efficiency\nBoots: Temporary Minion Skills have +(1—2) to Limit of Minions summoned"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -1400,7 +1388,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nGloves: (9—12)% increased Cast Speed\nRing: (7—9)% increased Attack Speed\nBelt: Flasks gain (0.75—1) charges per Second Shield or Focus: (30—49)% increased Totem Placement speed"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -1412,7 +1400,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nBody Armour: (15—30)% reduced Slowing Potency of Debuffs on You\nBoots: (15—19)% increased Skill Effect Duration\nGloves: (20—25)% increased Duration of Damaging Ailments on Enemies\nHelmet: (35—42)% increased Archon Buff duration"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -1424,7 +1412,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nGloves: Damage Penetrates (9—15)%\nElemental Resistances Martial\nWeapon: (20—30)% increased Magnitude of Ailments you inflict Focus, Staff or\nWand: (40—50)% increased Exposure Effect Sceptre: Minions have (40—49)% increased Magnitude of Damaging Ailments"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -1436,19 +1424,19 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nHelmet: Spell Skills have (10—15)% increased Area of Effect\nGloves: (10—15)% increased Area of Effect for Attacks\nBoots: +(10—15) to Spirit\nQuiver: (25—35)% chance to Chain an additional time Caster\nWeapon: +1 to maximum number of Elemental Infusions"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
     "id": "Sovereign Alloy",
     "name": "Sovereign Alloy",
     "categoryId": "Augment",
-    "group": "Rune",
+    "group": "Expedition",
     "iconUrl": "assets/img/augments/sovereign_alloy.webp",
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nWeapons: (20—30)% increased effect of Socketed Augment Items Armour: (24—30)% increased Runic Ward Jewellery or\nBelt: (20—30)% increased Explicit Resistance Modifier magnitudes"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -1460,7 +1448,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier Staff or\nWand: +(142—188) to maximum Mana +1 to Level of all Spell Skills Martial\nWeapon: +(327—427) to Accuracy Rating (5—8)% increased Attack Speed"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -1472,7 +1460,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier Staff: (39—47)% increased Cast Speed Gain (11—16)% of Elemental Damage as Extra Cold Damage Focus or\nWand: (26—31)% increased Cast Speed Gain (7—11)% of Elemental Damage as Extra Cold Damage Martial\nWeapon: (15—20)% increased Physical Damage +(7—10) to all Attributes"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -1484,7 +1472,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier Staff: (25—50)% chance to gain Nature's Archon when your Plants Overgrow\nWand: +1 to Limit for Elemental Skills Sceptre: +(4—5) maximum stacks of Puppet Master Cross\nbow: +2 to maximum number of Summoned Ballista Totems\nBow: (40—50)% increased Effect of your Mark Skills"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -1496,7 +1484,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier Mace: (60—75)% chance for Skills to retain 40% of Glory on use Quarterstaff: Tempest Bells are destroyed after an additional (4—5) Hits Spear: +(8—10) to Weapon Range Talisman: Lightning Damage from Hits also Contributes to Flammability and Ignite Magnitudes"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -1637,7 +1625,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Armour or\nBelt: +(30—39) to maximum Life Jewellery: +(20—29) to maximum Life"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -1649,7 +1637,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Belt, Boots, Gloves, Helmet or Jewellery: +(25—34) to maximum Mana"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -1661,7 +1649,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Armour: (27—42)% increased Armour, Evasion and Energy Shield"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -1673,7 +1661,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or\nBow: Adds (4—6) to (7—11) Physical Damage Two Handed Melee Weapon or Cross\nbow: Adds (5—8) to (10—15) Physical Damage"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -1685,7 +1673,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or\nBow: Adds (4—6) to (7—10) Fire Damage Two Handed Melee Weapon or Cross\nbow: Adds (6—9) to (10—16) Fire Damage"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -1697,7 +1685,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or\nBow: Adds (3—5) to (6—9) Cold Damage Two Handed Melee Weapon or Cross\nbow: Adds (5—8) to (9—14) Cold Damage"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -1709,7 +1697,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or\nBow: Adds 1 to (13—19) Lightning Damage Two Handed Melee Weapon or Cross\nbow: Adds (1—2) to (19—27) Lightning Damage"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -1721,7 +1709,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Armour, Belt or Jewellery: +(4—7)% to Chaos Resistance"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -1733,7 +1721,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Martial\nWeapon: +(61—84) to Accuracy Rating"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -1745,7 +1733,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Focus or\nWand: (35—44)% increased Spell Damage Staff: (69—88)% increased Spell Damage"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -1757,7 +1745,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Melee\nWeapon: (11—13)% increased Attack Speed Bow or Cross\nbow: (8—10)% increased Attack Speed"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -1769,7 +1757,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Equipment: +(9—12) to Strength, Dexterity or Intelligence"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -1781,7 +1769,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Belt, Body Armour, Helmet or\nShield: +(85—99) to maximum Life Amulet, Boots, Gloves or\nRing: +(70—84) to maximum Life"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -1793,7 +1781,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Belt, Boots, Gloves or\nHelmet: +(65—79) to maximum Mana Jewellery: +(80—89) to maximum Mana"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -1805,7 +1793,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Armour: (56—67)% increased Armour, Evasion and Energy Shield"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -1817,7 +1805,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or\nBow: Adds (10—15) to (18—26) Physical Damage Two Handed Melee Weapon or Cross\nbow: Adds (14—21) to (25—37) Physical Damage"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -1829,7 +1817,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or\nBow: Adds (20—24) to (32—37) Fire Damage Two Handed Melee Weapon or Cross\nbow: Adds (30—37) to (45—56) Fire Damage"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -1841,7 +1829,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or\nBow: Adds (17—20) to (26—32) Cold Damage Two Handed Melee Weapon or Cross\nbow: Adds (25—30) to (38—46) Cold Damage"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -1853,7 +1841,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or\nBow: Adds (1—3) to (55—60) Lightning Damage Two Handed Melee Weapon or Cross\nbow: Adds (1—4) to (80—88) Lightning Damage"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -1865,7 +1853,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Armour, Belt or Jewellery: +(8—11)% to Chaos Resistance"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -1877,7 +1865,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Martial\nWeapon: +(124—167) to Accuracy Rating"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -1889,7 +1877,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Focus or\nWand: (55—64)% increased Spell Damage Staff: (109—128)% increased Spell Damage"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -1901,7 +1889,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Melee\nWeapon: (17—19)% increased Attack Speed Bow or Cross\nbow: (11—13)% increased Attack Speed"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -1913,7 +1901,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Equipment: +(17—20) to Strength, Dexterity or Intelligence"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -1925,7 +1913,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Belt, Body Armour, Helmet or\nShield: +(100—119) to maximum Life Amulet, Boots or\nGloves: +(85—99) to maximum Life"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -1937,7 +1925,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Belt, Boots, Gloves or\nHelmet: +(80—89) to maximum Mana Jewellery: +(90—104) to maximum Mana"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -1949,7 +1937,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Armour: (68—79)% increased Armour, Evasion and Energy Shield"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -1961,7 +1949,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or\nBow: Adds (16—24) to (28—42) Physical Damage Two Handed Melee Weapon or Cross\nbow: Adds (23—35) to (39—59) Physical Damage"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -1973,7 +1961,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or\nBow: Adds (35—44) to (56—71) Fire Damage Two Handed Melee Weapon or Cross\nbow: Adds (56—70) to (84—107) Fire Damage"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -1985,7 +1973,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or\nBow: Adds (31—38) to (47—59) Cold Damage Two Handed Melee Weapon or Cross\nbow: Adds (46—57) to (70—88) Cold Damage"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -1997,7 +1985,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or\nBow: Adds (1—6) to (85—107) Lightning Damage Two Handed Melee Weapon or Cross\nbow: Adds (1—8) to (128—162) Lightning Damage"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -2009,7 +1997,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Armour, Belt or Jewellery: +(16—19)% to Chaos Resistance"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -2021,7 +2009,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Martial Weapon, Gloves or\nQuiver: +(237—346) to Accuracy Rating"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -2033,7 +2021,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Focus or\nWand: (75—89)% increased Spell Damage Staff: (149—188)% increased Spell Damage"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -2045,7 +2033,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Melee\nWeapon: (23—25)% increased Attack Speed Bow or Cross\nbow: (14—16)% increased Attack Speed"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -2057,7 +2045,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Equipment: +(25—27) to Strength, Dexterity or Intelligence"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -2069,7 +2057,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nBody Armour: (8—10)% increased maximum Life"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -2081,7 +2069,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nRing: (4—6)% increased maximum Mana"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -2093,7 +2081,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nAmulet: (20—30)% increased Global Armour, Evasion and Energy Shield"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -2105,7 +2093,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier One Handed Melee Weapon or\nBow: Gain (15—20)% of Damage as Extra Physical Damage Two Handed Melee Weapon or Cross\nbow: Gain (25—33)% of Damage as Extra Physical Damage"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -2117,7 +2105,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier One Handed Melee Weapon or\nBow: Gain (15—20)% of Damage as Extra Fire Damage Two Handed Melee Weapon or Cross\nbow: Gain (25—33)% of Damage as Extra Fire Damage"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -2129,7 +2117,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier One Handed Melee Weapon or\nBow: Gain (15—20)% of Damage as Extra Cold Damage Two Handed Melee Weapon or Cross\nbow: Gain (25—33)% of Damage as Extra Cold Damage"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -2141,7 +2129,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier One Handed Melee Weapon or\nBow: Gain (15—20)% of Damage as Extra Lightning Damage Two Handed Melee Weapon or Cross\nbow: Gain (25—33)% of Damage as Extra Lightning Damage"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -2153,7 +2141,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nBody Armour: (10—15)% of Physical Damage from Hits taken as Chaos Damage"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -2165,7 +2153,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier One Handed Melee Weapon or\nBow: +2 to Level of all Attack Skills Two Handed Melee Weapon or Cross\nbow: +3 to Level of all Attack Skills"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -2177,7 +2165,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nWand: +3 to Level of all Spell Skills Staff: +5 to Level of all Spell Skills"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -2189,7 +2177,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier Martial\nWeapon: (20—25)% chance to gain Onslaught on Killing Hits with this Weapon"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -2201,7 +2189,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nAmulet: (7—10)% increased Strength, Dexterity or Intelligence"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -2213,7 +2201,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Martial\nWeapon: +(1.51—2.1)% to Critical Hit Chance Focus or\nWand: (34—39)% increased Critical Hit Chance for Spells Staff: (50—59)% increased Critical Hit Chance for Spells"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -2225,7 +2213,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Martial\nWeapon: +(2.11—2.7)% to Critical Hit Chance Focus or\nWand: (40—46)% increased Critical Hit Chance for Spells Staff: (60—69)% increased Critical Hit Chance for Spells"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -2237,7 +2225,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Martial\nWeapon: +(3.11—3.8)% to Critical Hit Chance Focus or\nWand: (47—53)% increased Critical Hit Chance for Spells Staff: (70—79)% increased Critical Hit Chance for Spells"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -2249,7 +2237,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nBody Armour: Hits against you have (40—50)% reduced Critical Damage Bonus"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -2261,7 +2249,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nHelmet: +1 to Level of all Minion Skills\nBody Armour: (64—97) to (98—145) Physical Thorns damage\nGloves: (25—29)% increased Critical Damage Bonus\nBoots: 30% increased Movement Speed\nRing: (50—59)% increased Mana Regeneration Rate\nAmulet: (19—21)% of Damage taken Recouped as Life\nBelt: +(254—304) to Stun Threshold\nShield: (20—24)% increased Block chance\nQuiver: (43—50)% increased Damage with Bow Skills Focus: (20—23)% increased Energy Shield Recharge Rate"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -2273,19 +2261,19 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nBody Armour: Allocates a random Notable Passive Skill"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
     "id": "Essence of Horror",
     "name": "Essence of Horror",
-    "categoryId": "Augment",
-    "group": "Rune",
-    "iconUrl": "assets/img/augments/essence_of_horror.webp",
+    "categoryId": "Currency",
+    "group": "Essence",
+    "iconUrl": "assets/img/currency/essence_of_horror.webp",
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier Gloves or\nBoots: 60% increased effect of Socketed Augment Items"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -2297,7 +2285,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nBelt: On Corruption, Item gains two Enchantments"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -2309,7 +2297,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier Equipment: Mark of the Abyssal Lord"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -2321,7 +2309,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier Jewellery: +20% to Maximum Quality"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -2333,7 +2321,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Armour, Belt or Jewellery: +(11—15)% to Fire Resistance"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -2345,7 +2333,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Armour, Belt or Jewellery: +(21—25)% to Fire Resistance"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -2357,7 +2345,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Armour, Belt or Jewellery: +(31—35)% to Fire Resistance"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -2369,7 +2357,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nBelt: (26—30)% of Fire Damage taken Recouped as Life"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -2381,7 +2369,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Armour, Belt or Jewellery: +(11—15)% to Cold Resistance"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -2393,7 +2381,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Armour, Belt or Jewellery: +(21—25)% to Cold Resistance"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -2405,7 +2393,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Armour, Belt or Jewellery: +(31—35)% to Cold Resistance"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -2417,7 +2405,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nHelmet: (26—30)% of Cold Damage taken Recouped as Life"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -2429,7 +2417,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Armour, Belt or Jewellery: +(11—15)% to Lightning Resistance"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -2441,7 +2429,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Armour, Belt or Jewellery: +(21—25)% to Lightning Resistance"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -2453,7 +2441,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Armour, Belt or Jewellery: +(31—35)% to Lightning Resistance"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -2465,7 +2453,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nGloves: (26—30)% of Lightning Damage taken Recouped as Life"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -2477,7 +2465,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Focus or\nWand: (13—16)% increased Cast Speed Staff: (20—25)% increased Cast Speed"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -2489,7 +2477,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Focus or\nWand: (17—20)% increased Cast Speed Staff: (26—31)% increased Cast Speed"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -2501,7 +2489,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Focus or\nWand: (25—28)% increased Cast Speed Staff: (38—43)% increased Cast Speed"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -2513,7 +2501,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier Focus or\nWand: (18—20)% increased Mana Cost Efficiency Staff: (28—32)% increased Mana Cost Efficiency"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -2525,7 +2513,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Boots, Gloves, Helmet or Jewellery: (6—10)% increased Rarity of Items found"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -2537,7 +2525,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Boots, Gloves, Helmet or Jewellery: (11—14)% increased Rarity of Items found"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -2549,7 +2537,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Boots, Gloves, Helmet or Jewellery: (15—18)% increased Rarity of Items found"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -2561,7 +2549,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier\nGloves: (10—15)% increased Quantity of Gold Dropped by Slain Enemies"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -2573,7 +2561,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Sceptre: Allies in your Presence deal (35—44)% increased Damage"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -2585,7 +2573,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Sceptre: Allies in your Presence deal (55—64)% increased Damage"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -2597,7 +2585,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier Sceptre: Allies in your Presence deal (75—89)% increased Damage"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
     }
   },
   {
@@ -2609,7 +2597,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier Sceptre: Aura Skills have (15—20)% increased Magnitudes"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
     }
   },
   {
@@ -2969,7 +2957,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Expedition Logbook Reveals an Ocean Biome on the Atlas"
+      "description": "Reveals an Ocean Biome on the Atlas"
     }
   },
   {
@@ -2981,7 +2969,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Adds 1 to 4 Physical Damage to Attacks (3—6) Life Regeneration per second Adds (4—6) to (8—10) Chaos Damage to Attacks +(10—20)% of Armour also applies to Chaos Damage 25% chance to Intimidate Enemies for 4 seconds on Hit"
+      "description": "Adds 1 to 4 Physical Damage to Attacks"
     }
   },
   {
@@ -2993,7 +2981,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Adds 1 to 4 Physical Damage to Attacks Adds (5—7) to (9—13) Physical Damage to Attacks +(20—30) to Dexterity (10—20)% chance to Poison on Hit All Damage taken from Hits while Poisoned Contributes to Magnitude of Chill on you All Damage from Hits against Poisoned targets Contributes to Chill Magnitude (15—25)% increased Magnitude of Poison you inflict"
+      "description": "Adds 1 to 4 Physical Damage to Attacks"
     }
   },
   {
@@ -3005,7 +2993,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Adds 1 to 4 Physical Damage to Attacks +(20—30) to Strength Skills Gain 10% of Mana Cost as Extra Life Cost (24—35) to (36—53) Physical Thorns damage (15—25)% chance to deal your Thorns Damage to Enemies you Hit with Melee Attacks"
+      "description": "Adds 1 to 4 Physical Damage to Attacks"
     }
   },
   {
@@ -3017,7 +3005,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Adds 1 to 4 Physical Damage to Attacks Adds (5—7) to (9—13) Physical Damage to Attacks +(20—30) to Strength All Damage taken from Hits while Bleeding Contributes to Magnitude of Chill on you All Damage from Hits against Bleeding targets Contributes to Chill Magnitude (10—20)% chance to inflict Bleeding on Hit (15—25)% increased Magnitude of Bleeding you inflict"
+      "description": "Adds 1 to 4 Physical Damage to Attacks"
     }
   },
   {
@@ -3029,7 +3017,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "+(20—30) to maximum Mana +(5—15)% to all Elemental Resistances Gain (1—10) Mana per enemy killed You can apply an additional Curse"
+      "description": "+(20—30) to maximum Mana"
     }
   },
   {
@@ -3041,7 +3029,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "+(20—30) to maximum Mana +(40—60) to maximum Mana (20—30)% increased Flask Mana Recovery rate Mana Flasks gain (0.17—0.25) charges per Second Using a Mana Flask grants Guard equal to 100% of Flask's recovery amount for 4 seconds"
+      "description": "+(20—30) to maximum Mana"
     }
   },
   {
@@ -3053,7 +3041,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "+(20—30) to maximum Mana (30—50)% increased Critical Hit Chance for Spells 5% reduced Critical Spell Damage Bonus per Critical Hit you've dealt with Spells Recently +(13—17)% to Chaos Resistance 10% increased Mana Cost of Skills (15—30)% chance for Spell Damage with Critical Hits to be Lucky"
+      "description": "+(20—30) to maximum Mana"
     }
   },
   {
@@ -3065,7 +3053,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "+(20—30)% to Fire Resistance (20—30)% increased Fire Damage (3.1—6) Life Regeneration per second (20—30)% increased Mana Regeneration Rate Ignites you inflict spread to other Enemies that stay within 1.5 metres for 1 second"
+      "description": "+(20—30)% to Fire Resistance"
     }
   },
   {
@@ -3077,7 +3065,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "+(20—30)% to Fire Resistance +(40—60) to maximum Life (-15—-10)% to Cold Resistance You take Fire Damage instead of Physical Damage from Bleeding Fire Damage also Contributes to Bleeding Magnitude Bleeding you inflict deals Fire Damage instead of Physical Damage"
+      "description": "+(20—30)% to Fire Resistance"
     }
   },
   {
@@ -3089,7 +3077,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "+(20—30)% to Cold Resistance (20—30)% increased Cold Damage +(40—60) to maximum Mana +(10—15) to Strength Enemies Chilled by your Hits can be Shattered as though Frozen"
+      "description": "+(20—30)% to Cold Resistance"
     }
   },
   {
@@ -3101,7 +3089,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Vaal Rings +(20—30)% to Cold Resistance (10—15)% increased maximum Mana (30—50)% increased Mana Regeneration Rate You cannot be Chilled or Frozen"
+      "description": "+(20—30)% to Cold Resistance"
     }
   },
   {
@@ -3113,7 +3101,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "+(20—30)% to Cold Resistance (5—10)% increased Skill Speed +(10—20) to Dexterity (25—35)% increased Mana Regeneration Rate 100% of Cold Damage Converted to Lightning Damage"
+      "description": "+(20—30)% to Cold Resistance"
     }
   },
   {
@@ -3125,7 +3113,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "+(20—30)% to Lightning Resistance -10% to Cold Resistance (30—50)% increased Mana Regeneration Rate Lightning Damage of Enemies Hitting you is Unlucky"
+      "description": "+(20—30)% to Lightning Resistance"
     }
   },
   {
@@ -3137,7 +3125,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "+(20—30)% to Lightning Resistance +(10—20) to Intelligence (25—35)% increased Mana Regeneration Rate (20—30)% increased Freeze Buildup 100% of Lightning Damage Converted to Cold Damage"
+      "description": "+(20—30)% to Lightning Resistance"
     }
   },
   {
@@ -3149,7 +3137,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "+(20—30)% to Lightning Resistance +(40—60) to maximum Mana (10—20)% increased chance to Shock Lightning Skills Chain +1 times (10—20)% increased Magnitude of Shock you inflict"
+      "description": "+(20—30)% to Lightning Resistance"
     }
   },
   {
@@ -3161,7 +3149,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "+(7—13)% to Chaos Resistance 20% reduced maximum Life Gain (30—40)% of Damage as Extra Chaos Damage 30% reduced Global Armour, Evasion and Energy Shield"
+      "description": "+(7—13)% to Chaos Resistance"
     }
   },
   {
@@ -3173,7 +3161,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "+(7—13)% to Chaos Resistance +(17—23)% to Chaos Resistance 100% of Elemental Damage Converted to Chaos Damage"
+      "description": "+(7—13)% to Chaos Resistance"
     }
   },
   {
@@ -3185,7 +3173,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "+(7—13)% to Chaos Resistance (15—30)% increased Mana Regeneration Rate Ignite you inflict deals Chaos Damage instead of Fire Damage (80—100)% increased Ignite Magnitude (60—75)% reduced Ignite Duration on Enemies Withered you inflict also increases Fire Damage taken Withered does not expire on Enemies Ignited by you use unique blackflame ignite effect [1]"
+      "description": "+(7—13)% to Chaos Resistance"
     }
   },
   {
@@ -3197,7 +3185,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "+(7—13)% to Chaos Resistance +(60—100) to maximum Mana +(15—25) to Intelligence Curses you inflict can affect Hexproof Enemies Curses you inflict spread to enemies within 3 metres when Cursed enemy dies Gain 1 Dark Whisper every second there is a Cursed Enemy in your Presence (20—40)% increased Damage with Hits against targets in your Presence"
+      "description": "+(7—13)% to Chaos Resistance"
     }
   },
   {
@@ -3209,7 +3197,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "+(120—160) to Accuracy Rating +(100—150) to Accuracy Rating +(100—150) to Evasion Rating (10—20)% increased Rarity of Items found +(20—30) to Dexterity Enemies have an Accuracy Penalty against you based on Distance Maximum Chance to Evade is 50%"
+      "description": "+(120—160) to Accuracy Rating"
     }
   },
   {
@@ -3221,7 +3209,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "+(120—160) to Accuracy Rating +(75—125) to Accuracy Rating +(75—125) to Evasion Rating Leech 5% of Physical Attack Damage as Life You gain Onslaught for 4 seconds on Kill"
+      "description": "+(120—160) to Accuracy Rating"
     }
   },
   {
@@ -3233,7 +3221,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "+(120—160) to Accuracy Rating (30—40)% increased Rarity of Items found +(10—15)% to all Elemental Resistances Gain 25 Life per Enemy Hit with Attacks Can't use other Rings Gain 15 Mana per Enemy Hit with Attacks 50% reduced Duration of Curses on you"
+      "description": "+(120—160) to Accuracy Rating"
     }
   },
   {
@@ -3245,7 +3233,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "(7—10)% increased Cast Speed +(60—100) to maximum Mana Allies in your Presence Gain (15—25)% of Damage as Extra Chaos Damage Enemies in your Presence Gain (6—12)% of Damage as Extra Chaos Damage"
+      "description": "(7—10)% increased Cast Speed"
     }
   },
   {
@@ -3257,7 +3245,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Vaal Rings (7—10)% increased Cast Speed (20—30)% increased Spell Damage (10—15)% increased Cast Speed Left ring slot: Projectiles from Spells cannot Chain Left ring slot: Projectiles from Spells Fork Right ring slot: Projectiles from Spells Chain +1 times Right ring slot: Projectiles from Spells cannot Fork Projectiles from Spells cannot Pierce"
+      "description": "(7—10)% increased Cast Speed"
     }
   },
   {
@@ -3269,7 +3257,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "(7—10)% increased Cast Speed Minions have (10—15)% increased maximum Life (10—15) Life Regeneration per second (20—40)% increased Mana Regeneration Rate 300 Physical Damage taken on Minion Death Minions Revive (10—15)% faster"
+      "description": "(7—10)% increased Cast Speed"
     }
   },
   {
@@ -3281,7 +3269,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "+(7—10)% to all Elemental Resistances (20—30)% increased Critical Hit Chance (20—30)% increased Light Radius (20—30)% increased Rarity of Items Dropped by Enemies killed with a Critical Hit You have Consecrated Ground around you while stationary"
+      "description": "+(7—10)% to all Elemental Resistances"
     }
   },
   {
@@ -3293,7 +3281,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "+(7—10)% to all Elemental Resistances +(10—20)% to all Elemental Resistances (10—20)% increased Damage for each type of Elemental Ailment on Enemy Wind Skills which can be boosted by Elemental Ground Surfaces can be boosted by multiple Elemental Ground Surfaces Wind Skills which can be boosted by Elemental Ground Surfaces count as being boosted by Ignited, Shocked, and Chilled Ground"
+      "description": "+(7—10)% to all Elemental Resistances"
     }
   },
   {
@@ -3305,7 +3293,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "(6—15)% increased Rarity of Items found +(30—50) to maximum Mana +(5—10) to all Attributes (10—15)% increased Quantity of Gold Dropped by Slain Enemies"
+      "description": "(6—15)% increased Rarity of Items found"
     }
   },
   {
@@ -3317,7 +3305,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "(6—15)% increased Rarity of Items found (50—70)% increased Rarity of Items found +10 to Dexterity -20% to all Elemental Resistances"
+      "description": "(6—15)% increased Rarity of Items found"
     }
   },
   {
@@ -3329,7 +3317,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "(6—15)% increased Rarity of Items found +(0—80) to maximum Life +(0—20) to Spirit (-25—25)% reduced Rarity of Items found (-40—40)% to Fire Resistance (-40—40)% to Cold Resistance (-40—40)% to Lightning Resistance"
+      "description": "(6—15)% increased Rarity of Items found"
     }
   },
   {
@@ -3341,7 +3329,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Grants 1 additional Skill Slots (15—25)% increased Rarity of Items found +(17—23)% to Chaos Resistance Lose 5% of maximum Life per second Attacks have added Physical damage equal to 3% of maximum Life"
+      "description": "Grants 1 additional Skill Slots"
     }
   },
   {
@@ -3353,7 +3341,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Inflict Abyssal Wasting on Hit (20—30)% reduced Presence Area of Effect (20—30)% reduced Light Radius"
+      "description": "Inflict Abyssal Wasting on Hit"
     }
   },
   {
@@ -3365,7 +3353,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "+(12—16)% to Fire and Cold Resistances +(10—20) to Strength and Intelligence +(10—20)% to Fire and Cold Resistances Regenerate (1—2)% of maximum Life per second while Ignited Wind Skills which can be boosted by Elemental Ground Surfaces count as being boosted by Chilled Ground"
+      "description": "+(12—16)% to Fire and Cold Resistances"
     }
   },
   {
@@ -3377,7 +3365,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "+(12—16)% to Fire and Lightning Resistances +(10—20) to Strength and Dexterity +(10—20)% to Fire and Lightning Resistances (15—25)% increased Critical Damage Bonus while Shocked Wind Skills which can be boosted by Elemental Ground Surfaces count as being boosted by Ignited Ground"
+      "description": "+(12—16)% to Fire and Lightning Resistances"
     }
   },
   {
@@ -3389,7 +3377,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "+(12—16)% to Cold and Lightning Resistances +(10—20) to Dexterity and Intelligence +(10—20)% to Cold and Lightning Resistances Hits against you have (35—50)% reduced Critical Hit Chance while you are Chilled Wind Skills which can be boosted by Elemental Ground Surfaces count as being boosted by Shocked Ground"
+      "description": "+(12—16)% to Cold and Lightning Resistances"
     }
   },
   {
@@ -3413,7 +3401,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "You can only Socket Ruby Jewels in this item (10—20)% increased Rarity of Items found +(10—20) to all Attributes +(5—10)% to Cold and Lightning Resistances per Equipped Item with a Fire Resistance Modifier Has 1 Jewel Socket (Hidden)"
+      "description": "You can only Socket Ruby Jewels in this item"
     }
   },
   {
@@ -3425,7 +3413,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "You can only Socket Sapphire Jewels in this item (10—20)% increased Rarity of Items found +(10—20) to all Attributes +(5—10)% to Fire and Cold Resistances per Equipped Item with a Lightning Resistance Modifier Has 1 Jewel Socket (Hidden)"
+      "description": "You can only Socket Sapphire Jewels in this item"
     }
   },
   {
@@ -3437,7 +3425,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "You can only Socket Emerald Jewels in this item (10—20)% increased Rarity of Items found +(10—20) to all Attributes +(5—10)% to Fire and Lightning Resistances per Equipped Item with a Cold Resistance Modifier Has 1 Jewel Socket (Hidden)"
+      "description": "You can only Socket Emerald Jewels in this item"
     }
   },
   {
@@ -3885,10 +3873,7 @@
     "group": "Base",
     "iconUrl": "assets/img/mapFragments/the_reliquary_vault.webp",
     "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Id: MapVoidReliquary Act: Endgame Area Level: 65 map is quest area [1]"
-    }
+    "height": 1
   },
   {
     "id": "Glacial Lance",
@@ -3897,10 +3882,7 @@
     "group": "Base",
     "iconUrl": "assets/img/mapFragments/glacial_lance.webp",
     "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "AoE, Projectile, Cold, Duration, Repeatable Tier: 7 Level: (1—20) Cost: (8—55) Mana Attack Speed: 60% of base Attack Damage: (130—405)% of base Projectile Speed: 32.5 metres per Second Converts 80% of Physical damage to Cold damage Number of Projectiles cannot be modified (100—157)% more Magnitude of Chill inflicted (100—157)% more Freeze Buildup Pierces all Targets Projectiles cannot Fork Projectiles cannot Split Chilling radius is 1.2 metres Frenzy-Charged fragment duration is 1 second Fragment duration is 6 seconds Converts 100% of Physical damage to Cold damage 50% more Magnitude of Chill inflicted 50% more Freeze Buildup Explosion length is 2.6 metres"
-    }
+    "height": 1
   },
   {
     "id": "Escape Shot",
@@ -3909,10 +3891,7 @@
     "group": "Base",
     "iconUrl": "assets/img/mapFragments/escape_shot.webp",
     "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "AoE, Projectile, Trigger, Cold Tier: 1 Level: (1—20) Cost: (11—74) Mana Attack Damage: (65—265)% of base Projectile Speed: 30 metres per Second Converts 80% of Physical damage to Cold damage Number of Projectiles cannot be modified +0.7 seconds to Total Attack Time (300—585)% more Magnitude of Chill inflicted (300—585)% more Freeze Buildup Impact radius is 2.4 metres Detonation Time is 2.5 seconds 80% more Projectile Speed Converts 100% of Physical damage to Cold damage Fires (7—11) Projectiles Explosion radius is 2 metres"
-    }
+    "height": 1
   },
   {
     "id": "Scavenged Plating",
@@ -3921,10 +3900,7 @@
     "group": "Base",
     "iconUrl": "assets/img/mapFragments/scavenged_plating.webp",
     "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Persistent, Physical, Duration Tier: 4 Level: (1—20) Reservation: 30 Spirit Scavenged Plating duration is 8 seconds 4% more Armour per Scavenged Plating Maximum 10 Scavenged Plating (2—43) to (2—64) Thorns per Scavenged Plating"
-    }
+    "height": 1
   },
   {
     "id": "Fragmentation Rounds",
@@ -3933,10 +3909,7 @@
     "group": "Base",
     "iconUrl": "assets/img/mapFragments/fragmentation_rounds.webp",
     "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "AoE, Ammunition, Projectile, Payoff, Merging Tier: 1 Level: (1—20) Cost: (7—53) Mana +1 Bolt loaded per clip Consume Freeze on Hit Overwhelm %\nPhysical Damage Reduction Fires 10 fragments per shot Bolts Pierce (2—4) Targets Converts 100% of Physical damage to Cold damage Explosion radius is 2 metres 50% more damage with Hits for explosions originating from a Unique enemy Consumes Freeze on enemies Hit to trigger a secondary explosion at their location Secondary explosions cannot Consume Freeze"
-    }
+    "height": 1
   },
   {
     "id": "Incendiary Shot",
@@ -3945,10 +3918,7 @@
     "group": "Base",
     "iconUrl": "assets/img/mapFragments/incendiary_shot.webp",
     "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "AoE, Ammunition, Projectile, Fire, Merging Tier: 3 Level: (1—20) Cost: (6—44) Mana +1 Bolt loaded per clip Converts 80% of Physical damage to Fire damage Ignites you inflict with this skill deal Damage 200% faster Inflicts 300% more Flammability Magnitude Consumes 15 Heat if possible to gain 100% more Ignite Magnitude Bolts shatter on impact, dealing Damage in a 1.9 metre cone Fires 10 fragments per shot 30% increased Ignite duration for each Fragment in a single hit"
-    }
+    "height": 1
   },
   {
     "id": "Permafrost Bolts",
@@ -3957,10 +3927,7 @@
     "group": "Base",
     "iconUrl": "assets/img/mapFragments/permafrost_bolts.webp",
     "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "AoE, Ammunition, Projectile, Cold, Merging Tier: 1 Level: (1—20) Cost: (6—44) Mana +1 Bolt loaded per clip Converts 80% of Physical damage to Cold damage Pierces (2—4) targets (200—504)% more Magnitude of Chill inflicted (200—504)% more Freeze Buildup Bolts shatter on impact, dealing Damage in a 2.7 metre cone Fires 10 fragments per shot"
-    }
+    "height": 1
   },
   {
     "id": "Galvanic Shards",
@@ -3969,10 +3936,7 @@
     "group": "Base",
     "iconUrl": "assets/img/mapFragments/galvanic_shards.webp",
     "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Ammunition, Projectile, Lightning, Chaining, Merging Tier: 5 Level: (1—20) Cost: (6—44) Mana 1 Bolt loaded per clip Converts 60% of Physical damage to Lightning damage Fires 8 fragments per shot Converts 100% of Physical damage to Lightning damage Beam Chains to 1 enemies"
-    }
+    "height": 1
   },
   {
     "id": "Freezing Salvo",
@@ -3981,10 +3945,7 @@
     "group": "Base",
     "iconUrl": "assets/img/mapFragments/freezing_salvo.webp",
     "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "AoE, Projectile, Cold, Repeatable Tier: 3 Level: (1—20) Cost: (15—105) Mana Attack Damage: (48—150)% of base Projectile Speed: 7.5 metres per Second Supported Skills Repeat 1 time per Seal broken Converts 80% of Physical damage to Cold damage Modifiers to number of Projectiles instead apply to the number of times this skill Repeats (30—68)% more Magnitude of Chill inflicted (30—68)% more Freeze Buildup Maximum 10 Seals Gains a Seal every 0.75 seconds Impact radius is 1.2 metres"
-    }
+    "height": 1
   },
   {
     "id": "Righteous Descent",
@@ -3993,10 +3954,7 @@
     "group": "Base",
     "iconUrl": "assets/img/mapFragments/righteous_descent.webp",
     "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "AoE, Melee, Slam, Physical, Lightning, Travel Level: (1—20) Cost: 0 Mana Cooldown Time: 10.00 s Attack Damage: (200—724)% of base Converts 40% of Physical damage to Lightning damage +2 seconds to Total Attack Time Impact radius is 2.5 metres Will Consume a Fragment of Divinity within 3 metres of you or targeted location when you leap to become Empowered Converts 80% of Physical damage to Lightning damage Impact radius is 4 metres Does not consume a Cooldown Use Recover 10% of maximum Life over 2 seconds Recover 10% of maximum Mana over 2 seconds"
-    }
+    "height": 1
   },
   {
     "id": "Ice Fragments",
@@ -4005,10 +3963,7 @@
     "group": "Base",
     "iconUrl": "assets/img/mapFragments/ice_fragments.webp",
     "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "AoE, Projectile, Trigger, Cold Level: (1—20) Attack Damage: (45—140)% of base Projectile Speed: 3.2 metres per Second Detonation Time is 2.5 seconds 60% more Projectile Speed Converts 100% of Physical damage to Cold damage Fires 3 Projectiles Explosion radius is 1.8 metres"
-    }
+    "height": 1
   },
   {
     "id": "Shred",
@@ -4017,10 +3972,7 @@
     "group": "Base",
     "iconUrl": "assets/img/mapFragments/shred.webp",
     "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Shapeshift, Werewolf, AoE, Melee, Strike, Projectile, Trigger, Cold, Payoff Level: (1—20) Cost: 0 Mana Attack Speed: 200% of base Attack Damage: (40—125)% of base Triggers Ice Fragments on Hit against Frozen enemies, no more than once per use 35% more Attack Speed 55% less Attack Speed +0.6 metres to Melee Strike Range Detonation Time is 2.5 seconds 60% more Projectile Speed Converts 100% of Physical damage to Cold damage Fires 3 Projectiles Explosion radius is 1.8 metres"
-    }
+    "height": 1
   },
   {
     "id": "Cross Slash",
@@ -4029,10 +3981,7 @@
     "group": "Base",
     "iconUrl": "assets/img/mapFragments/cross_slash.webp",
     "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Shapeshift, Werewolf, AoE, Melee Tier: 7 Level: (1—20) Cost: (10—67) Mana Cooldown Time: 2.00 s Attack Speed: 110% of base Attack Damage: (65—235)% of base Gouge length is 4.7 metres Gouge width is 1.6 metres Flings Ice Fragments within 7 metres Gouge length is 2.4 metres"
-    }
+    "height": 1
   },
   {
     "id": "Ice-Tipped Arrows",
@@ -4041,10 +3990,7 @@
     "group": "Base",
     "iconUrl": "assets/img/mapFragments/ice_tipped_arrows.webp",
     "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Attack, Buff, AoE, Projectile, Trigger, Cold, Duration Tier: 5 Level: (1—20) Cost: (14—63) Mana Cooldown Time: 12.00 s Cast Time: 0.70 sec Maximum Buff duration is 20 seconds Empowers 4 Attacks Detonation Time is 2.5 seconds 50% more Projectile Speed Converts 100% of Physical damage to Cold damage Fires 5 Projectiles Explosion radius is 1.8 metres"
-    }
+    "height": 1
   },
   {
     "id": "Fragments Of The Past",
@@ -4053,10 +3999,16 @@
     "group": "Base",
     "iconUrl": "assets/img/mapFragments/fragments_of_the_past.webp",
     "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "AoE, Projectile, Trigger, Sustained, Cold, Duration Level: (1—20) Cost: (11—59) Ward Attack Speed: 60% of base Attack Damage: (50—204)% of base Projectile Speed: 3.2 metres per Second Eruption radius is 1.2 metres Limit 1 Volcanoes Volcano duration is 8 seconds Initial eruption Triggers Ice Fragments with 2 additional Projectiles Triggers Ice Fragments every 0.5 seconds Detonation Time is 2.5 seconds 60% more Projectile Speed Converts 100% of Physical damage to Cold damage Fires 2 Projectiles Explosion radius is 1.8 metres"
-    }
+    "height": 1
+  },
+  {
+    "id": "[DNT] From the Grave",
+    "name": "[DNT] From the Grave",
+    "categoryId": "Map Fragments",
+    "group": "Base",
+    "iconUrl": "assets/img/mapFragments/_dnt__from_the_grave.webp",
+    "width": 1,
+    "height": 1
   },
   {
     "id": "Frozen Spite",
@@ -4065,10 +4017,7 @@
     "group": "Base",
     "iconUrl": "assets/img/mapFragments/frozen_spite.webp",
     "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "AoE, Projectile, Trigger, Cold Category: Frozen Spite Tier: 2 Supported Skills trigger Ice Fragments on killing Frozen Enemies Detonation Time is 1.5 seconds Deals 10% of Frozen target's Maximum Life as Cold Damage Cannot Freeze Fires 3 Projectiles Explosion radius is 1.5 metres"
-    }
+    "height": 1
   },
   {
     "id": "Trickster's Shard",
@@ -4077,10 +4026,7 @@
     "group": "Base",
     "iconUrl": "assets/img/mapFragments/trickster_s_shard.webp",
     "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Lineage, Spell, AoE, Trigger, Duration Category: Spell Echo Supported Spells Trigger Fragment Self Supported Spells deal 50% less Damage when cast by Fractured Mimics Fractured Mimics are created within 1.5 metres Fractured Mimic duration is 5 seconds Limit 4 Fractured Mimics"
-    }
+    "height": 1
   },
   {
     "id": "Vruun's Aftermath",
@@ -4089,10 +4035,7 @@
     "group": "Base",
     "iconUrl": "assets/img/mapFragments/vruun_s_aftermath.webp",
     "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Lineage, Warcry Category: Vruun's Aftermath Supported Warcries cause Ice Crystals to explode Supported Warcries Detonate your Ice Fragments Supported Warcries Empower 3 additional Attacks if they destroy at least 5 total Ice Crystals and Ice Fragments"
-    }
+    "height": 1
   },
   {
     "id": "The Ordained Grand Spear",
@@ -4103,7 +4046,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Spears Physical Damage: (140-196) to (210-294) Critical Hit Chance: 5%\nAttacks per Second: 1.4 Weapon Range: 1.5 Lightning Damage: 1 to (200-300) Grants Skill: Spear Throw Grants Skill: Level 18 Righteous Descent 25% increased Melee Strike Range with this weapon (150—250)% increased Physical Damage Adds 1 to (200—300) Lightning Damage +(5—8)% to Critical Hit Chance Life Leech recovers based on your Lightning damage as well as Physical damage Create a Fragment of Divinity in your Presence every 4 seconds"
+      "description": "Grants Skill: Spear Throw"
     }
   },
   {
@@ -4115,7 +4058,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "AoE, Projectile, Repeatable Level: (1—20) Attack Speed: 70% of base Attack Damage: (125—390)% of base Projectile Speed: 37 metres per Second Explosion radius is 2 metres"
+      "description": "Grants Skill: Spear Throw"
     }
   },
   {
@@ -4823,7 +4766,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Adds 7 to 11 Fire Damage Wand or Staff: Gain 8% of Damage as Extra Fire Damage Armour: +14% to Fire Resistance"
+      "description": "Martial\nWeapon: Adds 7 to 11 Fire Damage"
     }
   },
   {
@@ -4835,7 +4778,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Adds 6 to 10 Cold Damage Wand or Staff: Gain 8% of Damage as Extra Cold Damage Armour: +14% to Cold Resistance"
+      "description": "Martial\nWeapon: Adds 6 to 10 Cold Damage"
     }
   },
   {
@@ -4847,7 +4790,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Adds 1 to 20 Lightning Damage Wand or Staff: Gain 8% of Damage as Extra Lightning Damage Armour: +14% to Lightning Resistance"
+      "description": "Martial\nWeapon: Adds 1 to 20 Lightning Damage"
     }
   },
   {
@@ -4859,7 +4802,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: 16% increased Physical Damage Wand or Staff: 25% increased Spell Damage Armour: 16% increased Armour, Evasion and Energy Shield"
+      "description": "Martial\nWeapon: 16% increased Physical Damage"
     }
   },
   {
@@ -4871,7 +4814,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Leeches 4% of Physical Damage as Life Wand or Staff: +40 to maximum Energy Shield Armour: +45 to maximum Life"
+      "description": "Martial\nWeapon: Leeches 4% of Physical Damage as Life"
     }
   },
   {
@@ -4883,7 +4826,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Leeches 3% of Physical Damage as Mana Wand or Staff: +60 to maximum Mana Armour: +30 to maximum Mana"
+      "description": "Martial\nWeapon: Leeches 3% of Physical Damage as Mana"
     }
   },
   {
@@ -4895,7 +4838,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Gain 25 Life per enemy killed Wand or Staff: 8% increased Energy Shield Recharge Rate Armour: Regenerate 0.4% of maximum Life per second"
+      "description": "Martial\nWeapon: Gain 25 Life per enemy killed"
     }
   },
   {
@@ -4907,7 +4850,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Gain 20 Mana per enemy killed Wand or Staff: 25% increased Mana Regeneration Rate Armour: 15% increased Mana Regeneration Rate"
+      "description": "Martial\nWeapon: Gain 20 Mana per enemy killed"
     }
   },
   {
@@ -4919,7 +4862,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Causes 30% increased Stun Buildup Wand or Staff: Gain additional Stun Threshold equal to 12% of maximum Energy Shield Armour: +75 to Stun Threshold"
+      "description": "Martial\nWeapon: Causes 30% increased Stun Buildup"
     }
   },
   {
@@ -4931,7 +4874,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: +90 to Accuracy Rating Wand or Staff: 20% increased Critical Hit Chance for Spells Armour: 12% increased Life and Mana Recovery from Flasks"
+      "description": "Martial\nWeapon: +90 to Accuracy Rating"
     }
   },
   {
@@ -4943,7 +4886,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Adds 4 to 6 Fire Damage Wand or Staff: Gain 6% of Damage as Extra Fire Damage Armour: +10% to Fire Resistance"
+      "description": "Martial\nWeapon: Adds 4 to 6 Fire Damage"
     }
   },
   {
@@ -4955,7 +4898,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Adds 3 to 5 Cold Damage Wand or Staff: Gain 6% of Damage as Extra Cold Damage Armour: +10% to Cold Resistance"
+      "description": "Martial\nWeapon: Adds 3 to 5 Cold Damage"
     }
   },
   {
@@ -4967,7 +4910,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Adds 1 to 10 Lightning Damage Wand or Staff: Gain 6% of Damage as Extra Lightning Damage Armour: +10% to Lightning Resistance"
+      "description": "Martial\nWeapon: Adds 1 to 10 Lightning Damage"
     }
   },
   {
@@ -4979,7 +4922,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: 14% increased Physical Damage Wand or Staff: 20% increased Spell Damage Armour: 14% increased Armour, Evasion and Energy Shield"
+      "description": "Martial\nWeapon: 14% increased Physical Damage"
     }
   },
   {
@@ -4991,7 +4934,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Leeches 3% of Physical Damage as Life Wand or Staff: +30 to maximum Energy Shield Armour: +30 to maximum Life"
+      "description": "Martial\nWeapon: Leeches 3% of Physical Damage as Life"
     }
   },
   {
@@ -5003,7 +4946,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Leeches 2% of Physical Damage as Mana Wand or Staff: +45 to maximum Mana Armour: +20 to maximum Mana"
+      "description": "Martial\nWeapon: Leeches 2% of Physical Damage as Mana"
     }
   },
   {
@@ -5015,7 +4958,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Gain 15 Life per enemy killed Wand or Staff: 6% increased Energy Shield Recharge Rate Armour: Regenerate 0.35% of maximum Life per second"
+      "description": "Martial\nWeapon: Gain 15 Life per enemy killed"
     }
   },
   {
@@ -5027,7 +4970,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Gain 10 Mana per enemy killed Wand or Staff: 20% increased Mana Regeneration Rate Armour: 12% increased Mana Regeneration Rate"
+      "description": "Martial\nWeapon: Gain 10 Mana per enemy killed"
     }
   },
   {
@@ -5039,7 +4982,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Causes 20% increased Stun Buildup Wand or Staff: Gain additional Stun Threshold equal to 10% of maximum Energy Shield Armour: +50 to Stun Threshold"
+      "description": "Martial\nWeapon: Causes 20% increased Stun Buildup"
     }
   },
   {
@@ -5051,7 +4994,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: +60 to Accuracy Rating Wand or Staff: 16% increased Critical Hit Chance for Spells Armour: 8% increased Life and Mana Recovery from Flasks"
+      "description": "Martial\nWeapon: +60 to Accuracy Rating"
     }
   },
   {
@@ -5063,7 +5006,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Adds 13 to 16 Fire Damage Wand or Staff: Gain 10% of Damage as Extra Fire Damage Armour: +18% to Fire Resistance"
+      "description": "Martial\nWeapon: Adds 13 to 16 Fire Damage"
     }
   },
   {
@@ -5075,7 +5018,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Adds 9 to 15 Cold Damage Wand or Staff: Gain 10% of Damage as Extra Cold Damage Armour: +18% to Cold Resistance"
+      "description": "Martial\nWeapon: Adds 9 to 15 Cold Damage"
     }
   },
   {
@@ -5087,7 +5030,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Adds 1 to 30 Lightning Damage Wand or Staff: Gain 10% of Damage as Extra Lightning Damage Armour: +18% to Lightning Resistance"
+      "description": "Martial\nWeapon: Adds 1 to 30 Lightning Damage"
     }
   },
   {
@@ -5099,7 +5042,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: 18% increased Physical Damage Wand or Staff: 30% increased Spell Damage Armour: 18% increased Armour, Evasion and Energy Shield"
+      "description": "Martial\nWeapon: 18% increased Physical Damage"
     }
   },
   {
@@ -5111,7 +5054,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Leeches 5% of Physical Damage as Life Wand or Staff: +50 to maximum Energy Shield Armour: +60 to maximum Life"
+      "description": "Martial\nWeapon: Leeches 5% of Physical Damage as Life"
     }
   },
   {
@@ -5123,7 +5066,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Leeches 4% of Physical Damage as Mana Wand or Staff: +75 to maximum Mana Armour: +40 to maximum Mana"
+      "description": "Martial\nWeapon: Leeches 4% of Physical Damage as Mana"
     }
   },
   {
@@ -5135,7 +5078,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Gain 35 Life per enemy killed Wand or Staff: 10% increased Energy Shield Recharge Rate Armour: Regenerate 0.45% of maximum Life per second"
+      "description": "Martial\nWeapon: Gain 35 Life per enemy killed"
     }
   },
   {
@@ -5147,7 +5090,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Gain 30 Mana per enemy killed Wand or Staff: 30% increased Mana Regeneration Rate Armour: 18% increased Mana Regeneration Rate"
+      "description": "Martial\nWeapon: Gain 30 Mana per enemy killed"
     }
   },
   {
@@ -5159,7 +5102,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Causes 40% increased Stun Buildup Wand or Staff: Gain additional Stun Threshold equal to 14% of maximum Energy Shield Armour: +100 to Stun Threshold"
+      "description": "Martial\nWeapon: Causes 40% increased Stun Buildup"
     }
   },
   {
@@ -5171,7 +5114,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: +120 to Accuracy Rating Wand or Staff: 24% increased Critical Hit Chance for Spells Armour: 16% increased Life and Mana Recovery from Flasks"
+      "description": "Martial\nWeapon: +120 to Accuracy Rating"
     }
   },
   {
@@ -5183,7 +5126,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Adds 17 to 20 Fire Damage Wand or Staff: Gain 12% of Damage as Extra Fire Damage Armour: +22% to Fire Resistance"
+      "description": "Martial\nWeapon: Adds 17 to 20 Fire Damage"
     }
   },
   {
@@ -5195,7 +5138,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Adds 16 to 20 Cold Damage Wand or Staff: Gain 12% of Damage as Extra Cold Damage Armour: +22% to Cold Resistance"
+      "description": "Martial\nWeapon: Adds 16 to 20 Cold Damage"
     }
   },
   {
@@ -5207,7 +5150,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Adds 1 to 40 Lightning Damage Wand or Staff: Gain 12% of Damage as Extra Lightning Damage Armour: +22% to Lightning Resistance"
+      "description": "Martial\nWeapon: Adds 1 to 40 Lightning Damage"
     }
   },
   {
@@ -5219,7 +5162,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: 20% increased Physical Damage Wand or Staff: 35% increased Spell Damage Armour: 20% increased Armour, Evasion and Energy Shield"
+      "description": "Martial\nWeapon: 20% increased Physical Damage"
     }
   },
   {
@@ -5231,7 +5174,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Leeches 6% of Physical Damage as Life Wand or Staff: +60 to maximum Energy Shield Armour: +75 to maximum Life"
+      "description": "Martial\nWeapon: Leeches 6% of Physical Damage as Life"
     }
   },
   {
@@ -5243,7 +5186,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Leeches 5% of Physical Damage as Mana Wand or Staff: +90 to maximum Mana Armour: +50 to maximum Mana"
+      "description": "Martial\nWeapon: Leeches 5% of Physical Damage as Mana"
     }
   },
   {
@@ -5255,7 +5198,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Gain 45 Life per enemy killed Wand or Staff: 12% increased Energy Shield Recharge Rate Armour: Regenerate 0.5% of maximum Life per second"
+      "description": "Martial\nWeapon: Gain 45 Life per enemy killed"
     }
   },
   {
@@ -5267,7 +5210,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Gain 40 Mana per enemy killed Wand or Staff: 35% increased Mana Regeneration Rate Armour: 21% increased Mana Regeneration Rate"
+      "description": "Martial\nWeapon: Gain 40 Mana per enemy killed"
     }
   },
   {
@@ -5279,7 +5222,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Causes 50% increased Stun Buildup Wand or Staff: Gain additional Stun Threshold equal to 16% of maximum Energy Shield Armour: +125 to Stun Threshold"
+      "description": "Martial\nWeapon: Causes 50% increased Stun Buildup"
     }
   },
   {
@@ -5291,7 +5234,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: +150 to Accuracy Rating Wand or Staff: 28% increased Critical Hit Chance for Spells Armour: 20% increased Life and Mana Recovery from Flasks"
+      "description": "Martial\nWeapon: +150 to Accuracy Rating"
     }
   },
   {
@@ -5303,7 +5246,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune All Equipment: +6 to Strength"
+      "description": "All Equipment: +6 to Strength"
     }
   },
   {
@@ -5315,7 +5258,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune All Equipment: +9 to Strength"
+      "description": "All Equipment: +9 to Strength"
     }
   },
   {
@@ -5327,7 +5270,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune All Equipment: +12 to Strength"
+      "description": "All Equipment: +12 to Strength"
     }
   },
   {
@@ -5339,7 +5282,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune All Equipment: +15 to Strength"
+      "description": "All Equipment: +15 to Strength"
     }
   },
   {
@@ -5351,7 +5294,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune All Equipment: +6 to Dexterity"
+      "description": "All Equipment: +6 to Dexterity"
     }
   },
   {
@@ -5363,7 +5306,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune All Equipment: +9 to Dexterity"
+      "description": "All Equipment: +9 to Dexterity"
     }
   },
   {
@@ -5375,7 +5318,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune All Equipment: +12 to Dexterity"
+      "description": "All Equipment: +12 to Dexterity"
     }
   },
   {
@@ -5387,7 +5330,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune All Equipment: +15 to Dexterity"
+      "description": "All Equipment: +15 to Dexterity"
     }
   },
   {
@@ -5399,7 +5342,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune All Equipment: +6 to Intelligence"
+      "description": "All Equipment: +6 to Intelligence"
     }
   },
   {
@@ -5411,7 +5354,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune All Equipment: +9 to Intelligence"
+      "description": "All Equipment: +9 to Intelligence"
     }
   },
   {
@@ -5423,7 +5366,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune All Equipment: +12 to Intelligence"
+      "description": "All Equipment: +12 to Intelligence"
     }
   },
   {
@@ -5435,7 +5378,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune All Equipment: +15 to Intelligence"
+      "description": "All Equipment: +15 to Intelligence"
     }
   },
   {
@@ -5447,7 +5390,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Adds 3 to 4 Physical Damage Armour: 6 to 9 Physical Thorns damage"
+      "description": "Martial\nWeapon: Adds 3 to 4 Physical Damage"
     }
   },
   {
@@ -5459,7 +5402,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Adds 6 to 9 Physical Damage Armour: 14 to 21 Physical Thorns damage"
+      "description": "Martial\nWeapon: Adds 6 to 9 Physical Damage"
     }
   },
   {
@@ -5471,7 +5414,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Adds 9 to 12 Physical Damage Armour: 31 to 52 Physical Thorns damage"
+      "description": "Martial\nWeapon: Adds 9 to 12 Physical Damage"
     }
   },
   {
@@ -5483,7 +5426,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Minions gain 10% of their Physical Damage as Extra Lightning Damage Armour: Minions take 10% of Physical Damage as Lightning Damage"
+      "description": "Martial\nWeapon: Minions gain 10% of their Physical Damage as Extra Lightning Damage"
     }
   },
   {
@@ -5495,7 +5438,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Meta Skills gain 10% increased Energy Armour: 1 to 100 Lightning Thorns damage"
+      "description": "Martial\nWeapon: Meta Skills gain 10% increased Energy"
     }
   },
   {
@@ -5507,7 +5450,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: 8% increased Skill Speed Armour: Debuffs on you expire 8% faster"
+      "description": "Martial\nWeapon: 8% increased Skill Speed"
     }
   },
   {
@@ -5519,7 +5462,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Attacks with this Weapon have 10% chance to inflict Exposure Armour: 10% reduced effect of Shock on you"
+      "description": "Martial\nWeapon: Attacks with this Weapon have 10% chance to inflict Exposure"
     }
   },
   {
@@ -5531,7 +5474,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Wand or Staff: +1 to Level of all Spell Skills"
+      "description": "Wand or Staff: +1 to Level of all Spell Skills"
     }
   },
   {
@@ -5543,7 +5486,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Martial\nWeapon: Gain 5% of Damage as Extra Damage of all Elements Wand or Staff: Gain 5% of Damage as Extra Damage of all Elements"
+      "description": "Martial\nWeapon: Gain 5% of Damage as Extra Damage of all Elements"
     }
   },
   {
@@ -5555,7 +5498,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Martial\nWeapon: Gain 13% of Damage as Extra Chaos Damage Wand or Staff: Gain 13% of Damage as Extra Chaos Damage"
+      "description": "Martial\nWeapon: Gain 13% of Damage as Extra Chaos Damage"
     }
   },
   {
@@ -5567,7 +5510,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nBoots: 8% increased Deflection Rating while moving"
+      "description": "Boots: 8% increased Deflection Rating while moving"
     }
   },
   {
@@ -5579,7 +5522,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nBoots: 5% increased Movement Speed"
+      "description": "Boots: 5% increased Movement Speed"
     }
   },
   {
@@ -5591,7 +5534,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nBody Armours: 50% reduced effect of Curses on you"
+      "description": "Body Armours: 50% reduced effect of Curses on you"
     }
   },
   {
@@ -5603,7 +5546,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nHelmets: 2% increased Experience gain"
+      "description": "Helmets: 2% increased Experience gain"
     }
   },
   {
@@ -5615,7 +5558,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nHelmets: 25% increased Exposure Effect"
+      "description": "Helmets: 25% increased Exposure Effect"
     }
   },
   {
@@ -5627,7 +5570,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Martial\nWeapon: 50% increased Attack Damage against Rare or Unique Enemies"
+      "description": "Martial\nWeapon: 50% increased Attack Damage against Rare or Unique Enemies"
     }
   },
   {
@@ -5639,7 +5582,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nBody Armours: 30% increased Energy Shield Recharge Rate"
+      "description": "Body Armours: 30% increased Energy Shield Recharge Rate"
     }
   },
   {
@@ -5651,7 +5594,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nGloves: 20% increased Magnitude of Damaging Ailments you inflict"
+      "description": "Gloves: 20% increased Magnitude of Damaging Ailments you inflict"
     }
   },
   {
@@ -5663,7 +5606,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nGloves: 30% increased Magnitude of Non-Damaging Ailments you inflict"
+      "description": "Gloves: 30% increased Magnitude of Non-Damaging Ailments you inflict"
     }
   },
   {
@@ -5675,7 +5618,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nGloves: 8% increased Cast Speed"
+      "description": "Gloves: 8% increased Cast Speed"
     }
   },
   {
@@ -5687,7 +5630,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nBows: Bow Attacks fire 1 additional Arrows"
+      "description": "Bows: Bow Attacks fire 1 additional Arrows"
     }
   },
   {
@@ -5699,7 +5642,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Wand or Staff: 25% chance for Spell Skills to fire 2 additional Projectiles"
+      "description": "Wand or Staff: 25% chance for Spell Skills to fire 2 additional Projectiles"
     }
   },
   {
@@ -5711,7 +5654,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nGloves: 20% increased Withered Magnitude"
+      "description": "Gloves: 20% increased Withered Magnitude"
     }
   },
   {
@@ -5723,7 +5666,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Martial\nWeapon: Adds 23 to 34 Fire Damage to Attacks against Ignited Enemies"
+      "description": "Martial\nWeapon: Adds 23 to 34 Fire Damage to Attacks against Ignited Enemies"
     }
   },
   {
@@ -5735,7 +5678,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Martial\nWeapon: Adds 19 to 28 Cold Damage against Chilled Enemies"
+      "description": "Martial\nWeapon: Adds 19 to 28 Cold Damage against Chilled Enemies"
     }
   },
   {
@@ -5747,7 +5690,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Martial\nWeapon: Adds 1 to 60 Lightning Damage against Shocked Enemies"
+      "description": "Martial\nWeapon: Adds 1 to 60 Lightning Damage against Shocked Enemies"
     }
   },
   {
@@ -5759,7 +5702,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nGloves: Adds 5 to 12 Physical Damage to Attacks"
+      "description": "Gloves: Adds 5 to 12 Physical Damage to Attacks"
     }
   },
   {
@@ -5771,7 +5714,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nBody Armours: 15% of Damage is taken from Mana before Life"
+      "description": "Body Armours: 15% of Damage is taken from Mana before Life"
     }
   },
   {
@@ -5783,7 +5726,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune All Equipment: Upgrades a socketed Rune"
+      "description": "All Equipment: Upgrades a socketed Rune"
     }
   },
   {
@@ -5795,7 +5738,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Idol\nLimited to: 1\nGloves: 8% increased Attack Speed Sceptres: Allies in your Presence have 8% increased Movement Speed"
+      "description": "Gloves: 8% increased Attack Speed"
     }
   },
   {
@@ -5807,7 +5750,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Idol\nLimited to: 1 Martial\nWeapon: 25% reduced Poison Duration, Targets can be affected by +1 of your Poisons at the same time Sceptres: Allies in your Presence deal 13 to 27 added Attack Chaos Damage"
+      "description": "Martial\nWeapon: 25% reduced Poison Duration, Targets can be affected by +1 of your Poisons at the same time"
     }
   },
   {
@@ -5819,7 +5762,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Idol\nLimited to: 1\nBoots: 50% increased total Power counted by Warcries Sceptres: 15% increased Damage per each different Companion in your Presence"
+      "description": "Boots: 50% increased total Power counted by Warcries"
     }
   },
   {
@@ -5831,7 +5774,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Idol\nLimited to: 1\nHelmets: 15% increased Cost Efficiency Sceptres: 15% increased Mana Recovery rate while your Companion is in your Presence"
+      "description": "Helmets: 15% increased Cost Efficiency"
     }
   },
   {
@@ -5843,7 +5786,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Idol\nLimited to: 1\nHelmets: Enemies you Curse take 6% increased Damage Sceptres: 20% increased Curse Duration"
+      "description": "Helmets: Enemies you Curse take 6% increased Damage"
     }
   },
   {
@@ -5855,7 +5798,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Idol\nLimited to: 1\nBody Armours: +1 Charm Slots Sceptres: Flasks gain 0.2 charges per Second"
+      "description": "Body Armours: +1 Charm Slots"
     }
   },
   {
@@ -5867,7 +5810,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Idol\nLimited to: 1\nHelmets: 8% increased Reservation Efficiency of Minion Skills Sceptres: 40% increased Armour, Evasion and Energy Shield while your Companion is in your Presence"
+      "description": "Helmets: 8% increased Reservation Efficiency of Minion Skills"
     }
   },
   {
@@ -5879,7 +5822,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Idol\nLimited to: 1\nShields: +25% of Armour also applies to Elemental Damage Bucklers: Gain Deflection Rating equal to 20% of Evasion Rating Sceptres: Companions deal 10% more Damage for each different type of dead Companion you have"
+      "description": "Shields: +25% of Armour also applies to Elemental Damage"
     }
   },
   {
@@ -5891,7 +5834,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Idol\nLimited to: 1\nBoots: 30% increased Skill Effect Duration with Plant Skills Sceptres: Plants have a 25% chance to immediately Overgrow when they enter your Presence for the first time"
+      "description": "Boots: 30% increased Skill Effect Duration with Plant Skills"
     }
   },
   {
@@ -5903,7 +5846,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Idol\nLimited to: 1\nBody Armours: Skills have 10% chance to not remove Charges but still count as consuming them Sceptres: Allies in your Presence share Charges with you"
+      "description": "Body Armours: Skills have 10% chance to not remove Charges but still count as consuming them"
     }
   },
   {
@@ -5915,7 +5858,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Idol\nLimited to: 1\nBoots: 15% chance when you gain an Endurance Charge to gain an additional Endurance Charge Sceptres: If you would gain an Endurance Charge, Allies in your Presence gain that Charge instead"
+      "description": "Boots: 15% chance when you gain an Endurance Charge to gain an additional Endurance Charge"
     }
   },
   {
@@ -5927,7 +5870,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Idol\nLimited to: 1\nHelmets: 15% chance when you gain a Power Charge to gain an additional Power Charge Sceptres: If you would gain a Power Charge, Allies in your Presence gain that Charge instead"
+      "description": "Helmets: 15% chance when you gain a Power Charge to gain an additional Power Charge"
     }
   },
   {
@@ -5939,7 +5882,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Idol\nLimited to: 1\nGloves: 15% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge Sceptres: If you would gain a Frenzy Charge, Allies in your Presence gain that Charge instead"
+      "description": "Gloves: 15% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge"
     }
   },
   {
@@ -5951,7 +5894,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Idol\nLimited to: 1\nShields: 15% increased Block chance while your Companion is in your Presence Bucklers: companions gain onslaught when you parry [1] Sceptres: Companions in your Presence gain 1 Rage on hit"
+      "description": "Shields: 15% increased Block chance while your Companion is in your Presence"
     }
   },
   {
@@ -5963,7 +5906,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Idol\nLimited to: 1 Martial Weapon, Wand or Staff: -20% to all Elemental Resistances, Gain 20% of Damage as Extra Damage of a random Element Sceptres: Companions in your Presence have -20% to all Elemental Resistances, Companions in your Presence Gain 20% of Damage as Extra Damage of a random Element"
+      "description": "Martial Weapon, Wand or Staff: -20% to all Elemental Resistances, Gain 20% of Damage as Extra Damage of a random Element"
     }
   },
   {
@@ -5975,7 +5918,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Idol\nLimited to: 1 Martial Weapon, Wand or Staff: 25% reduced Spirit, Meta Skills gain 40% increased Energy Sceptres: 40% reduced Presence Area of Effect, Aura Skills have 25% increased Magnitudes"
+      "description": "Martial Weapon, Wand or Staff: 25% reduced Spirit, Meta Skills gain 40% increased Energy"
     }
   },
   {
@@ -5987,7 +5930,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Idol\nLimited to: 1 Martial Weapon, Wand or Staff: 30% reduced maximum Mana, Gain 2% of Damage as Extra Physical Damage per ten percent missing Mana Sceptres: 30% reduced Mana Cost Efficiency of Command Skills, Minions deal 60% increased Damage with Command Skills"
+      "description": "Martial Weapon, Wand or Staff: 30% reduced maximum Mana, Gain 2% of Damage as Extra Physical Damage per ten percent missing Mana"
     }
   },
   {
@@ -5999,7 +5942,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Idol\nLimited to: 1\nBody Armours: +10% of Armour also applies to Chaos Damage Sceptres: Minions have +20% to Chaos Resistance"
+      "description": "Body Armours: +10% of Armour also applies to Chaos Damage"
     }
   },
   {
@@ -6011,7 +5954,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Idol\nLimited to: 1\nBody Armours: 10% increased Deflection Rating Sceptres: Companions have 12% increased Attack Speed"
+      "description": "Body Armours: 10% increased Deflection Rating"
     }
   },
   {
@@ -6023,7 +5966,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Idol\nLimited to: 1\nBody Armours: 5% of Damage taken bypasses Energy Shield Sceptres: Companions have 25% increased maximum Life"
+      "description": "Body Armours: 5% of Damage taken bypasses Energy Shield"
     }
   },
   {
@@ -6035,7 +5978,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1\nHelmets: +40% of Armour also applies to Cold Damage"
+      "description": "Helmets: +40% of Armour also applies to Cold Damage"
     }
   },
   {
@@ -6047,7 +5990,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1\nBoots: +40% of Armour also applies to Lightning Damage"
+      "description": "Boots: +40% of Armour also applies to Lightning Damage"
     }
   },
   {
@@ -6059,7 +6002,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1\nGloves: +40% of Armour also applies to Fire Damage"
+      "description": "Gloves: +40% of Armour also applies to Fire Damage"
     }
   },
   {
@@ -6071,7 +6014,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1\nBody Armours: 40% increased Energy Shield from Equipped Focus Foci: 30% increased Energy Shield from Equipped Body Armour"
+      "description": "Body Armours: 40% increased Energy Shield from Equipped Focus"
     }
   },
   {
@@ -6083,7 +6026,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1\nHelmets: 8% increased Skill Effect Duration, 8% increased Cooldown Recovery Rate"
+      "description": "Helmets: 8% increased Skill Effect Duration, 8% increased Cooldown Recovery Rate"
     }
   },
   {
@@ -6095,7 +6038,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1\nHelmets: +4 to Maximum Rage"
+      "description": "Helmets: +4 to Maximum Rage"
     }
   },
   {
@@ -6107,7 +6050,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1\nBoots: 20% increased Curse Duration, 20% increased Poison Duration"
+      "description": "Boots: 20% increased Curse Duration, 20% increased Poison Duration"
     }
   },
   {
@@ -6119,7 +6062,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1 Martial\nWeapon: 50% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge Wand or Staff: 50% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge"
+      "description": "Martial\nWeapon: 50% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge"
     }
   },
   {
@@ -6131,7 +6074,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1 Martial\nWeapon: 50% chance when you gain an Endurance Charge to gain an additional Endurance Charge Wand or Staff: 50% chance when you gain an Endurance Charge to gain an additional Endurance Charge"
+      "description": "Martial\nWeapon: 50% chance when you gain an Endurance Charge to gain an additional Endurance Charge"
     }
   },
   {
@@ -6143,7 +6086,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1 Martial\nWeapon: 50% chance when you gain a Power Charge to gain an additional Power Charge Wand or Staff: 50% chance when you gain a Power Charge to gain an additional Power Charge"
+      "description": "Martial\nWeapon: 50% chance when you gain a Power Charge to gain an additional Power Charge"
     }
   },
   {
@@ -6155,7 +6098,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1\nBoots: 15% increased speed of Recoup Effects\nHelmets: 10% of Damage taken Recouped as Life"
+      "description": "Boots: 15% increased speed of Recoup Effects"
     }
   },
   {
@@ -6167,7 +6110,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1\nHelmets: Enemies you Curse have -5% to Chaos Resistance"
+      "description": "Helmets: Enemies you Curse have -5% to Chaos Resistance"
     }
   },
   {
@@ -6179,7 +6122,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1\nBows: Projectiles have 20% chance to Chain an additional time from terrain"
+      "description": "Bows: Projectiles have 20% chance to Chain an additional time from terrain"
     }
   },
   {
@@ -6191,7 +6134,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1 Martial\nWeapon: Adds 19 to 29 Chaos damage"
+      "description": "Martial\nWeapon: Adds 19 to 29 Chaos damage"
     }
   },
   {
@@ -6203,7 +6146,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1 Wand or Staff: Minions deal 40% increased Damage with Command Skills Sceptres: Minions deal 40% increased Damage with Command Skills"
+      "description": "Wand or Staff: Minions deal 40% increased Damage with Command Skills"
     }
   },
   {
@@ -6215,7 +6158,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1\nWeapon: +1 to Level of all Totem Skill Gems"
+      "description": "Weapon: +1 to Level of all Totem Skill Gems"
     }
   },
   {
@@ -6227,7 +6170,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1\nWeapon: +1 to Level of all Curse Skills"
+      "description": "Weapon: +1 to Level of all Curse Skills"
     }
   },
   {
@@ -6239,7 +6182,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1\nWeapon: +1 to Level of all Mark Skills"
+      "description": "Weapon: +1 to Level of all Mark Skills"
     }
   },
   {
@@ -6251,7 +6194,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1\nWeapon: +1 to Level of all Warcry Skill Gems"
+      "description": "Weapon: +1 to Level of all Warcry Skill Gems"
     }
   },
   {
@@ -6263,7 +6206,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1\nWeapon: +1 to Level of all Herald Skill Gems"
+      "description": "Weapon: +1 to Level of all Herald Skill Gems"
     }
   },
   {
@@ -6275,7 +6218,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1\nWeapon: +1 to Level of all Strike Skill Gems"
+      "description": "Weapon: +1 to Level of all Strike Skill Gems"
     }
   },
   {
@@ -6287,7 +6230,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1\nWeapon: +1 to Level of all Nova Skill Gems"
+      "description": "Weapon: +1 to Level of all Nova Skill Gems"
     }
   },
   {
@@ -6299,7 +6242,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1\nWeapon: +1 to Level of all Slam Skill Gems"
+      "description": "Weapon: +1 to Level of all Slam Skill Gems"
     }
   },
   {
@@ -6311,7 +6254,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1\nWeapon: +1 to Level of all Grenade Skill Gems"
+      "description": "Weapon: +1 to Level of all Grenade Skill Gems"
     }
   },
   {
@@ -6323,7 +6266,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1\nWeapon: +1 to Level of all Hazard Skill Gems"
+      "description": "Weapon: +1 to Level of all Hazard Skill Gems"
     }
   },
   {
@@ -6335,7 +6278,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1\nWeapon: +1 to Level of all Plant Skill Gems"
+      "description": "Weapon: +1 to Level of all Plant Skill Gems"
     }
   },
   {
@@ -6347,7 +6290,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1\nWeapon: +1 to Level of all Wind Skill Gems"
+      "description": "Weapon: +1 to Level of all Wind Skill Gems"
     }
   },
   {
@@ -6359,7 +6302,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1\nWeapon: +1 to Level of all Storm Skill Gems"
+      "description": "Weapon: +1 to Level of all Storm Skill Gems"
     }
   },
   {
@@ -6371,7 +6314,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1\nHelmets: 1% increased Spirit for each Corrupted Item Equipped, Corrupting will always result in change"
+      "description": "Helmets: 1% increased Spirit for each Corrupted Item Equipped, Corrupting will always result in change"
     }
   },
   {
@@ -6383,7 +6326,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1\nBody Armours: 1% increased Maximum Life for each Corrupted Item Equipped, Corrupting will always result in change"
+      "description": "Body Armours: 1% increased Maximum Life for each Corrupted Item Equipped, Corrupting will always result in change"
     }
   },
   {
@@ -6395,7 +6338,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1\nGloves: 1% increased Skill Speed for each Corrupted Item Equipped, Corrupting will always result in change"
+      "description": "Gloves: 1% increased Skill Speed for each Corrupted Item Equipped, Corrupting will always result in change"
     }
   },
   {
@@ -6407,7 +6350,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1\nBoots: +2% to Chaos Resistance for each Corrupted Item Equipped, Corrupting will always result in change"
+      "description": "Boots: +2% to Chaos Resistance for each Corrupted Item Equipped, Corrupting will always result in change"
     }
   },
   {
@@ -6419,7 +6362,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1 Martial\nWeapon: +150 to Accuracy Rating Wand or Staff: 30% increased Critical Hit Chance for Spells"
+      "description": "Martial\nWeapon: +150 to Accuracy Rating"
     }
   },
   {
@@ -6431,7 +6374,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core Martial\nWeapon: 25% increased Magnitude of Poison you inflict Armour: +13% to Chaos Resistance"
+      "description": "Martial\nWeapon: 25% increased Magnitude of Poison you inflict"
     }
   },
   {
@@ -6443,7 +6386,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1 Martial\nWeapon: 40% increased Magnitude of Bleeding you inflict\nHelmets: 25% increased Pin duration"
+      "description": "Martial\nWeapon: 40% increased Magnitude of Bleeding you inflict"
     }
   },
   {
@@ -6455,7 +6398,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1 Martial\nWeapon: Recover 5% of maximum Life on Kill\nBody Armours: 5% increased maximum Life"
+      "description": "Martial\nWeapon: Recover 5% of maximum Life on Kill"
     }
   },
   {
@@ -6467,7 +6410,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1 Martial\nWeapon: Recover 4% of maximum Mana on Kill\nHelmets: 5% increased maximum Mana"
+      "description": "Martial\nWeapon: Recover 4% of maximum Mana on Kill"
     }
   },
   {
@@ -6479,7 +6422,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core Martial\nWeapon: 40% increased Elemental Damage with Attacks Armour: +6% to all Elemental Resistances"
+      "description": "Martial\nWeapon: 40% increased Elemental Damage with Attacks"
     }
   },
   {
@@ -6491,7 +6434,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1 Martial\nWeapon: 40% increased Ignite Magnitude\nGloves: +2% to Maximum Fire Resistance"
+      "description": "Martial\nWeapon: 40% increased Ignite Magnitude"
     }
   },
   {
@@ -6503,7 +6446,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1 Martial\nWeapon: 60% increased Freeze Buildup\nHelmets: +2% to Maximum Cold Resistance"
+      "description": "Martial\nWeapon: 60% increased Freeze Buildup"
     }
   },
   {
@@ -6515,7 +6458,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1 Martial\nWeapon: 25% increased Magnitude of Shock you inflict\nBoots: +2% to Maximum Lightning Resistance"
+      "description": "Martial\nWeapon: 25% increased Magnitude of Shock you inflict"
     }
   },
   {
@@ -6527,7 +6470,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core Martial\nWeapon: +15 to Spirit\nGloves: 10% increased Quantity of Gold Dropped by Slain Enemies"
+      "description": "Martial\nWeapon: +15 to Spirit"
     }
   },
   {
@@ -6539,7 +6482,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1 Martial\nWeapon: Attacks with this Weapon Penetrate 25%\nElemental Resistances\nBoots: 25% reduced Effect of Non-Damaging Ailments on you"
+      "description": "Martial\nWeapon: Attacks with this Weapon Penetrate 25%\nElemental Resistances"
     }
   },
   {
@@ -6551,7 +6494,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core Martial\nWeapon: 5% increased Attack Speed\nBoots: 15% reduced Slowing Potency of Debuffs on You"
+      "description": "Martial\nWeapon: 5% increased Attack Speed"
     }
   },
   {
@@ -6563,7 +6506,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1 Martial\nWeapon: +5% to Critical Damage Bonus\nBody Armours: Hits against you have 50% reduced Critical Damage Bonus Shields and Bucklers: Hits against you have 50% reduced Critical Damage Bonus"
+      "description": "Martial\nWeapon: +5% to Critical Damage Bonus"
     }
   },
   {
@@ -6575,7 +6518,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core Martial\nWeapon: Convert 40% of Requirements to Strength Armour: Convert 40% of Requirements to Strength"
+      "description": "Martial\nWeapon: Convert 40% of Requirements to Strength"
     }
   },
   {
@@ -6587,7 +6530,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core Martial\nWeapon: Convert 40% of Requirements to Dexterity Armour: Convert 40% of Requirements to Dexterity"
+      "description": "Martial\nWeapon: Convert 40% of Requirements to Dexterity"
     }
   },
   {
@@ -6599,7 +6542,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core Martial\nWeapon: Convert 40% of Requirements to Intelligence Armour: Convert 40% of Requirements to Intelligence"
+      "description": "Martial\nWeapon: Convert 40% of Requirements to Intelligence"
     }
   },
   {
@@ -6611,7 +6554,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Idol\nGloves: 8% increased Curse Magnitudes Sceptres: Allies in your Presence have 10% increased Attack Speed"
+      "description": "Gloves: 8% increased Curse Magnitudes"
     }
   },
   {
@@ -6623,7 +6566,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Idol\nHelmets: Minions have 15% increased maximum Life Sceptres: Allies in your Presence deal 40% increased Damage"
+      "description": "Helmets: Minions have 15% increased maximum Life"
     }
   },
   {
@@ -6635,7 +6578,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Idol Foci: 12% increased Cooldown Recovery Rate Sceptres: Allies in your Presence have 10% increased Cast Speed"
+      "description": "Foci: 12% increased Cooldown Recovery Rate"
     }
   },
   {
@@ -6647,7 +6590,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Idol\nGloves: 25% increased Accuracy Rating Sceptres: Allies in your Presence have 14% increased Critical Hit Chance"
+      "description": "Gloves: 25% increased Accuracy Rating"
     }
   },
   {
@@ -6659,7 +6602,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Idol\nGloves: 15% increased Magnitude of Bleeding you inflict Sceptres: Allies in your Presence have 20% increased Critical Damage Bonus"
+      "description": "Gloves: 15% increased Magnitude of Bleeding you inflict"
     }
   },
   {
@@ -6671,7 +6614,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Idol\nLimited to: 1\nHelmets: Projectiles have 15% chance to Fork Sceptres: Allies in your Presence deal 1 to 40 added Attack Lightning Damage"
+      "description": "Helmets: Projectiles have 15% chance to Fork"
     }
   },
   {
@@ -6683,7 +6626,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Idol\nGloves: Gain 1 Rage on Melee Hit Sceptres: Allies in your Presence Regenerate 0.5% of your Maximum Life per second"
+      "description": "Gloves: Gain 1 Rage on Melee Hit"
     }
   },
   {
@@ -6695,7 +6638,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Idol\nHelmets: 10% increased Area of Effect Sceptres: Allies in your Presence deal 12 to 18 added Attack Physical Damage"
+      "description": "Helmets: 10% increased Area of Effect"
     }
   },
   {
@@ -6707,7 +6650,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Idol Shields and Bucklers: 15% increased Block chance Sceptres: Allies in your Presence have +12% to all Elemental Resistances"
+      "description": "Shields and Bucklers: 15% increased Block chance"
     }
   },
   {
@@ -6719,7 +6662,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Idol\nLimited to: 1\nBody Armours: 12% increased Rarity of Items found Sceptres: 15% increased Spirit"
+      "description": "Body Armours: 12% increased Rarity of Items found"
     }
   },
   {
@@ -6731,7 +6674,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Idol\nLimited to: 1\nBody Armours: Idols socketed in this item gain the benefits of their Bonded modifiers, display additional socketable mods for idols [1] Sceptres: 50% increased Presence Area of Effect"
+      "description": "Body Armours: Idols socketed in this item gain the benefits of their Bonded modifiers, display additional socketable mods for idols [1]"
     }
   },
   {
@@ -6743,7 +6686,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Limited to: 1 Ancient Augment\nHelmets: Remove a Damaging Ailment when you use a Command Skill\nBody Armours: +2 to Armour per 1 Spirit\nBoots: 1% increased Movement Speed per 15 Spirit, up to a maximum of 40%\nOther Modifiers to Movement Speed except for Sprinting do not apply"
+      "description": "Helmets: Remove a Damaging Ailment when you use a Command Skill"
     }
   },
   {
@@ -6755,7 +6698,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Limited to: 1 Ancient Augment\nBody Armours: Regenerate 1.5% of maximum Life per second\nGloves: 25% increased Life Cost Efficiency\nBoots: 10% increased Movement Speed when on Low Life"
+      "description": "Body Armours: Regenerate 1.5% of maximum Life per second"
     }
   },
   {
@@ -6767,7 +6710,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Limited to: 1 Ancient Augment\nHelmets: Increases and Reductions to Life Regeneration Rate also apply to Mana Regeneration Rate\nGloves: 40% increased effect of Arcane Surge on you\nBoots: 15% increased Mana Cost Efficiency if you haven't Dodge Rolled Recently"
+      "description": "Helmets: Increases and Reductions to Life Regeneration Rate also apply to Mana Regeneration Rate"
     }
   },
   {
@@ -6779,7 +6722,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Limited to: 1 Ancient Augment\nHelmets: +1 to Accuracy Rating per 1 Item Evasion Rating on Equipped Helmet\nGloves: Critical Hit chance is Lucky against Parried enemies\nBody Armours: Prevent +3% of Damage from Deflected Hits"
+      "description": "Helmets: +1 to Accuracy Rating per 1 Item Evasion Rating on Equipped Helmet"
     }
   },
   {
@@ -6791,7 +6734,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1 Ancient Augment\nHelmets: Gain Armour equal to 35% of Life Lost from Hits in the past 8 seconds\nBody Armours: 10% of Physical Damage prevented Recouped as Life\nBoots: Lose 5% of maximum Life per second while Sprinting, 25% increased Movement Speed while Sprinting"
+      "description": "Helmets: Gain Armour equal to 35% of Life Lost from Hits in the past 8 seconds"
     }
   },
   {
@@ -6803,7 +6746,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1 Ancient Augment\nBody Armours: You Recoup 50% of Damage taken by your Offerings as Life\nGloves: One of your Persistent Minions revives when an Offering expires\nBoots: Sacrifice 10% of maximum Life to gain that much Guard when you Dodge Roll"
+      "description": "Body Armours: You Recoup 50% of Damage taken by your Offerings as Life"
     }
   },
   {
@@ -6815,7 +6758,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1 Ancient Augment\nHelmets: +1 to maximum Mana per 3 Item Armour on Equipped Helmet\nGloves: Energy Shield Recharge starts after spending a total of 2000 Mana, no more than once every 2 seconds\nBoots: Increases and Reductions to Movement Speed also apply to Energy Shield Recharge Rate"
+      "description": "Helmets: +1 to maximum Mana per 3 Item Armour on Equipped Helmet"
     }
   },
   {
@@ -6827,7 +6770,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Soul Core\nLimited to: 1 Ancient Augment\nGloves: Your Energy Shield Recharge starts when your Minions are Reformed\nBody Armours: +75% of Armour also applies to Chaos Damage while on full Energy Shield"
+      "description": "Helmets: A random Skill that requires Glory generates 50% of its maximum Glory when your Marks Activate"
     }
   },
   {
@@ -6839,7 +6782,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Ancient Augment\nHelmets: +1 to maximum Life per 8 Armour on Equipped Helmet\nBody Armours: Gain Maximum Energy Shield equal to 50% of total Strength Requirements of Equipped Armour Items\nBoots: Hits against you have no Critical Damage Bonus while on Consecrated Ground"
+      "description": "Helmets: +1 to maximum Life per 8 Armour on Equipped Helmet"
     }
   },
   {
@@ -6851,7 +6794,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Ancient Augment\nBody Armours: 15% of Chaos Damage from Hits taken as Damage of a random Element\nGloves: Gain 1% of Damage as Extra Damage of a random Element per Rune Socketed in Equipped Items\nBoots: 50% increased Runic Ward Regeneration Rate while Sprinting"
+      "description": "Body Armours: 15% of Chaos Damage from Hits taken as Damage of a random Element"
     }
   },
   {
@@ -6863,7 +6806,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Ancient Augment\nHelmets: Gain 1 Endurance Charge on reaching Low Life, only once every 2 seconds\nGloves: Banners also grant 2% of Life Regenerated per second to affected targets\nBoots: When you stop Sprinting, gain Guard equal to 4% of maximum Life per second spent Sprinting, up to a maximum of 20%, for 4 seconds"
+      "description": "Helmets: Gain 1 Endurance Charge on reaching Low Life, only once every 2 seconds"
     }
   },
   {
@@ -6875,7 +6818,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Ancient Augment\nHelmets: Targets that are Blinded, Maimed, and Bleeding cannot Evade your Hits\nGloves: Regenerate 5% of maximum Life per Second if you have used a Command Skill Recently\nBody Armours: Thorns Damage is Lucky against targets with Fully Broken Armour"
+      "description": "Helmets: Targets that are Blinded, Maimed, and Bleeding cannot Evade your Hits"
     }
   },
   {
@@ -6887,7 +6830,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Idol\nLimited to: 1 Ancient Augment\nHelmets: Enemies which are on Full Life cannot Evade your Hits\nBody Armours: Prevent +5% of Damage from Deflected Hits if you've Deflected no Hits Recently\nBoots: Gain Onslaught for 4 seconds when your Marks Activate"
+      "description": "Helmets: Enemies which are on Full Life cannot Evade your Hits"
     }
   },
   {
@@ -6899,7 +6842,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Idol\nLimited to: 1 Ancient Augment\nBody Armours: +3 to Spirit per Idol socketed in your Equipment\nGloves: Companions gain Onslaught for 4 seconds on Hitting your Marked targets\nBoots: 1% increased Movement Speed while Sprinting per Persistent Minion"
+      "description": "Body Armours: +3 to Spirit per Idol socketed in your Equipment"
     }
   },
   {
@@ -6911,7 +6854,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Idol\nLimited to: 1 Ancient Augment\nHelmets: Gain Guard equal to 10% of maximum Life for 4 seconds on taking Savage Hit\nGloves: +5% to maximum Block chance if you've Blocked with a raised Shield Recently\nBody Armours: 200% increased Stun Threshold if you've been Stunned Recently"
+      "description": "Helmets: Gain Guard equal to 10% of maximum Life for 4 seconds on taking Savage Hit"
     }
   },
   {
@@ -6923,7 +6866,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Idol\nLimited to: 1 Ancient Augment\nHelmets: Enemies have no Critical Damage Bonus for 4 seconds after you Blind them\nGloves: Enemies you Critically Hit get 100% reduced Life Regeneration Rate for 4 seconds\nBoots: Your speed is Unaffected by Slows while Sprinting"
+      "description": "Helmets: Enemies have no Critical Damage Bonus for 4 seconds after you Blind them"
     }
   },
   {
@@ -6935,7 +6878,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Congealed Mist\nLimited to: 1\nHelmets: Raven-Touched"
+      "description": "Helmets: Raven-Touched"
     }
   },
   {
@@ -6947,7 +6890,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Armour: +15 to maximum Runic Ward"
+      "description": "Armour: +15 to maximum Runic Ward"
     }
   },
   {
@@ -6959,7 +6902,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Armour: +20 to maximum Runic Ward"
+      "description": "Armour: +20 to maximum Runic Ward"
     }
   },
   {
@@ -6971,7 +6914,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Armour: +25 to maximum Runic Ward"
+      "description": "Armour: +25 to maximum Runic Ward"
     }
   },
   {
@@ -6983,7 +6926,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Armour: +30 to maximum Runic Ward"
+      "description": "Armour: +30 to maximum Runic Ward"
     }
   },
   {
@@ -6995,7 +6938,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Armour: 8% increased Runic Ward Regeneration Rate"
+      "description": "Armour: 8% increased Runic Ward Regeneration Rate"
     }
   },
   {
@@ -7007,7 +6950,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Armour: 12% increased Runic Ward Regeneration Rate"
+      "description": "Armour: 12% increased Runic Ward Regeneration Rate"
     }
   },
   {
@@ -7019,7 +6962,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Armour: 16% increased Runic Ward Regeneration Rate"
+      "description": "Armour: 16% increased Runic Ward Regeneration Rate"
     }
   },
   {
@@ -7031,7 +6974,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Armour: 20% increased Runic Ward Regeneration Rate"
+      "description": "Armour: 20% increased Runic Ward Regeneration Rate"
     }
   },
   {
@@ -7043,7 +6986,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Armour: 20% increased Runic Ward"
+      "description": "Armour: 20% increased Runic Ward"
     }
   },
   {
@@ -7055,7 +6998,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Armour: Every 4 seconds, gain Guard equal to 20% of maximum Runic Ward for 2 seconds"
+      "description": "Armour: Every 4 seconds, gain Guard equal to 20% of maximum Runic Ward for 2 seconds"
     }
   },
   {
@@ -7067,7 +7010,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Martial\nWeapon: Attacks Break Armour equal to 15% of maximum Runic Ward"
+      "description": "Martial\nWeapon: Attacks Break Armour equal to 15% of maximum Runic Ward"
     }
   },
   {
@@ -7079,7 +7022,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Wand or Staff: Spell damage Penetrates 25% of enemy Elemental Resistances while on Low Runic Ward"
+      "description": "Wand or Staff: Spell damage Penetrates 25% of enemy Elemental Resistances while on Low Runic Ward"
     }
   },
   {
@@ -7091,7 +7034,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nBoots: 1% increased Energy Shield Recharge Rate per 30 maximum Runic Ward"
+      "description": "Boots: 1% increased Energy Shield Recharge Rate per 30 maximum Runic Ward"
     }
   },
   {
@@ -7103,7 +7046,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nHelmets: 25% increased Armour and Evasion Rating while on Low Runic Ward"
+      "description": "Helmets: 25% increased Armour and Evasion Rating while on Low Runic Ward"
     }
   },
   {
@@ -7115,7 +7058,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune Shields and Bucklers: +4 to Stun Threshold per 10 maximum Runic Ward"
+      "description": "Shields and Bucklers: +4 to Stun Threshold per 10 maximum Runic Ward"
     }
   },
   {
@@ -7127,7 +7070,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nBody Armours: +3 to Deflection Rating per 10 maximum Runic Ward"
+      "description": "Body Armours: +3 to Deflection Rating per 10 maximum Runic Ward"
     }
   },
   {
@@ -7139,7 +7082,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nBody Armours: Gain 5% of maximum Life as Extra maximum Runic Ward"
+      "description": "Body Armours: Gain 5% of maximum Life as Extra maximum Runic Ward"
     }
   },
   {
@@ -7151,7 +7094,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Armour: 15%\nLife Recovery from Flasks also applies to Runic Ward"
+      "description": "Armour: 15%\nLife Recovery from Flasks also applies to Runic Ward"
     }
   },
   {
@@ -7163,7 +7106,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Martial\nWeapon: Attacks spend 5% of your maximum Runic Ward if possible to gain that much added Physical damage"
+      "description": "Martial\nWeapon: Attacks spend 5% of your maximum Runic Ward if possible to gain that much added Physical damage"
     }
   },
   {
@@ -7175,7 +7118,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Martial\nWeapon: Gain maximum Runic Ward equal to 15% of this Weapon's maximum damage"
+      "description": "Martial\nWeapon: Gain maximum Runic Ward equal to 15% of this Weapon's maximum damage"
     }
   },
   {
@@ -7187,7 +7130,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nWands: All damage taken bypasses Runic Ward, Runic Ward Regeneration Rate is doubled"
+      "description": "Wands: All damage taken bypasses Runic Ward, Runic Ward Regeneration Rate is doubled"
     }
   },
   {
@@ -7199,7 +7142,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Caster\nWeapon: 40% less Mana Regeneration Rate, Mana Recovery from Regeneration is also applied to Runic Ward"
+      "description": "Caster\nWeapon: 40% less Mana Regeneration Rate, Mana Recovery from Regeneration is also applied to Runic Ward"
     }
   },
   {
@@ -7211,7 +7154,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Sceptres: Recover 3% of maximum Runic Ward when one of your Reviving Minions is Killed"
+      "description": "Sceptres: Recover 3% of maximum Runic Ward when one of your Reviving Minions is Killed"
     }
   },
   {
@@ -7223,7 +7166,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Sceptres: Minions in your Presence have Onslaught while you are on Low Runic Ward"
+      "description": "Sceptres: Minions in your Presence have Onslaught while you are on Low Runic Ward"
     }
   },
   {
@@ -7235,7 +7178,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Caster\nWeapon: Gain 15% of maximum Life as Extra maximum Runic Ward, 15% less maximum Life"
+      "description": "Caster\nWeapon: Gain 15% of maximum Life as Extra maximum Runic Ward, 15% less maximum Life"
     }
   },
   {
@@ -7247,7 +7190,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nWeapon: Transforms all Cold and Lightning modifiers on the item into equivalent Fire modifiers"
+      "description": "Weapon: Transforms all Cold and Lightning modifiers on the item into equivalent Fire modifiers"
     }
   },
   {
@@ -7259,7 +7202,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nWeapon: When socketed, transforms all Fire and Lightning modifiers to equivalent Cold modifiers"
+      "description": "Weapon: When socketed, transforms all Fire and Lightning modifiers to equivalent Cold modifiers"
     }
   },
   {
@@ -7271,7 +7214,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nWeapon: Transforms all Fire and Cold modifiers on the item into equivalent Lightning modifiers"
+      "description": "Weapon: Transforms all Fire and Cold modifiers on the item into equivalent Lightning modifiers"
     }
   },
   {
@@ -7283,7 +7226,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nWeapon: Transforms all Fire, Cold and Lightning modifiers on the item into equivalent Chaos modifiers"
+      "description": "Weapon: Transforms all Fire, Cold and Lightning modifiers on the item into equivalent Chaos modifiers"
     }
   },
   {
@@ -7295,7 +7238,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nBows: +50%\nSurpassing chance to fire an additional Arrow"
+      "description": "Bows: +50%\nSurpassing chance to fire an additional Arrow"
     }
   },
   {
@@ -7307,7 +7250,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Bucklers: 30% increased Parried Debuff Magnitude"
+      "description": "Bucklers: 30% increased Parried Debuff Magnitude"
     }
   },
   {
@@ -7319,7 +7262,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Two Hand Maces: 10% chance for Slam Skills you use yourself to cause an additional Aftershock"
+      "description": "Two Hand Maces: 10% chance for Slam Skills you use yourself to cause an additional Aftershock"
     }
   },
   {
@@ -7331,7 +7274,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 One Hand Maces: 40% increased effect of Fully Broken Armour"
+      "description": "One Hand Maces: 40% increased effect of Fully Broken Armour"
     }
   },
   {
@@ -7343,7 +7286,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Spears: 30% chance when you gain a Charge to gain an additional Charge"
+      "description": "Spears: 30% chance when you gain a Charge to gain an additional Charge"
     }
   },
   {
@@ -7355,7 +7298,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Quarterstaves: 50% increased Immobilisation buildup"
+      "description": "Quarterstaves: 50% increased Immobilisation buildup"
     }
   },
   {
@@ -7367,7 +7310,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Staves: 30% chance to create an additional Remnant"
+      "description": "Staves: 30% chance to create an additional Remnant"
     }
   },
   {
@@ -7379,7 +7322,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nWands: 25% increased Withered Magnitude"
+      "description": "Wands: 25% increased Withered Magnitude"
     }
   },
   {
@@ -7391,7 +7334,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Foci: 40% increased Area of Effect of Curses"
+      "description": "Foci: 40% increased Area of Effect of Curses"
     }
   },
   {
@@ -7403,7 +7346,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Sceptres: Minions have 8% increased Attack and Cast Speed"
+      "description": "Sceptres: Minions have 8% increased Attack and Cast Speed"
     }
   },
   {
@@ -7415,7 +7358,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Talismans: Gain 2 Druidic Prowess when you Heavy Stun a Rare or Unique Enemy"
+      "description": "Talismans: Gain 2 Druidic Prowess when you Heavy Stun a Rare or Unique Enemy"
     }
   },
   {
@@ -7427,7 +7370,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Cross\nbows: Grenades have 10% chance to activate a second time"
+      "description": "Cross\nbows: Grenades have 10% chance to activate a second time"
     }
   },
   {
@@ -7439,7 +7382,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nShields: 8% increased Attack Speed if you have Blocked Recently"
+      "description": "Shields: 8% increased Attack Speed if you have Blocked Recently"
     }
   },
   {
@@ -7451,7 +7394,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nWeapon: +80 to maximum Life Shields and Bucklers: Recover 15 Life when you Block"
+      "description": "Weapon: +80 to maximum Life"
     }
   },
   {
@@ -7463,7 +7406,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nBoots: 8% increased Movement Speed while Sprinting Sceptres: Companions deal 30% increased Damage"
+      "description": "Boots: 8% increased Movement Speed while Sprinting"
     }
   },
   {
@@ -7475,7 +7418,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nWeapon: Flasks gain 0.2 charges per Second\nBoots: +0.3 metres to Dodge Roll distance"
+      "description": "Weapon: Flasks gain 0.2 charges per Second"
     }
   },
   {
@@ -7487,7 +7430,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nGloves: 50% chance to build an additional Combo on Hit One Hand Mace or Quarterstaff: Rolls only the minimum or maximum Damage value for Physical Damage"
+      "description": "Gloves: 50% chance to build an additional Combo on Hit"
     }
   },
   {
@@ -7499,7 +7442,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nGloves: 50% increased Glory generation Caster\nWeapon: Archon recovery period expires 30% faster"
+      "description": "Gloves: 50% increased Glory generation"
     }
   },
   {
@@ -7511,7 +7454,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nGloves: Gain 3 Life per Enemy Hit with Attacks, Gain 1 Mana per Enemy Hit with Attacks Crossbow, Bow or Spear: On Hitting an enemy, gains maximum added Cold damage equal to the enemy's Power for 20 seconds, up to a total of 32"
+      "description": "Gloves: Gain 3 Life per Enemy Hit with Attacks, Gain 1 Mana per Enemy Hit with Attacks"
     }
   },
   {
@@ -7523,7 +7466,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nBody Armours: +30 to Armour, +30 to Evasion Rating, +10 to maximum Energy Shield"
+      "description": "Body Armours: +30 to Armour, +30 to Evasion Rating, +10 to maximum Energy Shield"
     }
   },
   {
@@ -7535,7 +7478,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nBody Armours: -10% to all Maximum Elemental Resistances, +20% to all Elemental Resistances"
+      "description": "Body Armours: -10% to all Maximum Elemental Resistances, +20% to all Elemental Resistances"
     }
   },
   {
@@ -7547,7 +7490,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nBody Armours: +50 to Spirit, -1 to Spirit per 2 Levels"
+      "description": "Body Armours: +50 to Spirit, -1 to Spirit per 2 Levels"
     }
   },
   {
@@ -7559,7 +7502,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nHelmets: 200% increased Critical Hit Chance, You have no Critical Damage Bonus Caster\nWeapon: 50% increased Spell Damage while your Companion is in your Presence"
+      "description": "Helmets: 200% increased Critical Hit Chance, You have no Critical Damage Bonus"
     }
   },
   {
@@ -7571,7 +7514,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nHelmets: Remnants you create have 15% increased effect Wand or Staff: Remnants can be collected from 50% further away, Remnants you create have 25% reduced effect"
+      "description": "Helmets: Remnants you create have 15% increased effect"
     }
   },
   {
@@ -7583,7 +7526,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 One Hand Mace, Two Hand Mace or Talisman: Adds 13 to 16 Fire Damage, 15% of Skill Mana Costs Converted to Life Costs"
+      "description": "One Hand Mace, Two Hand Mace or Talisman: Adds 13 to 16 Fire Damage, 15% of Skill Mana Costs Converted to Life Costs"
     }
   },
   {
@@ -7595,7 +7538,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Quarterstaff or Spear: Gain 4 Rage on Melee Hit, -10 to Maximum Rage"
+      "description": "Quarterstaff or Spear: Gain 4 Rage on Melee Hit, -10 to Maximum Rage"
     }
   },
   {
@@ -7607,7 +7550,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 All Equipment: +1 Suffix Modifier allowed, local maximum mods allowed + [1]"
+      "description": "All Equipment: +1 Suffix Modifier allowed, local maximum mods allowed + [1]"
     }
   },
   {
@@ -7619,7 +7562,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nGloves: Destroys all Augment Sockets on the item to create a Jewel Socket"
+      "description": "Gloves: Destroys all Augment Sockets on the item to create a Jewel Socket"
     }
   },
   {
@@ -7631,7 +7574,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 All Equipment: Can have 1 additional Crafted Modifiers"
+      "description": "All Equipment: Can have 1 additional Crafted Modifiers"
     }
   },
   {
@@ -7643,7 +7586,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nBoots: Can roll Chronomancy modifiers"
+      "description": "Boots: Can roll Chronomancy modifiers"
     }
   },
   {
@@ -7655,7 +7598,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nGloves: Can roll Marksman modifiers"
+      "description": "Gloves: Can roll Marksman modifiers"
     }
   },
   {
@@ -7667,7 +7610,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nHelmets: Can roll Berserking modifiers"
+      "description": "Helmets: Can roll Berserking modifiers"
     }
   },
   {
@@ -7679,7 +7622,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nWeapon: Can roll Destruction modifiers"
+      "description": "Weapon: Can roll Destruction modifiers"
     }
   },
   {
@@ -7691,7 +7634,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nBody Armours: Can roll Soul modifiers"
+      "description": "Body Armours: Can roll Soul modifiers"
     }
   },
   {
@@ -7703,7 +7646,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1\nGloves: Can roll Decay modifiers"
+      "description": "Gloves: Can roll Decay modifiers"
     }
   },
   {
@@ -7715,7 +7658,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune All Equipment: When socketed into a Unique Kalguuran or Ezomyte item, destroys the item to create a Rune imbued with that item's power"
+      "description": "All Equipment: When socketed into a Unique Kalguuran or Ezomyte item, destroys the item to create a Rune imbued with that item's power"
     }
   },
   {
@@ -7727,7 +7670,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nBody Armours: 250% of Melee Physical Damage taken reflected to Attacker"
+      "description": "Body Armours: 250% of Melee Physical Damage taken reflected to Attacker"
     }
   },
   {
@@ -7739,7 +7682,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nBody Armours: +50% of Armour also applies to Elemental Damage"
+      "description": "Body Armours: +50% of Armour also applies to Elemental Damage"
     }
   },
   {
@@ -7751,7 +7694,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nBody Armours: 50% chance to inflict Bleeding on Hit, 50% reduced Slowing Potency of Debuffs on You"
+      "description": "Body Armours: 50% chance to inflict Bleeding on Hit, 50% reduced Slowing Potency of Debuffs on You"
     }
   },
   {
@@ -7763,7 +7706,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nBody Armours: Recover 5% of maximum Life for each Endurance Charge consumed"
+      "description": "Body Armours: Recover 5% of maximum Life for each Endurance Charge consumed"
     }
   },
   {
@@ -7775,7 +7718,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nBody Armours: Gain 10 Rage when Critically Hit by an Enemy, Gain 5 Rage when Hit by an Enemy"
+      "description": "Body Armours: Gain 10 Rage when Critically Hit by an Enemy, Gain 5 Rage when Hit by an Enemy"
     }
   },
   {
@@ -7787,7 +7730,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nBody Armours: 10% increased Movement Speed when on Full Life, 100% increased Evasion Rating when on Full Life"
+      "description": "Body Armours: 10% increased Movement Speed when on Full Life, 100% increased Evasion Rating when on Full Life"
     }
   },
   {
@@ -7799,7 +7742,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nBody Armours: Cannot be Ignited, -10 Physical Damage taken from Attack Hits"
+      "description": "Body Armours: Cannot be Ignited, -10 Physical Damage taken from Attack Hits"
     }
   },
   {
@@ -7811,7 +7754,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nBody Armours: Gain Deflection Rating equal to 30% of Evasion Rating"
+      "description": "Body Armours: Gain Deflection Rating equal to 30% of Evasion Rating"
     }
   },
   {
@@ -7823,7 +7766,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nBody Armours: 25% of Damage taken from Hits bypasses Energy Shield if Energy Shield is below half"
+      "description": "Body Armours: 25% of Damage taken from Hits bypasses Energy Shield if Energy Shield is below half"
     }
   },
   {
@@ -7835,7 +7778,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nHelmets: Every Rage also grants 1% increased Armour, Gain 1 Rage on Melee Hit"
+      "description": "Helmets: Every Rage also grants 1% increased Armour, Gain 1 Rage on Melee Hit"
     }
   },
   {
@@ -7847,7 +7790,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nHelmets: Gain 1 Rage on Melee Hit, Every Rage also grants 1% increased Stun Threshold"
+      "description": "Helmets: Gain 1 Rage on Melee Hit, Every Rage also grants 1% increased Stun Threshold"
     }
   },
   {
@@ -7859,7 +7802,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nHelmets: 15% increased Area of Effect, Unwavering Stance"
+      "description": "Helmets: 15% increased Area of Effect, Unwavering Stance"
     }
   },
   {
@@ -7871,7 +7814,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nHelmets: Warcries Explode Corpses dealing 10% of their Life as Physical Damage"
+      "description": "Helmets: Warcries Explode Corpses dealing 10% of their Life as Physical Damage"
     }
   },
   {
@@ -7883,7 +7826,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nHelmets: Charms gain 1 charge per Second, +1 Charm Slots"
+      "description": "Helmets: Charms gain 1 charge per Second, +1 Charm Slots"
     }
   },
   {
@@ -7895,7 +7838,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nHelmets: 100% increased Global Evasion Rating when on Low Life, 5% of Damage from Hits is taken from your Damageable Companion's Life before you"
+      "description": "Helmets: 100% increased Global Evasion Rating when on Low Life, 5% of Damage from Hits is taken from your Damageable Companion's Life before you"
     }
   },
   {
@@ -7907,7 +7850,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nHelmets: Pain Attunement"
+      "description": "Helmets: Pain Attunement"
     }
   },
   {
@@ -7919,7 +7862,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nHelmets: +50 to all Attributes"
+      "description": "Helmets: +50 to all Attributes"
     }
   },
   {
@@ -7931,7 +7874,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nHelmets: +30 to Accuracy Rating, +10 to maximum Life, +10 to maximum Mana, 10% increased Rarity of Items found, 10% increased Critical Hit Chance, +5 to all Attributes, +5% to all Elemental Resistances, 3 Life Regeneration per second"
+      "description": "Helmets: +30 to Accuracy Rating, +10 to maximum Life, +10 to maximum Mana, 10% increased Rarity of Items found, 10% increased Critical Hit Chance, +5 to all Attributes, +5% to all Elemental Resistances, 3 Life Regeneration per second"
     }
   },
   {
@@ -7943,7 +7886,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nHelmets: Aggravate Bleeding on targets you Critically Hit with Attacks"
+      "description": "Helmets: Aggravate Bleeding on targets you Critically Hit with Attacks"
     }
   },
   {
@@ -7955,7 +7898,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nHelmets: Deal 4% increased Damage with Hits to Rare or Unique Enemies for each second they've ever been in your Presence, up to a maximum of 200%"
+      "description": "Helmets: Deal 4% increased Damage with Hits to Rare or Unique Enemies for each second they've ever been in your Presence, up to a maximum of 200%"
     }
   },
   {
@@ -7967,7 +7910,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nGloves: Base Critical Hit Chance for Attacks with Weapons is 7%"
+      "description": "Gloves: Base Critical Hit Chance for Attacks with Weapons is 7%"
     }
   },
   {
@@ -7979,7 +7922,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nGloves: 40% increased Fire Damage, Flammability Magnitude is doubled"
+      "description": "Gloves: 40% increased Fire Damage, Flammability Magnitude is doubled"
     }
   },
   {
@@ -7991,7 +7934,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nGloves: Culling Strike"
+      "description": "Gloves: Culling Strike"
     }
   },
   {
@@ -8003,7 +7946,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nBoots: +10% to Block chance"
+      "description": "Boots: +10% to Block chance"
     }
   },
   {
@@ -8015,7 +7958,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nBoots: Deal 10% of Overkill damage to enemies within 2 metres of the enemy killed"
+      "description": "Boots: Deal 10% of Overkill damage to enemies within 2 metres of the enemy killed"
     }
   },
   {
@@ -8027,7 +7970,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nBoots: +15% to Thorns Critical Hit Chance"
+      "description": "Boots: +15% to Thorns Critical Hit Chance"
     }
   },
   {
@@ -8039,7 +7982,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nBoots: Physical Damage is Pinning"
+      "description": "Boots: Physical Damage is Pinning"
     }
   },
   {
@@ -8051,7 +7994,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nBoots: Your speed is unaffected by Slows"
+      "description": "Boots: Your speed is unaffected by Slows"
     }
   },
   {
@@ -8063,7 +8006,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nBoots: Iron Reflexes"
+      "description": "Boots: Iron Reflexes"
     }
   },
   {
@@ -8075,7 +8018,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nBoots: 200% increased Stun Recovery"
+      "description": "Boots: 200% increased Stun Recovery"
     }
   },
   {
@@ -8087,7 +8030,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nShields: Double Stun Threshold while Shield is Raised"
+      "description": "Shields: Double Stun Threshold while Shield is Raised"
     }
   },
   {
@@ -8099,7 +8042,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nShields: Intimidate Enemies on Block for 8 seconds"
+      "description": "Shields: Intimidate Enemies on Block for 8 seconds"
     }
   },
   {
@@ -8111,7 +8054,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nShields: Gain 1% of damage as Fire damage per 2%\nChance to Block"
+      "description": "Shields: Gain 1% of damage as Fire damage per 2%\nChance to Block"
     }
   },
   {
@@ -8123,7 +8066,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nShields: 30% of damage Blocked is Recouped as Mana"
+      "description": "Shields: 30% of damage Blocked is Recouped as Mana"
     }
   },
   {
@@ -8135,7 +8078,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nShields: 50% increased Life Regeneration rate"
+      "description": "Shields: 50% increased Life Regeneration rate"
     }
   },
   {
@@ -8147,7 +8090,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy Bucklers: 50% increased Parried Debuff Magnitude"
+      "description": "Bucklers: 50% increased Parried Debuff Magnitude"
     }
   },
   {
@@ -8159,7 +8102,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy Bucklers: Curse Enemies with Enfeeble on Block"
+      "description": "Bucklers: Curse Enemies with Enfeeble on Block"
     }
   },
   {
@@ -8171,7 +8114,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy One Hand Maces: Causes Double Stun Buildup"
+      "description": "One Hand Maces: Causes Double Stun Buildup"
     }
   },
   {
@@ -8183,7 +8126,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy One Hand Maces: Increases and Reductions to Minion Attack Speed also affect you"
+      "description": "One Hand Maces: Increases and Reductions to Minion Attack Speed also affect you"
     }
   },
   {
@@ -8195,7 +8138,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy One Hand Maces: +200 Intelligence Requirement, +3 to Level of all Lightning Skills"
+      "description": "One Hand Maces: +200 Intelligence Requirement, +3 to Level of all Lightning Skills"
     }
   },
   {
@@ -8207,7 +8150,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy Two Hand Maces: Attacks with this Weapon have Added Cold Damage equal to 6% to 10% of maximum Mana"
+      "description": "Two Hand Maces: Attacks with this Weapon have Added Cold Damage equal to 6% to 10% of maximum Mana"
     }
   },
   {
@@ -8219,7 +8162,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy Two Hand Maces: +5% to Critical Hit Chance, Maim on Critical Hit"
+      "description": "Two Hand Maces: +5% to Critical Hit Chance, Maim on Critical Hit"
     }
   },
   {
@@ -8231,7 +8174,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy Two Hand Maces: 25% chance for Slam Skills you use yourself to cause an additional Aftershock"
+      "description": "Two Hand Maces: 25% chance for Slam Skills you use yourself to cause an additional Aftershock"
     }
   },
   {
@@ -8243,7 +8186,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy Two Hand Maces: All damage with this Weapon causes Electrocution buildup"
+      "description": "Two Hand Maces: All damage with this Weapon causes Electrocution buildup"
     }
   },
   {
@@ -8255,7 +8198,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nWands: +2 to Level of all Spell Skills"
+      "description": "Wands: +2 to Level of all Spell Skills"
     }
   },
   {
@@ -8267,7 +8210,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy Quarterstaves: Gain 250 Guard for 0.5 seconds per Combo expended when using Skills"
+      "description": "Quarterstaves: Gain 250 Guard for 0.5 seconds per Combo expended when using Skills"
     }
   },
   {
@@ -8279,7 +8222,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy Spears: Strikes deal Splash Damage"
+      "description": "Spears: Strikes deal Splash Damage"
     }
   },
   {
@@ -8291,7 +8234,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy Quarterstaves: Adds 23 to 34 Fire damage to Attacks, 100% increased Flammability Magnitude"
+      "description": "Quarterstaves: Adds 23 to 34 Fire damage to Attacks, 100% increased Flammability Magnitude"
     }
   },
   {
@@ -8303,7 +8246,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nWands: +1 to Maximum Power Charges"
+      "description": "Wands: +1 to Maximum Power Charges"
     }
   },
   {
@@ -8315,7 +8258,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nWands: +3 to Level of all Curse Skills"
+      "description": "Wands: +3 to Level of all Curse Skills"
     }
   },
   {
@@ -8327,7 +8270,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy Staves: Gain 30% of Physical Damage as Extra Fire Damage"
+      "description": "Staves: Gain 30% of Physical Damage as Extra Fire Damage"
     }
   },
   {
@@ -8339,7 +8282,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy Quarterstaves: Adds 4 to 8 Physical Damage, Causes Bleeding on Hit"
+      "description": "Quarterstaves: Adds 4 to 8 Physical Damage, Causes Bleeding on Hit"
     }
   },
   {
@@ -8351,7 +8294,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nBows: 50% increased Attack Speed, 20% less Attack Damage"
+      "description": "Bows: 50% increased Attack Speed, 20% less Attack Damage"
     }
   },
   {
@@ -8363,7 +8306,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nBows: Hits with this weapon have 1 to 3 Added Physical Damage per 1%\nBlock Chance"
+      "description": "Bows: Hits with this weapon have 1 to 3 Added Physical Damage per 1%\nBlock Chance"
     }
   },
   {
@@ -8375,7 +8318,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy Talismans: Gain 1 Druidic Prowess for every 20 total Rage spent"
+      "description": "Talismans: Gain 1 Druidic Prowess for every 20 total Rage spent"
     }
   },
   {
@@ -8387,7 +8330,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy Talismans: Every 5 Rage also grants 5% of Damage taken Recouped as Life"
+      "description": "Talismans: Every 5 Rage also grants 5% of Damage taken Recouped as Life"
     }
   },
   {
@@ -8399,7 +8342,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nShields: Chance to Block Damage is Lucky, You take 20% of damage from Blocked Hits"
+      "description": "Shields: Chance to Block Damage is Lucky, You take 20% of damage from Blocked Hits"
     }
   },
   {
@@ -8411,7 +8354,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nHelmets: Alternating every 5 seconds: Take 20% less Damage from Hits Take 20% less Damage over time"
+      "description": "Helmets: Alternating every 5 seconds: Take 20% less Damage from Hits Take 20% less Damage over time"
     }
   },
   {
@@ -8423,7 +8366,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy One Hand Maces: On Hitting an enemy, gains maximum added Lightning damage equal to the enemy's Power for 20 seconds, up to a total of 120"
+      "description": "One Hand Maces: On Hitting an enemy, gains maximum added Lightning damage equal to the enemy's Power for 20 seconds, up to a total of 120"
     }
   },
   {
@@ -8435,7 +8378,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nShields: Off-hand Hits inflict Runefather's Challenge"
+      "description": "Shields: Off-hand Hits inflict Runefather's Challenge"
     }
   },
   {
@@ -8447,7 +8390,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy One Hand Maces: Maximum Quality is 40%"
+      "description": "One Hand Maces: Maximum Quality is 40%"
     }
   },
   {
@@ -8459,7 +8402,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nWands: 75% increased effect of Socketed Runes"
+      "description": "Wands: 75% increased effect of Socketed Runes"
     }
   },
   {
@@ -8471,43 +8414,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Rune\nLimited to: 1 Aldur's Legacy\nGloves: +1 to Armour per Strength"
-    }
-  },
-  {
-    "id": "Darkness Enthroned Fine Belt",
-    "name": "Darkness Enthroned Fine Belt",
-    "categoryId": "Augment",
-    "group": "Rune",
-    "iconUrl": "assets/img/augments/darkness_enthroned_fine_belt.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Belts Has (1—3) Charm Slots Flasks gain 0.17 charges per Second (50—100)% increased effect of Socketed Augment Items This item gains bonuses from Socketed Items as though it was a Body Armour Has 2 Augment Sockets (Hidden)"
-    }
-  },
-  {
-    "id": "Spirit Walker",
-    "name": "Spirit Walker",
-    "categoryId": "Augment",
-    "group": "Rune",
-    "iconUrl": "assets/img/augments/spirit_walker.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Character: Huntress"
-    }
-  },
-  {
-    "id": "Huntress",
-    "name": "Huntress",
-    "categoryId": "Augment",
-    "group": "Rune",
-    "iconUrl": "assets/img/augments/huntress.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Gender: F Strength: 7 Dexterity: 15 Intelligence: 7\nWeapon: Spear"
+      "description": "Gloves: +1 to Armour per Strength"
     }
   }
 ]

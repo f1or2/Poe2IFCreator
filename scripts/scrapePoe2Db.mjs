@@ -11,10 +11,10 @@ const CONFIG = {
   outputPath: path.resolve('./src/data/itemsDb.json'),
   assetsBaseDir: './src/renderer/src/assets/img',
   delays: {
-    downloadImage: 150,
-    pageRetry: 3000,
-    betweenItems: 350,
-    betweenTargets: 1000
+    downloadImage: 300,
+    pageRetry: 5000,
+    betweenItems: 500,
+    betweenTargets: 2500
   },
   headers: {
     'User-Agent':
@@ -46,7 +46,10 @@ const DISALLOWED_KEYWORDS = [
   'subtree',
   'sub-tree',
   'artifact',
-  'coinage'
+  'coinage',
+  "rogue's marker",
+  'huntress',
+  'spirit walker'
 ];
 
 const DESC_SELECTORS = [
@@ -63,7 +66,8 @@ const DESC_SELECTORS = [
   '.unique',
   '.text-white',
   'a.unique',
-  '.mod-title'
+  '.mod-title',
+  'character: huntress'
 ].join(', ');
 
 // ============================================================================
@@ -214,7 +218,6 @@ const SCRAPE_TARGETS = [
       return 'Basic';
     }
   },
-
   //==============================
   //        Expedition Logbook
   //==============================
@@ -342,6 +345,21 @@ const SCRAPE_TARGETS = [
     url: '/us/Augment',
     categoryId: 'Augment',
     folder: 'augments',
+    filterItem: (name = '') => {
+      const lower = name.toLowerCase();
+
+      // Відсікаємо сфери для роботи з гніздами та есенції, якщо вони парсяться у Currency
+      if (
+        lower.includes('artificer') ||
+        lower.includes('extraction') ||
+        lower.includes('essence') ||
+        lower.includes('darkness enthroned fine belt')
+      ) {
+        return false;
+      }
+
+      return true;
+    },
     getGroup: (name = '') => {
       const lowerName = name.toLowerCase();
 
@@ -357,15 +375,15 @@ const SCRAPE_TARGETS = [
       }
       if (lowerName.includes('raven')) return 'Delirium';
 
-      const expeditionPrefixes = [
+      const expeditionKeywords = [
         'aldur', 'legacy', 'serle', 'cadigan', 'astrid',
-        'uhtred', 'kolr', 'vorana', 'thrud', 'medved', 'katla'
+        'uhtred', 'kolr', 'vorana', 'thrud', 'medved', 'katla',
+        'alloy', 'runic'
       ];
 
-      if (expeditionPrefixes.some((prefix) => lowerName.includes(prefix))) {
+      if (expeditionKeywords.some((kw) => lowerName.includes(kw))) {
         return 'Expedition';
       }
-
       return 'Rune';
     }
   }

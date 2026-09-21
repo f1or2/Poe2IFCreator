@@ -7,6 +7,7 @@ import { AbyssalTab } from '../Tabs/AbyssalTab';
 import { RitualTab } from '../Tabs/RitualTab';
 import { DeliriumTab } from '../Tabs/DeliriumTab';
 import { ExpeditionTab } from '../Tabs/ExpeditionTab';
+import { RunesTab } from '../Tabs/RunesTab';
 
 import './StashContainer.css';
 
@@ -16,7 +17,8 @@ const TABS: TabConfig[] = [
   { id: 'Abyss', label: 'stashContainer.tabAbyss', color: '#0a7c1d' },
   { id: 'Ritual', label: 'stashContainer.tabRitual', color: '#7e3d1ffb'},
   { id: 'Delirium', label: 'stashContainer.tabDelirium', color: '#a7babbfb'},
-  { id: 'Expedition', label: 'stashContainer.tabExpedition', color: '#6e7575fb'}
+  { id: 'Expedition', label: 'stashContainer.tabExpedition', color: '#6e7575fb'},
+  { id: 'Runes', label: 'stashContainer.tabRunes', color: '#0b9cdffb'}
 ];
 
 export const StashContainer: React.FC = () => {
@@ -56,7 +58,9 @@ export const StashContainer: React.FC = () => {
           <DeliriumTab />
         ) : activeTab === 'Expedition' ? (
           <ExpeditionTab />
-        ) :(
+        ) : activeTab === 'Runes' ? (
+          <RunesTab />
+        ) : (
           <div className="stash-placeholder-message">
             {t('stashContainer.inDevelopment', { tab: activeTab })}
           </div>
