@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TabConfig, TabId } from '../../types/stash';
 import { CurrencyTab } from '../Tabs/CurrencyTab';
@@ -8,6 +8,7 @@ import { RitualTab } from '../Tabs/RitualTab';
 import { DeliriumTab } from '../Tabs/DeliriumTab';
 import { ExpeditionTab } from '../Tabs/ExpeditionTab';
 import { RunesTab } from '../Tabs/RunesTab';
+import { UltimatumTab } from '../Tabs/UltimatumTab';
 
 import './StashContainer.css';
 
@@ -18,17 +19,41 @@ const TABS: TabConfig[] = [
   { id: 'Ritual', label: 'stashContainer.tabRitual', color: '#7e3d1ffb'},
   { id: 'Delirium', label: 'stashContainer.tabDelirium', color: '#a7babbfb'},
   { id: 'Expedition', label: 'stashContainer.tabExpedition', color: '#6e7575fb'},
-  { id: 'Runes', label: 'stashContainer.tabRunes', color: '#0b9cdffb'}
+  { id: 'Runes', label: 'stashContainer.tabRunes', color: '#0b9cdffb'},
+  { id: 'Ultimatum', label: 'stashContainer.tabUltimatum', color: '#ee4410fb'}
 ];
 
 export const StashContainer: React.FC = () => {
   const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState<TabId>('Currency');
+  
+  // Реф для доступу до контейнера вкладок
+  const tabsRef = useRef<HTMLDivElement>(null);
+  // Перехоплюємо скрол коліщатком миші для горизонтальної прокрутки
+  useEffect(() => {
+    const el = tabsRef.current;
+    if (!el) return;
+
+    const handleWheel = (e: WheelEvent) => {
+      const isScrollable = el.scrollWidth > el.clientWidth;
+      
+      if (isScrollable && e.deltaY !== 0) {
+        e.preventDefault(); // Забороняємо стандартний вертикальний скрол сторінки
+        el.scrollLeft += e.deltaY; // Рухаємо табки по горизонталі
+      }
+    };
+    // { passive: false } обов'язково, інакше preventDefault() не спрацює
+    el.addEventListener('wheel', handleWheel, { passive: false });
+    
+    return () => {
+      el.removeEventListener('wheel', handleWheel);
+    };
+  }, []);
 
   return (
     <div className="stash-container">
-      {/* Шапка з вкладками */}
-      <div className="stash-header-tabs">
+      {/* Шапка з вкладками (додано ref) */}
+      <div className="stash-header-tabs" ref={tabsRef}>
         {TABS.map((tab) => {
           const isActive = activeTab === tab.id;
           return (
@@ -60,6 +85,8 @@ export const StashContainer: React.FC = () => {
           <ExpeditionTab />
         ) : activeTab === 'Runes' ? (
           <RunesTab />
+        ) : activeTab === 'Ultimatum' ? (
+          <UltimatumTab />
         ) : (
           <div className="stash-placeholder-message">
             {t('stashContainer.inDevelopment', { tab: activeTab })}

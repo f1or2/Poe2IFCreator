@@ -19,6 +19,14 @@
   margin-bottom: 12px;
   border-bottom: 1px solid #262626;
   padding-bottom: 8px;
+  overflow-x: auto;
+  
+  scrollbar-width: none; 
+  -ms-overflow-style: none;
+}
+
+.stash-header-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .stash-tab-btn {
@@ -29,6 +37,10 @@
   box-sizing: border-box;
   font-weight: 600;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  
+  /* Забороняємо кнопкам стискатися і переносити текст */
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .stash-tab-btn-inactive {

@@ -15,7 +15,52 @@ export interface ItemTooltipProps {
 // ============================================================================
 // Розширений регулярний вираз для слотів броні та префіксів/суфіксів самоцвітів
 // ============================================================================
-const KEYWORD_REGEX = /(Ruby Prefix:|Ruby Suffix:|Sapphire Prefix:|Sapphire Suffix:|Emerald Prefix:|Emerald Suffix:|Diamond Prefix:|Diamond Suffix:|Helmets?:|Body Armours?:|Boots?:|Gloves?:|Weapons?:|Bows?:|Wands?:|Shields?:|Quivers?:|Amulets?:|Rings?:|Belts?:|Limited to:)/gi;
+const keywords = [
+  // 1. Самоцвіти
+  '(?:Ruby|Sapphire|Emerald|Diamond) (?:Prefix|Suffix):',
+
+  // 2. Складні/Довгі назви
+  'One Hand Mace, Two Hand Mace or Talisman:',
+  'Martial Weapon, Wand or Staff:',
+  'Quarterstaff or Spear',
+  'Wand or Staff:',
+  'Shields and Bucklers:',
+  'All Equipment:',
+  'Limited to:',
+
+  // 3. Зброя та оффхенди
+  'Caster Weapons?:',    
+  'Martial Weapons?:',
+  'One Hand Maces?:',
+  'Two Hand Maces?:',
+  'Weapons?:',
+  'Sceptres?:',
+  'Spears?:',
+  'Quarterstaves?:',
+  'Staves?:',
+  'Crossbows?:',      
+  'Bows?:',
+  'Wands?:',
+  'Foci?:',
+  'Bucklers?:',
+  'Shields?:',
+  'Quivers?:',
+
+  // 4. Броня
+  'Helmets?:',
+  'Body Armours?:',
+  'Armours?:',
+  'Boots?:',
+  'Gloves?:',
+
+  // 5. Біжутерія
+  'Amulets?:',
+  'Rings?:',
+  'Belts?:',
+  'Talismans?:'
+];
+
+const KEYWORD_REGEX = new RegExp(`(${keywords.join('|')})`, 'gi');
 
 const getLabelColor = (label: string) => {
   const lower = label.toLowerCase();

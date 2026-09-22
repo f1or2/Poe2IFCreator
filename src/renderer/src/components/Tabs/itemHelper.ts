@@ -18,6 +18,7 @@ export const getItemIconUrl = (id: string, categoryId: string): string => {
   else if (cat === 'augment') folder = 'augments';
   else if (cat === 'expedition logbook') folder = 'expedition_logbook';
   else if (cat === 'pinnacle keys') folder = 'pinnacleKeys';
+  else if (cat === 'map') folder = 'map';
 
   return new URL(`../../assets/img/${folder}/${fileName}.webp`, import.meta.url).href;
 };

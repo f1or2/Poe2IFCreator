@@ -131,17 +131,17 @@ function formatTooltipDescription(rawDescription) {
     .replace(/(?:\s*---\s*)+$/g, '')
     .trim();
 
-  // Форматування перенесення рядків перед слотами екіпірування
+// Форматування перенесення рядків перед слотами екіпірування
   description = description
     .replace(/\s*(Helmets?:)/gi, '\n$1')
     .replace(/\s*(Body Armours?:)/gi, '\n$1')
     .replace(/\s*(Boots?:)/gi, '\n$1')
     .replace(/\s*(Gloves?:)/gi, '\n$1')
-    .replace(/\s*(Weapons?:|Bows?:|Wands?:)/gi, '\n$1')
+    .replace(/\s*(Foci?:)/gi, '\n$1')
+    .replace(/\s*((?:Martial\s+|Caster\s+)?Weapons?:|Crossbows?:|Bows?:|Wands?:)/gi, '\n$1')
     .replace(/\s*(Shields?:|Quivers?:)/gi, '\n$1')
     .replace(/\s*(Amulets?:|Rings?:|Belts?:)/gi, '\n$1')
     .replace(/\s*(Limited to:)/gi, '\n$1')
-    .replace(/(%)\s*([A-Z])/g, '$1\n$2')
     .trim();
 
   return description;
@@ -269,7 +269,8 @@ const SCRAPE_TARGETS = [
       if (lower.includes('king')) return 'Ritual';
       if (lower.includes('kulemak')) return 'Abyssal';
       if (lower.includes('simulacrum') || lower.includes('raven')) return 'Delirium';
-      if (lower.includes('triskelion')) return 'Expedition'
+      if (lower.includes('triskelion')) return 'Expedition';
+      if (lower.includes(' fate')) return 'Ultimatum'
       return 'Base';
     }
   },
@@ -387,6 +388,19 @@ const SCRAPE_TARGETS = [
       return 'Rune';
     }
   }
+/*
+  //==============================
+  //        Ultimatum
+  //==============================
+{
+    url: '/us/The_Trial_of_Chaos',
+    categoryId: 'Map',
+    folder: 'map',
+    filterItem: (name = '') => {
+      return name.trim().toLowerCase() === 'inscribed ultimatum';
+    },
+    getGroup: () => 'Ultimatum'
+  },*/
 ];
 
 // ===============================================

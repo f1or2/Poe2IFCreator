@@ -3819,7 +3819,7 @@
     "id": "Cowardly Fate",
     "name": "Cowardly Fate",
     "categoryId": "Map Fragments",
-    "group": "Base",
+    "group": "Ultimatum",
     "iconUrl": "assets/img/mapFragments/cowardly_fate.webp",
     "width": 1,
     "height": 1
@@ -3828,7 +3828,7 @@
     "id": "Deadly Fate",
     "name": "Deadly Fate",
     "categoryId": "Map Fragments",
-    "group": "Base",
+    "group": "Ultimatum",
     "iconUrl": "assets/img/mapFragments/deadly_fate.webp",
     "width": 1,
     "height": 1
@@ -3837,7 +3837,7 @@
     "id": "Victorious Fate",
     "name": "Victorious Fate",
     "categoryId": "Map Fragments",
-    "group": "Base",
+    "group": "Ultimatum",
     "iconUrl": "assets/img/mapFragments/victorious_fate.webp",
     "width": 1,
     "height": 1
@@ -4766,7 +4766,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Adds 7 to 11 Fire Damage"
+      "description": "Martial Weapon: Adds 7 to 11 Fire Damage"
     }
   },
   {
@@ -4778,7 +4778,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Adds 6 to 10 Cold Damage"
+      "description": "Martial Weapon: Adds 6 to 10 Cold Damage"
     }
   },
   {
@@ -4790,7 +4790,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Adds 1 to 20 Lightning Damage"
+      "description": "Martial Weapon: Adds 1 to 20 Lightning Damage"
     }
   },
   {
@@ -4802,7 +4802,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: 16% increased Physical Damage"
+      "description": "Martial Weapon: 16% increased Physical Damage"
     }
   },
   {
@@ -4814,7 +4814,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Leeches 4% of Physical Damage as Life"
+      "description": "Martial Weapon: Leeches 4% of Physical Damage as Life"
     }
   },
   {
@@ -4826,7 +4826,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Leeches 3% of Physical Damage as Mana"
+      "description": "Martial Weapon: Leeches 3% of Physical Damage as Mana"
     }
   },
   {
@@ -4838,7 +4838,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Gain 25 Life per enemy killed"
+      "description": "Martial Weapon: Gain 25 Life per enemy killed"
     }
   },
   {
@@ -4850,7 +4850,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Gain 20 Mana per enemy killed"
+      "description": "Martial Weapon: Gain 20 Mana per enemy killed"
     }
   },
   {
@@ -4862,7 +4862,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Causes 30% increased Stun Buildup"
+      "description": "Martial Weapon: Causes 30% increased Stun Buildup"
     }
   },
   {
@@ -4874,7 +4874,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: +90 to Accuracy Rating"
+      "description": "Martial Weapon: +90 to Accuracy Rating"
     }
   },
   {
@@ -4886,7 +4886,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Adds 4 to 6 Fire Damage"
+      "description": "Martial Weapon: Adds 4 to 6 Fire Damage"
     }
   },
   {
@@ -4898,7 +4898,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Adds 3 to 5 Cold Damage"
+      "description": "Martial Weapon: Adds 3 to 5 Cold Damage"
     }
   },
   {
@@ -4910,7 +4910,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Adds 1 to 10 Lightning Damage"
+      "description": "Martial Weapon: Adds 1 to 10 Lightning Damage"
     }
   },
   {
@@ -4922,7 +4922,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: 14% increased Physical Damage"
+      "description": "Martial Weapon: 14% increased Physical Damage"
     }
   },
   {
@@ -4934,7 +4934,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Leeches 3% of Physical Damage as Life"
+      "description": "Martial Weapon: Leeches 3% of Physical Damage as Life"
     }
   },
   {
@@ -4946,7 +4946,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Leeches 2% of Physical Damage as Mana"
+      "description": "Martial Weapon: Leeches 2% of Physical Damage as Mana"
     }
   },
   {
@@ -4958,7 +4958,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Gain 15 Life per enemy killed"
+      "description": "Martial Weapon: Gain 15 Life per enemy killed"
     }
   },
   {
@@ -4970,7 +4970,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Gain 10 Mana per enemy killed"
+      "description": "Martial Weapon: Gain 10 Mana per enemy killed"
     }
   },
   {
@@ -4982,7 +4982,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Causes 20% increased Stun Buildup"
+      "description": "Martial Weapon: Causes 20% increased Stun Buildup"
     }
   },
   {
@@ -4994,7 +4994,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: +60 to Accuracy Rating"
+      "description": "Martial Weapon: +60 to Accuracy Rating"
     }
   },
   {
@@ -5006,7 +5006,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Adds 13 to 16 Fire Damage"
+      "description": "Martial Weapon: Adds 13 to 16 Fire Damage"
     }
   },
   {
@@ -5018,7 +5018,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Adds 9 to 15 Cold Damage"
+      "description": "Martial Weapon: Adds 9 to 15 Cold Damage"
     }
   },
   {
@@ -5030,7 +5030,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Adds 1 to 30 Lightning Damage"
+      "description": "Martial Weapon: Adds 1 to 30 Lightning Damage"
     }
   },
   {
@@ -5042,7 +5042,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: 18% increased Physical Damage"
+      "description": "Martial Weapon: 18% increased Physical Damage"
     }
   },
   {
@@ -5054,7 +5054,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Leeches 5% of Physical Damage as Life"
+      "description": "Martial Weapon: Leeches 5% of Physical Damage as Life"
     }
   },
   {
@@ -5066,7 +5066,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Leeches 4% of Physical Damage as Mana"
+      "description": "Martial Weapon: Leeches 4% of Physical Damage as Mana"
     }
   },
   {
@@ -5078,7 +5078,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Gain 35 Life per enemy killed"
+      "description": "Martial Weapon: Gain 35 Life per enemy killed"
     }
   },
   {
@@ -5090,7 +5090,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Gain 30 Mana per enemy killed"
+      "description": "Martial Weapon: Gain 30 Mana per enemy killed"
     }
   },
   {
@@ -5102,7 +5102,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Causes 40% increased Stun Buildup"
+      "description": "Martial Weapon: Causes 40% increased Stun Buildup"
     }
   },
   {
@@ -5114,7 +5114,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: +120 to Accuracy Rating"
+      "description": "Martial Weapon: +120 to Accuracy Rating"
     }
   },
   {
@@ -5126,7 +5126,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Adds 17 to 20 Fire Damage"
+      "description": "Martial Weapon: Adds 17 to 20 Fire Damage"
     }
   },
   {
@@ -5138,7 +5138,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Adds 16 to 20 Cold Damage"
+      "description": "Martial Weapon: Adds 16 to 20 Cold Damage"
     }
   },
   {
@@ -5150,7 +5150,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Adds 1 to 40 Lightning Damage"
+      "description": "Martial Weapon: Adds 1 to 40 Lightning Damage"
     }
   },
   {
@@ -5162,7 +5162,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: 20% increased Physical Damage"
+      "description": "Martial Weapon: 20% increased Physical Damage"
     }
   },
   {
@@ -5174,7 +5174,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Leeches 6% of Physical Damage as Life"
+      "description": "Martial Weapon: Leeches 6% of Physical Damage as Life"
     }
   },
   {
@@ -5186,7 +5186,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Leeches 5% of Physical Damage as Mana"
+      "description": "Martial Weapon: Leeches 5% of Physical Damage as Mana"
     }
   },
   {
@@ -5198,7 +5198,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Gain 45 Life per enemy killed"
+      "description": "Martial Weapon: Gain 45 Life per enemy killed"
     }
   },
   {
@@ -5210,7 +5210,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Gain 40 Mana per enemy killed"
+      "description": "Martial Weapon: Gain 40 Mana per enemy killed"
     }
   },
   {
@@ -5222,7 +5222,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Causes 50% increased Stun Buildup"
+      "description": "Martial Weapon: Causes 50% increased Stun Buildup"
     }
   },
   {
@@ -5234,7 +5234,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: +150 to Accuracy Rating"
+      "description": "Martial Weapon: +150 to Accuracy Rating"
     }
   },
   {
@@ -5390,7 +5390,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Adds 3 to 4 Physical Damage"
+      "description": "Martial Weapon: Adds 3 to 4 Physical Damage"
     }
   },
   {
@@ -5402,7 +5402,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Adds 6 to 9 Physical Damage"
+      "description": "Martial Weapon: Adds 6 to 9 Physical Damage"
     }
   },
   {
@@ -5414,7 +5414,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Adds 9 to 12 Physical Damage"
+      "description": "Martial Weapon: Adds 9 to 12 Physical Damage"
     }
   },
   {
@@ -5426,7 +5426,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Minions gain 10% of their Physical Damage as Extra Lightning Damage"
+      "description": "Martial Weapon: Minions gain 10% of their Physical Damage as Extra Lightning Damage"
     }
   },
   {
@@ -5438,7 +5438,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Meta Skills gain 10% increased Energy"
+      "description": "Martial Weapon: Meta Skills gain 10% increased Energy"
     }
   },
   {
@@ -5450,7 +5450,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: 8% increased Skill Speed"
+      "description": "Martial Weapon: 8% increased Skill Speed"
     }
   },
   {
@@ -5462,7 +5462,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Attacks with this Weapon have 10% chance to inflict Exposure"
+      "description": "Martial Weapon: Attacks with this Weapon have 10% chance to inflict Exposure"
     }
   },
   {
@@ -5486,7 +5486,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Gain 5% of Damage as Extra Damage of all Elements"
+      "description": "Martial Weapon: Gain 5% of Damage as Extra Damage of all Elements"
     }
   },
   {
@@ -5498,7 +5498,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Gain 13% of Damage as Extra Chaos Damage"
+      "description": "Martial Weapon: Gain 13% of Damage as Extra Chaos Damage"
     }
   },
   {
@@ -5570,7 +5570,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: 50% increased Attack Damage against Rare or Unique Enemies"
+      "description": "Martial Weapon: 50% increased Attack Damage against Rare or Unique Enemies"
     }
   },
   {
@@ -5666,7 +5666,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Adds 23 to 34 Fire Damage to Attacks against Ignited Enemies"
+      "description": "Martial Weapon: Adds 23 to 34 Fire Damage to Attacks against Ignited Enemies"
     }
   },
   {
@@ -5678,7 +5678,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Adds 19 to 28 Cold Damage against Chilled Enemies"
+      "description": "Martial Weapon: Adds 19 to 28 Cold Damage against Chilled Enemies"
     }
   },
   {
@@ -5690,7 +5690,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Adds 1 to 60 Lightning Damage against Shocked Enemies"
+      "description": "Martial Weapon: Adds 1 to 60 Lightning Damage against Shocked Enemies"
     }
   },
   {
@@ -5750,7 +5750,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: 25% reduced Poison Duration, Targets can be affected by +1 of your Poisons at the same time"
+      "description": "Martial Weapon: 25% reduced Poison Duration, Targets can be affected by +1 of your Poisons at the same time"
     }
   },
   {
@@ -6062,7 +6062,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: 50% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge"
+      "description": "Martial Weapon: 50% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge"
     }
   },
   {
@@ -6074,7 +6074,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: 50% chance when you gain an Endurance Charge to gain an additional Endurance Charge"
+      "description": "Martial Weapon: 50% chance when you gain an Endurance Charge to gain an additional Endurance Charge"
     }
   },
   {
@@ -6086,7 +6086,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: 50% chance when you gain a Power Charge to gain an additional Power Charge"
+      "description": "Martial Weapon: 50% chance when you gain a Power Charge to gain an additional Power Charge"
     }
   },
   {
@@ -6134,7 +6134,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Adds 19 to 29 Chaos damage"
+      "description": "Martial Weapon: Adds 19 to 29 Chaos damage"
     }
   },
   {
@@ -6362,7 +6362,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: +150 to Accuracy Rating"
+      "description": "Martial Weapon: +150 to Accuracy Rating"
     }
   },
   {
@@ -6374,7 +6374,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: 25% increased Magnitude of Poison you inflict"
+      "description": "Martial Weapon: 25% increased Magnitude of Poison you inflict"
     }
   },
   {
@@ -6386,7 +6386,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: 40% increased Magnitude of Bleeding you inflict"
+      "description": "Martial Weapon: 40% increased Magnitude of Bleeding you inflict"
     }
   },
   {
@@ -6398,7 +6398,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Recover 5% of maximum Life on Kill"
+      "description": "Martial Weapon: Recover 5% of maximum Life on Kill"
     }
   },
   {
@@ -6410,7 +6410,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Recover 4% of maximum Mana on Kill"
+      "description": "Martial Weapon: Recover 4% of maximum Mana on Kill"
     }
   },
   {
@@ -6422,7 +6422,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: 40% increased Elemental Damage with Attacks"
+      "description": "Martial Weapon: 40% increased Elemental Damage with Attacks"
     }
   },
   {
@@ -6434,7 +6434,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: 40% increased Ignite Magnitude"
+      "description": "Martial Weapon: 40% increased Ignite Magnitude"
     }
   },
   {
@@ -6446,7 +6446,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: 60% increased Freeze Buildup"
+      "description": "Martial Weapon: 60% increased Freeze Buildup"
     }
   },
   {
@@ -6458,7 +6458,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: 25% increased Magnitude of Shock you inflict"
+      "description": "Martial Weapon: 25% increased Magnitude of Shock you inflict"
     }
   },
   {
@@ -6470,7 +6470,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: +15 to Spirit"
+      "description": "Martial Weapon: +15 to Spirit"
     }
   },
   {
@@ -6482,7 +6482,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Attacks with this Weapon Penetrate 25%\nElemental Resistances"
+      "description": "Martial Weapon: Attacks with this Weapon Penetrate 25% Elemental Resistances"
     }
   },
   {
@@ -6494,7 +6494,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: 5% increased Attack Speed"
+      "description": "Martial Weapon: 5% increased Attack Speed"
     }
   },
   {
@@ -6506,7 +6506,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: +5% to Critical Damage Bonus"
+      "description": "Martial Weapon: +5% to Critical Damage Bonus"
     }
   },
   {
@@ -6518,7 +6518,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Convert 40% of Requirements to Strength"
+      "description": "Martial Weapon: Convert 40% of Requirements to Strength"
     }
   },
   {
@@ -6530,7 +6530,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Convert 40% of Requirements to Dexterity"
+      "description": "Martial Weapon: Convert 40% of Requirements to Dexterity"
     }
   },
   {
@@ -6542,7 +6542,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Convert 40% of Requirements to Intelligence"
+      "description": "Martial Weapon: Convert 40% of Requirements to Intelligence"
     }
   },
   {
@@ -7010,7 +7010,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Attacks Break Armour equal to 15% of maximum Runic Ward"
+      "description": "Martial Weapon: Attacks Break Armour equal to 15% of maximum Runic Ward"
     }
   },
   {
@@ -7094,7 +7094,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Armour: 15%\nLife Recovery from Flasks also applies to Runic Ward"
+      "description": "Armour: 15% Life Recovery from Flasks also applies to Runic Ward"
     }
   },
   {
@@ -7106,7 +7106,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Attacks spend 5% of your maximum Runic Ward if possible to gain that much added Physical damage"
+      "description": "Martial Weapon: Attacks spend 5% of your maximum Runic Ward if possible to gain that much added Physical damage"
     }
   },
   {
@@ -7118,7 +7118,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Martial\nWeapon: Gain maximum Runic Ward equal to 15% of this Weapon's maximum damage"
+      "description": "Martial Weapon: Gain maximum Runic Ward equal to 15% of this Weapon's maximum damage"
     }
   },
   {
@@ -7142,7 +7142,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Caster\nWeapon: 40% less Mana Regeneration Rate, Mana Recovery from Regeneration is also applied to Runic Ward"
+      "description": "Caster Weapon: 40% less Mana Regeneration Rate, Mana Recovery from Regeneration is also applied to Runic Ward"
     }
   },
   {
@@ -7178,7 +7178,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Caster\nWeapon: Gain 15% of maximum Life as Extra maximum Runic Ward, 15% less maximum Life"
+      "description": "Caster Weapon: Gain 15% of maximum Life as Extra maximum Runic Ward, 15% less maximum Life"
     }
   },
   {
@@ -7238,7 +7238,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Bows: +50%\nSurpassing chance to fire an additional Arrow"
+      "description": "Bows: +50% Surpassing chance to fire an additional Arrow"
     }
   },
   {
@@ -7370,7 +7370,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Cross\nbows: Grenades have 10% chance to activate a second time"
+      "description": "Crossbows: Grenades have 10% chance to activate a second time"
     }
   },
   {
@@ -8054,7 +8054,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Shields: Gain 1% of damage as Fire damage per 2%\nChance to Block"
+      "description": "Shields: Gain 1% of damage as Fire damage per 2% Chance to Block"
     }
   },
   {
@@ -8306,7 +8306,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Bows: Hits with this weapon have 1 to 3 Added Physical Damage per 1%\nBlock Chance"
+      "description": "Bows: Hits with this weapon have 1 to 3 Added Physical Damage per 1% Block Chance"
     }
   },
   {

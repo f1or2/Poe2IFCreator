@@ -32,7 +32,6 @@ const sortRunes = (aName: string, bName: string): number => {
         tier: 20
       };
     }
-
     // 2. Руни типу "Rune of ..." поміщаємо перед кінцевими рунами
     if (name.startsWith('rune of')) {
       return {
@@ -40,7 +39,6 @@ const sortRunes = (aName: string, bName: string): number => {
         tier: 10
       };
     }
-
     // 3. Специфічні типи рун (Warding, Ancient)
     if (name.includes('warding')) {
       return { family: 'yyy_warding', tier: 5 };
@@ -48,7 +46,6 @@ const sortRunes = (aName: string, bName: string): number => {
     if (name.includes('ancient')) {
       return { family: 'yyy_ancient', tier: 6 };
     }
-
     // 4. Стандартні тири: Lesser (1) -> Normal (2) -> Greater (3) -> Perfect (4)
     let tier = 2;
     let baseName = name;
@@ -94,14 +91,12 @@ export const RunesTab: React.FC = () => {
     return [...filtered].sort((a, b) => sortRunes(a.name, b.name));
   }, [items]);
 
+  const idolItems = useMemo(() => items.filter((i) => i.categoryId === 'Augment' && i.group === 'Idol'), [])
+
   return (
     <div className="tab-container">
-      <StashSection 
-        title="Runes" 
-        items={runeItems} 
-        selection={selection} 
-        showTierBadges={false} 
-      />
+      <StashSection title="Runes" items={runeItems} selection={selection} showTierBadges={false} />
+      <StashSection title="Idols" items={idolItems} selection={selection} showTierBadges={false} />
     </div>
   );
 };
