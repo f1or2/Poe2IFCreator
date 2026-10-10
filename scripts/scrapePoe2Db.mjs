@@ -115,7 +115,7 @@ function formatTooltipDescription(rawDescription) {
 
   let description = rawDescription;
 
-  // Очищення тільки на початку та в кінці рядка
+  // Очищення сміття на початку та в кінці
   description = description
     .replace(/^Stackable Currency\s*/gi, '')
     .replace(/^Rings\s*/gi, '')
@@ -128,23 +128,10 @@ function formatTooltipDescription(rawDescription) {
     .replace(/^Abyssal Eye\s*/gi, '')
     .replace(/^Pinnacle Keys\s*/gi, '')
     .replace(/^(?:\s*---\s*)+/g, '')
-    .replace(/(?:\s*---\s*)+$/g, '')
-    .trim();
+    .replace(/(?:\s*---\s*)+$/g, '');
 
-// Форматування перенесення рядків перед слотами екіпірування
-  description = description
-    .replace(/\s*(Helmets?:)/gi, '\n$1')
-    .replace(/\s*(Body Armours?:)/gi, '\n$1')
-    .replace(/\s*(Boots?:)/gi, '\n$1')
-    .replace(/\s*(Gloves?:)/gi, '\n$1')
-    .replace(/\s*(Foci?:)/gi, '\n$1')
-    .replace(/\s*((?:Martial\s+|Caster\s+)?Weapons?:|Crossbows?:|Bows?:|Wands?:)/gi, '\n$1')
-    .replace(/\s*(Shields?:|Quivers?:)/gi, '\n$1')
-    .replace(/\s*(Amulets?:|Rings?:|Belts?:)/gi, '\n$1')
-    .replace(/\s*(Limited to:)/gi, '\n$1')
-    .trim();
-
-  return description;
+  // Перетворюємо ВСІ переноси рядків на пробіли та стискаємо подвійні пробіли
+  return description.replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
 function extractFallbackDescription($h) {
@@ -172,7 +159,7 @@ const SCRAPE_TARGETS = [
     getGroup: (name) => {
       const lower = name.toLowerCase();
       if (lower.includes('shard')) return 'Shards';
-      if (lower.includes('essence')) return 'Essence';
+      if (lower.includes('essence')) return false;
       if (lower.includes('catalyst') || lower.includes('breach')) return 'Breach';
       if (
         lower.includes('artifact') ||
@@ -218,6 +205,7 @@ const SCRAPE_TARGETS = [
       return 'Basic';
     }
   },
+  
   //==============================
   //        Expedition Logbook
   //==============================
@@ -387,8 +375,8 @@ const SCRAPE_TARGETS = [
       }
       return 'Rune';
     }
-  }
-/*
+  },
+
   //==============================
   //        Ultimatum
   //==============================
@@ -400,7 +388,30 @@ const SCRAPE_TARGETS = [
       return name.trim().toLowerCase() === 'inscribed ultimatum';
     },
     getGroup: () => 'Ultimatum'
-  },*/
+  },
+
+  //==============================
+  //        Essence
+  //==============================
+{
+    url: '/us/Essence',
+    categoryId: 'Currency',
+    folder: 'essence',
+    filterItem: (name = '') => {
+      const lower = name.trim().toLowerCase();
+      if (lower.includes('alloy')) {
+        return false;
+      }
+      if (lower.includes('omen')) {
+        return false;
+      }
+      if (lower.includes('vaal orb')) {
+        return false;
+      }
+      return true;
+    },
+    getGroup: () => 'Essence'
+  },
 ];
 
 // ===============================================
@@ -516,7 +527,7 @@ async function fetchItemTooltip(hoverUrl) {
       }
     });
 
-    let description = descList.join(' ').replace(/\s+/g, ' ').trim();
+    let description = descList.join('\n').trim();
 
     if (!description) {
       description = extractFallbackDescription($h);
@@ -643,14 +654,24 @@ async function scrapeItemClass({ url, categoryId, folder, getGroup, filterItem }
     if (!tooltipData?.description) {
       const $card = $el.closest('.col, tr, .d-flex');
       if ($card.length) {
-        const $mod = $card.find('.explicitMod, .implicitMod, .stats, .descrText').first();
-        if ($mod.length) {
-          const clone = $mod.clone();
-          clone.find('br').replaceWith(' ');
-          const inlineText = formatTooltipDescription(clone.text().replace(/\s+/g, ' ').trim());
-          if (inlineText && inlineText.length > 5) {
-            tooltipData = tooltipData || {};
-            tooltipData.description = inlineText;
+        const $mods = $card.find('.explicitMod, .implicitMod, .stats, .descrText');
+        if ($mods.length) {
+          const lines = [];
+          $mods.each((_, elem) => {
+            const clone = $(elem).clone();
+            clone.find('br').replaceWith(' ');
+            const txt = clone.text().replace(/\s+/g, ' ').trim();
+            if (txt && txt.length > 3 && !lines.includes(txt)) {
+              lines.push(txt);
+            }
+          });
+
+          if (lines.length > 0) {
+            const inlineText = formatTooltipDescription(lines.join('\n'));
+            if (inlineText && inlineText.length > 5) {
+              tooltipData = tooltipData || {};
+              tooltipData.description = inlineText;
+            }
           }
         }
       }

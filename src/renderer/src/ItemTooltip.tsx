@@ -13,96 +13,97 @@ export interface ItemTooltipProps {
 }
 
 // ============================================================================
-// Розширений регулярний вираз для слотів броні та префіксів/суфіксів самоцвітів
+// Універсальний словник базових категорій предметів
 // ============================================================================
-const keywords = [
-  // 1. Самоцвіти
-  '(?:Ruby|Sapphire|Emerald|Diamond) (?:Prefix|Suffix):',
-
-  // 2. Складні/Довгі назви
-  'One Hand Mace, Two Hand Mace or Talisman:',
-  'Martial Weapon, Wand or Staff:',
-  'Quarterstaff or Spear',
-  'Wand or Staff:',
-  'Shields and Bucklers:',
-  'All Equipment:',
-  'Limited to:',
-
-  // 3. Зброя та оффхенди
-  'Caster Weapons?:',    
-  'Martial Weapons?:',
-  'One Hand Maces?:',
-  'Two Hand Maces?:',
-  'Weapons?:',
-  'Sceptres?:',
-  'Spears?:',
-  'Quarterstaves?:',
-  'Staves?:',
-  'Crossbows?:',      
-  'Bows?:',
-  'Wands?:',
-  'Foci?:',
-  'Bucklers?:',
-  'Shields?:',
-  'Quivers?:',
-
-  // 4. Броня
-  'Helmets?:',
-  'Body Armours?:',
-  'Armours?:',
-  'Boots?:',
-  'Gloves?:',
-
-  // 5. Біжутерія
-  'Amulets?:',
-  'Rings?:',
-  'Belts?:',
-  'Talismans?:'
+const BASE_CATEGORIES = [
+  'One Handed Melee Weapon',
+  'Two Handed Melee Weapon',
+  'One Hand Mace',
+  'Two Hand Mace',
+  'Martial Weapon',
+  'Caster Weapon',
+  'Melee Weapon',
+  'All Equipment',
+  'Body Armour',
+  'Quarterstaff',
+  'Jewellery',
+  'Equipment',
+  'Talisman',
+  'Buckler',
+  'Sceptre',
+  'Helmet',
+  'Shield',
+  'Quiver',
+  'Amulet',
+  'Armour',
+  'Weapon',
+  'Staff',
+  'Gloves',
+  'Boots',
+  'Ring',
+  'Bow',
+  'Wand',
+  'Belt',
+  'Foci',
+  'Spear',
+  'Focus',
+  'Crossbow',
 ];
 
-const KEYWORD_REGEX = new RegExp(`(${keywords.join('|')})`, 'gi');
+// Патерн, який підтримує будь-які комбінації слотів зі сполучниками (or, and, кома) перед двокрапкою
+const itemSlotWord = `(?:${BASE_CATEGORIES.join('|')})s?`;
+const combinedCategoryPattern = `(?:${itemSlotWord}(?:\\s*,?\\s*(?:or|and)\\s+|\\s*,\\s*)*)+:`;
+
+const KEYWORDS = [
+  // Префікси/суфікси самоцвітів
+  '(?:Ruby|Sapphire|Emerald|Diamond) (?:Prefix|Suffix):',
+  'Limited to:',
+  combinedCategoryPattern
+];
+
+const KEYWORD_REGEX = new RegExp(`(${KEYWORDS.join('|')})`, 'gi');
 
 const getLabelColor = (label: string) => {
   const lower = label.toLowerCase();
-  if (lower.includes('ruby')) return '#ff5555';    // Червоний для Ruby
+  if (lower.includes('ruby')) return '#ff5555';     // Червоний для Ruby
   if (lower.includes('sapphire')) return '#4da6ff'; // Синій для Sapphire
   if (lower.includes('emerald')) return '#44dd77';  // Зелений для Emerald
   if (lower.includes('diamond')) return '#e0e0ff';  // Білий/Кришталевий для Diamond
-  return '#e5a93c'; // Золотистий колір для стандартних слотів броні та "Limited to"
+  return '#e5a93c'; // Золотистий для слотів екіпірування
 };
 
 export const FormattedTooltipDescription: React.FC<{ text: string }> = ({ text }) => {
-  // Очищаємо текст
-  const cleanText = text
-    .replace(/\r\n/g, '\n')
-    .replace(/\n\s*\n\s*\n+/g, '\n\n')
+  // Зводимо всі \n та подвійні пробіли до одного простого рядка
+  const singleLineText = text
+    .replace(/[\r\n]+/g, ' ')
+    .replace(/\s+/g, ' ')
     .trim();
 
-  // split з регулярним виразом у дужках зберігає самі роздільники у масиві
-  const parts = cleanText.split(KEYWORD_REGEX);
+  // Розбиваємо текст за знайденими категоріями
+  const parts = singleLineText.split(KEYWORD_REGEX);
   
-  // Перший елемент масиву — це завжди текст ДО першого знайденого тегу
+  // Текст до першого знайденого тегу (вступ/загальний опис)
   const intro = parts[0]?.trim();
 
-  // Збираємо пари "Тег" -> "Текст значення"
+  // Пари "Тег" -> "Текст значення"
   const mods: { label: string; value: string }[] = [];
   for (let i = 1; i < parts.length; i += 2) {
     mods.push({
-      label: parts[i],
-      value: parts[i + 1]?.replace(/^\s+/, '') || '' // Прибираємо зайвий пробіл на початку
+      label: parts[i].trim(),
+      value: parts[i + 1]?.trim() || ''
     });
   }
 
   return (
     <div className="tooltip-description-text">
-      {/* Базовий опис предмета (якщо є) */}
+      {/* Базовий опис предмета */}
       {intro && (
         <div className="poe-tooltip-intro">
           {intro}
         </div>
       )}
 
-      {/* Список властивостей/слотів */}
+      {/* Список властивостей/модифікаторів */}
       {mods.length > 0 && (
         <div className="poe-tooltip-mods">
           {mods.map((mod, index) => (
@@ -111,7 +112,7 @@ export const FormattedTooltipDescription: React.FC<{ text: string }> = ({ text }
                 style={{ 
                   color: getLabelColor(mod.label), 
                   fontWeight: 600,
-                  marginRight: '4px' // Пробіл між тегом та значенням
+                  marginRight: '4px'
                 }}
               >
                 {mod.label}
