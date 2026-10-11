@@ -10,6 +10,7 @@ import { ExpeditionTab } from '../Tabs/ExpeditionTab';
 import { RunesTab } from '../Tabs/RunesTab';
 import { UltimatumTab } from '../Tabs/UltimatumTab'
 import { EssenceTab } from '../Tabs/EssenceTab';
+import { SekhemaTab } from '../Tabs/SekhemaTab';
 
 import './StashContainer.css';
 
@@ -22,7 +23,8 @@ const TABS: TabConfig[] = [
   { id: 'Expedition', label: 'stashContainer.tabExpedition', color: '#6e7575fb'},
   { id: 'Runes', label: 'stashContainer.tabRunes', color: '#0b9cdffb'},
   { id: 'Ultimatum', label: 'stashContainer.tabUltimatum', color: '#ee4410fb'},
-  { id: 'Essence', label: 'stashContainer.tabEssence', color: '#3d79e7' }
+  { id: 'Essence', label: 'stashContainer.tabEssence', color: '#3d79e7' },
+  { id: 'Sekhema', label: 'stashContainer.tabSekhemas', color: '#8b4513' }
 ];
 
 export const StashContainer: React.FC = () => {
@@ -91,6 +93,8 @@ export const StashContainer: React.FC = () => {
           <UltimatumTab />
         ) : activeTab === 'Essence' ? (
           <EssenceTab />
+        ) : activeTab === 'Sekhema' ? (
+          <SekhemaTab />
         ) : (
           <div className="stash-placeholder-message">
             {t('stashContainer.inDevelopment', { tab: activeTab })}

@@ -1,5 +1,197 @@
 [
   {
+    "id": "Time-Lost Sapphire",
+    "name": "Time-Lost Sapphire",
+    "categoryId": "Sekhema",
+    "group": "Jewel",
+    "iconUrl": "assets/img/sekhema/time_lost_sapphire.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "local jewel effect base radius [1000]"
+    }
+  },
+  {
+    "id": "Sapphire",
+    "name": "Sapphire",
+    "categoryId": "Sekhema",
+    "group": "Jewel",
+    "iconUrl": "assets/img/sekhema/sapphire.webp",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "id": "Time-Lost Emerald",
+    "name": "Time-Lost Emerald",
+    "categoryId": "Sekhema",
+    "group": "Jewel",
+    "iconUrl": "assets/img/sekhema/time_lost_emerald.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "local jewel effect base radius [1000]"
+    }
+  },
+  {
+    "id": "Emerald",
+    "name": "Emerald",
+    "categoryId": "Sekhema",
+    "group": "Jewel",
+    "iconUrl": "assets/img/sekhema/emerald.webp",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "id": "Time-Lost Ruby",
+    "name": "Time-Lost Ruby",
+    "categoryId": "Sekhema",
+    "group": "Jewel",
+    "iconUrl": "assets/img/sekhema/time_lost_ruby.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "local jewel effect base radius [1000]"
+    }
+  },
+  {
+    "id": "Diamond",
+    "name": "Diamond",
+    "categoryId": "Sekhema",
+    "group": "Jewel",
+    "iconUrl": "assets/img/sekhema/diamond.webp",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "id": "Time-Lost Diamond",
+    "name": "Time-Lost Diamond",
+    "categoryId": "Sekhema",
+    "group": "Jewel",
+    "iconUrl": "assets/img/sekhema/time_lost_diamond.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "local jewel effect base radius [1000]"
+    }
+  },
+  {
+    "id": "Ruby",
+    "name": "Ruby",
+    "categoryId": "Sekhema",
+    "group": "Jewel",
+    "iconUrl": "assets/img/sekhema/ruby.webp",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "id": "Djinn Barya",
+    "name": "Djinn Barya",
+    "categoryId": "Sekhema",
+    "group": "Map",
+    "iconUrl": "assets/img/sekhema/djinn_barya.webp",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "id": "Test of Strength Barya",
+    "name": "Test of Strength Barya",
+    "categoryId": "Sekhema",
+    "group": "Map",
+    "iconUrl": "assets/img/sekhema/test_of_strength_barya.webp",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "id": "Test of Will Barya",
+    "name": "Test of Will Barya",
+    "categoryId": "Sekhema",
+    "group": "Map",
+    "iconUrl": "assets/img/sekhema/test_of_will_barya.webp",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "id": "Test of Cunning Barya",
+    "name": "Test of Cunning Barya",
+    "categoryId": "Sekhema",
+    "group": "Map",
+    "iconUrl": "assets/img/sekhema/test_of_cunning_barya.webp",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "id": "Test of Time Barya",
+    "name": "Test of Time Barya",
+    "categoryId": "Sekhema",
+    "group": "Map",
+    "iconUrl": "assets/img/sekhema/test_of_time_barya.webp",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "id": "Urn Relic",
+    "name": "Urn Relic",
+    "categoryId": "Sekhema",
+    "group": "Relic",
+    "iconUrl": "assets/img/sekhema/urn_relic.webp",
+    "width": 1,
+    "height": 2
+  },
+  {
+    "id": "Amphora Relic",
+    "name": "Amphora Relic",
+    "categoryId": "Sekhema",
+    "group": "Relic",
+    "iconUrl": "assets/img/sekhema/amphora_relic.webp",
+    "width": 1,
+    "height": 2
+  },
+  {
+    "id": "Vase Relic",
+    "name": "Vase Relic",
+    "categoryId": "Sekhema",
+    "group": "Relic",
+    "iconUrl": "assets/img/sekhema/vase_relic.webp",
+    "width": 1,
+    "height": 2
+  },
+  {
+    "id": "Seal Relic",
+    "name": "Seal Relic",
+    "categoryId": "Sekhema",
+    "group": "Relic",
+    "iconUrl": "assets/img/sekhema/seal_relic.webp",
+    "width": 2,
+    "height": 1
+  },
+  {
+    "id": "Coffer Relic",
+    "name": "Coffer Relic",
+    "categoryId": "Sekhema",
+    "group": "Relic",
+    "iconUrl": "assets/img/sekhema/coffer_relic.webp",
+    "width": 2,
+    "height": 2
+  },
+  {
+    "id": "Tapestry Relic",
+    "name": "Tapestry Relic",
+    "categoryId": "Sekhema",
+    "group": "Relic",
+    "iconUrl": "assets/img/sekhema/tapestry_relic.webp",
+    "width": 2,
+    "height": 1
+  },
+  {
+    "id": "Incense Relic",
+    "name": "Incense Relic",
+    "categoryId": "Sekhema",
+    "group": "Relic",
+    "iconUrl": "assets/img/sekhema/incense_relic.webp",
+    "width": 2,
+    "height": 1
+  },
+  {
     "id": "Blacksmith's Whetstone",
     "name": "Blacksmith's Whetstone",
     "categoryId": "Currency",

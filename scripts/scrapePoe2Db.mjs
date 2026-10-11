@@ -30,7 +30,15 @@ const CUSTOM_DIMENSIONS = {
   'Head of the King': { width: 2, height: 1 },
   'Breachlord Sac': { width: 2, height: 2 },
   'The Triskelion Reforged': { width: 2, height: 2 },
-  'Shattered Triskelion': { width: 2, height: 2 }
+  'Shattered Triskelion': { width: 2, height: 2 },
+
+  'Urn Relic': { width: 1, height: 2 },
+  'Amphora Relic': { width: 1, height: 2 },
+  'Vase Relic': { width: 1, height: 2 },
+  'Seal Relic': { width: 2, height: 1 },
+  'Coffer Relic': { width: 2, height: 2 },
+  'Tapestry Relic': { width: 2, height: 1 },
+  'Incense Relic': { width: 2, height: 1 },
 };
 
 const SCARAB_TIERS = ['rusted', 'polished', 'gilded', 'winged'];
@@ -151,7 +159,7 @@ const SCRAPE_TARGETS = [
   //==========================
   //        Currency
   //==========================
-
+/*
   {
     url: '/us/Stackable_Currency',
     categoryId: 'Currency',
@@ -411,6 +419,61 @@ const SCRAPE_TARGETS = [
       return true;
     },
     getGroup: () => 'Essence'
+  },
+*/
+{
+    url: '/us/Trial_of_the_Sekhemas',
+    categoryId: 'Sekhema',
+    folder: 'sekhema',
+    filterItem: (name = '') => {
+      const lower = name.trim().toLowerCase();
+
+      // Банворди для відсікання унікальних предметів
+      const BANWORDS = [
+        'grand',                  
+        'against the darkness',   
+        'sandstorm',              
+        'temporalis',             
+        'the '                    
+      ];
+
+      // Якщо назва містить будь-який банворд — відкидаємо
+      if (BANWORDS.some((word) => lower.includes(word))) {
+        return false;
+      }
+
+      // Залишаємо тільки потрібні типи
+      return (
+        lower.includes('sapphire') ||
+        lower.includes('ruby') ||
+        lower.includes('emerald') ||
+        lower.includes('diamond') ||
+        lower.includes('barya') ||
+        lower.includes('relic')
+      );
+    },
+    getGroup: (name = '') => {
+      const lowerName = name.toLowerCase();
+
+      if (
+        lowerName.includes('sapphire') ||
+        lowerName.includes('ruby') ||
+        lowerName.includes('emerald') ||
+        lowerName.includes('diamond')
+      ) {
+        return 'Jewel';
+      }
+
+      if (lowerName.includes('barya')) {
+        return 'Map';
+      }
+
+      if (lowerName.includes('relic')) {
+        return 'Relic';
+      }
+
+      return 'Sekhemas';
+    }
   },
 ];
 
