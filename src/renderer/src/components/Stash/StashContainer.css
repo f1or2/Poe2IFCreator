@@ -8,45 +8,140 @@
   background-color: #0a0a0a;
   border: 2px solid #262626;
   border-radius: 8px;
-  padding: 16px;
+  padding: 12px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+  box-sizing: border-box;
+  overflow: hidden; 
+}
+
+/* 1. Верхня панель навігації */
+.stash-nav-bar {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  padding: 0 8px;
+  height: 42px;
+  background-color: #101013;
+  border-bottom: 1px solid #232328;
+  box-sizing: border-box;
+  overflow: hidden; 
+}
+
+/* 2. Рядок пошуку */
+.stash-search-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 180px;
+  height: 30px;
+  margin: auto 0; 
+  background-color: #17171b;
+  border: 1px solid #2d2d34;
+  border-radius: 4px;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.stash-search-wrapper:focus-within {
+  background-color: #1b1b20;
+  border-color: #c58b2b;
+  box-shadow: 0 0 0 1px rgba(197, 139, 43, 0.4);
+}
+
+.stash-search-icon {
+  position: absolute;
+  left: 9px;
+  width: 14px;
+  height: 14px;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.stash-search-input {
+  width: 100%;
+  height: 100%;
+  padding: 0 24px 0 28px;
+  border: none;
+  background: transparent;
+  color: #e2e2e6;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
   box-sizing: border-box;
 }
 
-.stash-header-tabs {
+.stash-search-input::placeholder {
+  color: #64646e;
+  font-size: 12px;
+}
+
+.stash-search-clear {
+  position: absolute;
+  right: 6px;
   display: flex;
-  gap: 6px;
-  margin-bottom: 12px;
-  border-bottom: 1px solid #262626;
-  padding-bottom: 8px;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #64646e;
+  font-size: 11px;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.stash-search-clear:hover {
+  color: #ffffff;
+}
+
+/* 3. Горизонтальний контейнер вкладок */
+.stash-header-tabs {
+  flex: 1;
+  min-width: 0; 
+  max-width: 100%;
+  height: 100%; 
+  display: flex;
+  align-items: center; 
+  gap: 4px;
   overflow-x: auto;
-  
-  scrollbar-width: none; 
+  overflow-y: hidden;
+  box-sizing: border-box;
+  scrollbar-width: none;
   -ms-overflow-style: none;
+  scroll-behavior: auto !important; 
 }
 
 .stash-header-tabs::-webkit-scrollbar {
   display: none;
 }
 
+/* 4. Кнопки вкладок */
 .stash-tab-btn {
-  padding: 6px 14px;
+  flex-shrink: 0 !important; /* Забороняє кнопкам злипатися */
+  white-space: nowrap;
+  padding: 5px 12px;
+  height: 30px;
   border-radius: 4px;
   cursor: pointer;
   border: 1px solid transparent;
   box-sizing: border-box;
+  font-size: 13px;
   font-weight: 600;
+  display: inline-flex;
+  align-items: center;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-  
-  /* Забороняємо кнопкам стискатися і переносити текст */
-  flex-shrink: 0;
-  white-space: nowrap;
 }
 
 .stash-tab-btn-inactive {
   background-color: #1e1e1e;
   color: #888;
-  border-color: #333; 
+  border-color: #333;
 }
 
 .stash-tab-btn-inactive:hover {
@@ -58,10 +153,45 @@
   color: #fff;
 }
 
+/* Підсвічування неактивної вкладки зі знайденими предметами */
+.stash-tab-btn-match {
+  position: relative;
+  border-color: #c58b2b !important;
+  color: #dfcfb8 !important;
+  background-color: rgba(197, 139, 43, 0.15) !important;
+  box-shadow: 0 0 8px rgba(197, 139, 43, 0.35) !important;
+}
+
+/* Пульсуюча бурштинова крапка біля назви вкладки */
+.tab-match-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 6px;
+  background-color: #e5a83b;
+  border-radius: 50%;
+  box-shadow: 0 0 6px #e5a83b, 0 0 10px rgba(229, 168, 59, 0.8);
+  vertical-align: middle;
+  animation: pulseMatchDot 1.4s infinite alternate ease-in-out;
+}
+
+@keyframes pulseMatchDot {
+  from {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+/* 5. Вміст вкладки */
 .stash-content-area {
   flex: 1;
   overflow-y: auto;
-  scrollbar-gutter: stable;  
+  scrollbar-gutter: stable;
+  padding-top: 8px;
 }
 
 .stash-placeholder-message {

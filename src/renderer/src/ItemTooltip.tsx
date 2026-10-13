@@ -8,6 +8,8 @@ export interface ItemTooltipData {
 
 export interface ItemTooltipProps {
   name: string;
+  group?: string;
+  isUnique?: boolean;
   tooltip?: ItemTooltipData;
   mousePos: { x: number; y: number };
 }
@@ -128,9 +130,10 @@ export const FormattedTooltipDescription: React.FC<{ text: string }> = ({ text }
   );
 };
 
-export const ItemTooltip: React.FC<ItemTooltipProps> = ({ name, tooltip, mousePos }) => {
+export const ItemTooltip: React.FC<ItemTooltipProps> = ({ name, group, isUnique, tooltip, mousePos }) => {
   const tooltipRef = useRef<HTMLDivElement>(null);
   const [adjustedPos, setAdjustedPos] = useState({ x: mousePos.x + 16, y: mousePos.y + 16 });
+  const isItemUnique = isUnique ?? (group ? group.toLowerCase().includes('unique') : false);
 
   useLayoutEffect(() => {
     if (!tooltipRef.current) return;
@@ -158,7 +161,7 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({ name, tooltip, mousePo
   return createPortal(
     <div
       ref={tooltipRef}
-      className="poe-item-tooltip"
+      className={`poe-item-tooltip ${isItemUnique ? 'poe-item-tooltip--unique' : ''}`}
       style={{
         left: `${adjustedPos.x}px`,
         top: `${adjustedPos.y}px`

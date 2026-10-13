@@ -5,6 +5,7 @@ import './Slot.css';
 
 interface SlotProps {
   id: string;
+  group?: string;
   width?: number;
   height?: number;
   tier?: string;
@@ -26,6 +27,7 @@ export const Slot = React.memo<SlotProps>(({
   isSameTier,
   isHidden,
   tooltip,
+  group,
   onClick
 }) => {
   const { t } = useTranslation();
@@ -79,6 +81,7 @@ export const Slot = React.memo<SlotProps>(({
       {isHovered && (
         <ItemTooltip
           name={id}
+          group={group}
           tooltip={tooltip}
           mousePos={mousePos}
         />

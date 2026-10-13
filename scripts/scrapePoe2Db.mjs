@@ -33,12 +33,17 @@ const CUSTOM_DIMENSIONS = {
   'Shattered Triskelion': { width: 2, height: 2 },
 
   'Urn Relic': { width: 1, height: 2 },
-  'Amphora Relic': { width: 1, height: 2 },
-  'Vase Relic': { width: 1, height: 2 },
+  'Amphora Relic': { width: 1, height: 3 },
+  "The Peacemaker's Draught Amphora Relic": { width: 1, height: 3 },
+  'Vase Relic': { width: 1, height: 4 },
+  'The Desperate Alliance Vase Relic': { width: 1, height: 4 },
   'Seal Relic': { width: 2, height: 1 },
+  'The Changing Seasons Seal Relic': { width: 2, height: 1 },
   'Coffer Relic': { width: 2, height: 2 },
-  'Tapestry Relic': { width: 2, height: 1 },
-  'Incense Relic': { width: 2, height: 1 },
+  'Tapestry Relic': { width: 3, height: 1 },
+  'The Burden of Leadership Tapestry Relic': { width: 3, height: 1 },
+  'Incense Relic': { width: 4, height: 1 },
+  'The Last Flame Incense Relic': { width: 4, height: 1 },
 };
 
 const SCARAB_TIERS = ['rusted', 'polished', 'gilded', 'winged'];
@@ -433,8 +438,7 @@ const SCRAPE_TARGETS = [
         'grand',                  
         'against the darkness',   
         'sandstorm',              
-        'temporalis',             
-        'the '                    
+        'temporalis',                              
       ];
 
       // Якщо назва містить будь-який банворд — відкидаємо
@@ -468,10 +472,13 @@ const SCRAPE_TARGETS = [
         return 'Map';
       }
 
-      if (lowerName.includes('relic')) {
+      if (lowerName.includes('relic') && !lowerName.includes('the')) {
         return 'Relic';
       }
 
+      if (lowerName.includes('the')) {
+        return 'Unique Relic';
+      }
       return 'Sekhemas';
     }
   },
@@ -639,11 +646,41 @@ function resolveImageSource($el, tooltipData) {
     $img.attr('data-lazy-src') ||
     '';
 
-  if ((!imgSrc || /site|logo/i.test(imgSrc)) && tooltipData?.fallbackIcon) {
+if ((!imgSrc || /site|logo/i.test(imgSrc)) && tooltipData?.fallbackIcon) {
     imgSrc = tooltipData.fallbackIcon;
   }
 
   return imgSrc;
+}
+
+async function fetchItemPageImage(itemHref, itemName) {
+  try {
+    const urlPath = itemHref || `/us/${encodeURIComponent(itemName.replace(/\s+/g, '_'))}`;
+    const fullUrl = urlPath.startsWith('http')
+      ? urlPath
+      : `${CONFIG.baseUrl}${urlPath.startsWith('/') ? '' : '/'}${urlPath}`;
+
+    const response = await fetch(fullUrl, {
+      headers: CONFIG.headers,
+      signal: AbortSignal.timeout(5000)
+    });
+
+    if (!response.ok) return '';
+
+    const html = await response.text();
+    const $p = cheerio.load(html);
+
+    // Забираємо картинку з .itemboximage img, як на скріншоті
+    const imgSrc =
+      $p('.itemboximage img').first().attr('src') ||
+      $p('.newItemPopup img').first().attr('src') ||
+      $p('img[src*="2DItems"]').first().attr('src') ||
+      '';
+
+    return imgSrc;
+  } catch {
+    return '';
+  }
 }
 
 // ============================================================================
@@ -757,7 +794,15 @@ async function scrapeItemClass({ url, categoryId, folder, getGroup, filterItem }
       continue;
     }
 
-    const imgSrc = resolveImageSource($el, tooltipData);
+let imgSrc = resolveImageSource($el, tooltipData);
+
+    // Якщо іконку не знайдено — відкриваємо сторінку самого предмета
+    if (!imgSrc || /site|logo/i.test(imgSrc)) {
+      const itemHref = $el.attr('href') || '';
+      imgSrc = await fetchItemPageImage(itemHref, name);
+      await sleep(CONFIG.delays.betweenItems);
+    }
+
     let localPath = '';
 
     if (imgSrc && !/site|logo/i.test(imgSrc)) {

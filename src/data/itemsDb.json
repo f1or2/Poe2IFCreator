@@ -8611,5 +8611,65 @@
     "iconUrl": "assets/img/map/inscribed_ultimatum.webp",
     "width": 1,
     "height": 1
+  },
+  {
+    "id": "The Last Flame Incense Relic",
+    "name": "The Last Flame Incense Relic",
+    "categoryId": "Sekhema",
+    "group": "Unique Relic",
+    "iconUrl": "assets/img/sekhema/the_last_flame_incense_relic.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Zarokh, the Temporal drops Temporalis Damage taken cannot be Absorbed Maximum Honour is 1 Cannot be used with Trials below level 80 This item is destroyed when applied to a Trial"
+    }
+  },
+  {
+    "id": "The Peacemaker's Draught Amphora Relic",
+    "name": "The Peacemaker's Draught Amphora Relic",
+    "categoryId": "Sekhema",
+    "group": "Unique Relic",
+    "iconUrl": "assets/img/sekhema/the_peacemaker_s_draught_amphora_relic.webp",
+    "width": 1,
+    "height": 2,
+    "tooltip": {
+      "description": "Zarokh, the Temporal drops 1 additional Baryas Your Armour, Evasion and Energy Shield are zero This item is destroyed when applied to a Trial"
+    }
+  },
+  {
+    "id": "The Desperate Alliance Vase Relic",
+    "name": "The Desperate Alliance Vase Relic",
+    "categoryId": "Sekhema",
+    "group": "Unique Relic",
+    "iconUrl": "assets/img/sekhema/the_desperate_alliance_vase_relic.webp",
+    "width": 1,
+    "height": 2,
+    "tooltip": {
+      "description": "Zarokh, the Temporal drops Against the Darkness Zarokh, the Temporal deals 100% more Damage Zarokh, the Temporal takes 75% less Damage This item is destroyed when applied to a Trial"
+    }
+  },
+  {
+    "id": "The Burden of Leadership Tapestry Relic",
+    "name": "The Burden of Leadership Tapestry Relic",
+    "categoryId": "Sekhema",
+    "group": "Unique Relic",
+    "iconUrl": "assets/img/sekhema/the_burden_of_leadership_tapestry_relic.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Zarokh, the Temporal drops Sekhema's Resolve Rooms are unknown on the Trial Map This item is destroyed when applied to a Trial"
+    }
+  },
+  {
+    "id": "The Changing Seasons Seal Relic",
+    "name": "The Changing Seasons Seal Relic",
+    "categoryId": "Sekhema",
+    "group": "Unique Relic",
+    "iconUrl": "assets/img/sekhema/the_changing_seasons_seal_relic.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Zarokh, the Temporal drops Sandstorm Visage Cannot restore Honour This item is destroyed when applied to a Trial"
+    }
   }
 ]
