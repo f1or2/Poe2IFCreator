@@ -1,197 +1,5 @@
 [
   {
-    "id": "Time-Lost Sapphire",
-    "name": "Time-Lost Sapphire",
-    "categoryId": "Sekhema",
-    "group": "Jewel",
-    "iconUrl": "assets/img/sekhema/time_lost_sapphire.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "local jewel effect base radius [1000]"
-    }
-  },
-  {
-    "id": "Sapphire",
-    "name": "Sapphire",
-    "categoryId": "Sekhema",
-    "group": "Jewel",
-    "iconUrl": "assets/img/sekhema/sapphire.webp",
-    "width": 1,
-    "height": 1
-  },
-  {
-    "id": "Time-Lost Emerald",
-    "name": "Time-Lost Emerald",
-    "categoryId": "Sekhema",
-    "group": "Jewel",
-    "iconUrl": "assets/img/sekhema/time_lost_emerald.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "local jewel effect base radius [1000]"
-    }
-  },
-  {
-    "id": "Emerald",
-    "name": "Emerald",
-    "categoryId": "Sekhema",
-    "group": "Jewel",
-    "iconUrl": "assets/img/sekhema/emerald.webp",
-    "width": 1,
-    "height": 1
-  },
-  {
-    "id": "Time-Lost Ruby",
-    "name": "Time-Lost Ruby",
-    "categoryId": "Sekhema",
-    "group": "Jewel",
-    "iconUrl": "assets/img/sekhema/time_lost_ruby.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "local jewel effect base radius [1000]"
-    }
-  },
-  {
-    "id": "Diamond",
-    "name": "Diamond",
-    "categoryId": "Sekhema",
-    "group": "Jewel",
-    "iconUrl": "assets/img/sekhema/diamond.webp",
-    "width": 1,
-    "height": 1
-  },
-  {
-    "id": "Time-Lost Diamond",
-    "name": "Time-Lost Diamond",
-    "categoryId": "Sekhema",
-    "group": "Jewel",
-    "iconUrl": "assets/img/sekhema/time_lost_diamond.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "local jewel effect base radius [1000]"
-    }
-  },
-  {
-    "id": "Ruby",
-    "name": "Ruby",
-    "categoryId": "Sekhema",
-    "group": "Jewel",
-    "iconUrl": "assets/img/sekhema/ruby.webp",
-    "width": 1,
-    "height": 1
-  },
-  {
-    "id": "Djinn Barya",
-    "name": "Djinn Barya",
-    "categoryId": "Sekhema",
-    "group": "Map",
-    "iconUrl": "assets/img/sekhema/djinn_barya.webp",
-    "width": 1,
-    "height": 1
-  },
-  {
-    "id": "Test of Strength Barya",
-    "name": "Test of Strength Barya",
-    "categoryId": "Sekhema",
-    "group": "Map",
-    "iconUrl": "assets/img/sekhema/test_of_strength_barya.webp",
-    "width": 1,
-    "height": 1
-  },
-  {
-    "id": "Test of Will Barya",
-    "name": "Test of Will Barya",
-    "categoryId": "Sekhema",
-    "group": "Map",
-    "iconUrl": "assets/img/sekhema/test_of_will_barya.webp",
-    "width": 1,
-    "height": 1
-  },
-  {
-    "id": "Test of Cunning Barya",
-    "name": "Test of Cunning Barya",
-    "categoryId": "Sekhema",
-    "group": "Map",
-    "iconUrl": "assets/img/sekhema/test_of_cunning_barya.webp",
-    "width": 1,
-    "height": 1
-  },
-  {
-    "id": "Test of Time Barya",
-    "name": "Test of Time Barya",
-    "categoryId": "Sekhema",
-    "group": "Map",
-    "iconUrl": "assets/img/sekhema/test_of_time_barya.webp",
-    "width": 1,
-    "height": 1
-  },
-  {
-    "id": "Urn Relic",
-    "name": "Urn Relic",
-    "categoryId": "Sekhema",
-    "group": "Relic",
-    "iconUrl": "assets/img/sekhema/urn_relic.webp",
-    "width": 1,
-    "height": 2
-  },
-  {
-    "id": "Amphora Relic",
-    "name": "Amphora Relic",
-    "categoryId": "Sekhema",
-    "group": "Relic",
-    "iconUrl": "assets/img/sekhema/amphora_relic.webp",
-    "width": 1,
-    "height": 2
-  },
-  {
-    "id": "Vase Relic",
-    "name": "Vase Relic",
-    "categoryId": "Sekhema",
-    "group": "Relic",
-    "iconUrl": "assets/img/sekhema/vase_relic.webp",
-    "width": 1,
-    "height": 2
-  },
-  {
-    "id": "Seal Relic",
-    "name": "Seal Relic",
-    "categoryId": "Sekhema",
-    "group": "Relic",
-    "iconUrl": "assets/img/sekhema/seal_relic.webp",
-    "width": 2,
-    "height": 1
-  },
-  {
-    "id": "Coffer Relic",
-    "name": "Coffer Relic",
-    "categoryId": "Sekhema",
-    "group": "Relic",
-    "iconUrl": "assets/img/sekhema/coffer_relic.webp",
-    "width": 2,
-    "height": 2
-  },
-  {
-    "id": "Tapestry Relic",
-    "name": "Tapestry Relic",
-    "categoryId": "Sekhema",
-    "group": "Relic",
-    "iconUrl": "assets/img/sekhema/tapestry_relic.webp",
-    "width": 2,
-    "height": 1
-  },
-  {
-    "id": "Incense Relic",
-    "name": "Incense Relic",
-    "categoryId": "Sekhema",
-    "group": "Relic",
-    "iconUrl": "assets/img/sekhema/incense_relic.webp",
-    "width": 2,
-    "height": 1
-  },
-  {
     "id": "Blacksmith's Whetstone",
     "name": "Blacksmith's Whetstone",
     "categoryId": "Currency",
@@ -368,7 +176,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Augments a Rare item with a new random modifier"
+      "description": "a Rare item with a new random modifier"
     }
   },
   {
@@ -380,7 +188,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Augments a Rare item with a new random modifier"
+      "description": "a Rare item with a new random modifier"
     }
   },
   {
@@ -392,7 +200,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Augments a Rare item with a new random modifier"
+      "description": "a Rare item with a new random modifier"
     }
   },
   {
@@ -440,7 +248,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Augments a Magic item with a new random modifier"
+      "description": "a Magic item with a new random modifier"
     }
   },
   {
@@ -452,7 +260,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Augments a Magic item with a new random modifier"
+      "description": "a Magic item with a new random modifier"
     }
   },
   {
@@ -464,7 +272,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Augments a Magic item with a new random modifier"
+      "description": "a Magic item with a new random modifier"
     }
   },
   {
@@ -809,7 +617,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Prefix: (10—20)% increased Armour Sapphire Prefix: (10—20)% increased maximum Energy Shield Emerald Prefix: (10—20)% increased Evasion Rating"
+      "description": "Players in Area are 7% Delirious 20% increased number of Magic Monsters Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Prefix: (10—20)% increased Armour Sapphire Prefix: (10—20)% increased maximum Energy Shield Emerald Prefix: (10—20)% increased Evasion Rating"
     }
   },
   {
@@ -821,7 +629,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Prefix: (5—15)% increased Fire Damage Sapphire Prefix: (5—15)% increased Cold Damage Emerald Prefix: (5—15)% increased Lightning Damage"
+      "description": "Players in Area are 9% Delirious 8% increased Pack size Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Prefix: (5—15)% increased Fire Damage Sapphire Prefix: (5—15)% increased Cold Damage Emerald Prefix: (5—15)% increased Lightning Damage"
     }
   },
   {
@@ -833,7 +641,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Prefix: (5—15)% increased Global Physical Damage Sapphire Prefix: (7—13)% increased Chaos Damage Emerald Prefix: (5—15)% increased Elemental Damage"
+      "description": "Players in Area are 10% Delirious map item drop rarity +% [8] Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Prefix: (5—15)% increased Global Physical Damage Sapphire Prefix: (7—13)% increased Chaos Damage Emerald Prefix: (5—15)% increased Elemental Damage"
     }
   },
   {
@@ -845,7 +653,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Prefix: (5—15)% increased Attack Damage Sapphire Suffix: (2—4)% increased Cast Speed Emerald Suffix: (2—4)% increased Attack Speed"
+      "description": "Players in Area are 12% Delirious 15% increased number of Rare Monsters Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Prefix: (5—15)% increased Attack Damage Sapphire Suffix: (2—4)% increased Cast Speed Emerald Suffix: (2—4)% increased Attack Speed"
     }
   },
   {
@@ -857,7 +665,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Suffix: (4—6)% of Skill Mana Costs Converted to Life Costs Sapphire Prefix: (5—15)% increased Spell Damage Emerald Suffix: (3—5)% increased Cooldown Recovery Rate"
+      "description": "Players in Area are 15% Delirious 30% increased Waystones found in Area Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Suffix: (4—6)% of Skill Mana Costs Converted to Life Costs Sapphire Prefix: (5—15)% increased Spell Damage Emerald Suffix: (3—5)% increased Cooldown Recovery Rate"
     }
   },
   {
@@ -869,7 +677,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Suffix: (5—10)% increased Life Regeneration rate Sapphire Suffix: Recover (1—2)% of maximum Mana on Kill Emerald Suffix: Recover (1—2)% of maximum Life on Kill"
+      "description": "Players in Area are 18% Delirious 30% increased Tablets found in Area Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Suffix: (5—10)% increased Life Regeneration rate Sapphire Suffix: Recover (1—2)% of maximum Mana on Kill Emerald Suffix: Recover (1—2)% of maximum Life on Kill"
     }
   },
   {
@@ -893,7 +701,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Suffix: (10—20)% increased Warcry Speed Sapphire Suffix: (10—20)% increased Critical Spell Damage Bonus Emerald Suffix: (10—20)% increased Critical Damage Bonus for Attack Damage"
+      "description": "Players in Area are 22% Delirious Rare Monsters have a 25% Surpassing chance to have an additional Modifier Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Suffix: (10—20)% increased Warcry Speed Sapphire Suffix: (10—20)% increased Critical Spell Damage Bonus Emerald Suffix: (10—20)% increased Critical Damage Bonus for Attack Damage"
     }
   },
   {
@@ -905,7 +713,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Prefix: +(1—2) to Maximum Rage Sapphire Prefix: (4—6)% increased Area of Effect Emerald Suffix: (1—2)% increased Movement Speed"
+      "description": "Players in Area are 25% Delirious Unique Monsters have 1 additional Rare Modifiers Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Prefix: +(1—2) to Maximum Rage Sapphire Prefix: (4—6)% increased Area of Effect Emerald Suffix: (1—2)% increased Movement Speed"
     }
   },
   {
@@ -917,7 +725,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Suffix: +1% to Maximum Fire Resistance Sapphire Suffix: +1% to Maximum Cold Resistance Emerald Suffix: +1% to Maximum Lightning Resistance Diamond Suffix: +1% to Maximum Chaos Resistance"
+      "description": "Players in Area are 50% Delirious Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Suffix: +1% to Maximum Fire Resistance Sapphire Suffix:% to Maximum Cold Resistance Emerald Suffix:% to Maximum Lightning Resistance Diamond Suffix:% to Maximum Chaos Resistance"
     }
   },
   {
@@ -1049,7 +857,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Suffix: Debilitate Enemies on Hit while you have an Emerald and a Sapphire socketed in your tree Sapphire Suffix: Inflict Elemental Exposure on Hit while you have a Ruby and an Emerald socketed in your tree Emerald Suffix: Blind Enemies on Hit while you have a Ruby and a Sapphire socketed in your tree"
+      "description": "Players in Area are 50% Delirious Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Suffix: Debilitate Enemies on Hit while you have an Emerald and a Sapphire socketed in your tree Sapphire Suffix: Inflict Elemental Exposure on Hit while you have a Ruby and an Emerald socketed in your tree Emerald Suffix: Blind Enemies on Hit while you have a Ruby and a Sapphire socketed in your tree"
     }
   },
   {
@@ -1061,7 +869,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Prefix: (40—60)% increased Effect of Suffixes Ruby Suffix: (40—60)% increased Effect of Prefixes Sapphire Prefix: (40—60)% increased Effect of Suffixes Sapphire Suffix: (40—60)% increased Effect of Prefixes Emerald Prefix: (40—60)% increased Effect of Suffixes Emerald Suffix: (40—60)% increased Effect of Prefixes Diamond Prefix: (40—60)% increased Effect of Suffixes Diamond Suffix: (40—60)% increased Effect of Prefixes"
+      "description": "Players in Area are 50% Delirious Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Prefix: (40—60)% increased Effect of Suffixes Ruby Suffix: (40—60)% increased Effect of Prefixes Sapphire Prefix: (40—60)% increased Effect of Suffixes Sapphire Suffix: (40—60)% increased Effect of Prefixes Emerald Prefix: (40—60)% increased Effect of Suffixes Emerald Suffix: (40—60)% increased Effect of Prefixes Diamond Prefix: (40—60)% increased Effect of Suffixes Diamond Suffix: (40—60)% increased Effect of Prefixes"
     }
   },
   {
@@ -1073,7 +881,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Prefix: +1 Suffix Modifier allowed Ruby Suffix: +1 Prefix Modifier allowed Sapphire Prefix: +1 Suffix Modifier allowed Sapphire Suffix: +1 Prefix Modifier allowed Emerald Prefix: +1 Suffix Modifier allowed Emerald Suffix: +1 Prefix Modifier allowed Diamond Prefix: +1 Suffix Modifier allowed Diamond Suffix: +1 Prefix Modifier allowed"
+      "description": "Players in Area are 50% Delirious Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Prefix: +1 Suffix Modifier allowed Ruby Suffix: +1 Prefix Modifier allowed Sapphire Prefix: +1 Suffix Modifier allowed Sapphire Suffix: +1 Prefix Modifier allowed Emerald Prefix: +1 Suffix Modifier allowed Emerald Suffix: +1 Prefix Modifier allowed Diamond Prefix: +1 Suffix Modifier allowed Diamond Suffix: +1 Prefix Modifier allowed"
     }
   },
   {
@@ -1556,7 +1364,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier Belt: Recover (32—45) Runic Ward when a Charm is used Weapons: +(51—74) to maximum Runic Ward Shield: Recover (10—15) Runic Ward when you Block"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier Belt: Recover Runic Ward when a Charm is used Weapons: +(51—74) to maximum Runic Ward Shield: Recover Runic Ward when you Block"
     }
   },
   {
@@ -1664,7 +1472,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier Staff: (25—50)% chance to gain Nature's Archon when your Plants Overgrow Wand: +1 to Limit for Elemental Skills Sceptre: +(4—5) maximum stacks of Puppet Master Crossbow: +2 to maximum number of Summoned Ballista Totems Bow: (40—50)% increased Effect of your Mark Skills"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier Staff: (25—50)% chance to gain Nature's Archon when your Plants Overgrow Wand: +1 to Limit for Elemental Skills Sceptre: maximum stacks of Puppet Master Crossbow: +2 to maximum number of Summoned Ballista Totems Bow: (40—50)% increased Effect of your Mark Skills"
     }
   },
   {
@@ -1676,7 +1484,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier Mace: (60—75)% chance for Skills to retain 40% of Glory on use Quarterstaff: Tempest Bells are destroyed after an additional (4—5) Hits Spear: +(8—10) to Weapon Range Talisman: Lightning Damage from Hits also Contributes to Flammability and Ignite Magnitudes"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier Mace: (60—75)% chance for Skills to retain 40% of Glory on use Quarterstaff: Tempest Bells are destroyed after an additional Hits Spear: +(8—10) to Weapon Range Talisman: Lightning Damage from Hits also Contributes to Flammability and Ignite Magnitudes"
     }
   },
   {
@@ -1853,7 +1661,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or Bow: Adds (4—6) to (7—11) Physical Damage Two Handed Melee Weapon or Crossbow: Adds (5—8) to (10—15) Physical Damage"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or Bow: Adds (4—6) to Physical Damage Two Handed Melee Weapon or Crossbow: Adds (5—8) to Physical Damage"
     }
   },
   {
@@ -1865,7 +1673,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or Bow: Adds (4—6) to (7—10) Fire Damage Two Handed Melee Weapon or Crossbow: Adds (6—9) to (10—16) Fire Damage"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or Bow: Adds (4—6) to Fire Damage Two Handed Melee Weapon or Crossbow: Adds (6—9) to Fire Damage"
     }
   },
   {
@@ -1877,7 +1685,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or Bow: Adds (3—5) to (6—9) Cold Damage Two Handed Melee Weapon or Crossbow: Adds (5—8) to (9—14) Cold Damage"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or Bow: Adds (3—5) to Cold Damage Two Handed Melee Weapon or Crossbow: Adds (5—8) to Cold Damage"
     }
   },
   {
@@ -1889,7 +1697,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or Bow: Adds 1 to (13—19) Lightning Damage Two Handed Melee Weapon or Crossbow: Adds (1—2) to (19—27) Lightning Damage"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or Bow: Adds 1 to Lightning Damage Two Handed Melee Weapon or Crossbow: Adds (1—2) to Lightning Damage"
     }
   },
   {
@@ -1997,7 +1805,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or Bow: Adds (10—15) to (18—26) Physical Damage Two Handed Melee Weapon or Crossbow: Adds (14—21) to (25—37) Physical Damage"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or Bow: Adds (10—15) to Physical Damage Two Handed Melee Weapon or Crossbow: Adds (14—21) to Physical Damage"
     }
   },
   {
@@ -2009,7 +1817,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or Bow: Adds (20—24) to (32—37) Fire Damage Two Handed Melee Weapon or Crossbow: Adds (30—37) to (45—56) Fire Damage"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or Bow: Adds (20—24) to Fire Damage Two Handed Melee Weapon or Crossbow: Adds (30—37) to Fire Damage"
     }
   },
   {
@@ -2021,7 +1829,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or Bow: Adds (17—20) to (26—32) Cold Damage Two Handed Melee Weapon or Crossbow: Adds (25—30) to (38—46) Cold Damage"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or Bow: Adds (17—20) to Cold Damage Two Handed Melee Weapon or Crossbow: Adds (25—30) to Cold Damage"
     }
   },
   {
@@ -2033,7 +1841,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or Bow: Adds (1—3) to (55—60) Lightning Damage Two Handed Melee Weapon or Crossbow: Adds (1—4) to (80—88) Lightning Damage"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or Bow: Adds (1—3) to Lightning Damage Two Handed Melee Weapon or Crossbow: Adds (1—4) to Lightning Damage"
     }
   },
   {
@@ -2141,7 +1949,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or Bow: Adds (16—24) to (28—42) Physical Damage Two Handed Melee Weapon or Crossbow: Adds (23—35) to (39—59) Physical Damage"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or Bow: Adds (16—24) to Physical Damage Two Handed Melee Weapon or Crossbow: Adds (23—35) to Physical Damage"
     }
   },
   {
@@ -2153,7 +1961,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or Bow: Adds (35—44) to (56—71) Fire Damage Two Handed Melee Weapon or Crossbow: Adds (56—70) to (84—107) Fire Damage"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or Bow: Adds (35—44) to Fire Damage Two Handed Melee Weapon or Crossbow: Adds (56—70) to Fire Damage"
     }
   },
   {
@@ -2165,7 +1973,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or Bow: Adds (31—38) to (47—59) Cold Damage Two Handed Melee Weapon or Crossbow: Adds (46—57) to (70—88) Cold Damage"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or Bow: Adds (31—38) to Cold Damage Two Handed Melee Weapon or Crossbow: Adds (46—57) to Cold Damage"
     }
   },
   {
@@ -2177,7 +1985,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or Bow: Adds (1—6) to (85—107) Lightning Damage Two Handed Melee Weapon or Crossbow: Adds (1—8) to (128—162) Lightning Damage"
+      "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier One Handed Melee Weapon or Bow: Adds (1—6) to Lightning Damage Two Handed Melee Weapon or Crossbow: Adds (1—8) to Lightning Damage"
     }
   },
   {
@@ -2441,7 +2249,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier Helmet: +1 to Level of all Minion Skills Body Armour: (64—97) to (98—145) Physical Thorns damage Gloves: (25—29)% increased Critical Damage Bonus Boots: 30% increased Movement Speed Ring: (50—59)% increased Mana Regeneration Rate Amulet: (19—21)% of Damage taken Recouped as Life Belt: +(254—304) to Stun Threshold Shield: (20—24)% increased Block chance Quiver: (43—50)% increased Damage with Bow Skills Focus: (20—23)% increased Energy Shield Recharge Rate"
+      "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier Helmet: +1 to Level of all Minion Skills Body Armour: (64—97) to Physical Thorns damage Gloves: (25—29)% increased Critical Damage Bonus Boots: 30% increased Movement Speed Ring: (50—59)% increased Mana Regeneration Rate Amulet: (19—21)% of Damage taken Recouped as Life Belt: +(254—304) to Stun Threshold Shield: (20—24)% increased Block chance Quiver: (43—50)% increased Damage with Bow Skills Focus: (20—23)% increased Energy Shield Recharge Rate"
     }
   },
   {
@@ -2811,24 +2619,6 @@
     "height": 1
   },
   {
-    "id": "Petition Splinter",
-    "name": "Petition Splinter",
-    "categoryId": "Currency",
-    "group": "Ritual",
-    "iconUrl": "assets/img/currency/petition_splinter.webp",
-    "width": 1,
-    "height": 1
-  },
-  {
-    "id": "Runic Splinter",
-    "name": "Runic Splinter",
-    "categoryId": "Currency",
-    "group": "Expedition",
-    "iconUrl": "assets/img/currency/runic_splinter.webp",
-    "width": 1,
-    "height": 1
-  },
-  {
     "id": "Flesh Catalyst",
     "name": "Flesh Catalyst",
     "categoryId": "Currency",
@@ -3161,7 +2951,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "+(20—30) to maximum Mana +(5—15)% to all Elemental Resistances Gain (1—10) Mana per enemy killed You can apply an additional Curse"
+      "description": "+(20—30) to maximum Mana +(5—15)% to all Elemental Resistances Gain Mana per enemy killed You can apply an additional Curse"
     }
   },
   {
@@ -3245,7 +3035,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Adds 1 to 4 Physical Damage to Attacks (3—6) Life Regeneration per second Adds (4—6) to (8—10) Chaos Damage to Attacks +(10—20)% of Armour also applies to Chaos Damage 25% chance to Intimidate Enemies for 4 seconds on Hit"
+      "description": "Adds 1 to 4 Physical Damage to Attacks Life Regeneration per second Adds (4—6) to Chaos Damage to Attacks +(10—20)% of Armour also applies to Chaos Damage 25% chance to Intimidate Enemies for 4 seconds on Hit"
     }
   },
   {
@@ -3264,7 +3054,7 @@
     "id": "Evergrasping Ring Pearl Ring",
     "name": "Evergrasping Ring Pearl Ring",
     "categoryId": "Ring",
-    "group": "Breach",
+    "group": "Base",
     "iconUrl": "assets/img/rings/evergrasping_ring_pearl_ring.webp",
     "width": 1,
     "height": 1,
@@ -3305,7 +3095,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Adds 1 to 4 Physical Damage to Attacks Adds (5—7) to (9—13) Physical Damage to Attacks +(20—30) to Dexterity (10—20)% chance to Poison on Hit All Damage taken from Hits while Poisoned Contributes to Magnitude of Chill on you All Damage from Hits against Poisoned targets Contributes to Chill Magnitude (15—25)% increased Magnitude of Poison you inflict"
+      "description": "Adds 1 to 4 Physical Damage to Attacks Adds (5—7) to Physical Damage to Attacks +(20—30) to Dexterity (10—20)% chance to Poison on Hit All Damage taken from Hits while Poisoned Contributes to Magnitude of Chill on you All Damage from Hits against Poisoned targets Contributes to Chill Magnitude (15—25)% increased Magnitude of Poison you inflict"
     }
   },
   {
@@ -3317,7 +3107,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Adds 1 to 4 Physical Damage to Attacks +(20—30) to Strength Skills Gain 10% of Mana Cost as Extra Life Cost (24—35) to (36—53) Physical Thorns damage (15—25)% chance to deal your Thorns Damage to Enemies you Hit with Melee Attacks"
+      "description": "Adds 1 to 4 Physical Damage to Attacks +(20—30) to Strength Skills Gain 10% of Mana Cost as Extra Life Cost (24—35) to Physical Thorns damage (15—25)% chance to deal your Thorns Damage to Enemies you Hit with Melee Attacks"
     }
   },
   {
@@ -3325,7 +3115,7 @@
     "name": "Ventor's Gamble Gold Ring",
     "categoryId": "Ring",
     "group": "Base",
-    "iconUrl": "",
+    "iconUrl": "assets/img/rings/ventor_s_gamble_gold_ring.webp",
     "width": 1,
     "height": 1,
     "tooltip": {
@@ -3437,7 +3227,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Adds 1 to 4 Physical Damage to Attacks Adds (5—7) to (9—13) Physical Damage to Attacks +(20—30) to Strength All Damage taken from Hits while Bleeding Contributes to Magnitude of Chill on you All Damage from Hits against Bleeding targets Contributes to Chill Magnitude (10—20)% chance to inflict Bleeding on Hit (15—25)% increased Magnitude of Bleeding you inflict"
+      "description": "Adds 1 to 4 Physical Damage to Attacks Adds (5—7) to Physical Damage to Attacks +(20—30) to Strength All Damage taken from Hits while Bleeding Contributes to Magnitude of Chill on you All Damage from Hits against Bleeding targets Contributes to Chill Magnitude (10—20)% chance to inflict Bleeding on Hit (15—25)% increased Magnitude of Bleeding you inflict"
     }
   },
   {
@@ -3485,7 +3275,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "(7—10)% increased Cast Speed Minions have (10—15)% increased maximum Life (10—15) Life Regeneration per second (20—40)% increased Mana Regeneration Rate 300 Physical Damage taken on Minion Death Minions Revive (10—15)% faster"
+      "description": "(7—10)% increased Cast Speed Minions have (10—15)% increased maximum Life Life Regeneration per second (20—40)% increased Mana Regeneration Rate 300 Physical Damage taken on Minion Death Minions Revive (10—15)% faster"
     }
   },
   {
@@ -3493,7 +3283,7 @@
     "name": "Kalandra's Touch Ring",
     "categoryId": "Ring",
     "group": "Base",
-    "iconUrl": "",
+    "iconUrl": "assets/img/rings/kalandra_s_touch_ring.webp",
     "width": 1,
     "height": 1,
     "tooltip": {
@@ -3601,7 +3391,7 @@
     "name": "Grip of Kulemak Abyssal Signet",
     "categoryId": "Ring",
     "group": "Base",
-    "iconUrl": "",
+    "iconUrl": "assets/img/rings/grip_of_kulemak_abyssal_signet.webp",
     "width": 1,
     "height": 1,
     "tooltip": {
@@ -3833,7 +3623,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Adds (6—9) to (11—15) Physical Damage to Attacks"
+      "description": "Adds (6—9) to Physical Damage to Attacks"
     }
   },
   {
@@ -4065,7 +3855,10 @@
     "group": "Base",
     "iconUrl": "assets/img/mapFragments/glacial_lance.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "Converts 80% of Physical damage to Cold damage Number of Projectiles cannot be modified (100—157)% more Magnitude of Chill inflicted (100—157)% more Freeze Buildup Pierces all Targets Projectiles cannot Fork Projectiles cannot Split Chilling radius is 1.2 metres Frenzy-Charged fragment duration is 1 second Fragment duration is 6 seconds Converts 100% of Physical damage to Cold damage 50% more Magnitude of Chill inflicted 50% more Freeze Buildup Explosion length is 2.6 metres"
+    }
   },
   {
     "id": "Escape Shot",
@@ -4074,7 +3867,10 @@
     "group": "Base",
     "iconUrl": "assets/img/mapFragments/escape_shot.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "Converts 80% of Physical damage to Cold damage Number of Projectiles cannot be modified +0.7 seconds to Total Attack Time (300—585)% more Magnitude of Chill inflicted (300—585)% more Freeze Buildup Impact radius is 2.4 metres Detonation Time is 2.5 seconds 80% more Projectile Speed Converts 100% of Physical damage to Cold damage Fires Projectiles Explosion radius is 2 metres"
+    }
   },
   {
     "id": "Scavenged Plating",
@@ -4083,7 +3879,10 @@
     "group": "Base",
     "iconUrl": "assets/img/mapFragments/scavenged_plating.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "Scavenged Plating duration is 8 seconds 4% more Armour per Scavenged Plating Maximum 10 Scavenged Plating (2—43) to Thorns per Scavenged Plating"
+    }
   },
   {
     "id": "Fragmentation Rounds",
@@ -4092,7 +3891,10 @@
     "group": "Base",
     "iconUrl": "assets/img/mapFragments/fragmentation_rounds.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "+1 Bolt loaded per clip Consume Freeze on Hit Overwhelm % Physical Damage Reduction Fires 10 fragments per shot Bolts Pierce Targets Converts 100% of Physical damage to Cold damage Explosion radius is 2 metres 50% more damage with Hits for explosions originating from a Unique enemy Consumes Freeze on enemies Hit to trigger a secondary explosion at their location Secondary explosions cannot Consume Freeze"
+    }
   },
   {
     "id": "Incendiary Shot",
@@ -4101,7 +3903,10 @@
     "group": "Base",
     "iconUrl": "assets/img/mapFragments/incendiary_shot.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "+1 Bolt loaded per clip Converts 80% of Physical damage to Fire damage Ignites you inflict with this skill deal Damage 200% faster Inflicts 300% more Flammability Magnitude Consumes 15 Heat if possible to gain 100% more Ignite Magnitude Bolts shatter on impact, dealing Damage in a 1.9 metre cone Fires 10 fragments per shot 30% increased Ignite duration for each Fragment in a single hit"
+    }
   },
   {
     "id": "Permafrost Bolts",
@@ -4110,7 +3915,10 @@
     "group": "Base",
     "iconUrl": "assets/img/mapFragments/permafrost_bolts.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "+1 Bolt loaded per clip Converts 80% of Physical damage to Cold damage Pierces targets (200—504)% more Magnitude of Chill inflicted (200—504)% more Freeze Buildup Bolts shatter on impact, dealing Damage in a 2.7 metre cone Fires 10 fragments per shot"
+    }
   },
   {
     "id": "Galvanic Shards",
@@ -4119,7 +3927,10 @@
     "group": "Base",
     "iconUrl": "assets/img/mapFragments/galvanic_shards.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "Bolt loaded per clip Converts 60% of Physical damage to Lightning damage Fires 8 fragments per shot Converts 100% of Physical damage to Lightning damage Beam Chains to 1 enemies"
+    }
   },
   {
     "id": "Freezing Salvo",
@@ -4128,7 +3939,10 @@
     "group": "Base",
     "iconUrl": "assets/img/mapFragments/freezing_salvo.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "Supported Skills Repeat 1 time per Seal broken Converts 80% of Physical damage to Cold damage Modifiers to number of Projectiles instead apply to the number of times this skill Repeats (30—68)% more Magnitude of Chill inflicted (30—68)% more Freeze Buildup Maximum 10 Seals Gains a Seal every 0.75 seconds Impact radius is 1.2 metres"
+    }
   },
   {
     "id": "Righteous Descent",
@@ -4139,7 +3953,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Grants Skill: Spear Throw Grants Skill: Level 18 Righteous Descent 25% increased Melee Strike Range with this weapon (150—250)% increased Physical Damage Adds 1 to (200—300) Lightning Damage +(5—8)% to Critical Hit Chance Life Leech recovers based on your Lightning damage as well as Physical damage Create a Fragment of Divinity in your Presence every 4 seconds"
+      "description": "Converts 40% of Physical damage to Lightning damage +2 seconds to Total Attack Time Impact radius is 2.5 metres Will Consume a Fragment of Divinity within 3 metres of you or targeted location when you leap to become Empowered Converts 80% of Physical damage to Lightning damage Impact radius is 4 metres Does not consume a Cooldown Use Recover 10% of maximum Life over 2 seconds Recover 10% of maximum Mana over 2 seconds"
     }
   },
   {
@@ -4149,7 +3963,10 @@
     "group": "Base",
     "iconUrl": "assets/img/mapFragments/ice_fragments.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "Detonation Time is 2.5 seconds 60% more Projectile Speed Converts 100% of Physical damage to Cold damage Fires 3 Projectiles Explosion radius is 1.8 metres"
+    }
   },
   {
     "id": "Shred",
@@ -4158,7 +3975,10 @@
     "group": "Base",
     "iconUrl": "assets/img/mapFragments/shred.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "Triggers Ice Fragments on Hit against Frozen enemies, no more than once per use 35% more Attack Speed 55% less Attack Speed +0.6 metres to Melee Strike Range Detonation Time is 2.5 seconds 60% more Projectile Speed Converts 100% of Physical damage to Cold damage Fires 3 Projectiles Explosion radius is 1.8 metres"
+    }
   },
   {
     "id": "Cross Slash",
@@ -4167,7 +3987,10 @@
     "group": "Base",
     "iconUrl": "assets/img/mapFragments/cross_slash.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "Gouge length is 4.7 metres Gouge width is 1.6 metres Flings Ice Fragments within 7 metres Gouge length is 2.4 metres"
+    }
   },
   {
     "id": "Ice-Tipped Arrows",
@@ -4176,7 +3999,10 @@
     "group": "Base",
     "iconUrl": "assets/img/mapFragments/ice_tipped_arrows.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "Maximum Buff duration is 20 seconds Empowers 4 Attacks Detonation Time is 2.5 seconds 50% more Projectile Speed Converts 100% of Physical damage to Cold damage Fires 5 Projectiles Explosion radius is 1.8 metres"
+    }
   },
   {
     "id": "Fragments Of The Past",
@@ -4185,16 +4011,10 @@
     "group": "Base",
     "iconUrl": "assets/img/mapFragments/fragments_of_the_past.webp",
     "width": 1,
-    "height": 1
-  },
-  {
-    "id": "[DNT] From the Grave",
-    "name": "[DNT] From the Grave",
-    "categoryId": "Map Fragments",
-    "group": "Base",
-    "iconUrl": "assets/img/mapFragments/_dnt__from_the_grave.webp",
-    "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "Eruption radius is 1.2 metres Limit 1 Volcanoes Volcano duration is 8 seconds Initial eruption Triggers Ice Fragments with 2 additional Projectiles Triggers Ice Fragments every 0.5 seconds Detonation Time is 2.5 seconds 60% more Projectile Speed Converts 100% of Physical damage to Cold damage Fires 2 Projectiles Explosion radius is 1.8 metres"
+    }
   },
   {
     "id": "Frozen Spite",
@@ -4203,7 +4023,10 @@
     "group": "Base",
     "iconUrl": "assets/img/mapFragments/frozen_spite.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "Supported Skills trigger Ice Fragments on killing Frozen Enemies Detonation Time is 1.5 seconds Deals 10% of Frozen target's Maximum Life as Cold Damage Cannot Freeze Fires 3 Projectiles Explosion radius is 1.5 metres"
+    }
   },
   {
     "id": "Trickster's Shard",
@@ -4212,7 +4035,10 @@
     "group": "Base",
     "iconUrl": "assets/img/mapFragments/trickster_s_shard.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "Supported Spells Trigger Fragment Self Supported Spells deal 50% less Damage when cast by Fractured Mimics Fractured Mimics are created within 1.5 metres Fractured Mimic duration is 5 seconds Limit 4 Fractured Mimics"
+    }
   },
   {
     "id": "Vruun's Aftermath",
@@ -4221,7 +4047,10 @@
     "group": "Base",
     "iconUrl": "assets/img/mapFragments/vruun_s_aftermath.webp",
     "width": 1,
-    "height": 1
+    "height": 1,
+    "tooltip": {
+      "description": "Supported Warcries cause Ice Crystals to explode Supported Warcries Detonate your Ice Fragments Supported Warcries Empower 3 additional Attacks if they destroy at least 5 total Ice Crystals and Ice Fragments"
+    }
   },
   {
     "id": "The Ordained Grand Spear",
@@ -4232,7 +4061,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Grants Skill: Spear Throw Grants Skill: Level 18 Righteous Descent 25% increased Melee Strike Range with this weapon (150—250)% increased Physical Damage Adds 1 to (200—300) Lightning Damage +(5—8)% to Critical Hit Chance Life Leech recovers based on your Lightning damage as well as Physical damage Create a Fragment of Divinity in your Presence every 4 seconds"
+      "description": "Grants Skill: Spear Throw Grants Skill: Level 18 Righteous Descent 25% increased Melee Strike Range with this weapon (150—250)% increased Physical Damage Adds 1 to Lightning Damage +(5—8)% to Critical Hit Chance Life Leech recovers based on your Lightning damage as well as Physical damage Create a Fragment of Divinity in your Presence every 4 seconds"
     }
   },
   {
@@ -4244,7 +4073,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Grants Skill: Spear Throw Grants Skill: Level 18 Righteous Descent 25% increased Melee Strike Range with this weapon (150—250)% increased Physical Damage Adds 1 to (200—300) Lightning Damage +(5—8)% to Critical Hit Chance Life Leech recovers based on your Lightning damage as well as Physical damage Create a Fragment of Divinity in your Presence every 4 seconds"
+      "description": "Explosion radius is 2 metres"
     }
   },
   {
@@ -6500,7 +6329,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Helmets: 1% increased Spirit for each Corrupted Item Equipped, Corrupting will always result in change"
+      "description": "Socket-bound Helmets: 1% increased Spirit for each Corrupted Item Equipped, Corrupting will always result in change"
     }
   },
   {
@@ -6512,7 +6341,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Body Armours: 1% increased Maximum Life for each Corrupted Item Equipped, Corrupting will always result in change"
+      "description": "Socket-bound Body Armours: 1% increased Maximum Life for each Corrupted Item Equipped, Corrupting will always result in change"
     }
   },
   {
@@ -6524,7 +6353,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Gloves: 1% increased Skill Speed for each Corrupted Item Equipped, Corrupting will always result in change"
+      "description": "Socket-bound Gloves: 1% increased Skill Speed for each Corrupted Item Equipped, Corrupting will always result in change"
     }
   },
   {
@@ -6536,7 +6365,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Boots: +2% to Chaos Resistance for each Corrupted Item Equipped, Corrupting will always result in change"
+      "description": "Socket-bound Boots: +2% to Chaos Resistance for each Corrupted Item Equipped, Corrupting will always result in change"
     }
   },
   {
@@ -6915,8 +6744,8 @@
     "id": "Guatelitzi's Thesis",
     "name": "Guatelitzi's Thesis",
     "categoryId": "Augment",
-    "group": "Ancient Augment",
-    "iconUrl": "assets/img/augments/guatelitzi_s_thesis.webp",
+    "group": "Temple",
+    "iconUrl": "assets/img/temple/guatelitzi_s_thesis.webp",
     "width": 1,
     "height": 1,
     "tooltip": {
@@ -6927,8 +6756,8 @@
     "id": "Citaqualotl's Thesis",
     "name": "Citaqualotl's Thesis",
     "categoryId": "Augment",
-    "group": "Ancient Augment",
-    "iconUrl": "assets/img/augments/citaqualotl_s_thesis.webp",
+    "group": "Temple",
+    "iconUrl": "assets/img/temple/citaqualotl_s_thesis.webp",
     "width": 1,
     "height": 1,
     "tooltip": {
@@ -6939,8 +6768,8 @@
     "id": "Jiquani's Thesis",
     "name": "Jiquani's Thesis",
     "categoryId": "Augment",
-    "group": "Ancient Augment",
-    "iconUrl": "assets/img/augments/jiquani_s_thesis.webp",
+    "group": "Temple",
+    "iconUrl": "assets/img/temple/jiquani_s_thesis.webp",
     "width": 1,
     "height": 1,
     "tooltip": {
@@ -6951,12 +6780,12 @@
     "id": "Quipolatl's Thesis",
     "name": "Quipolatl's Thesis",
     "categoryId": "Augment",
-    "group": "Ancient Augment",
-    "iconUrl": "assets/img/augments/quipolatl_s_thesis.webp",
+    "group": "Temple",
+    "iconUrl": "assets/img/temple/quipolatl_s_thesis.webp",
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Helmets: A random Skill that requires Glory generates 50% of its maximum Glory when your Marks Activate Gloves: Your Energy Shield Recharge starts when your Minions are Reformed Body Armours: +75% of Armour also applies to Chaos Damage while on full Energy Shield"
+      "description": "Gloves: Your Energy Shield Recharge starts when your Minions are Reformed Body Armours: +75% of Armour also applies to Chaos Damage while on full Energy Shield"
     }
   },
   {
@@ -7064,7 +6893,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Helmets: Raven-Touched"
+      "description": "Socket-bound Helmets: Raven-Touched"
     }
   },
   {
@@ -7376,7 +7205,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Weapon: Transforms all Cold and Lightning modifiers on the item into equivalent Fire modifiers"
+      "description": "Socket-bound Weapon: Transforms all Cold and Lightning modifiers on the item into equivalent Fire modifiers"
     }
   },
   {
@@ -7388,7 +7217,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Weapon: When socketed, transforms all Fire and Lightning modifiers to equivalent Cold modifiers"
+      "description": "Socket-bound Weapon: When socketed, transforms all Fire and Lightning modifiers to equivalent Cold modifiers"
     }
   },
   {
@@ -7400,7 +7229,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Weapon: Transforms all Fire and Cold modifiers on the item into equivalent Lightning modifiers"
+      "description": "Socket-bound Weapon: Transforms all Fire and Cold modifiers on the item into equivalent Lightning modifiers"
     }
   },
   {
@@ -7412,7 +7241,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Weapon: Transforms all Fire, Cold and Lightning modifiers on the item into equivalent Chaos modifiers"
+      "description": "Socket-bound Weapon: Transforms all Fire, Cold and Lightning modifiers on the item into equivalent Chaos modifiers"
     }
   },
   {
@@ -7736,7 +7565,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "All Equipment: +1 Suffix Modifier allowed, local maximum mods allowed + [1]"
+      "description": "Socket-bound All Equipment: +1 Suffix Modifier allowed, local maximum mods allowed + [1]"
     }
   },
   {
@@ -7748,7 +7577,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Gloves: Destroys all Augment Sockets on the item to create a Jewel Socket"
+      "description": "Socket-bound Gloves: Destroys all Augment Sockets on the item to create a Jewel Socket"
     }
   },
   {
@@ -7772,7 +7601,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Boots: Can roll Chronomancy modifiers"
+      "description": "Socket-bound Boots: Can roll Chronomancy modifiers"
     }
   },
   {
@@ -7784,7 +7613,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Gloves: Can roll Marksman modifiers"
+      "description": "Socket-bound Gloves: Can roll Marksman modifiers"
     }
   },
   {
@@ -7796,7 +7625,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Helmets: Can roll Berserking modifiers"
+      "description": "Socket-bound Helmets: Can roll Berserking modifiers"
     }
   },
   {
@@ -7808,7 +7637,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Weapon: Can roll Destruction modifiers"
+      "description": "Socket-bound Weapon: Can roll Destruction modifiers"
     }
   },
   {
@@ -7820,7 +7649,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Body Armours: Can roll Soul modifiers"
+      "description": "Socket-bound Body Armours: Can roll Soul modifiers"
     }
   },
   {
@@ -7832,7 +7661,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Gloves: Can roll Decay modifiers"
+      "description": "Socket-bound Gloves: Can roll Decay modifiers"
     }
   },
   {
@@ -8618,7 +8447,7 @@
     "categoryId": "Sekhema",
     "group": "Unique Relic",
     "iconUrl": "assets/img/sekhema/the_last_flame_incense_relic.webp",
-    "width": 2,
+    "width": 4,
     "height": 1,
     "tooltip": {
       "description": "Zarokh, the Temporal drops Temporalis Damage taken cannot be Absorbed Maximum Honour is 1 Cannot be used with Trials below level 80 This item is destroyed when applied to a Trial"
@@ -8631,7 +8460,7 @@
     "group": "Unique Relic",
     "iconUrl": "assets/img/sekhema/the_peacemaker_s_draught_amphora_relic.webp",
     "width": 1,
-    "height": 2,
+    "height": 3,
     "tooltip": {
       "description": "Zarokh, the Temporal drops 1 additional Baryas Your Armour, Evasion and Energy Shield are zero This item is destroyed when applied to a Trial"
     }
@@ -8643,7 +8472,7 @@
     "group": "Unique Relic",
     "iconUrl": "assets/img/sekhema/the_desperate_alliance_vase_relic.webp",
     "width": 1,
-    "height": 2,
+    "height": 4,
     "tooltip": {
       "description": "Zarokh, the Temporal drops Against the Darkness Zarokh, the Temporal deals 100% more Damage Zarokh, the Temporal takes 75% less Damage This item is destroyed when applied to a Trial"
     }
@@ -8654,7 +8483,7 @@
     "categoryId": "Sekhema",
     "group": "Unique Relic",
     "iconUrl": "assets/img/sekhema/the_burden_of_leadership_tapestry_relic.webp",
-    "width": 2,
+    "width": 3,
     "height": 1,
     "tooltip": {
       "description": "Zarokh, the Temporal drops Sekhema's Resolve Rooms are unknown on the Trial Map This item is destroyed when applied to a Trial"
@@ -8666,10 +8495,214 @@
     "categoryId": "Sekhema",
     "group": "Unique Relic",
     "iconUrl": "assets/img/sekhema/the_changing_seasons_seal_relic.webp",
-    "width": 1,
+    "width": 2,
     "height": 1,
     "tooltip": {
       "description": "Zarokh, the Temporal drops Sandstorm Visage Cannot restore Honour This item is destroyed when applied to a Trial"
+    }
+  },
+  {
+    "id": "Time-Lost Sapphire",
+    "name": "Time-Lost Sapphire",
+    "categoryId": "Sekhema",
+    "group": "Jewel",
+    "iconUrl": "assets/img/sekhema/time_lost_sapphire.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "local jewel effect base radius [1000]"
+    }
+  },
+  {
+    "id": "Sapphire",
+    "name": "Sapphire",
+    "categoryId": "Sekhema",
+    "group": "Jewel",
+    "iconUrl": "assets/img/sekhema/sapphire.webp",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "id": "Time-Lost Emerald",
+    "name": "Time-Lost Emerald",
+    "categoryId": "Sekhema",
+    "group": "Jewel",
+    "iconUrl": "assets/img/sekhema/time_lost_emerald.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "local jewel effect base radius [1000]"
+    }
+  },
+  {
+    "id": "Emerald",
+    "name": "Emerald",
+    "categoryId": "Sekhema",
+    "group": "Jewel",
+    "iconUrl": "assets/img/sekhema/emerald.webp",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "id": "Time-Lost Ruby",
+    "name": "Time-Lost Ruby",
+    "categoryId": "Sekhema",
+    "group": "Jewel",
+    "iconUrl": "assets/img/sekhema/time_lost_ruby.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "local jewel effect base radius [1000]"
+    }
+  },
+  {
+    "id": "Diamond",
+    "name": "Diamond",
+    "categoryId": "Sekhema",
+    "group": "Jewel",
+    "iconUrl": "assets/img/sekhema/diamond.webp",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "id": "Time-Lost Diamond",
+    "name": "Time-Lost Diamond",
+    "categoryId": "Sekhema",
+    "group": "Jewel",
+    "iconUrl": "assets/img/sekhema/time_lost_diamond.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "local jewel effect base radius [1000]"
+    }
+  },
+  {
+    "id": "Ruby",
+    "name": "Ruby",
+    "categoryId": "Sekhema",
+    "group": "Jewel",
+    "iconUrl": "assets/img/sekhema/ruby.webp",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "id": "Djinn Barya",
+    "name": "Djinn Barya",
+    "categoryId": "Sekhema",
+    "group": "Map",
+    "iconUrl": "assets/img/sekhema/djinn_barya.webp",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "id": "Test of Strength Barya",
+    "name": "Test of Strength Barya",
+    "categoryId": "Sekhema",
+    "group": "Map",
+    "iconUrl": "assets/img/sekhema/test_of_strength_barya.webp",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "id": "Test of Will Barya",
+    "name": "Test of Will Barya",
+    "categoryId": "Sekhema",
+    "group": "Map",
+    "iconUrl": "assets/img/sekhema/test_of_will_barya.webp",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "id": "Test of Cunning Barya",
+    "name": "Test of Cunning Barya",
+    "categoryId": "Sekhema",
+    "group": "Map",
+    "iconUrl": "assets/img/sekhema/test_of_cunning_barya.webp",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "id": "Test of Time Barya",
+    "name": "Test of Time Barya",
+    "categoryId": "Sekhema",
+    "group": "Map",
+    "iconUrl": "assets/img/sekhema/test_of_time_barya.webp",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "id": "Urn Relic",
+    "name": "Urn Relic",
+    "categoryId": "Sekhema",
+    "group": "Relic",
+    "iconUrl": "assets/img/sekhema/urn_relic.webp",
+    "width": 1,
+    "height": 2
+  },
+  {
+    "id": "Amphora Relic",
+    "name": "Amphora Relic",
+    "categoryId": "Sekhema",
+    "group": "Relic",
+    "iconUrl": "assets/img/sekhema/amphora_relic.webp",
+    "width": 1,
+    "height": 3
+  },
+  {
+    "id": "Vase Relic",
+    "name": "Vase Relic",
+    "categoryId": "Sekhema",
+    "group": "Relic",
+    "iconUrl": "assets/img/sekhema/vase_relic.webp",
+    "width": 1,
+    "height": 4
+  },
+  {
+    "id": "Seal Relic",
+    "name": "Seal Relic",
+    "categoryId": "Sekhema",
+    "group": "Relic",
+    "iconUrl": "assets/img/sekhema/seal_relic.webp",
+    "width": 2,
+    "height": 1
+  },
+  {
+    "id": "Coffer Relic",
+    "name": "Coffer Relic",
+    "categoryId": "Sekhema",
+    "group": "Relic",
+    "iconUrl": "assets/img/sekhema/coffer_relic.webp",
+    "width": 2,
+    "height": 2
+  },
+  {
+    "id": "Tapestry Relic",
+    "name": "Tapestry Relic",
+    "categoryId": "Sekhema",
+    "group": "Relic",
+    "iconUrl": "assets/img/sekhema/tapestry_relic.webp",
+    "width": 3,
+    "height": 1
+  },
+  {
+    "id": "Incense Relic",
+    "name": "Incense Relic",
+    "categoryId": "Sekhema",
+    "group": "Relic",
+    "iconUrl": "assets/img/sekhema/incense_relic.webp",
+    "width": 4,
+    "height": 1
+  },
+  {
+    "id": "Vaal Siphoner",
+    "name": "Vaal Siphoner",
+    "categoryId": "Incubator",
+    "group": "Temple",
+    "iconUrl": "assets/img/temple/vaal_siphoner.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds a kill threshold to a Corrupted Rare Jewellery item, when threshold is met Siphons a random modifier and improves the numeric values of other modifiers"
     }
   }
 ]

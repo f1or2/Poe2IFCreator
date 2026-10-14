@@ -62,25 +62,28 @@ const DISALLOWED_KEYWORDS = [
   'coinage',
   "rogue's marker",
   'huntress',
-  'spirit walker'
+  'spirit walker',
+  'petition splinter',
+  'runic splinter'
 ];
 
+// Прибрано .property, .text-default, .text-white та .descrText, які тягнули сміття і дублікати
 const DESC_SELECTORS = [
   '.explicitMod',
   '.implicitMod',
+  '.enchantMod',
+  '.runeMod',
+  '.craftedMod',
   '.stats',
+  '.text-augmented',
+  '.augmented',
   '.item_format .text-magic',
   '.item_format .magic',
-  '.property',
-  '.descrText',
-  '.text-default',
-  '.text-normal',
+  '.newItemPopup .text-magic',
+  '.newItemPopup .magic',
   '.text-unique',
   '.unique',
-  '.text-white',
-  'a.unique',
-  '.mod-title',
-  'character: huntress'
+  '.mod-title'
 ].join(', ');
 
 // ============================================================================
@@ -128,23 +131,67 @@ function formatTooltipDescription(rawDescription) {
 
   let description = rawDescription;
 
-  // Очищення сміття на початку та в кінці
+  // 1. Видаляємо назви класів/типів предметів на початку опису
+  const classPrefixes = [
+    'Stackable Currency',
+    'Rings?',
+    'Map Fragments?',
+    "['’]?s Quest Items",
+    'Quest Items',
+    'Breachstones?',
+    'Wombgifts?',
+    'Omens?',
+    'Abyssal Eye',
+    'Pinnacle Keys?',
+    'Congealed Mist',
+    'Runes?',
+    'Idols?',
+    'Soul Cores?',
+    'Augments?',
+    'Incubators?',
+    '(?:Urn |Amphora |Vase |Seal |Coffer |Tapestry |Incense |Sanctum )?Relics?',
+    '(?:Time-Lost )?(?:Ruby|Sapphire|Emerald|Diamond) Jewels?',
+    'Timeless Jewels?',
+    'Jewels?',
+    'Trial Coins?',
+    'Inscribed Ultimatum',
+    'Expedition Logbook'
+  ];
+  const prefixRegex = new RegExp(`^(?:${classPrefixes.join('|')})\\s*`, 'gi');
+  description = description.replace(prefixRegex, '').replace(prefixRegex, '');
+
+  // 2. Видаляємо розмір стаку (наприклад "1 / 10", "1/20")
+  description = description.replace(/\b\d+\s*\/\s*\d+\b/g, '');
+
+  // 3. Видаляємо системні інструкції використання з опису
   description = description
-    .replace(/^Stackable Currency\s*/gi, '')
-    .replace(/^Rings\s*/gi, '')
-    .replace(/^Map Fragments?\s*/gi, '')
-    .replace(/^['’]?s Quest Items\s*/gi, '')
-    .replace(/^Quest Items\s*/gi, '')
-    .replace(/^Breachstones?\s*/gi, '')
-    .replace(/^Wombgifts\s*/gi, '')
-    .replace(/^Omen\s*/gi, '')
-    .replace(/^Abyssal Eye\s*/gi, '')
-    .replace(/^Pinnacle Keys\s*/gi, '')
+    .replace(/Right click this item[^.]*\.(?:\s*This item is consumed[^.]*\.)?/gi, '')
+    .replace(/Place into an allocated[^.]*\.(?:\s*Right click to remove[^.]*\.)?/gi, '')
+    .replace(/Place this item on the Relic Altar[^.]*\.?/gi, '')
+    .replace(/Shift click to unstack\.?/gi, '')
     .replace(/^(?:\s*---\s*)+/g, '')
     .replace(/(?:\s*---\s*)+$/g, '');
 
-  // Перетворюємо ВСІ переноси рядків на пробіли та стискаємо подвійні пробіли
-  return description.replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();
+  // Перетворюємо переноси рядків на пробіли
+  description = description.replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();
+
+  // 4. Прибираємо технічні числа на початку опису (наприклад "7 20 Removes...", "9 8 Removes...", "10 Removes...")
+  description = description.replace(/^(?:\d+\s+)+(?=[A-Z])/g, '');
+
+  // 5. Видаляємо дублікати діапазонів після модів: "(7—10)% increased Cast Speed (7—10)"
+  description = description.replace(
+    /(?<!\b(?:Adds|to|by|of|Gain|Deals|with|from|between|per|Prefix:|Suffix:)\s)\s+[+-]?\(\d+[—–-]\d+\)(?!\s*(?:%|to\b))(?:\s+[+-]?\(\d+[—–-]\d+\)(?!\s*(?:%|to\b)))*/gi,
+    ''
+  );
+
+  // 6. Видаляємо дублікати одиничних чисел ("+1% to all maximum Resistances +1" та "...Fire modifiers 25")
+  description = description.replace(/(\+\d+)%\s+([^+]+?)\s+\1\b/g, '$1% $2');
+  description = description.replace(
+    /(?<=\b(?:modifiers|resistances|damage|life|mana|speed|armour|evasion|shield|attacks|spells|skills|socket|sockets|allies|enemies|presence))\s+[+-]?\d+$/i,
+    ''
+  );
+
+  return description.replace(/\s+/g, ' ').trim();
 }
 
 function extractFallbackDescription($h) {
@@ -247,7 +294,7 @@ const SCRAPE_TARGETS = [
         lower.includes('oneiric') ||
         lower.includes('mnemonic') ||
         lower.includes('biostatic') ||
-        lower.includes('grasping') ||
+        lower.includes('grasping') && !lower.includes('pearl') ||
         lower.includes('kinetic') ||
         lower.includes('vitalic')
       ) {
@@ -425,7 +472,7 @@ const SCRAPE_TARGETS = [
     },
     getGroup: () => 'Essence'
   },
-*/
+
 {
     url: '/us/Trial_of_the_Sekhemas',
     categoryId: 'Sekhema',
@@ -481,7 +528,23 @@ const SCRAPE_TARGETS = [
       }
       return 'Sekhemas';
     }
-  },
+},
+
+{
+    url: '/us/Atziris_Temple',
+    folder: 'temple', // за потреби можна змінити або залишити 'essence'
+    filterItem: (name = '') => {
+      const lower = name.trim().toLowerCase();
+      return lower.includes('thesis') || lower.includes('siphoner');
+    },
+    getCategoryId: (name = '') => {
+      const lower = name.trim().toLowerCase();
+      if (lower.includes('thesis')) return 'Augment';
+      if (lower.includes('siphoner')) return 'Incubator';
+      return 'Augment';
+    },
+    getGroup: () => 'Temple'
+}*/
 ];
 
 // ===============================================
@@ -560,7 +623,7 @@ async function fetchItemTooltip(hoverUrl) {
 
     const response = await fetch(fullHoverUrl, {
       headers: CONFIG.headers,
-      signal: AbortSignal.timeout(5000)
+      signal: AbortSignal.timeout(7000)
     });
 
     if (!response.ok) return null;
@@ -569,24 +632,25 @@ async function fetchItemTooltip(hoverUrl) {
     const $h = cheerio.load(html);
 
     const tooltipImg =
-      $h('.itemboximage img, .item_format img, .icon img').first().attr('src') ||
-      $h('img[src*="item/"]').first().attr('src') ||
+      $h('.itemboximage img, .item_format img, .icon img').first().attr('src') || $h('img[src*="item/"]').first().attr('src') ||
       '';
+
+    $h('.d-none, [style*="display:none"], [style*="display: none"]').remove();
 
     const descCandidates = $h(DESC_SELECTORS);
     const descList = [];
 
     descCandidates.each((_, el) => {
-      const $el = $h(el).clone();
-      $el.find('br').replaceWith(' ');
+      // Ігноруємо дочірній елемент, якщо його батько вже є в списку селекторів
+      if ($h(el).parents(DESC_SELECTORS).length > 0) return;
+
+      const $el = $h(el).clone();$el.find('br').replaceWith(' ');
 
       const text = $el.text().replace(/\s+/g, ' ').trim();
       const lowerText = text.toLowerCase();
-      const isClassHeader = /^(Omen|Stackable Currency|Currency|Quest Items?|Map Fragments?)$/i.test(text);
 
       if (
         text &&
-        !isClassHeader &&
         !lowerText.includes('stack size') &&
         !lowerText.includes('requires') &&
         !lowerText.includes('item class')
@@ -605,7 +669,8 @@ async function fetchItemTooltip(hoverUrl) {
 
     description = formatTooltipDescription(description);
 
-    const instructions = $h('i, em, .text-muted i, .instruction, .flavourText')
+    const instructions = $h('i, em, .text-muted i, .instruction, .flavourText, .descrText')
+      .first()
       .text()
       .replace(/\s+/g, ' ')
       .trim();
@@ -615,7 +680,7 @@ async function fetchItemTooltip(hoverUrl) {
       instructions: instructions || undefined,
       fallbackIcon: tooltipImg || undefined
     };
-  } catch (err) {
+  } catch {
     return null;
   }
 }
@@ -670,7 +735,6 @@ async function fetchItemPageImage(itemHref, itemName) {
     const html = await response.text();
     const $p = cheerio.load(html);
 
-    // Забираємо картинку з .itemboximage img, як на скріншоті
     const imgSrc =
       $p('.itemboximage img').first().attr('src') ||
       $p('.newItemPopup img').first().attr('src') ||
@@ -687,7 +751,7 @@ async function fetchItemPageImage(itemHref, itemName) {
 // ГОЛОВНИЙ ЦИКЛ ПАРСИНГУ
 // ============================================================================
 
-async function scrapeItemClass({ url, categoryId, folder, getGroup, filterItem }) {
+async function scrapeItemClass({ url, categoryId, folder, getGroup, filterItem, getCategoryId }) {
   const items = [];
   const targetDir = path.resolve(path.join(CONFIG.assetsBaseDir, folder));
   fs.mkdirSync(targetDir, { recursive: true });
@@ -743,11 +807,12 @@ async function scrapeItemClass({ url, categoryId, folder, getGroup, filterItem }
 
     const hoverUrl = $el.attr('data-hover') || '';
     processedCount++;
+    const logTag = typeof categoryId === 'function' ? 'Dynamic' : categoryId;
     process.stdout.write(
-      `\r[${categoryId}] Обробка (${processedCount}/${itemLinks.length}): ${name}...      `
+      `\r[${logTag}] Обробка (${processedCount}/${itemLinks.length}): ${name}...      `
     );
 
-    let tooltipData = await fetchItemTooltip(hoverUrl);
+    let tooltipData = await fetchItemTooltip(hoverUrl, name);
     await sleep(CONFIG.delays.betweenItems);
 
     // Fallback: якщо запит hover не дав опису, беремо його з батьківської картки
@@ -813,13 +878,20 @@ let imgSrc = resolveImageSource($el, tooltipData);
       localPath = await downloadImage(remoteIconUrl, name, folder);
     }
 
-    const { width, height } = getItemDimensions(name);
+const { width, height } = getItemDimensions(name);
     const hasTooltip = Boolean(tooltipData && (tooltipData.description || tooltipData.instructions));
+
+    // Обчислюємо категорію динамічно, якщо передано функцію
+    const resolvedCategoryId = typeof getCategoryId === 'function'
+      ? getCategoryId(name)
+      : typeof categoryId === 'function'
+        ? categoryId(name)
+        : categoryId;
 
     items.push({
       id: name,
       name: name,
-      categoryId: categoryId,
+      categoryId: resolvedCategoryId,
       group: getGroup ? getGroup(name, tooltipData?.description) : 'Basic',
       iconUrl: localPath,
       width: width,
@@ -857,10 +929,23 @@ async function run() {
       }
     }
 
-    // Очищаємо завантажені раніше пасивні ноди атласу з поточної пам'яті бази
-    const filteredExisting = existingItems.filter(
-      (item) => !isLegacyPoE1Item(item.name, item.tooltip?.description)
-    );
+    // Очищаємо існуючу базу від видалених предметів та форматуємо старі описи
+    const filteredExisting = existingItems
+      .filter((item) => !isLegacyPoE1Item(item.name, item.tooltip?.description))
+      .map((item) => {
+        if (item.tooltip?.description) {
+          const cleanDesc = formatTooltipDescription(item.tooltip.description);
+          if (cleanDesc) {
+            item.tooltip.description = cleanDesc;
+          } else {
+            delete item.tooltip.description;
+          }
+        }
+        if (item.tooltip && !item.tooltip.description && !item.tooltip.instructions) {
+          delete item.tooltip;
+        }
+        return item;
+      });
 
     const itemsMap = new Map(filteredExisting.map((item) => [item.id, item]));
 

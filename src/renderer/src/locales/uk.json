@@ -156,7 +156,9 @@
     "tabRunes": "Руни",
     "tabUltimatum": "Ультиматум",
     "tabEssence": "Есенції",
-    "tabSekhema": "Сехема",
+    "tabSekhemas": "Сехема",
+    "tabBasePinnacleKeys": "Базові фрагменти",
+    "tabTemple": "Храм",
     "inDevelopment": "Вкладка {{tab}} в розробці..."
   },
 

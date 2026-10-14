@@ -5,22 +5,44 @@ export const getTierBadge = (name: string): string | undefined => {
   return undefined;
 };
 
-export const getItemIconUrl = (id: string, categoryId: string): string => {
-  const fileName = id.replace(/[^a-zA-Z0-9]/g, '_').toLowerCase();
-  let folder = 'currency'; // Дефолт
-  const cat = categoryId.toLowerCase();
+interface FolderRule {
+  folder: string;
+  cat?: string;
+  group?: string;
+}
 
-  if (cat.includes('fragment')) folder = 'mapFragments';
-  else if (cat.includes('ring')) folder = 'rings';
-  else if (cat.includes('breachstone')) folder = 'breachstone';
-  else if (cat.includes('wombgift')) folder = 'wombgifts';
-  else if (cat === 'omen') folder = 'omens';
-  else if (cat === 'augment') folder = 'augments';
-  else if (cat === 'expedition logbook') folder = 'expedition_logbook';
-  else if (cat === 'pinnacle keys') folder = 'pinnacleKeys';
-  else if (cat === 'map') folder = 'map';
-  else if (cat.includes('essence')) folder = 'essence';
-  else if (cat.includes('sekhema')) folder = 'sekhema';
+const FOLDER_RULES: FolderRule[] = [
+  // 1. Специфічні збіги за двома параметрами (найвищий пріоритет)
+  { cat: 'augment', group: 'temple', folder: 'temple' },
+
+  // 2. Збіги лише за категорією
+  { cat: 'incubator', folder: 'temple' },
+  { cat: 'fragment', folder: 'mapFragments' },
+  { cat: 'ring', folder: 'rings' },
+  { cat: 'breachstone', folder: 'breachstone' },
+  { cat: 'wombgift', folder: 'wombgifts' },
+  { cat: 'omen', folder: 'omens' },
+  { cat: 'augment', folder: 'augments' },
+  { cat: 'expedition logbook', folder: 'expedition_logbook' },
+  { cat: 'pinnacle', folder: 'pinnacleKeys' },
+  { cat: 'map', folder: 'map' },
+  { cat: 'essence', folder: 'essence' },
+  { cat: 'sekhema', folder: 'sekhema' },
+  { cat: 'currency', folder: 'currency' }
+];
+
+export const getItemIconUrl = (id: string, categoryId: string, group?: string): string => {
+  const fileName = id.replace(/[^a-zA-Z0-9]/g, '_').toLowerCase();
+  const cat = categoryId.toLowerCase();
+  const grp = (group || '').toLowerCase();
+
+  const matched = FOLDER_RULES.find((rule) => {
+    const matchCat = !rule.cat || cat.includes(rule.cat);
+    const matchGroup = !rule.group || grp === rule.group;
+    return matchCat && matchGroup;
+  });
+
+  const folder = matched ? matched.folder : 'currency';
 
   return new URL(`../../assets/img/${folder}/${fileName}.webp`, import.meta.url).href;
 };
