@@ -1,4 +1,4 @@
-export type TabId = 'Currency'| 'Breach' | 'Abyss' | 'Ritual' | 'Delirium' | 'Expedition' | 'Runes' | 'Ultimatum'| 'Essence' | 'Sekhema' | 'Base Pinnacle Keys' | 'Temple';
+export type TabId = 'Currency'| 'Breach' | 'Abyss' | 'Ritual' | 'Delirium' | 'Expedition' | 'Runes' | 'Ultimatum'| 'Essence' | 'Sekhema' | 'Base Pinnacle Keys' | 'Temple' | 'Lineage';
 
 export interface TabConfig {
   id: TabId;

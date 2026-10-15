@@ -16,6 +16,7 @@ import { EssenceTab } from '../Tabs/EssenceTab';
 import { SekhemaTab } from '../Tabs/SekhemaTab';
 import { BaseFragmentTab } from '../Tabs/BaseFragmentTab';
 import {TempleTab} from '../Tabs/TempleTab'; 
+import { LineageTab } from '../Tabs/LineageTab';
 
 import './StashContainer.css';
 
@@ -35,7 +36,8 @@ const TABS: TabConfig[] = [
   { id: 'Essence', label: 'stashContainer.tabEssence', color: '#3d79e7' },
   { id: 'Sekhema', label: 'stashContainer.tabSekhemas', color: '#8b4513' },
   { id: 'Base Pinnacle Keys', label: 'stashContainer.tabBasePinnacleKeys', color: '#4d3f35' },
-  { id: 'Temple', label: 'stashContainer.tabTemple', color: '#8b0000' }
+  { id: 'Temple', label: 'stashContainer.tabTemple', color: '#8b0000' },
+  { id: 'Lineage', label: 'stashContainer.tabLineage', color: '#853917bd' },
 ];
 
 export const StashContainer: React.FC = () => {
@@ -200,6 +202,8 @@ useEffect(() => {
             <BaseFragmentTab />
           ) : activeTab === 'Temple' ? (
             <TempleTab />
+          ) : activeTab === 'Lineage' ? (
+            <LineageTab />
           ) : (
             <div className="stash-placeholder-message">
               {t('stashContainer.inDevelopment', { tab: activeTab })}

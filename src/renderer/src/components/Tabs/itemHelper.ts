@@ -28,7 +28,10 @@ const FOLDER_RULES: FolderRule[] = [
   { cat: 'map', folder: 'map' },
   { cat: 'essence', folder: 'essence' },
   { cat: 'sekhema', folder: 'sekhema' },
-  { cat: 'currency', folder: 'currency' }
+  { cat: 'currency', folder: 'currency' },
+  { cat: 'lineage', folder: 'lineage' },
+  { cat: 'amulet', folder: 'amulets' },
+
 ];
 
 export const getItemIconUrl = (id: string, categoryId: string, group?: string): string => {

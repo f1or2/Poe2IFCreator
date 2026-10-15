@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef, useState } from 'react';
+import React, { useLayoutEffect, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom'; 
 import './ItemTooltip.css';
 
@@ -50,6 +50,7 @@ const BASE_CATEGORIES = [
   'Spear',
   'Focus',
   'Crossbow',
+  'Grants Skill',
 ];
 
 // Патерн, який підтримує будь-які комбінації слотів зі сполучниками (or, and, кома) перед двокрапкою
@@ -57,25 +58,25 @@ const itemSlotWord = `(?:${BASE_CATEGORIES.join('|')})s?`;
 const combinedCategoryPattern = `(?:${itemSlotWord}(?:\\s*,?\\s*(?:or|and)\\s+|\\s*,\\s*)*)+:`;
 
 const KEYWORDS = [
-  // Префікси/суфікси самоцвітів
   '(?:Ruby|Sapphire|Emerald|Diamond) (?:Prefix|Suffix):',
   'Limited to:',
-  combinedCategoryPattern
+  combinedCategoryPattern,
+  '-1 (?:Prefix|Suffix) Modifier allowed',
+  '\\+1 (?:Prefix|Suffix) Modifier allowed',
 ];
 
 const KEYWORD_REGEX = new RegExp(`(${KEYWORDS.join('|')})`, 'gi');
 
 const getLabelColor = (label: string) => {
   const lower = label.toLowerCase();
-  if (lower.includes('ruby')) return '#ff5555';     // Червоний для Ruby
-  if (lower.includes('sapphire')) return '#4da6ff'; // Синій для Sapphire
-  if (lower.includes('emerald')) return '#44dd77';  // Зелений для Emerald
-  if (lower.includes('diamond')) return '#e0e0ff';  // Білий/Кришталевий для Diamond
-  return '#e5a93c'; // Золотистий для слотів екіпірування
+  if (lower.includes('ruby')) return '#ff5555';     
+  if (lower.includes('sapphire')) return '#4da6ff'; 
+  if (lower.includes('emerald')) return '#44dd77';  
+  if (lower.includes('diamond')) return '#e0e0ff';  
+  return '#e5a93c'; 
 };
 
 export const FormattedTooltipDescription: React.FC<{ text: string }> = ({ text }) => {
-  // Зводимо всі \n та подвійні пробіли до одного простого рядка
   const singleLineText = text
     .replace(/[\r\n]+/g, ' ')
     .replace(/\s+/g, ' ')
@@ -155,6 +156,31 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({ name, group, isUnique,
 
     setAdjustedPos({ x: targetX, y: targetY });
   }, [mousePos]);
+
+// ====================================================================
+  // Глобальне перехоплення скролу
+  // ====================================================================
+  useEffect(() => {
+    const handleWheel = (e: WheelEvent) => {
+      const scrollableBody = tooltipRef.current?.querySelector('.poe-item-tooltip-body');
+      
+      if (scrollableBody) {
+        const canScroll = scrollableBody.scrollHeight > scrollableBody.clientHeight;
+        if (canScroll) {
+          // Блокуємо скрол самої сторінки
+          e.preventDefault(); 
+          
+          // Крутимо лише тултіп
+          scrollableBody.scrollTop += e.deltaY;
+        }
+      }
+    };
+
+    // ВАЖЛИВО: passive: false дозволяє використовувати e.preventDefault()
+    window.addEventListener('wheel', handleWheel, { passive: false });
+    return () => window.removeEventListener('wheel', handleWheel);
+  }, []);
+  // ====================================================================
 
   if (typeof document === 'undefined') return null;
 

@@ -86,3 +86,32 @@
   color: #af6025;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 8px rgba(175, 96, 37, 0.45);
 }
+
+
+/* ==========================================================================
+   Стиль тултіпа з обмеженою висотою та кастомним скролбаром
+   ========================================================================== */
+
+.poe-item-tooltip-body {
+  max-height: 300px; 
+  overflow-y: auto;
+  padding-right: 6px; 
+}
+
+.poe-item-tooltip-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.poe-item-tooltip-body::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 4px;
+}
+
+.poe-item-tooltip-body::-webkit-scrollbar-thumb {
+  background: #555; 
+  border-radius: 4px;
+}
+
+.poe-item-tooltip-body::-webkit-scrollbar-thumb:hover {
+  background: #e5a93c; 
+}

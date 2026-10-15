@@ -64,10 +64,15 @@ const DISALLOWED_KEYWORDS = [
   'huntress',
   'spirit walker',
   'petition splinter',
-  'runic splinter'
+  'runic splinter',
+  'i am boss of tier',
+  'monster dropped item',
+  'monster slain',
+  'unique monster guarantee',
+  'stance movement speed',
+  'ignore actor scale'
 ];
 
-// Прибрано .property, .text-default, .text-white та .descrText, які тягнули сміття і дублікати
 const DESC_SELECTORS = [
   '.explicitMod',
   '.implicitMod',
@@ -160,10 +165,10 @@ function formatTooltipDescription(rawDescription) {
   const prefixRegex = new RegExp(`^(?:${classPrefixes.join('|')})\\s*`, 'gi');
   description = description.replace(prefixRegex, '').replace(prefixRegex, '');
 
-  // 2. Видаляємо розмір стаку (наприклад "1 / 10", "1/20")
+  // 2. Видаляємо розмір стаку
   description = description.replace(/\b\d+\s*\/\s*\d+\b/g, '');
 
-  // 3. Видаляємо системні інструкції використання з опису
+  // 3. Видаляємо системні інструкції
   description = description
     .replace(/Right click this item[^.]*\.(?:\s*This item is consumed[^.]*\.)?/gi, '')
     .replace(/Place into an allocated[^.]*\.(?:\s*Right click to remove[^.]*\.)?/gi, '')
@@ -175,16 +180,16 @@ function formatTooltipDescription(rawDescription) {
   // Перетворюємо переноси рядків на пробіли
   description = description.replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();
 
-  // 4. Прибираємо технічні числа на початку опису (наприклад "7 20 Removes...", "9 8 Removes...", "10 Removes...")
+  // 4. Прибираємо технічні числа на початку опису
   description = description.replace(/^(?:\d+\s+)+(?=[A-Z])/g, '');
 
-  // 5. Видаляємо дублікати діапазонів після модів: "(7—10)% increased Cast Speed (7—10)"
+  // 5. Видаляємо дублікати діапазонів
   description = description.replace(
     /(?<!\b(?:Adds|to|by|of|Gain|Deals|with|from|between|per|Prefix:|Suffix:)\s)\s+[+-]?\(\d+[—–-]\d+\)(?!\s*(?:%|to\b))(?:\s+[+-]?\(\d+[—–-]\d+\)(?!\s*(?:%|to\b)))*/gi,
     ''
   );
 
-  // 6. Видаляємо дублікати одиничних чисел ("+1% to all maximum Resistances +1" та "...Fire modifiers 25")
+  // 6. Видаляємо дублікати одиничних чисел
   description = description.replace(/(\+\d+)%\s+([^+]+?)\s+\1\b/g, '$1% $2');
   description = description.replace(
     /(?<=\b(?:modifiers|resistances|damage|life|mana|speed|armour|evasion|shield|attacks|spells|skills|socket|sockets|allies|enemies|presence))\s+[+-]?\d+$/i,
@@ -278,31 +283,6 @@ const SCRAPE_TARGETS = [
     },
     getGroup: () => 'Expedition'
   },
-  
-
-  //============================
-  //        Rings
-  //=============================
-  {
-    url: '/us/Rings',
-    categoryId: 'Ring',
-    folder: 'rings',
-    getGroup: (name) => {
-      const lower = name.toLowerCase();
-      if (
-        lower.includes('breach') ||
-        lower.includes('oneiric') ||
-        lower.includes('mnemonic') ||
-        lower.includes('biostatic') ||
-        lower.includes('grasping') && !lower.includes('pearl') ||
-        lower.includes('kinetic') ||
-        lower.includes('vitalic')
-      ) {
-        return 'Breach';
-      }
-      return 'Base';
-    }
-  }, 
 
   //==============================
   //        Fragments
@@ -397,7 +377,7 @@ const SCRAPE_TARGETS = [
     filterItem: (name = '') => {
       const lower = name.toLowerCase();
 
-      // Відсікаємо сфери для роботи з гніздами та есенції, якщо вони парсяться у Currency
+      // Відсікаємо сфери для роботи з гніздами та есенції
       if (
         lower.includes('artificer') ||
         lower.includes('extraction') ||
@@ -459,13 +439,7 @@ const SCRAPE_TARGETS = [
     folder: 'essence',
     filterItem: (name = '') => {
       const lower = name.trim().toLowerCase();
-      if (lower.includes('alloy')) {
-        return false;
-      }
-      if (lower.includes('omen')) {
-        return false;
-      }
-      if (lower.includes('vaal orb')) {
+      if (lower.includes('alloy') || lower.includes('omen') || lower.includes('vaal orb')) {
         return false;
       }
       return true;
@@ -473,27 +447,19 @@ const SCRAPE_TARGETS = [
     getGroup: () => 'Essence'
   },
 
+  //==============================
+  //        Sekhema
+  //==============================
 {
     url: '/us/Trial_of_the_Sekhemas',
     categoryId: 'Sekhema',
     folder: 'sekhema',
     filterItem: (name = '') => {
       const lower = name.trim().toLowerCase();
+      const BANWORDS = ['grand', 'against the darkness', 'sandstorm', 'temporalis'];
 
-      // Банворди для відсікання унікальних предметів
-      const BANWORDS = [
-        'grand',                  
-        'against the darkness',   
-        'sandstorm',              
-        'temporalis',                              
-      ];
+      if (BANWORDS.some((word) => lower.includes(word))) return false;
 
-      // Якщо назва містить будь-який банворд — відкидаємо
-      if (BANWORDS.some((word) => lower.includes(word))) {
-        return false;
-      }
-
-      // Залишаємо тільки потрібні типи
       return (
         lower.includes('sapphire') ||
         lower.includes('ruby') ||
@@ -506,33 +472,22 @@ const SCRAPE_TARGETS = [
     getGroup: (name = '') => {
       const lowerName = name.toLowerCase();
 
-      if (
-        lowerName.includes('sapphire') ||
-        lowerName.includes('ruby') ||
-        lowerName.includes('emerald') ||
-        lowerName.includes('diamond')
-      ) {
+      if (lowerName.includes('sapphire') || lowerName.includes('ruby') || lowerName.includes('emerald') || lowerName.includes('diamond')) {
         return 'Jewel';
       }
-
-      if (lowerName.includes('barya')) {
-        return 'Map';
-      }
-
-      if (lowerName.includes('relic') && !lowerName.includes('the')) {
-        return 'Relic';
-      }
-
-      if (lowerName.includes('the')) {
-        return 'Unique Relic';
-      }
+      if (lowerName.includes('barya')) return 'Map';
+      if (lowerName.includes('relic') && !lowerName.includes('the')) return 'Relic';
+      if (lowerName.includes('the')) return 'Unique Relic';
+      
       return 'Sekhemas';
     }
 },
-
+  //==============================
+  //        Temple
+  //==============================
 {
     url: '/us/Atziris_Temple',
-    folder: 'temple', // за потреби можна змінити або залишити 'essence'
+    folder: 'temple', 
     filterItem: (name = '') => {
       const lower = name.trim().toLowerCase();
       return lower.includes('thesis') || lower.includes('siphoner');
@@ -544,7 +499,66 @@ const SCRAPE_TARGETS = [
       return 'Augment';
     },
     getGroup: () => 'Temple'
-}*/
+},
+
+  //==============================
+  //        Lineage
+  //==============================
+{
+    categoryId: 'Lineage',
+    url: '/us/Lineage',
+    folder: 'lineage',
+    getGroup: () => 'Lineage'
+},*/
+
+  //============================
+  //        Amulets
+  //=============================
+  {
+    url: '/us/Amulets',
+    categoryId: 'Amulet',
+    folder: 'amulets',
+    getGroup: (name, description, isUnique) => {
+      if (isUnique) return 'Unique';
+
+      const lower = name.toLowerCase();
+      if (
+        lower.includes('lament') ||
+        lower.includes('portent') ||
+        lower.includes('absent') 
+      ) {
+        return 'Breach';
+      }
+      return 'Base';
+    }
+  },  
+
+  //============================
+  //        Rings
+  //=============================
+  {
+    url: '/us/Rings',
+    categoryId: 'Ring',
+    folder: 'rings',
+    getGroup: (name, description, isUnique) => {
+      // Пріоритет #1: Унікальні предмети завжди йдуть у групу Unique
+      if (isUnique) return 'Unique';
+
+      const lower = name.toLowerCase();
+      if (
+        lower.includes('breach') ||
+        lower.includes('oneiric') ||
+        lower.includes('mnemonic') ||
+        lower.includes('biostatic') ||
+        (lower.includes('grasping') && !lower.includes('pearl')) ||
+        lower.includes('kinetic') ||
+        lower.includes('vitalic')
+      ) {
+        return 'Breach';
+      }
+      return 'Base';
+    }
+  },
 ];
 
 // ===============================================
@@ -613,7 +627,7 @@ async function fetchPage(urlPath, retries = 3) {
   throw new Error(`Не вдалося завантажити сторінку ${fullUrl} після ${retries} спроб.`);
 }
 
-async function fetchItemTooltip(hoverUrl) {
+async function fetchItemTooltip(hoverUrl, name) {
   if (!hoverUrl) return null;
 
   try {
@@ -632,16 +646,18 @@ async function fetchItemTooltip(hoverUrl) {
     const $h = cheerio.load(html);
 
     const tooltipImg =
-      $h('.itemboximage img, .item_format img, .icon img').first().attr('src') || $h('img[src*="item/"]').first().attr('src') ||
+      $h('.itemboximage img, .item_format img, .icon img').first().attr('src') ||$h('img[src*="item/"]').first().attr('src') ||
       '';
 
     $h('.d-none, [style*="display:none"], [style*="display: none"]').remove();
+
+    // РОЗШИРЕНА ПЕРЕВІРКА НА УНІКАЛЬНІСТЬ (Додано перевірку за коричневим кольором PoE)
+    const isUniqueItem = $h('.unique, .text-unique, [class*="unique" i], [style*="#af6025"], [style*="rgb(175, 96, 37)"]').length > 0;
 
     const descCandidates = $h(DESC_SELECTORS);
     const descList = [];
 
     descCandidates.each((_, el) => {
-      // Ігноруємо дочірній елемент, якщо його батько вже є в списку селекторів
       if ($h(el).parents(DESC_SELECTORS).length > 0) return;
 
       const $el = $h(el).clone();$el.find('br').replaceWith(' ');
@@ -678,7 +694,8 @@ async function fetchItemTooltip(hoverUrl) {
     return {
       description: description || undefined,
       instructions: instructions || undefined,
-      fallbackIcon: tooltipImg || undefined
+      fallbackIcon: tooltipImg || undefined,
+      isUnique: isUniqueItem 
     };
   } catch {
     return null;
@@ -686,23 +703,23 @@ async function fetchItemTooltip(hoverUrl) {
 }
 
 function resolveImageSource($el, tooltipData) {
-  let $img = $el.find('img').first();
+  let $img =$el.find('img').first();
 
   if (!$img.length) {
     const prevEl = $el.prev('a');
     if (prevEl.length) $img = prevEl.find('img').first();
   }
   if (!$img.length) {
-    const $cell = $el.closest('td');
-    if ($cell.length) $img = $cell.find('img').first();
+    const $cell =$el.closest('td');
+    if ($cell.length) $img =$cell.find('img').first();
   }
   if (!$img.length) {
-    const $row = $el.closest('tr');
-    if ($row.length) $img = $row.find('img').first();
+    const $row =$el.closest('tr');
+    if ($row.length) $img =$row.find('img').first();
   }
   if (!$img.length) {
-    const $col = $el.closest('.col, .d-flex');
-    if ($col.length) $img = $col.find('img').first();
+    const $col =$el.closest('.col, .d-flex');
+    if ($col.length) $img =$col.find('img').first();
   }
 
   let imgSrc =
@@ -766,11 +783,9 @@ async function scrapeItemClass({ url, categoryId, folder, getGroup, filterItem, 
       const href = $(el).attr('href') || '';
       const text = $(el).text().trim();
 
-      // Відсікаємо пасивні ноди атласу за URL
       const isPassive = /passivetree|passiveskill|subtree|keystone|notable/i.test(hover + href);
       if (isPassive) return false;
 
-      // Приймаємо цільові предмети
       const isTargetItem =
         hover.includes('BaseItemTypes') ||
         hover.includes('Omen') ||
@@ -793,16 +808,13 @@ async function scrapeItemClass({ url, categoryId, folder, getGroup, filterItem, 
   let processedCount = 0;
 
   for (const el of itemLinks) {
-    const $el = $(el);
+    const $el =$(el);
     let name = $el.text().trim();
 
     if (!name) continue;
     name = name.split('\n')[0].replace(/Stack Size.*$/i, '').trim();
 
-    if (filterItem && !filterItem(name)) {
-      continue;
-    }
-
+    if (filterItem && !filterItem(name)) continue;
     if (isLegacyPoE1Item(name)) continue;
 
     const hoverUrl = $el.attr('data-hover') || '';
@@ -815,20 +827,18 @@ async function scrapeItemClass({ url, categoryId, folder, getGroup, filterItem, 
     let tooltipData = await fetchItemTooltip(hoverUrl, name);
     await sleep(CONFIG.delays.betweenItems);
 
-    // Fallback: якщо запит hover не дав опису, беремо його з батьківської картки
+    // Fallback опису
     if (!tooltipData?.description) {
-      const $card = $el.closest('.col, tr, .d-flex');
+      const $card =$el.closest('.col, tr, .d-flex');
       if ($card.length) {
-        const $mods = $card.find('.explicitMod, .implicitMod, .stats, .descrText');
+        const $mods =$card.find('.explicitMod, .implicitMod, .stats, .descrText');
         if ($mods.length) {
           const lines = [];
           $mods.each((_, elem) => {
             const clone = $(elem).clone();
             clone.find('br').replaceWith(' ');
             const txt = clone.text().replace(/\s+/g, ' ').trim();
-            if (txt && txt.length > 3 && !lines.includes(txt)) {
-              lines.push(txt);
-            }
+            if (txt && txt.length > 3 && !lines.includes(txt)) lines.push(txt);
           });
 
           if (lines.length > 0) {
@@ -842,7 +852,6 @@ async function scrapeItemClass({ url, categoryId, folder, getGroup, filterItem, 
       }
     }
 
-    // Перевірка назви та опису на пасивні ноди / спадщину PoE 1
     if (isLegacyPoE1Item(name, tooltipData?.description)) continue;
 
     const existingItem = items.find((i) => i.id === name);
@@ -859,9 +868,8 @@ async function scrapeItemClass({ url, categoryId, folder, getGroup, filterItem, 
       continue;
     }
 
-let imgSrc = resolveImageSource($el, tooltipData);
+    let imgSrc = resolveImageSource($el, tooltipData);
 
-    // Якщо іконку не знайдено — відкриваємо сторінку самого предмета
     if (!imgSrc || /site|logo/i.test(imgSrc)) {
       const itemHref = $el.attr('href') || '';
       imgSrc = await fetchItemPageImage(itemHref, name);
@@ -878,21 +886,55 @@ let imgSrc = resolveImageSource($el, tooltipData);
       localPath = await downloadImage(remoteIconUrl, name, folder);
     }
 
-const { width, height } = getItemDimensions(name);
+    const { width, height } = getItemDimensions(name);
     const hasTooltip = Boolean(tooltipData && (tooltipData.description || tooltipData.instructions));
 
-    // Обчислюємо категорію динамічно, якщо передано функцію
     const resolvedCategoryId = typeof getCategoryId === 'function'
       ? getCategoryId(name)
       : typeof categoryId === 'function'
         ? categoryId(name)
         : categoryId;
 
+    // =========================================================
+    // ТОТАЛЬНА ПЕРЕВІРКА НА УНІКАЛЬНІСТЬ (Броня проти poe2db)
+    // =========================================================
+    
+    // 1. Перевірка самого посилання
+    const elClass = ($el.attr('class') || '').toLowerCase();
+    const elStyle = ($el.attr('style') || '').toLowerCase();
+    const isLinkUnique = elClass.includes('unique') || elStyle.includes('#af6025') || elStyle.includes('rgb(175, 96, 37)');
+
+    // 2. Перевірка колонки (якщо предмет лежить у стовпці "Unique Versions")
+    let isColumnUnique = false;
+    const $td =$el.closest('td');
+    const $table =$el.closest('table');
+    if ($td.length &&$table.length) {
+      const colIndex = $td.index();
+      const colHeader = $table.find('thead th, th').eq(colIndex).text().toLowerCase();
+      if (colHeader.includes('unique')) {
+        isColumnUnique = true;
+      }
+    }
+
+    // 3. Перевірка заголовка таблиці (якщо таблиця називається "Unique Rings")
+    let isTableUnique = false;
+    if ($table.length) {
+      const prevTitle = $table.prevAll('h2, h3, h4, h5, .title').first().text().toLowerCase();
+      if (prevTitle.includes('unique')) {
+        isTableUnique = true;
+      }
+    }
+
+    // 4. Комбінуємо всі методи (включаючи тултіп з fetchItemTooltip)
+    const isUnique = isLinkUnique || isColumnUnique || isTableUnique || (tooltipData && tooltipData.isUnique) || false;
+
+    // =========================================================
+
     items.push({
       id: name,
       name: name,
       categoryId: resolvedCategoryId,
-      group: getGroup ? getGroup(name, tooltipData?.description) : 'Basic',
+      group: getGroup ? getGroup(name, tooltipData?.description, isUnique) : 'Basic',
       iconUrl: localPath,
       width: width,
       height: height,
@@ -929,7 +971,6 @@ async function run() {
       }
     }
 
-    // Очищаємо існуючу базу від видалених предметів та форматуємо старі описи
     const filteredExisting = existingItems
       .filter((item) => !isLegacyPoE1Item(item.name, item.tooltip?.description))
       .map((item) => {
