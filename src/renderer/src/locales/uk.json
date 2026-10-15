@@ -160,6 +160,8 @@
     "tabBasePinnacleKeys": "Базові фрагменти",
     "tabTemple": "Храм",
     "tabLineage": "Спадщина",
+    "tabUnique": "Унікальні предмети",
+    "tabBase": "Бази",
     "inDevelopment": "Вкладка {{tab}} в розробці..."
   },
 

@@ -160,6 +160,8 @@
     "tabBasePinnacleKeys": "Base Pinnacle Keys",
     "tabTemple": "Temple",
     "tabLineage": "Lineage",
+    "tabUnique": "Unique",
+    "tabBase": "Base",
     "inDevelopment": "Tab {{tab}} is under development..."
   },
 

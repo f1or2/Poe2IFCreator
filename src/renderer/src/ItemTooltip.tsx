@@ -61,8 +61,7 @@ const KEYWORDS = [
   '(?:Ruby|Sapphire|Emerald|Diamond) (?:Prefix|Suffix):',
   'Limited to:',
   combinedCategoryPattern,
-  '-1 (?:Prefix|Suffix) Modifier allowed',
-  '\\+1 (?:Prefix|Suffix) Modifier allowed',
+  '[-+]\\d+ (?:Prefix|Suffix) Modifiers? allowed',
 ];
 
 const KEYWORD_REGEX = new RegExp(`(${KEYWORDS.join('|')})`, 'gi');
@@ -76,20 +75,69 @@ const getLabelColor = (label: string) => {
   return '#e5a93c'; 
 };
 
-export const FormattedTooltipDescription: React.FC<{ text: string }> = ({ text }) => {
-  const singleLineText = text
+// ============================================================================
+// НАЛАШТУВАННЯ ДЛЯ РОЗУМНОГО РОЗБИТТЯ ТЕКСТУ (SMART LINE BREAKS)
+// ============================================================================
+
+const SPLIT_KEYWORDS = [
+  'Gain', 'You', 'Enemies', 'Adds', 'Life Regeneration', 'Leech',
+  'Allies', 'Ignites?', 'Bleeding', 'Left ring slot', 'Right ring slot',
+  'Projectiles', 'Reflects', 'Skills', 'All Damage', 'Regenerate',
+  'Wind Skills', 'Curses', 'Minions', 'Using',  'Spells', 'This item',
+  'Inflict', 'Damage Penetrates', 'Blind', 'Critical hits', 'Trigger',
+  'All Mage', 'Legacy of Mages Legacy', 'Flasks gain'
+];
+
+const DONT_SPLIT_AFTER = [
+  'Gain', 'Adds', 'Regenerate', 'Lose', 'Deal', 'Deals', 'Take', 'Takes', 
+  'Grant', 'Grants', 'with', 'and', 'or', 'to', 'of', 'from', 'by', 'in', 
+  'between', 'per', 'for', 'Leech', 'Extra', 'is', 'you', 'Skills', 
+  'Allies in your Presence', 'Enemies in your Presence', 'on', 'Hitting', 
+  'against', 'intimidate', 'poison', 'slain', 'flasks', 'ignites', 
+  'other', 'bleeding', 'have', 'has', 'Revive', 'Wind', 'your', 'nearby', 
+  'Elemental', 'Melee', 'Bow', 'Attack', 'Spell', 'chain', 'inflict',
+  'Can', 'can', 'Cannot', 'cannot', 'enemies', 'curses', 'around',
+  'while', 'shock', 'hit', 'ignite', 'increased', 'reduced', 'blackflame',
+  'withered', 'when', 'chilled', 'legacy', "mage's"
+].join('|');
+
+const SPLIT_PATTERNS = [
+  new RegExp(`(?<=[a-zA-Z%\\]])(?<!\\b(?:${DONT_SPLIT_AFTER})\\b)\\s+(?=[+-]\\(?\\d|\\([+-]?\\d)`, 'gi'),
+  new RegExp(`(?<!\\b(?:${DONT_SPLIT_AFTER})\\b)\\s+(?=\\d+% (?:increased|reduced|chance|of|more|less))`, 'gi'),
+  new RegExp(`(?<=[a-zA-Z%\\]])(?<!\\b(?:${DONT_SPLIT_AFTER})\\b)\\s+(?=\\d+ (?:Physical|Fire|Cold|Lightning|Chaos) Damage)`, 'gi'),
+  new RegExp(`(?<=[a-zA-Z%\\d\\]])\\s+(?=Left ring slot|Right ring slot)`, 'gi'),
+  new RegExp(`(?<=[a-zA-Z%\\d\\]])\\s+(?=All Damage)`, 'gi'),
+  new RegExp(`(?<=[a-zA-Z%\\d\\]])\\s+(?=\\[)`, 'g'),
+  new RegExp(`(?<=[a-zA-Z%\\d\\]])\\s+(?=Withered)`, 'gi'),
+  new RegExp(`(?<=[a-zA-Z%\\d\\]])\\s+(?=Legacy of Mages)`, 'gi')
+];
+
+const KEYWORDS_SPLIT_REGEX = new RegExp(`(?<=[a-zA-Z%\\]])(?<!\\b(?:${DONT_SPLIT_AFTER})\\b)\\s+(?=(?:${SPLIT_KEYWORDS.join('|')})\\b)`, 'gi');
+
+// ============================================================================
+// КОМПОНЕНТ
+// ============================================================================
+
+export const FormattedTooltipDescription: React.FC<{ text: string; isUnique: boolean }> = ({ text, isUnique }) => {
+  let cleanedText = text
     .replace(/[\r\n]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 
-  // Розбиваємо текст за знайденими категоріями
-  const parts = singleLineText.split(KEYWORD_REGEX);
-  
-  // Текст до першого знайденого тегу (вступ/загальний опис)
-  const intro = parts[0]?.trim();
+  cleanedText = cleanedText.replace(/\s*🔹\s*/g, '\n🔹 ');
+  cleanedText = cleanedText.replace(/(Has Charm Slots)\s+/gi, '$1\n');
 
-  // Пари "Тег" -> "Текст значення"
+  if (isUnique) {
+    cleanedText = cleanedText.replace(KEYWORDS_SPLIT_REGEX, '\n');
+    SPLIT_PATTERNS.forEach(pattern => {
+      cleanedText = cleanedText.replace(pattern, '\n');
+    });
+  }
+
+  const parts = cleanedText.split(KEYWORD_REGEX);
+  const intro = parts[0]?.trim();
   const mods: { label: string; value: string }[] = [];
+  
   for (let i = 1; i < parts.length; i += 2) {
     mods.push({
       label: parts[i].trim(),
@@ -99,14 +147,14 @@ export const FormattedTooltipDescription: React.FC<{ text: string }> = ({ text }
 
   return (
     <div className="tooltip-description-text">
-      {/* Базовий опис предмета */}
       {intro && (
-        <div className="poe-tooltip-intro">
+        <div 
+          className="poe-tooltip-intro" 
+          style={{ whiteSpace: 'pre-line' }} 
+        >
           {intro}
         </div>
       )}
-
-      {/* Список властивостей/модифікаторів */}
       {mods.length > 0 && (
         <div className="poe-tooltip-mods">
           {mods.map((mod, index) => (
@@ -120,7 +168,10 @@ export const FormattedTooltipDescription: React.FC<{ text: string }> = ({ text }
               >
                 {mod.label}
               </span>
-              <span className="poe-mod-value">
+              <span 
+                className="poe-mod-value"
+                style={{ whiteSpace: 'pre-line' }} 
+              >
                 {mod.value}
               </span>
             </div>
@@ -130,7 +181,6 @@ export const FormattedTooltipDescription: React.FC<{ text: string }> = ({ text }
     </div>
   );
 };
-
 export const ItemTooltip: React.FC<ItemTooltipProps> = ({ name, group, isUnique, tooltip, mousePos }) => {
   const tooltipRef = useRef<HTMLDivElement>(null);
   const [adjustedPos, setAdjustedPos] = useState({ x: mousePos.x + 16, y: mousePos.y + 16 });
@@ -157,7 +207,7 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({ name, group, isUnique,
     setAdjustedPos({ x: targetX, y: targetY });
   }, [mousePos]);
 
-// ====================================================================
+  // ====================================================================
   // Глобальне перехоплення скролу
   // ====================================================================
   useEffect(() => {
@@ -199,7 +249,10 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({ name, group, isUnique,
 
       {tooltip?.description && (
         <div className="poe-item-tooltip-body">
-          <FormattedTooltipDescription text={tooltip.description} />
+          <FormattedTooltipDescription 
+            text={tooltip.description} 
+            isUnique={isItemUnique} 
+          />
         </div>
       )}
     </div>,

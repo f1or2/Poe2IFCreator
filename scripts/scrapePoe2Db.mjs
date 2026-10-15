@@ -98,7 +98,17 @@ const DESC_SELECTORS = [
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function getItemDimensions(name) {
-  return CUSTOM_DIMENSIONS[name] || { width: 1, height: 1 };
+  if (CUSTOM_DIMENSIONS[name]) {
+    return CUSTOM_DIMENSIONS[name];
+  }
+
+  const lower = name.toLowerCase();
+  
+  if (lower.includes('belt') || lower.includes('obi')) {
+    return { width: 2, height: 1 };
+  }
+
+  return { width: 1, height: 1 };
 }
 
 function isLegacyPoE1Item(name, description = '') {
@@ -165,6 +175,8 @@ function formatTooltipDescription(rawDescription) {
   const prefixRegex = new RegExp(`^(?:${classPrefixes.join('|')})\\s*`, 'gi');
   description = description.replace(prefixRegex, '').replace(prefixRegex, '');
 
+  description = description.replace(/\s*Has \d+ Augment Sockets? \(Hidden\)/gi, '');
+
   // 2. Видаляємо розмір стаку
   description = description.replace(/\b\d+\s*\/\s*\d+\b/g, '');
 
@@ -213,10 +225,10 @@ function extractFallbackDescription($h) {
 // ============================================================================
 
 const SCRAPE_TARGETS = [
+  /*
   //==========================
   //        Currency
   //==========================
-/*
   {
     url: '/us/Stackable_Currency',
     categoryId: 'Currency',
@@ -509,8 +521,8 @@ const SCRAPE_TARGETS = [
     url: '/us/Lineage',
     folder: 'lineage',
     getGroup: () => 'Lineage'
-},*/
-
+},
+*/
   //============================
   //        Amulets
   //=============================
@@ -518,6 +530,15 @@ const SCRAPE_TARGETS = [
     url: '/us/Amulets',
     categoryId: 'Amulet',
     folder: 'amulets',
+    
+    filterItem: (name) => {
+      const lower = name.toLowerCase();
+      if (!lower.includes('amulet') && !lower.includes('chain')) {
+        return false; 
+      }
+      return true;
+    },
+
     getGroup: (name, description, isUnique) => {
       if (isUnique) return 'Unique';
 
@@ -529,9 +550,10 @@ const SCRAPE_TARGETS = [
       ) {
         return 'Breach';
       }
+      
       return 'Base';
     }
-  },  
+  },
 
   //============================
   //        Rings
@@ -540,8 +562,24 @@ const SCRAPE_TARGETS = [
     url: '/us/Rings',
     categoryId: 'Ring',
     folder: 'rings',
+    
+    filterItem: (name) => {
+      const lower = name.toLowerCase();
+      
+      const isBreach = 
+        lower.includes('breach') ||
+        lower.includes('oneiric') ||
+        lower.includes('mnemonic') ||
+        lower.includes('biostatic') ||
+        (lower.includes('grasping') && !lower.includes('pearl')) ||
+        lower.includes('kinetic') ||
+        lower.includes('vitalic');
+
+
+      return lower.includes('ring') || lower.includes('hoop') || lower.includes('signet')  || isBreach;
+    },
+
     getGroup: (name, description, isUnique) => {
-      // Пріоритет #1: Унікальні предмети завжди йдуть у групу Unique
       if (isUnique) return 'Unique';
 
       const lower = name.toLowerCase();
@@ -556,6 +594,39 @@ const SCRAPE_TARGETS = [
       ) {
         return 'Breach';
       }
+      return 'Base';
+    }
+  },
+
+  //============================
+  //        Belts
+  //=============================
+  {
+    url: '/us/Belts',
+    categoryId: 'Belt',
+    folder: 'belts',
+    
+    filterItem: (name) => {
+      const lower = name.toLowerCase();
+      if (!lower.includes('belt') && !lower.includes('obi')) {
+        return false; 
+      }
+      return true;
+    },
+
+    getGroup: (name, description, isUnique) => {
+      if (isUnique) return 'Unique';
+
+      const lower = name.toLowerCase();
+      if (
+        lower.includes('stalking') ||
+        lower.includes('invoking') ||
+        lower.includes('forking') ||
+        lower.includes('sinew')
+      ) {
+        return 'Breach';
+      }
+      
       return 'Base';
     }
   },
@@ -700,6 +771,85 @@ async function fetchItemTooltip(hoverUrl, name) {
   } catch {
     return null;
   }
+}
+
+// ===============================================
+//        Фільтрація співпадінь
+// ===============================================
+
+function mergeVariations(existingText, newText) {
+  if (!existingText) return newText;
+  if (existingText === newText || existingText.includes(newText)) return existingText;
+
+  const separator = '\n 🔹 ';
+  
+  // 1. Відновлюємо всі існуючі рядки
+  let allStrings = [];
+  if (existingText.includes(separator)) {
+    const parts = existingText.split(separator);
+    const prefix = parts[0].trim();
+    
+    // ВІДРЕДАГОВАНО: Відновлюємо повні тексти попередніх варіацій, 
+    // БЕЗ додавання самого префікса як окремого рядка
+    for (let i = 1; i < parts.length; i++) {
+      allStrings.push((prefix + ' ' + parts[i]).replace(/\s+/g, ' '));
+    }
+  } else {
+    allStrings.push(existingText);
+  }
+  
+  allStrings.push(newText);
+  // Прибираємо дублікати
+  allStrings = [...new Set(allStrings)];
+
+  // 2. Шукаємо загальний префікс для всіх зібраних рядків
+  let commonPrefix = allStrings[0];
+  for (let i = 1; i < allStrings.length; i++) {
+    let j = 0;
+    const minLen = Math.min(commonPrefix.length, allStrings[i].length);
+    while (j < minLen && commonPrefix[j] === allStrings[i][j]) {
+      j++;
+    }
+    commonPrefix = commonPrefix.substring(0, j);
+  }
+
+  // 3. Розумний відкат (щоб не різати слова)
+  let isWordBroken = false;
+  for (const str of allStrings) {
+    if (str.length > commonPrefix.length) {
+      const lastChar = commonPrefix[commonPrefix.length - 1] || '';
+      const nextChar = str[commonPrefix.length];
+      // Якщо з обох боків розриву букви/цифри — ми розірвали слово навпіл
+      if (/[a-zA-Z0-9]/.test(lastChar) && /[a-zA-Z0-9]/.test(nextChar)) {
+        isWordBroken = true;
+        break;
+      }
+    }
+  }
+
+  if (isWordBroken) {
+    const lastSpace = commonPrefix.lastIndexOf(' ');
+    if (lastSpace !== -1) {
+      commonPrefix = commonPrefix.substring(0, lastSpace + 1);
+    }
+  }
+
+  // 4. Захист дужок: якщо ми розрізали текст всередині "[...]" або "(...)" 
+  // відкочуємось до початку дужки
+  const bracketMatch = commonPrefix.match(/^(.*?)(\s*[\[\(][^\]\)]*)$/);
+  if (bracketMatch) {
+    commonPrefix = bracketMatch[1];
+  }
+
+  // 5. Збираємо унікальні хвости
+  const uniqueEnds = allStrings
+    .map(str => str.substring(commonPrefix.length).trim())
+    // Відкидаємо порожні рядки та випадкові HTML-артефакти
+    .filter(str => str.length > 0 && str !== 'a' && str !== 'an'); 
+
+  if (uniqueEnds.length === 0) return commonPrefix.trim();
+  
+  return `${commonPrefix.trim()}\n 🔹 ${uniqueEnds.join('\n 🔹 ')}`;
 }
 
 function resolveImageSource($el, tooltipData) {
@@ -854,26 +1004,39 @@ async function scrapeItemClass({ url, categoryId, folder, getGroup, filterItem, 
 
     if (isLegacyPoE1Item(name, tooltipData?.description)) continue;
 
-    const existingItem = items.find((i) => i.id === name);
+const existingItem = items.find((i) => i.id === name);
     if (existingItem) {
       if (tooltipData?.description) {
         const currentDesc = existingItem.tooltip?.description || '';
-        if (!currentDesc.includes(tooltipData.description)) {
-          existingItem.tooltip = existingItem.tooltip || {};
-          existingItem.tooltip.description = currentDesc
-            ? `${currentDesc}\n\n${tooltipData.description}`
-            : tooltipData.description;
-        }
+        
+        // Використовуємо наш розумний алгоритм злиття
+        existingItem.tooltip = existingItem.tooltip || {};
+        existingItem.tooltip.description = mergeVariations(currentDesc, tooltipData.description);
       }
       continue;
     }
 
-    let imgSrc = resolveImageSource($el, tooltipData);
+let imgSrc = resolveImageSource($el, tooltipData);
+
+    // 1. ФІЛЬТР: Якщо знайдена картинка є іконкою навички, відкидаємо її
+    if (imgSrc && /SkillIcons|SpellIcons/i.test(imgSrc)) {
+      imgSrc = null; 
+    }
 
     if (!imgSrc || /site|logo/i.test(imgSrc)) {
       const itemHref = $el.attr('href') || '';
       imgSrc = await fetchItemPageImage(itemHref, name);
       await sleep(CONFIG.delays.betweenItems);
+    }
+
+    // 2. ЖОРСТКИЙ ФОЛБЕК: Якщо після всіх спроб це все ще іконка навички, 
+    // шукаємо першу правильну картинку безпосередньо поруч із посиланням на предмет
+    if (imgSrc && /SkillIcons|SpellIcons/i.test(imgSrc)) {
+      const $container = $el.closest('tr, .col, .d-flex, td');
+      const fallbackImg = $container.find('img:not([src*="SkillIcons"]):not([src*="SpellIcons"])').first().attr('src');
+      if (fallbackImg) {
+        imgSrc = fallbackImg;
+      }
     }
 
     let localPath = '';

@@ -3086,9 +3086,9 @@
   {
     "id": "Scavenged Plating",
     "name": "Scavenged Plating",
-    "categoryId": "Amulet",
+    "categoryId": "Map Fragments",
     "group": "Base",
-    "iconUrl": "assets/img/amulets/scavenged_plating.webp",
+    "iconUrl": "assets/img/mapFragments/scavenged_plating.webp",
     "width": 1,
     "height": 1,
     "tooltip": {
@@ -8826,6 +8826,594 @@
     }
   },
   {
+    "id": "Igniferis Crimson Amulet",
+    "name": "Igniferis Crimson Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/igniferis_crimson_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "(2—4) Life Regeneration per second +(10—20)% to Fire Resistance (20—30)% increased Mana Regeneration Rate 25% increased Light Radius Life Recovery from Regeneration is not applied Every 4 seconds, Recover 1 Life for every 0.2 Life Recovery per second from Regeneration"
+    }
+  },
+  {
+    "id": "Ligurium Talisman Lapis Amulet",
+    "name": "Ligurium Talisman Lapis Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/ligurium_talisman_lapis_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(10—15) to Intelligence +(30—40) to maximum Energy Shield +(25—35) to Spirit +(20—30) to Intelligence Life Regeneration is applied to Energy Shield instead"
+    }
+  },
+  {
+    "id": "Rondel of Fragility Lunar Amulet",
+    "name": "Rondel of Fragility Lunar Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/rondel_of_fragility_lunar_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(20—30) to maximum Energy Shield (15—30)% increased Skill Speed (20—30)% increased Critical Hit Chance -30% to all Elemental Resistances (30—50)% increased Damage"
+    }
+  },
+  {
+    "id": "The Anvil Bloodstone Amulet",
+    "name": "The Anvil Bloodstone Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/the_anvil_bloodstone_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(30—40) to maximum Life 10% reduced Movement Speed 10% reduced Skill Speed (25—50)% increased Armour 25% increased Block chance +(5—10)% to maximum Block chance"
+    }
+  },
+  {
+    "id": "Yoke of Suffering Bloodstone Amulet",
+    "name": "Yoke of Suffering Bloodstone Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/yoke_of_suffering_bloodstone_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(30—40) to maximum Life +(10—15)% to all Elemental Resistances (15—30)% increased Elemental Damage Enemies take (15—20)% increased Damage for each Elemental Ailment type among your Ailments on them (30—40)% reduced Duration of Ignite, Shock and Chill on Enemies"
+    }
+  },
+  {
+    "id": "Astramentis Stellar Amulet",
+    "name": "Astramentis Stellar Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/astramentis_stellar_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(5—7) to all Attributes +(50—100) to all Attributes -4 Physical Damage taken from Attack Hits"
+    }
+  },
+  {
+    "id": "Fixation of Yix Stellar Amulet",
+    "name": "Fixation of Yix Stellar Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/fixation_of_yix_stellar_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(5—7) to all Attributes +100 to maximum Life Allies in your Presence have (30—50)% increased Critical Hit Chance Allies in your Presence have (30—50)% increased Critical Damage Bonus Allies in your Presence have (10—20)% increased Attack Speed Allies in your Presence have (10—20)% increased Cast Speed 50% reduced Presence Area of Effect"
+    }
+  },
+  {
+    "id": "Beacon of Azis Solar Amulet",
+    "name": "Beacon of Azis Solar Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/beacon_of_azis_solar_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(10—15) to Spirit +(60—100) to maximum Mana +30 to Spirit 30% increased Light Radius Critical Hits ignore Enemy Monster Elemental Resistances"
+    }
+  },
+  {
+    "id": "Fireflower Solar Amulet",
+    "name": "Fireflower Solar Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/fireflower_solar_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(10—15) to Spirit (10—15)% increased Rarity of Items found +(1—4) to Level of all Fire Skills (30—40)% increased Mana Regeneration Rate Take 100 Fire Damage when you Ignite an Enemy"
+    }
+  },
+  {
+    "id": "Eye of Chayula Gold Amulet",
+    "name": "Eye of Chayula Gold Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/eye_of_chayula_gold_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "(12—20)% increased Rarity of Items found (20—30)% reduced maximum Life +(10—15) to all Attributes Cannot be Light Stunned"
+    }
+  },
+  {
+    "id": "Idol of Uldurn Crimson Amulet",
+    "name": "Idol of Uldurn Crimson Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/idol_of_uldurn_crimson_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "(2—4) Life Regeneration per second +(60—80) to maximum Life +(10—20) to Dexterity (20—40)% reduced Presence Area of Effect (10—15)% increased Spirit Skills have +1 to Limit"
+    }
+  },
+  {
+    "id": "The Everlasting Gaze Azure Amulet",
+    "name": "The Everlasting Gaze Azure Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/the_everlasting_gaze_azure_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "(20—30)% increased Mana Regeneration Rate +(40—60) to maximum Mana (40—60)% increased Mana Regeneration Rate Gain (4—6)% of maximum Mana as Extra maximum Energy Shield"
+    }
+  },
+  {
+    "id": "Ungil's Harmony Azure Amulet",
+    "name": "Ungil's Harmony Azure Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/ungil_s_harmony_azure_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "(20—30)% increased Mana Regeneration Rate +(30—50) to maximum Life +(30—50) to maximum Mana (100—200)% increased Critical Hit Chance +(60—100) to Stun Threshold You have no Critical Damage Bonus"
+    }
+  },
+  {
+    "id": "Revered Resin Amber Amulet",
+    "name": "Revered Resin Amber Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/revered_resin_amber_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(10—15) to Strength +(40—60) to maximum Life (20—30)% increased Flask Life Recovery rate Life Flasks gain (0.17—0.25) charges per Second"
+    }
+  },
+  {
+    "id": "Carnage Heart Amber Amulet",
+    "name": "Carnage Heart Amber Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/carnage_heart_amber_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(10—15) to Strength 20% reduced maximum Life +(10—20) to all Attributes +(10—20)% to all Elemental Resistances (100—200)% increased amount of Life Leeched (25—50)% increased Damage while Leeching"
+    }
+  },
+  {
+    "id": "Surefooted Sigil Jade Amulet",
+    "name": "Surefooted Sigil Jade Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/surefooted_sigil_jade_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(10—15) to Dexterity +(40—60) to maximum Life +(5—15) to Dexterity +1 metre to Dodge Roll distance 50% increased Evasion Rating if you've Dodge Rolled Recently"
+    }
+  },
+  {
+    "id": "Xoph's Blood Amber Amulet",
+    "name": "Xoph's Blood Amber Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/xoph_s_blood_amber_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(10—15) to Strength (10—20)% increased maximum Life +(50—100)% to Fire Resistance Enemies in your Presence have -25% to Fire Resistance"
+    }
+  },
+  {
+    "id": "Choir of the Storm Jade Amulet",
+    "name": "Choir of the Storm Jade Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/choir_of_the_storm_jade_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Grants Skill: Level 13 Lightning Bolt +(10—15) to Dexterity +(50—100)% to Lightning Resistance Critical Hits Ignore Enemy Monster Lightning Resistance Trigger Lightning Bolt Skill on Critical Hit"
+    }
+  },
+  {
+    "id": "The Pandemonius Lapis Amulet",
+    "name": "The Pandemonius Lapis Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/the_pandemonius_lapis_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(10—15) to Intelligence +(50—100)% to Cold Resistance Damage Penetrates 75% Cold Resistance Blind Chilled enemies on Hit"
+    }
+  },
+  {
+    "id": "Serpent's Egg Gold Amulet",
+    "name": "Serpent's Egg Gold Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/serpent_s_egg_gold_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "(12—20)% increased Rarity of Items found +(10—20) to all Attributes +(17—23)% to Chaos Resistance (20—30)% increased Mana Regeneration Rate Gain an additional Charge when you gain a Charge"
+    }
+  },
+  {
+    "id": "Defiance of Destiny Jade Amulet",
+    "name": "Defiance of Destiny Jade Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/defiance_of_destiny_jade_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(10—15) to Dexterity (6—10)% increased maximum Life +(10—20) to Strength (25—40)% increased Mana Regeneration Rate Recover (20—30)% of Missing Life before being Hit by an Enemy"
+    }
+  },
+  {
+    "id": "Strugglescream Stellar Amulet",
+    "name": "Strugglescream Stellar Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/strugglescream_stellar_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(5—7) to all Attributes Can have 3 additional Instilled Modifiers"
+    }
+  },
+  {
+    "id": "Stone of Lazhwar Lapis Amulet",
+    "name": "Stone of Lazhwar Lapis Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/stone_of_lazhwar_lapis_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(10—15) to Intelligence +(50—100) to maximum Mana (15—25)% increased Cast Speed +(15—25)% to Block Chance while holding a Focus"
+    }
+  },
+  {
+    "id": "Hinekora's Sight Stellar Amulet",
+    "name": "Hinekora's Sight Stellar Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/hinekora_s_sight_stellar_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Grants Skill: Level 11 Future-Past +(5—7) to all Attributes +(300—600) to Accuracy Rating +(300—600) to Evasion Rating Cannot be Blinded"
+    }
+  },
+  {
+    "id": "Eventide Petals Veridical Chain",
+    "name": "Eventide Petals Veridical Chain",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/eventide_petals_veridical_chain.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Grants Skill: Level 13 Midnight Zenith +(30—40) to maximum Runic Ward (30—50)% increased Critical Hit Chance +(25—35) to Intelligence (30—50)% increased Light Radius Ice Crystals have (-3—3)% reduced maximum Life per 5% Cold Resistance you have"
+    }
+  },
+  {
+    "id": "Immaculate Adherence Solar Amulet",
+    "name": "Immaculate Adherence Solar Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/immaculate_adherence_solar_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(10—15) to Spirit 100% of Damage is taken from Mana before Life Cannot have Energy Shield Convert 100% of maximum Energy Shield to maximum Divinity (0—100)% increased maximum Divinity 20% reduced maximum Divinity per Corrupted Item Equipped Skills Cost Divinity instead of Mana or Life"
+    }
+  },
+  {
+    "id": "Crimson Amulet",
+    "name": "Crimson Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/crimson_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "(2—4) Life Regeneration per second"
+    }
+  },
+  {
+    "id": "Azure Amulet",
+    "name": "Azure Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/azure_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "(20—30)% increased Mana Regeneration Rate"
+    }
+  },
+  {
+    "id": "Amber Amulet",
+    "name": "Amber Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/amber_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(10—15) to Strength"
+    }
+  },
+  {
+    "id": "Jade Amulet",
+    "name": "Jade Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/jade_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(10—15) to Dexterity"
+    }
+  },
+  {
+    "id": "Lapis Amulet",
+    "name": "Lapis Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/lapis_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(10—15) to Intelligence"
+    }
+  },
+  {
+    "id": "Lunar Amulet",
+    "name": "Lunar Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/lunar_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(20—30) to maximum Energy Shield"
+    }
+  },
+  {
+    "id": "Bloodstone Amulet",
+    "name": "Bloodstone Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/bloodstone_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(30—40) to maximum Life"
+    }
+  },
+  {
+    "id": "Stellar Amulet",
+    "name": "Stellar Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/stellar_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(5—7) to all Attributes"
+    }
+  },
+  {
+    "id": "Solar Amulet",
+    "name": "Solar Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/solar_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(10—15) to Spirit"
+    }
+  },
+  {
+    "id": "Gold Amulet",
+    "name": "Gold Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/gold_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "(12—20)% increased Rarity of Items found"
+    }
+  },
+  {
+    "id": "Pearlescent Amulet",
+    "name": "Pearlescent Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/pearlescent_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(7—10)% to all Elemental Resistances"
+    }
+  },
+  {
+    "id": "Veridical Chain",
+    "name": "Veridical Chain",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/veridical_chain.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+(30—40) to maximum Runic Ward"
+    }
+  },
+  {
+    "id": "Runemastered Veridical Chain",
+    "name": "Runemastered Veridical Chain",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/runemastered_veridical_chain.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "\n 🔹 +(30—40) to maximum Runic Ward + (2—3)% to Maximum Cold Resistance\n 🔹 +(30—40) to maximum Runic Ward + (1—2) to Level of all Cold Skills\n 🔹 (15—20)% increased maximum Runic Ward"
+    }
+  },
+  {
+    "id": "Lament Amulet",
+    "name": "Lament Amulet",
+    "categoryId": "Amulet",
+    "group": "Breach",
+    "iconUrl": "assets/img/amulets/lament_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Grants Skill: Level 11 Arctic Armour Grants Skill: Level 11 Herald of Ash Grants Skill: Level 11 Herald of Ice Grants Skill: Level 11 Herald of Thunder Grants Skill: Level 11 Plague Bearer Grants Skill: Level 11 Barrier Invocation Grants Skill: Level 11 Lingering Illusion Grants Skill: Level 11 Ghost Dance Grants Skill: Level 11 Mana Remnants Grants Skill: Level 11 Magma Barrier Grants Skill: Level 11 Raging Spirits Grants Skill: Level 11 Wind Dancer Grants Skill: Level 11 Cast on Minion Death Grants Skill: Level 11 Scavenged Plating Grants Skill: Level 11 War Banner Grants Skill: Level 11 Defiance Banner Grants Skill: Level 11 Dread Banner Grants Skill: Level 11 Time of Need Grants Skill: Level 11 Attrition Grants Skill: Level 11 Charge Regulation Grants Skill: Level 11 Shard Scavenger Grants Skill: Level 11 Overwhelming Presence Grants Skill: Level 11 Alchemist's Boon Grants Skill: Level 11 Reaper's Invocation Grants Skill: Level 11 Berserk Grants Skill: Level 11 Herald of Plague Grants Skill: Level 11 Herald of Blood Grants Skill: Level 11 Withering Presence Grants Skill: Level 11 Ravenous Swarm Grants Skill: Level 11 Combat Frenzy Grants Skill: Level 11 Trail of Caltrops Grants Skill: Level 11 Convalescence Grants Skill: Level 11 Iron Ward Grants Skill: Level 11 Siphon Elements Grants Skill: Level 11 Briarpatch Grants Skill: Level 11 Savage Fury Grants Skill: Level 11 Barkskin -1 Prefix Modifier allowed"
+    }
+  },
+  {
+    "id": "Portent Amulet",
+    "name": "Portent Amulet",
+    "categoryId": "Amulet",
+    "group": "Breach",
+    "iconUrl": "assets/img/amulets/portent_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Grants Skill: Level 11 Wolf Pack Grants Skill: Level 11 Blink Grants Skill: Level 11 Elemental Invocation Grants Skill: Level 11 Elemental Conflux Grants Skill: Level 11 Sacrifice Grants Skill: Level 11 Mirage Archer Grants Skill: Level 11 Feral Invocation -1 Suffix Modifier allowed"
+    }
+  },
+  {
+    "id": "Absent Amulet",
+    "name": "Absent Amulet",
+    "categoryId": "Amulet",
+    "group": "Breach",
+    "iconUrl": "assets/img/amulets/absent_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Grants Skill: Level 12 Cast on Elemental Ailment Grants Skill: Level 12 Cast on Critical Grants Skill: Level 12 Cast on Dodge Grants Skill: Level 12 Rhoa Mount Grants Skill: Level 12 Archmage Grants Skill: Level 12 Trinity Grants Skill: Level 12 Eternal Rage -1 Prefix Modifier allowed -1 Suffix Modifier allowed"
+    }
+  },
+  {
+    "id": "Corona Amulet",
+    "name": "Corona Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/corona_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "This item gains bonuses from Socketed Items as though it was a Helmet"
+    }
+  },
+  {
+    "id": "Dusk Amulet",
+    "name": "Dusk Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/dusk_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+1 Prefix Modifier allowed -1 Suffix Modifier allowed"
+    }
+  },
+  {
+    "id": "Gloam Amulet",
+    "name": "Gloam Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/gloam_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "-1 Prefix Modifier allowed +1 Suffix Modifier allowed"
+    }
+  },
+  {
+    "id": "Penumbra Amulet",
+    "name": "Penumbra Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/penumbra_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+2 Prefix Modifiers allowed -2 Suffix Modifiers allowed"
+    }
+  },
+  {
+    "id": "Tenebrous Amulet",
+    "name": "Tenebrous Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/tenebrous_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "-2 Prefix Modifiers allowed +2 Suffix Modifiers allowed"
+    }
+  },
+  {
+    "id": "Twisted Amulet",
+    "name": "Twisted Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/twisted_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "-1 Prefix Modifier allowed"
+    }
+  },
+  {
+    "id": "Distorted Amulet",
+    "name": "Distorted Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/distorted_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "-1 Suffix Modifier allowed"
+    }
+  },
+  {
     "id": "Doedre's Damning Lazuli Ring",
     "name": "Doedre's Damning Lazuli Ring",
     "categoryId": "Ring",
@@ -9278,7 +9866,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Inflict Abyssal Wasting on Hit (20—30)% reduced Presence Area of Effect (20—30)% reduced Light Radius\n\nInflict Abyssal Wasting on Hit (20—30)% reduced Presence Area of Effect (20—30)% reduced Light Radius [Can gain 1 custom Desecrated Modifiers]\n\nInflict Abyssal Wasting on Hit (20—30)% reduced Presence Area of Effect (20—30)% reduced Light Radius [Can gain 2 custom Desecrated Modifiers]\n\nInflict Abyssal Wasting on Hit (20—30)% reduced Presence Area of Effect (20—30)% reduced Light Radius [Can gain 3 custom Desecrated Modifiers]\n\nInflict Abyssal Wasting on Hit (20—30)% reduced Presence Area of Effect (20—30)% reduced Light Radius [Can gain 4 custom Desecrated Modifiers]"
+      "description": "Inflict Abyssal Wasting on Hit (20—30)% reduced Presence Area of Effect (20—30)% reduced Light Radius\n 🔹 [Can gain 1 custom Desecrated Modifiers]\n 🔹 [Can gain 2 custom Desecrated Modifiers]\n 🔹 [Can gain 3 custom Desecrated Modifiers]\n 🔹 [Can gain 4 custom Desecrated Modifiers]"
     }
   },
   {
@@ -9458,7 +10046,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "+(12—16)% to Fire and Cold Resistances\n\n+(12—16)% to Fire and Lightning Resistances\n\n+(12—16)% to Cold and Lightning Resistances"
+      "description": "+(12—16)% to\n 🔹 Fire and Cold Resistances\n 🔹 Fire and Lightning Resistances\n 🔹 Cold and Lightning Resistances"
     }
   },
   {
@@ -9615,1383 +10203,447 @@
     }
   },
   {
-    "id": "Igniferis Crimson Amulet",
-    "name": "Igniferis Crimson Amulet",
-    "categoryId": "Amulet",
+    "id": "Meginord's Girdle Rawhide Belt",
+    "name": "Meginord's Girdle Rawhide Belt",
+    "categoryId": "Belt",
     "group": "Unique",
-    "iconUrl": "assets/img/amulets/igniferis_crimson_amulet.webp",
-    "width": 1,
+    "iconUrl": "assets/img/belts/meginord_s_girdle_rawhide_belt.webp",
+    "width": 2,
     "height": 1,
     "tooltip": {
-      "description": "(2—4) Life Regeneration per second +(10—20)% to Fire Resistance (20—30)% increased Mana Regeneration Rate 25% increased Light Radius Life Recovery from Regeneration is not applied Every 4 seconds, Recover 1 Life for every 0.2 Life Recovery per second from Regeneration"
+      "description": "Has Charm Slots (20—30)% increased Life Recovery from Flasks +(40—50) to Strength +(10—15)% to Cold Resistance 50% increased Flask Charges used 100% increased Flask Charges gained"
     }
   },
   {
-    "id": "Ligurium Talisman Lapis Amulet",
-    "name": "Ligurium Talisman Lapis Amulet",
-    "categoryId": "Amulet",
+    "id": "Goregirdle Plate Belt",
+    "name": "Goregirdle Plate Belt",
+    "categoryId": "Belt",
     "group": "Unique",
-    "iconUrl": "assets/img/amulets/ligurium_talisman_lapis_amulet.webp",
-    "width": 1,
+    "iconUrl": "assets/img/belts/goregirdle_plate_belt.webp",
+    "width": 2,
     "height": 1,
     "tooltip": {
-      "description": "+(10—15) to Intelligence +(30—40) to maximum Energy Shield +(25—35) to Spirit +(20—30) to Intelligence Life Regeneration is applied to Energy Shield instead"
+      "description": "Has Charm Slots +(140—180) to Armour +(20—30) to Strength Life Regeneration per second Defend with 200% of Armour Maximum Physical Damage Reduction is 50%"
     }
   },
   {
-    "id": "Rondel of Fragility Lunar Amulet",
-    "name": "Rondel of Fragility Lunar Amulet",
-    "categoryId": "Amulet",
+    "id": "Ryslatha's Coil Ornate Belt",
+    "name": "Ryslatha's Coil Ornate Belt",
+    "categoryId": "Belt",
     "group": "Unique",
-    "iconUrl": "assets/img/amulets/rondel_of_fragility_lunar_amulet.webp",
-    "width": 1,
+    "iconUrl": "assets/img/belts/ryslatha_s_coil_ornate_belt.webp",
+    "width": 2,
     "height": 1,
     "tooltip": {
-      "description": "+(20—30) to maximum Energy Shield (15—30)% increased Skill Speed (20—30)% increased Critical Hit Chance -30% to all Elemental Resistances (30—50)% increased Damage"
+      "description": "Has Charm Slots (10—15)% reduced Charm Charges used +(80—100) to maximum Life (30—50)% increased Flask Life Recovery rate (30—40)% more maximum Physical Attack Damage (30—40)% less minimum Physical Attack Damage"
     }
   },
   {
-    "id": "The Anvil Bloodstone Amulet",
-    "name": "The Anvil Bloodstone Amulet",
-    "categoryId": "Amulet",
+    "id": "Soul Tether Long Belt",
+    "name": "Soul Tether Long Belt",
+    "categoryId": "Belt",
     "group": "Unique",
-    "iconUrl": "assets/img/amulets/the_anvil_bloodstone_amulet.webp",
-    "width": 1,
+    "iconUrl": "assets/img/belts/soul_tether_long_belt.webp",
+    "width": 2,
     "height": 1,
     "tooltip": {
-      "description": "+(30—40) to maximum Life 10% reduced Movement Speed 10% reduced Skill Speed (25—50)% increased Armour 25% increased Block chance +(5—10)% to maximum Block chance"
+      "description": "Has Charm Slots (15—20)% increased Charm Effect Duration +(40—60) to maximum Energy Shield +(20—30) to Intelligence You lose 5% of maximum Energy Shield per second Excess Life Recovery from Leech is applied to Energy Shield"
     }
   },
   {
-    "id": "Yoke of Suffering Bloodstone Amulet",
-    "name": "Yoke of Suffering Bloodstone Amulet",
-    "categoryId": "Amulet",
+    "id": "Waistgate Heavy Belt",
+    "name": "Waistgate Heavy Belt",
+    "categoryId": "Belt",
     "group": "Unique",
-    "iconUrl": "assets/img/amulets/yoke_of_suffering_bloodstone_amulet.webp",
-    "width": 1,
+    "iconUrl": "assets/img/belts/waistgate_heavy_belt.webp",
+    "width": 2,
     "height": 1,
     "tooltip": {
-      "description": "+(30—40) to maximum Life +(10—15)% to all Elemental Resistances (15—30)% increased Elemental Damage Enemies take (15—20)% increased Damage for each Elemental Ailment type among your Ailments on them (30—40)% reduced Duration of Ignite, Shock and Chill on Enemies"
+      "description": "Has Charm Slots (20—30)% increased Stun Threshold +(50—80) to maximum Life +(50—80) to maximum Mana (20—30)% increased Flask Life Recovery rate (20—30)% increased Flask Mana Recovery rate Life and Mana Flasks can be equipped in either slot"
     }
   },
   {
-    "id": "Astramentis Stellar Amulet",
-    "name": "Astramentis Stellar Amulet",
-    "categoryId": "Amulet",
+    "id": "Headhunter Heavy Belt",
+    "name": "Headhunter Heavy Belt",
+    "categoryId": "Belt",
     "group": "Unique",
-    "iconUrl": "assets/img/amulets/astramentis_stellar_amulet.webp",
-    "width": 1,
+    "iconUrl": "assets/img/belts/headhunter_heavy_belt.webp",
+    "width": 2,
     "height": 1,
     "tooltip": {
-      "description": "+(5—7) to all Attributes +(50—100) to all Attributes -4 Physical Damage taken from Attack Hits"
+      "description": "Has Charm Slots (20—30)% increased Stun Threshold +(40—60) to maximum Life +(20—40) to Strength +(20—40) to Dexterity When you kill a Rare monster, you gain its Modifiers for 60 seconds"
     }
   },
   {
-    "id": "Fixation of Yix Stellar Amulet",
-    "name": "Fixation of Yix Stellar Amulet",
-    "categoryId": "Amulet",
+    "id": "Cat O' Nine Tails Utility Belt",
+    "name": "Cat O' Nine Tails Utility Belt",
+    "categoryId": "Belt",
     "group": "Unique",
-    "iconUrl": "assets/img/amulets/fixation_of_yix_stellar_amulet.webp",
-    "width": 1,
+    "iconUrl": "assets/img/belts/cat_o__nine_tails_utility_belt.webp",
+    "width": 2,
     "height": 1,
     "tooltip": {
-      "description": "+(5—7) to all Attributes +100 to maximum Life Allies in your Presence have (30—50)% increased Critical Hit Chance Allies in your Presence have (30—50)% increased Critical Damage Bonus Allies in your Presence have (10—20)% increased Attack Speed Allies in your Presence have (10—20)% increased Cast Speed 50% reduced Presence Area of Effect"
+      "description": "Has Charm Slots 20% of Flask Recovery applied Instantly +(120—200) to maximum Life Regenerate 5% of maximum Life per second if you have been Hit Recently (25—50)% increased Life Recovery rate Life Recovery other than Flasks cannot Recover Life to above Low Life Gain Physical Thorns damage equal to 8% - 12% of maximum Life"
     }
   },
   {
-    "id": "Beacon of Azis Solar Amulet",
-    "name": "Beacon of Azis Solar Amulet",
-    "categoryId": "Amulet",
+    "id": "Midnight Braid Rawhide Belt",
+    "name": "Midnight Braid Rawhide Belt",
+    "categoryId": "Belt",
     "group": "Unique",
-    "iconUrl": "assets/img/amulets/beacon_of_azis_solar_amulet.webp",
-    "width": 1,
+    "iconUrl": "assets/img/belts/midnight_braid_rawhide_belt.webp",
+    "width": 2,
     "height": 1,
     "tooltip": {
-      "description": "+(10—15) to Spirit +(60—100) to maximum Mana +30 to Spirit 30% increased Light Radius Critical Hits ignore Enemy Monster Elemental Resistances"
+      "description": "Has Charm Slots (20—30)% increased Life Recovery from Flasks +(30—50) to maximum Mana +(5—10)% to all Elemental Resistances 50% of Damage taken Recouped as Mana"
     }
   },
   {
-    "id": "Fireflower Solar Amulet",
-    "name": "Fireflower Solar Amulet",
-    "categoryId": "Amulet",
+    "id": "Shavronne's Satchel Fine Belt",
+    "name": "Shavronne's Satchel Fine Belt",
+    "categoryId": "Belt",
     "group": "Unique",
-    "iconUrl": "assets/img/amulets/fireflower_solar_amulet.webp",
-    "width": 1,
+    "iconUrl": "assets/img/belts/shavronne_s_satchel_fine_belt.webp",
+    "width": 2,
     "height": 1,
     "tooltip": {
-      "description": "+(10—15) to Spirit (10—15)% increased Rarity of Items found +(1—4) to Level of all Fire Skills (30—40)% increased Mana Regeneration Rate Take 100 Fire Damage when you Ignite an Enemy"
+      "description": "Has Charm Slots Flasks gain 0.17 charges per Second (20—30)% reduced Flask Life Recovery rate +(20—30) to Intelligence (20—30)% increased Flask Charges gained Life Recovery from Flasks also applies to Energy Shield"
     }
   },
   {
-    "id": "Eye of Chayula Gold Amulet",
-    "name": "Eye of Chayula Gold Amulet",
-    "categoryId": "Amulet",
+    "id": "Keelhaul Linen Belt",
+    "name": "Keelhaul Linen Belt",
+    "categoryId": "Belt",
     "group": "Unique",
-    "iconUrl": "assets/img/amulets/eye_of_chayula_gold_amulet.webp",
-    "width": 1,
+    "iconUrl": "assets/img/belts/keelhaul_linen_belt.webp",
+    "width": 2,
     "height": 1,
     "tooltip": {
-      "description": "(12—20)% increased Rarity of Items found (20—30)% reduced maximum Life +(10—15) to all Attributes Cannot be Light Stunned"
+      "description": "Has Charm Slots (20—30)% increased Mana Recovery from Flasks (-25—25)% reduced Flask Life Recovery rate (-25—25)% reduced Flask Mana Recovery rate Life Flasks gain 0.25 charges per Second Mana Flasks gain 0.25 charges per Second"
     }
   },
   {
-    "id": "Idol of Uldurn Crimson Amulet",
-    "name": "Idol of Uldurn Crimson Amulet",
-    "categoryId": "Amulet",
+    "id": "Umbilicus Immortalis Linen Belt",
+    "name": "Umbilicus Immortalis Linen Belt",
+    "categoryId": "Belt",
     "group": "Unique",
-    "iconUrl": "assets/img/amulets/idol_of_uldurn_crimson_amulet.webp",
-    "width": 1,
+    "iconUrl": "assets/img/belts/umbilicus_immortalis_linen_belt.webp",
+    "width": 2,
     "height": 1,
     "tooltip": {
-      "description": "(2—4) Life Regeneration per second +(60—80) to maximum Life +(10—20) to Dexterity (20—40)% reduced Presence Area of Effect (10—15)% increased Spirit Skills have +1 to Limit"
+      "description": "Has Charm Slots (20—30)% increased Mana Recovery from Flasks (30—40)% reduced Flask Effect Duration +(20—30) to Intelligence Minions have (20—30)% increased maximum Life Your Life Flask also applies to your Minions Minions cannot Die while affected by a Life Flask (20—30)% increased Flask Charges gained"
     }
   },
   {
-    "id": "The Everlasting Gaze Azure Amulet",
-    "name": "The Everlasting Gaze Azure Amulet",
-    "categoryId": "Amulet",
+    "id": "Birthright Buckle Wide Belt",
+    "name": "Birthright Buckle Wide Belt",
+    "categoryId": "Belt",
     "group": "Unique",
-    "iconUrl": "assets/img/amulets/the_everlasting_gaze_azure_amulet.webp",
-    "width": 1,
+    "iconUrl": "assets/img/belts/birthright_buckle_wide_belt.webp",
+    "width": 2,
     "height": 1,
     "tooltip": {
-      "description": "(20—30)% increased Mana Regeneration Rate +(40—60) to maximum Mana (40—60)% increased Mana Regeneration Rate Gain (4—6)% of maximum Mana as Extra maximum Energy Shield"
+      "description": "Has Charm Slots (20—30)% increased Flask Charges gained +(100—150) to Armour (10—15)% reduced Flask Charges used Life Flasks used while on Low Life apply Recovery Instantly Mana Flasks used while on Low Mana apply Recovery Instantly"
     }
   },
   {
-    "id": "Ungil's Harmony Azure Amulet",
-    "name": "Ungil's Harmony Azure Amulet",
-    "categoryId": "Amulet",
+    "id": "Coward's Legacy Mail Belt",
+    "name": "Coward's Legacy Mail Belt",
+    "categoryId": "Belt",
     "group": "Unique",
-    "iconUrl": "assets/img/amulets/ungil_s_harmony_azure_amulet.webp",
-    "width": 1,
+    "iconUrl": "assets/img/belts/coward_s_legacy_mail_belt.webp",
+    "width": 2,
     "height": 1,
     "tooltip": {
-      "description": "(20—30)% increased Mana Regeneration Rate +(30—50) to maximum Life +(30—50) to maximum Mana (100—200)% increased Critical Hit Chance +(60—100) to Stun Threshold You have no Critical Damage Bonus"
+      "description": "Has Charm Slots (10—15)% reduced Flask Charges used (-20—-10) to Strength +(20—30) to Dexterity (30—40)% increased Life and Mana Recovery from Flasks You are considered on Low Life while at 75% of maximum Life or below instead"
     }
   },
   {
-    "id": "Revered Resin Amber Amulet",
-    "name": "Revered Resin Amber Amulet",
-    "categoryId": "Amulet",
+    "id": "Zerphi's Genesis Heavy Belt",
+    "name": "Zerphi's Genesis Heavy Belt",
+    "categoryId": "Belt",
     "group": "Unique",
-    "iconUrl": "assets/img/amulets/revered_resin_amber_amulet.webp",
-    "width": 1,
+    "iconUrl": "assets/img/belts/zerphi_s_genesis_heavy_belt.webp",
+    "width": 2,
     "height": 1,
     "tooltip": {
-      "description": "+(10—15) to Strength +(40—60) to maximum Life (20—30)% increased Flask Life Recovery rate Life Flasks gain (0.17—0.25) charges per Second"
+      "description": "Has Charm Slots (20—30)% increased Stun Threshold (25—50)% increased Corrupted Charms effect duration 50% of Charges consumed by used Charms are granted to your Life Flasks 50% of Charges consumed by used Life Flasks are granted to your Charms +(10—30) to Strength Skills from Corrupted Gems have (15—25)% increased Cost Efficiency during any Flask Effect Corrupted Blood cannot be inflicted on you"
     }
   },
   {
-    "id": "Carnage Heart Amber Amulet",
-    "name": "Carnage Heart Amber Amulet",
-    "categoryId": "Amulet",
+    "id": "Byrnabas Wide Belt",
+    "name": "Byrnabas Wide Belt",
+    "categoryId": "Belt",
     "group": "Unique",
-    "iconUrl": "assets/img/amulets/carnage_heart_amber_amulet.webp",
-    "width": 1,
+    "iconUrl": "assets/img/belts/byrnabas_wide_belt.webp",
+    "width": 2,
     "height": 1,
     "tooltip": {
-      "description": "+(10—15) to Strength 20% reduced maximum Life +(10—20) to all Attributes +(10—20)% to all Elemental Resistances (100—200)% increased amount of Life Leeched (25—50)% increased Damage while Leeching"
+      "description": "Has Charm Slots (20—30)% increased Flask Charges gained +(40—60) to maximum Mana +(30—40)% to Lightning Resistance Life Regeneration per second Cannot be Shocked"
     }
   },
   {
-    "id": "Surefooted Sigil Jade Amulet",
-    "name": "Surefooted Sigil Jade Amulet",
-    "categoryId": "Amulet",
+    "id": "Ingenuity Utility Belt",
+    "name": "Ingenuity Utility Belt",
+    "categoryId": "Belt",
     "group": "Unique",
-    "iconUrl": "assets/img/amulets/surefooted_sigil_jade_amulet.webp",
-    "width": 1,
+    "iconUrl": "assets/img/belts/ingenuity_utility_belt.webp",
+    "width": 2,
     "height": 1,
     "tooltip": {
-      "description": "+(10—15) to Dexterity +(40—60) to maximum Life +(5—15) to Dexterity +1 metre to Dodge Roll distance 50% increased Evasion Rating if you've Dodge Rolled Recently"
+      "description": "Has Charm Slots 20% of Flask Recovery applied Instantly (-20—20)% reduced Charm Charges gained (-10—10)% reduced Charm Charges used (20—30)% increased bonuses gained from left Equipped Ring (20—30)% increased bonuses gained from right Equipped Ring"
     }
   },
   {
-    "id": "Xoph's Blood Amber Amulet",
-    "name": "Xoph's Blood Amber Amulet",
-    "categoryId": "Amulet",
+    "id": "The Gnashing Sash Wide Belt",
+    "name": "The Gnashing Sash Wide Belt",
+    "categoryId": "Belt",
     "group": "Unique",
-    "iconUrl": "assets/img/amulets/xoph_s_blood_amber_amulet.webp",
-    "width": 1,
+    "iconUrl": "assets/img/belts/the_gnashing_sash_wide_belt.webp",
+    "width": 2,
     "height": 1,
     "tooltip": {
-      "description": "+(10—15) to Strength (10—20)% increased maximum Life +(50—100)% to Fire Resistance Enemies in your Presence have -25% to Fire Resistance"
+      "description": "Has Charm Slots (20—30)% increased Flask Charges gained (15—35)% increased Flask Life Recovery rate +(17—23)% to Chaos Resistance Lose 5% of maximum Life per second Life Recovery from Flasks can Overflow Maximum Life"
     }
   },
   {
-    "id": "Choir of the Storm Jade Amulet",
-    "name": "Choir of the Storm Jade Amulet",
-    "categoryId": "Amulet",
+    "id": "Bijouborne Double Belt",
+    "name": "Bijouborne Double Belt",
+    "categoryId": "Belt",
     "group": "Unique",
-    "iconUrl": "assets/img/amulets/choir_of_the_storm_jade_amulet.webp",
-    "width": 1,
+    "iconUrl": "assets/img/belts/bijouborne_double_belt.webp",
+    "width": 2,
     "height": 1,
     "tooltip": {
-      "description": "Grants Skill: Level 13 Lightning Bolt +(10—15) to Dexterity +(50—100)% to Lightning Resistance Critical Hits Ignore Enemy Monster Lightning Resistance Trigger Lightning Bolt Skill on Critical Hit"
+      "description": "Grants Skill: Level 11 Cast on Charm Use Has Charm Slots (20—30)% increased Charm Charges gained +(50—100) to maximum Mana (10—50)% reduced Charm Effect Duration +2 Charm Slots +(15—25) to Dexterity"
     }
   },
   {
-    "id": "Lightning Bolt",
-    "name": "Lightning Bolt",
-    "categoryId": "Amulet",
+    "id": "Darkness Enthroned Fine Belt",
+    "name": "Darkness Enthroned Fine Belt",
+    "categoryId": "Belt",
+    "group": "Unique",
+    "iconUrl": "assets/img/belts/darkness_enthroned_fine_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Has Charm Slots Flasks gain 0.17 charges per Second (50—100)% increased effect of Socketed Augment Items This item gains bonuses from Socketed Items as though it was\n 🔹 a Body Armour\n 🔹 a Helmet\n 🔹 Gloves\n 🔹 Boots\n 🔹 a Shield"
+    }
+  },
+  {
+    "id": "Mageblood Utility Belt",
+    "name": "Mageblood Utility Belt",
+    "categoryId": "Belt",
+    "group": "Unique",
+    "iconUrl": "assets/img/belts/mageblood_utility_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Has Charm Slots 20% of Flask Recovery applied Instantly All Mage's Legacies have (25—50)% increased effect per duplicate Mage's Legacy you have Legacy of Mages Legacy"
+    }
+  },
+  {
+    "id": "Golden Obi",
+    "name": "Golden Obi",
+    "categoryId": "Belt",
     "group": "Base",
-    "iconUrl": "assets/img/amulets/lightning_bolt.webp",
-    "width": 1,
+    "iconUrl": "assets/img/belts/golden_obi.webp",
+    "width": 2,
     "height": 1,
     "tooltip": {
-      "description": "Deals (3—30) to Lightning Damage 200% more chance to Shock Impact radius is 0.8 metres"
+      "description": "Has Charm Slots (20—30)% increased Rarity of Items found"
     }
   },
   {
-    "id": "The Pandemonius Lapis Amulet",
-    "name": "The Pandemonius Lapis Amulet",
-    "categoryId": "Amulet",
-    "group": "Unique",
-    "iconUrl": "assets/img/amulets/the_pandemonius_lapis_amulet.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "+(10—15) to Intelligence +(50—100)% to Cold Resistance Damage Penetrates 75% Cold Resistance Blind Chilled enemies on Hit"
-    }
-  },
-  {
-    "id": "Serpent's Egg Gold Amulet",
-    "name": "Serpent's Egg Gold Amulet",
-    "categoryId": "Amulet",
-    "group": "Unique",
-    "iconUrl": "assets/img/amulets/serpent_s_egg_gold_amulet.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "(12—20)% increased Rarity of Items found +(10—20) to all Attributes +(17—23)% to Chaos Resistance (20—30)% increased Mana Regeneration Rate Gain an additional Charge when you gain a Charge"
-    }
-  },
-  {
-    "id": "Defiance of Destiny Jade Amulet",
-    "name": "Defiance of Destiny Jade Amulet",
-    "categoryId": "Amulet",
-    "group": "Unique",
-    "iconUrl": "assets/img/amulets/defiance_of_destiny_jade_amulet.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "+(10—15) to Dexterity (6—10)% increased maximum Life +(10—20) to Strength (25—40)% increased Mana Regeneration Rate Recover (20—30)% of Missing Life before being Hit by an Enemy"
-    }
-  },
-  {
-    "id": "Strugglescream Stellar Amulet",
-    "name": "Strugglescream Stellar Amulet",
-    "categoryId": "Amulet",
-    "group": "Unique",
-    "iconUrl": "assets/img/amulets/strugglescream_stellar_amulet.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "+(5—7) to all Attributes Can have 3 additional Instilled Modifiers"
-    }
-  },
-  {
-    "id": "Stone of Lazhwar Lapis Amulet",
-    "name": "Stone of Lazhwar Lapis Amulet",
-    "categoryId": "Amulet",
-    "group": "Unique",
-    "iconUrl": "assets/img/amulets/stone_of_lazhwar_lapis_amulet.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "+(10—15) to Intelligence +(50—100) to maximum Mana (15—25)% increased Cast Speed +(15—25)% to Block Chance while holding a Focus"
-    }
-  },
-  {
-    "id": "Hinekora's Sight Stellar Amulet",
-    "name": "Hinekora's Sight Stellar Amulet",
-    "categoryId": "Amulet",
-    "group": "Unique",
-    "iconUrl": "assets/img/amulets/hinekora_s_sight_stellar_amulet.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Grants Skill: Level 11 Future-Past +(5—7) to all Attributes +(300—600) to Accuracy Rating +(300—600) to Evasion Rating Cannot be Blinded"
-    }
-  },
-  {
-    "id": "Future-Past",
-    "name": "Future-Past",
-    "categoryId": "Amulet",
+    "id": "Rawhide Belt",
+    "name": "Rawhide Belt",
+    "categoryId": "Belt",
     "group": "Base",
-    "iconUrl": "assets/img/amulets/future_past.webp",
-    "width": 1,
+    "iconUrl": "assets/img/belts/rawhide_belt.webp",
+    "width": 2,
     "height": 1,
     "tooltip": {
-      "description": "Grants each of Hindsight, Foresight, and Sight Beyond Sight, in sequence Hindsight lasts for a 20 second duration Foresight prevents Dodge Roll from Avoiding Hits and lasts until immediately before you are Hit while Dodge Rolling Sight Beyond Sight makes you unable to die and lasts for a (4—5.9) second duration Fully recover Life when you gain Sight Beyond Sight"
+      "description": "Has Charm Slots (20—30)% increased Life Recovery from Flasks"
     }
   },
   {
-    "id": "Eventide Petals Veridical Chain",
-    "name": "Eventide Petals Veridical Chain",
-    "categoryId": "Amulet",
-    "group": "Unique",
-    "iconUrl": "assets/img/amulets/eventide_petals_veridical_chain.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Grants Skill: Level 13 Midnight Zenith +(30—40) to maximum Runic Ward (30—50)% increased Critical Hit Chance +(25—35) to Intelligence (30—50)% increased Light Radius Ice Crystals have (-3—3)% reduced maximum Life per 5% Cold Resistance you have"
-    }
-  },
-  {
-    "id": "Midnight Zenith",
-    "name": "Midnight Zenith",
-    "categoryId": "Amulet",
+    "id": "Linen Belt",
+    "name": "Linen Belt",
+    "categoryId": "Belt",
     "group": "Base",
-    "iconUrl": "assets/img/amulets/midnight_zenith.webp",
-    "width": 1,
+    "iconUrl": "assets/img/belts/linen_belt.webp",
+    "width": 2,
     "height": 1,
     "tooltip": {
-      "description": "This Skill cannot cause Meta Skills to generate Energy You cannot gain Arctic Petals from this Skill's Critical Hits +1 Arctic Petal per Power of targets Killed with Critical Hits Arctic Petals on Critically Hitting Rare or Unique targets Consumes 10 Arctic Petals to create 5 Ice Crystals when able Deals (2—47) to Cold Damage Explosion radius is 2.2 metres Ice Crystal duration is 10 seconds Ice Crystals have maximum Life Limit 10 Ice Crystals"
+      "description": "Has Charm Slots (20—30)% increased Mana Recovery from Flasks"
     }
   },
   {
-    "id": "Immaculate Adherence Solar Amulet",
-    "name": "Immaculate Adherence Solar Amulet",
-    "categoryId": "Amulet",
-    "group": "Unique",
-    "iconUrl": "assets/img/amulets/immaculate_adherence_solar_amulet.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "+(10—15) to Spirit 100% of Damage is taken from Mana before Life Cannot have Energy Shield Convert 100% of maximum Energy Shield to maximum Divinity (0—100)% increased maximum Divinity 20% reduced maximum Divinity per Corrupted Item Equipped Skills Cost Divinity instead of Mana or Life"
-    }
-  },
-  {
-    "id": "Crimson Amulet",
-    "name": "Crimson Amulet",
-    "categoryId": "Amulet",
+    "id": "Wide Belt",
+    "name": "Wide Belt",
+    "categoryId": "Belt",
     "group": "Base",
-    "iconUrl": "assets/img/amulets/crimson_amulet.webp",
-    "width": 1,
+    "iconUrl": "assets/img/belts/wide_belt.webp",
+    "width": 2,
     "height": 1,
     "tooltip": {
-      "description": "(2—4) Life Regeneration per second"
+      "description": "Has Charm Slots (20—30)% increased Flask Charges gained"
     }
   },
   {
-    "id": "Azure Amulet",
-    "name": "Azure Amulet",
-    "categoryId": "Amulet",
+    "id": "Long Belt",
+    "name": "Long Belt",
+    "categoryId": "Belt",
     "group": "Base",
-    "iconUrl": "assets/img/amulets/azure_amulet.webp",
-    "width": 1,
+    "iconUrl": "assets/img/belts/long_belt.webp",
+    "width": 2,
     "height": 1,
     "tooltip": {
-      "description": "(20—30)% increased Mana Regeneration Rate"
+      "description": "Has Charm Slots (15—20)% increased Charm Effect Duration"
     }
   },
   {
-    "id": "Amber Amulet",
-    "name": "Amber Amulet",
-    "categoryId": "Amulet",
+    "id": "Plate Belt",
+    "name": "Plate Belt",
+    "categoryId": "Belt",
     "group": "Base",
-    "iconUrl": "assets/img/amulets/amber_amulet.webp",
-    "width": 1,
+    "iconUrl": "assets/img/belts/plate_belt.webp",
+    "width": 2,
     "height": 1,
     "tooltip": {
-      "description": "+(10—15) to Strength"
+      "description": "Has Charm Slots +(140—180) to Armour"
     }
   },
   {
-    "id": "Jade Amulet",
-    "name": "Jade Amulet",
-    "categoryId": "Amulet",
+    "id": "Ornate Belt",
+    "name": "Ornate Belt",
+    "categoryId": "Belt",
     "group": "Base",
-    "iconUrl": "assets/img/amulets/jade_amulet.webp",
-    "width": 1,
+    "iconUrl": "assets/img/belts/ornate_belt.webp",
+    "width": 2,
     "height": 1,
     "tooltip": {
-      "description": "+(10—15) to Dexterity"
+      "description": "Has Charm Slots (10—15)% reduced Charm Charges used"
     }
   },
   {
-    "id": "Lapis Amulet",
-    "name": "Lapis Amulet",
-    "categoryId": "Amulet",
+    "id": "Mail Belt",
+    "name": "Mail Belt",
+    "categoryId": "Belt",
     "group": "Base",
-    "iconUrl": "assets/img/amulets/lapis_amulet.webp",
-    "width": 1,
+    "iconUrl": "assets/img/belts/mail_belt.webp",
+    "width": 2,
     "height": 1,
     "tooltip": {
-      "description": "+(10—15) to Intelligence"
+      "description": "Has Charm Slots (10—15)% reduced Flask Charges used"
     }
   },
   {
-    "id": "Lunar Amulet",
-    "name": "Lunar Amulet",
-    "categoryId": "Amulet",
+    "id": "Double Belt",
+    "name": "Double Belt",
+    "categoryId": "Belt",
     "group": "Base",
-    "iconUrl": "assets/img/amulets/lunar_amulet.webp",
-    "width": 1,
+    "iconUrl": "assets/img/belts/double_belt.webp",
+    "width": 2,
     "height": 1,
     "tooltip": {
-      "description": "+(20—30) to maximum Energy Shield"
+      "description": "Has Charm Slots (20—30)% increased Charm Charges gained"
     }
   },
   {
-    "id": "Bloodstone Amulet",
-    "name": "Bloodstone Amulet",
-    "categoryId": "Amulet",
+    "id": "Heavy Belt",
+    "name": "Heavy Belt",
+    "categoryId": "Belt",
     "group": "Base",
-    "iconUrl": "assets/img/amulets/bloodstone_amulet.webp",
-    "width": 1,
+    "iconUrl": "assets/img/belts/heavy_belt.webp",
+    "width": 2,
     "height": 1,
     "tooltip": {
-      "description": "+(30—40) to maximum Life"
+      "description": "Has Charm Slots (20—30)% increased Stun Threshold"
     }
   },
   {
-    "id": "Stellar Amulet",
-    "name": "Stellar Amulet",
-    "categoryId": "Amulet",
+    "id": "Runemastered Heavy Belt",
+    "name": "Runemastered Heavy Belt",
+    "categoryId": "Belt",
     "group": "Base",
-    "iconUrl": "assets/img/amulets/stellar_amulet.webp",
-    "width": 1,
+    "iconUrl": "assets/img/belts/runemastered_heavy_belt.webp",
+    "width": 2,
     "height": 1,
     "tooltip": {
-      "description": "+(5—7) to all Attributes"
+      "description": "Has Charm Slots (20—30)% increased Stun Threshold\n 🔹 (15—25)% Life Recovery from Flasks also applies to Runic Ward\n 🔹 (20—40)% increased Runic Ward Regeneration Rate\n 🔹 Runic Ward recovery can Overflow maximum Runic Ward\n 🔹 Flasks gain (0.5—1) charges per Second"
     }
   },
   {
-    "id": "Solar Amulet",
-    "name": "Solar Amulet",
-    "categoryId": "Amulet",
+    "id": "Utility Belt",
+    "name": "Utility Belt",
+    "categoryId": "Belt",
     "group": "Base",
-    "iconUrl": "assets/img/amulets/solar_amulet.webp",
-    "width": 1,
+    "iconUrl": "assets/img/belts/utility_belt.webp",
+    "width": 2,
     "height": 1,
     "tooltip": {
-      "description": "+(10—15) to Spirit"
+      "description": "Has Charm Slots 20% of Flask Recovery applied Instantly"
     }
   },
   {
-    "id": "Gold Amulet",
-    "name": "Gold Amulet",
-    "categoryId": "Amulet",
+    "id": "Fine Belt",
+    "name": "Fine Belt",
+    "categoryId": "Belt",
     "group": "Base",
-    "iconUrl": "assets/img/amulets/gold_amulet.webp",
-    "width": 1,
+    "iconUrl": "assets/img/belts/fine_belt.webp",
+    "width": 2,
     "height": 1,
     "tooltip": {
-      "description": "(12—20)% increased Rarity of Items found"
+      "description": "Has Charm Slots Flasks gain 0.17 charges per Second"
     }
   },
   {
-    "id": "Pearlescent Amulet",
-    "name": "Pearlescent Amulet",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/pearlescent_amulet.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "+(7—10)% to all Elemental Resistances"
-    }
-  },
-  {
-    "id": "Veridical Chain",
-    "name": "Veridical Chain",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/veridical_chain.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "+(30—40) to maximum Runic Ward"
-    }
-  },
-  {
-    "id": "Runemastered Veridical Chain",
-    "name": "Runemastered Veridical Chain",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/runemastered_veridical_chain.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "+(30—40) to maximum Runic Ward +(2—3)% to Maximum Cold Resistance\n\n+(30—40) to maximum Runic Ward +(1—2) to Level of all Cold Skills\n\n(15—20)% increased maximum Runic Ward"
-    }
-  },
-  {
-    "id": "Lament Amulet",
-    "name": "Lament Amulet",
-    "categoryId": "Amulet",
+    "id": "Stalking Belt",
+    "name": "Stalking Belt",
+    "categoryId": "Belt",
     "group": "Breach",
-    "iconUrl": "assets/img/amulets/lament_amulet.webp",
-    "width": 1,
+    "iconUrl": "assets/img/belts/stalking_belt.webp",
+    "width": 2,
     "height": 1,
     "tooltip": {
-      "description": "Grants Skill: Level 11 Arctic Armour Grants Skill: Level 11 Herald of Ash Grants Skill: Level 11 Herald of Ice Grants Skill: Level 11 Herald of Thunder Grants Skill: Level 11 Plague Bearer Grants Skill: Level 11 Barrier Invocation Grants Skill: Level 11 Lingering Illusion Grants Skill: Level 11 Ghost Dance Grants Skill: Level 11 Mana Remnants Grants Skill: Level 11 Magma Barrier Grants Skill: Level 11 Raging Spirits Grants Skill: Level 11 Wind Dancer Grants Skill: Level 11 Cast on Minion Death Grants Skill: Level 11 Scavenged Plating Grants Skill: Level 11 War Banner Grants Skill: Level 11 Defiance Banner Grants Skill: Level 11 Dread Banner Grants Skill: Level 11 Time of Need Grants Skill: Level 11 Attrition Grants Skill: Level 11 Charge Regulation Grants Skill: Level 11 Shard Scavenger Grants Skill: Level 11 Overwhelming Presence Grants Skill: Level 11 Alchemist's Boon Grants Skill: Level 11 Reaper's Invocation Grants Skill: Level 11 Berserk Grants Skill: Level 11 Herald of Plague Grants Skill: Level 11 Herald of Blood Grants Skill: Level 11 Withering Presence Grants Skill: Level 11 Ravenous Swarm Grants Skill: Level 11 Combat Frenzy Grants Skill: Level 11 Trail of Caltrops Grants Skill: Level 11 Convalescence Grants Skill: Level 11 Iron Ward Grants Skill: Level 11 Siphon Elements Grants Skill: Level 11 Briarpatch Grants Skill: Level 11 Savage Fury Grants Skill: Level 11 Barkskin -1 Prefix Modifier allowed"
+      "description": "Has Charm Slots Has 1 Charm Slots This item gains bonuses from Socketed Items as though it was Boots"
     }
   },
   {
-    "id": "Arctic Armour",
-    "name": "Arctic Armour",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/arctic_armour.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Deals (3—101) to Cold Damage per Stage 100% more Magnitude of Chill inflicted 100% more Freeze Buildup Gains a Stage every (0.73—1.25) seconds, up to a maximum of Stages"
-    }
-  },
-  {
-    "id": "Herald of Ash",
-    "name": "Herald of Ash",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/herald_of_ash.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Ignite surrounding enemies if Overkill damage is at least 20% of enemy's maximum Life Explosion radius is 1.2 metres Ignite duration is 3 seconds Base Ignite damage is (16.67—23)% of Overkill damage"
-    }
-  },
-  {
-    "id": "Herald of Ice",
-    "name": "Herald of Ice",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/herald_of_ice.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Enemies you Shatter explode Can't be Evaded Explosion radius is 1.6 metres 100% of Explosion Physical Damage Converted to Cold Damage"
-    }
-  },
-  {
-    "id": "Herald of Thunder",
-    "name": "Herald of Thunder",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/herald_of_thunder.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Lightning Bolts strike the targets of your next Attack Hits after killing a Shocked enemy with Attack damage Can't be Evaded Bolt impact radius is 1 metre 100% of Bolt Physical Damage Converted to Lightning Damage"
-    }
-  },
-  {
-    "id": "Plague Bearer",
-    "name": "Plague Bearer",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/plague_bearer.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Stores 4% of Expected Poison damage, up to Deals Physical damage equal to the stored Poison Always Poisons on Hit 80% less Stun buildup Nova radius is 1.8 metres Stored Poison grants up to 600% more Area of Effect"
-    }
-  },
-  {
-    "id": "Barrier Invocation",
-    "name": "Barrier Invocation",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/barrier_invocation.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "When Hit by an Enemy, gain 1 Energy for each 10 Energy Shield lost to damage taken (0—57)% increased Energy gained Maximum Energy is 500 Socketed Spells consume 10 Energy per 0.1 seconds of base cast time when Triggered"
-    }
-  },
-  {
-    "id": "Lingering Illusion",
-    "name": "Lingering Illusion",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/lingering_illusion.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Illusions have 1% of your maximum Life Remnants last for 5 seconds Illusion duration is 3 seconds (0—76)% chance to create an additional Remnant"
-    }
-  },
-  {
-    "id": "Ghost Dance",
-    "name": "Ghost Dance",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/ghost_dance.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Gain a Ghost Shroud every (10.1—12) seconds Modifiers to Cooldown Recovery Rate also apply to Ghost Shroud gain frequency Maximum 3 Ghost Shrouds When Hit, lose a Ghost Shroud Regenerate Energy Shield equal to 2% of your Evasion Rating per second if you have lost a Ghost Shroud Recently"
-    }
-  },
-  {
-    "id": "Mana Remnants",
-    "name": "Mana Remnants",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/mana_remnants.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Remnants last for 8 seconds 25% chance to spawn a Remnant on killing an enemy affected by an Elemental Ailment Spawn a Remnant on Critically Hitting a target affected by an Elemental Ailment, no more than once every 2 seconds Each Remnant grants Mana"
-    }
-  },
-  {
-    "id": "Magma Barrier",
-    "name": "Magma Barrier",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/magma_barrier.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Fully imbues Shield in 8 seconds % reduced Imbuement time Grants 25% increased Block chance 5 to 7 Added Fire damage per 15 Armour on Shield 5 to 7 Added Fire damage per 15 Evasion on Shield (4—103) to Base Off Hand Fire Damage Magma Spray radius is 2.8 metres"
-    }
-  },
-  {
-    "id": "Raging Spirits",
-    "name": "Raging Spirits",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/raging_spirits.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Minions from this skill convert 70% of Physical Damage to Fire Damage Limit 10 Summoned Raging Spirits Fire Area Spells summon a Spirit per 1.5 metres of radius Projectiles from Fire Spells summon a Spirit on hit Maximum 2 Spirits summoned per Spell cast Spirit duration is 5 seconds"
-    }
-  },
-  {
-    "id": "Wind Dancer",
-    "name": "Wind Dancer",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/wind_dancer.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "3 maximum stages Gain a stage every (1.12—1.5) seconds 10% more Evasion Rating per stage On being Hit by an Enemy, consume all stages to trigger Gale Force Knocks Back Enemies Explosion radius is 1.6 metres 100% more area of effect per stage 50% more damage per stage 25% more Knockback distance per stage"
-    }
-  },
-  {
-    "id": "Cast on Minion Death",
-    "name": "Cast on Minion Death",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/cast_on_minion_death.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Gains 50 base Energy when a Minion is killed, modified by the Minion's Power (0—57)% increased Energy gained Triggers all Socketed Spells and loses all Energy on reaching maximum Energy Has 10 maximum Energy per 0.1 seconds of base cast time of Socketed Spells"
-    }
-  },
-  {
-    "id": "War Banner",
-    "name": "War Banner",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/war_banner.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Generates 100% of Monster Power as Glory for this Skill on Hitting with an Attack Banner Aura radius is 6 metres Aura grants 25% more Attack damage Aura grants 50% increased Accuracy Rating Aura grants 25% increased Attack Speed Banner duration is (6—9.8) seconds"
-    }
-  },
-  {
-    "id": "Defiance Banner",
-    "name": "Defiance Banner",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/defiance_banner.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Generates 100% of Monster Power as Glory for this Skill on Hitting with an Attack Banner Aura radius is 6 metres Aura grants 30% more Armour and Evasion Rating Aura grants 30% increased movement speed Banner duration is (6—9.8) seconds"
-    }
-  },
-  {
-    "id": "Dread Banner",
-    "name": "Dread Banner",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/dread_banner.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Generates 100% of Monster Power as Glory for this Skill on Hitting with an Attack Banner Aura radius is 6 metres Aura grants +4% to all Maximum Elemental Resistances Aura grants 60% more Elemental Ailment Threshold Aura grants 0.5 Flask charges per second Banner duration is (6—9.8) seconds"
-    }
-  },
-  {
-    "id": "Time of Need",
-    "name": "Time of Need",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/time_of_need.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "(8.1—10) seconds between Blessings Modifiers to Cooldown Recovery Rate also apply to Blessing frequency Blessing recovers Life and removes Curses and Elemental Ailments"
-    }
-  },
-  {
-    "id": "Attrition",
-    "name": "Attrition",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/attrition.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "You have Culling Strike against Rare and Unique enemies that have been in your Presence for a total of at least seconds You deal 1% more Hit damage to Rare and Unique enemies for every 2 seconds they have ever been in your Presence, up to (40—59)%"
-    }
-  },
-  {
-    "id": "Charge Regulation",
-    "name": "Charge Regulation",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/charge_regulation.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "(20—26)% more Critical Hit Chance while you have a Power Charge (15—20)% more Armour, Evasion and Energy Shield while you have an Endurance Charge (20—25)% increased Skill Speed while you have a Frenzy Charge Consumes one of each Charge every 10 seconds"
-    }
-  },
-  {
-    "id": "Shard Scavenger",
-    "name": "Shard Scavenger",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/shard_scavenger.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Instantly reloads your Crossbow and restores one cooldown use for your Grenades upon Consuming Freeze, Shock, Ignite, or Fully Broken Armour Minimum duration between consumptions is (6.05—7) seconds Buff duration is 3 seconds"
-    }
-  },
-  {
-    "id": "Overwhelming Presence",
-    "name": "Overwhelming Presence",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/overwhelming_presence.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Enemies in your Presence have (15—24)% reduced Elemental Ailment Threshold Enemies in your Presence have (15—25)% reduced Stun Threshold"
-    }
-  },
-  {
-    "id": "Alchemist's Boon",
-    "name": "Alchemist's Boon",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/alchemist_s_boon.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "(15—34)% of recovery from your Flasks is also granted to Allies in your Presence Grants you (0.17—0.23) Flask charges per second"
-    }
-  },
-  {
-    "id": "Reaper's Invocation",
-    "name": "Reaper's Invocation",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/reaper_s_invocation.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "(0—57)% increased Energy gained Maximum Energy is 500 Gains 30 Energy per Power of enemies you kill with Melee Attacks Socketed Spells consume 10 Energy per 0.1 seconds of base cast time when Triggered"
-    }
-  },
-  {
-    "id": "Berserk",
-    "name": "Berserk",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/berserk.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Lose 0.1% of maximum Life per Rage per second while not losing Rage Grants (40—59)% increased Rage effect"
-    }
-  },
-  {
-    "id": "Herald of Plague",
-    "name": "Herald of Plague",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/herald_of_plague.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Spreads the most Damaging Poison on enemies you kill in a (1.5—1.8) metre radius (10—29)% chance to Hinder enemies on spreading Poison to them"
-    }
-  },
-  {
-    "id": "Herald of Blood",
-    "name": "Herald of Blood",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/herald_of_blood.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Enemies with Blood Loss you kill explode (4—107) to base Physical Damage Can't be Evaded Explosion radius is 1.5 metres Deals 15% of exploded enemy's Blood Loss as unscalable Physical Attack Damage (40—59)% chance to Aggravate Bleeding on Hit"
-    }
-  },
-  {
-    "id": "Withering Presence",
-    "name": "Withering Presence",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/withering_presence.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Withered duration is 6 seconds Withers enemies in your Presence every (1.42—1.8) seconds"
-    }
-  },
-  {
-    "id": "Ravenous Swarm",
-    "name": "Ravenous Swarm",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/ravenous_swarm.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Swarms Attack enemies within 4 metre radius of you Spawn a new Swarm once every 6 seconds Swarm duration is (6—9.8) seconds Modifiers to Cooldown Recovery Rate also apply to Swarm spawning frequency"
-    }
-  },
-  {
-    "id": "Combat Frenzy",
-    "name": "Combat Frenzy",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/combat_frenzy.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Gain a Frenzy Charge when you Freeze, Electrocute or Pin an enemy, no more than once every (6.1—8) seconds"
-    }
-  },
-  {
-    "id": "Trail of Caltrops",
-    "name": "Trail of Caltrops",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/trail_of_caltrops.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Scatters 3 caltrops when you dodge (6—159) to base Physical Damage Increases and reductions to Thorns Damage apply to Hit Damage with this skill Maim on Hit Caltrop radius is 0.5 metres Caltrop duration is 8 seconds"
-    }
-  },
-  {
-    "id": "Convalescence",
-    "name": "Convalescence",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/convalescence.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Must be active in both Weapon Sets Cooldown does not recover during Buff effect Cooldown is 30 seconds Buff duration is (3—3.95) seconds"
-    }
-  },
-  {
-    "id": "Iron Ward",
-    "name": "Iron Ward",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/iron_ward.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Stores (100—480)% of mitigated Physical damage, up to 200% more Stun buildup Nova radius is 6 metres Stored damage grants up to 200% more Area of Effect"
-    }
-  },
-  {
-    "id": "Siphon Elements",
-    "name": "Siphon Elements",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/siphon_elements.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Remnants created by Supported Skills can be collected from (0—38)% further away 5% chance to spawn a Fire Remnant on Igniting a non-Ignited target 5% chance to spawn a Lightning Remnant on Shocking a non-Shocked target 5% chance per Power to spawn a Cold Remnant on Freezing a target"
-    }
-  },
-  {
-    "id": "Briarpatch",
-    "name": "Briarpatch",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/briarpatch.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Modifiers to Thorns damage apply to this Skill's Spell damage Stores 1% of Physical Attack damage dealt, up to Thorny Ground radius is 3 metres Limit 1 patch of Thorny Ground Thorny Ground duration is 6 seconds Cannot create more than one patch of Thorny Ground every 8 seconds Overgrown Thorny Ground deals damage 50% more frequently and expires 50% slower"
-    }
-  },
-  {
-    "id": "Savage Fury",
-    "name": "Savage Fury",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/savage_fury.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Gain 1 Fury on Attack Hit, no more than once per Skill use 20 maximum Fury Buff duration is 0.5 seconds per Fury Buff grants Onslaught and (20—29)% more damage Buff causes you to lose 3% of maximum Life per second"
-    }
-  },
-  {
-    "id": "Barkskin",
-    "name": "Barkskin",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/barkskin.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "When Hit by an enemy, gain Armour equal to (43—62)% of Energy Shield lost Buff duration is 6 seconds"
-    }
-  },
-  {
-    "id": "Portent Amulet",
-    "name": "Portent Amulet",
-    "categoryId": "Amulet",
+    "id": "Invoking Belt",
+    "name": "Invoking Belt",
+    "categoryId": "Belt",
     "group": "Breach",
-    "iconUrl": "assets/img/amulets/portent_amulet.webp",
-    "width": 1,
+    "iconUrl": "assets/img/belts/invoking_belt.webp",
+    "width": 2,
     "height": 1,
     "tooltip": {
-      "description": "Grants Skill: Level 11 Wolf Pack Grants Skill: Level 11 Blink Grants Skill: Level 11 Elemental Invocation Grants Skill: Level 11 Elemental Conflux Grants Skill: Level 11 Sacrifice Grants Skill: Level 11 Mirage Archer Grants Skill: Level 11 Feral Invocation -1 Suffix Modifier allowed"
+      "description": "Has Charm Slots Has 1 Charm Slots (8—12)% increased Cast Speed"
     }
   },
   {
-    "id": "Wolf Pack",
-    "name": "Wolf Pack",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/wolf_pack.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Summons Wolves"
-    }
-  },
-  {
-    "id": "Blink",
-    "name": "Blink",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/blink.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Must be active in both Weapon Sets Teleports (4—4.9) metres"
-    }
-  },
-  {
-    "id": "Elemental Invocation",
-    "name": "Elemental Invocation",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/elemental_invocation.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Gains 10 Energy per Power of enemies you Freeze with Hits from Skills Gains 1 Energy per Power of enemies you Ignite with Hits from Skills, modified by the percentage of the enemy's Ailment Threshold the Ignite will deal Gains 1 Energy per Power of enemies you Shock with Hits from Skills (0—68)% increased Energy gained Maximum Energy is 500 Socketed Spells consume 10 Energy per 0.1 seconds of base cast time when Triggered"
-    }
-  },
-  {
-    "id": "Elemental Conflux",
-    "name": "Elemental Conflux",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/elemental_conflux.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "8 second duration between Element randomisations Buff grants (40—59)% more damage with the affected Element"
-    }
-  },
-  {
-    "id": "Sacrifice",
-    "name": "Sacrifice",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/sacrifice.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Must be active in both Weapon Sets Skills can use your undead Reviving Minions in place of Corpses Minions Revive (40—59)% more slowly"
-    }
-  },
-  {
-    "id": "Mirage Archer",
-    "name": "Mirage Archer",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/mirage_archer.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Mirages deal 30% less Damage Socketed Skills cannot consume Charges Mirage duration is (5.05—6) seconds"
-    }
-  },
-  {
-    "id": "Feral Invocation",
-    "name": "Feral Invocation",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/feral_invocation.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "(0—57)% increased Energy gained Gains 1 Energy per 20 Mana spent Maximum Energy is 500 Socketed Attacks consume 10 Energy per 0.1 seconds of Base Skill Attack Time to create a visage"
-    }
-  },
-  {
-    "id": "Absent Amulet",
-    "name": "Absent Amulet",
-    "categoryId": "Amulet",
+    "id": "Sinew Belt",
+    "name": "Sinew Belt",
+    "categoryId": "Belt",
     "group": "Breach",
-    "iconUrl": "assets/img/amulets/absent_amulet.webp",
-    "width": 1,
+    "iconUrl": "assets/img/belts/sinew_belt.webp",
+    "width": 2,
     "height": 1,
     "tooltip": {
-      "description": "Grants Skill: Level 12 Cast on Elemental Ailment Grants Skill: Level 12 Cast on Critical Grants Skill: Level 12 Cast on Dodge Grants Skill: Level 12 Rhoa Mount Grants Skill: Level 12 Archmage Grants Skill: Level 12 Trinity Grants Skill: Level 12 Eternal Rage -1 Prefix Modifier allowed -1 Suffix Modifier allowed"
+      "description": "Has Charm Slots Has 1 Charm Slots +(15—20) to Strength"
     }
   },
   {
-    "id": "Cast on Elemental Ailment",
-    "name": "Cast on Elemental Ailment",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/cast_on_elemental_ailment.webp",
-    "width": 1,
+    "id": "Forking Belt",
+    "name": "Forking Belt",
+    "categoryId": "Belt",
+    "group": "Breach",
+    "iconUrl": "assets/img/belts/forking_belt.webp",
+    "width": 2,
     "height": 1,
     "tooltip": {
-      "description": "Gains 10 Energy per Power of enemies you Freeze with Hits from Skills Gains 1 Energy per Power of enemies you Ignite with Hits from Skills, modified by the percentage of the enemy's Ailment Threshold the Ignite will deal Gains 1 Energy per Power of enemies you Shock with Hits from Skills (0—57)% increased Energy gained Triggers all Socketed Spells and loses all Energy on reaching maximum Energy Has 10 maximum Energy per 0.1 seconds of base cast time of Socketed Spells"
-    }
-  },
-  {
-    "id": "Cast on Critical",
-    "name": "Cast on Critical",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/cast_on_critical.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Gains 1 Energy per Power of enemies you Critically Hit with Skills, modified by the percentage of the enemy's Ailment Threshold the Critical Hit will deal (0—57)% increased Energy gained Triggers all Socketed Spells and loses all Energy on reaching maximum Energy Has 10 maximum Energy per 0.1 seconds of base cast time of Socketed Spells Socketed Skills deal 20% less Damage"
-    }
-  },
-  {
-    "id": "Cast on Dodge",
-    "name": "Cast on Dodge",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/cast_on_dodge.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Gain 2 Energy per metre travelled while dodge rolling (0—57)% increased Energy gained Triggers all Socketed Spells and loses all Energy on reaching maximum Energy Has 10 maximum Energy per 0.1 seconds of base cast time of Socketed Spells"
-    }
-  },
-  {
-    "id": "Rhoa Mount",
-    "name": "Rhoa Mount",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/rhoa_mount.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "100% reduced Movement Speed Penalty from using Skills while mounted"
-    }
-  },
-  {
-    "id": "Archmage",
-    "name": "Archmage",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/archmage.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Non-Channelling Spells Gain 4% of Damage as extra Lightning damage for each 100 maximum Mana you have Non-Channelling Spells cost an additional (6.1—8)% of your maximum Mana"
-    }
-  },
-  {
-    "id": "Trinity",
-    "name": "Trinity",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/trinity.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "(1—6)% more Elemental Damage per 30 Affinity of any type On dealing Elemental Damage with a Hit, gain Affinity of the highest Elemental Damage type and lose 3 Affinity of the other types"
-    }
-  },
-  {
-    "id": "Eternal Rage",
-    "name": "Eternal Rage",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/eternal_rage.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Must be active in both Weapon Sets Regenerate (0.25—5) Rage per second"
-    }
-  },
-  {
-    "id": "Corona Amulet",
-    "name": "Corona Amulet",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/corona_amulet.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "This item gains bonuses from Socketed Items as though it was a Helmet"
-    }
-  },
-  {
-    "id": "Dusk Amulet",
-    "name": "Dusk Amulet",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/dusk_amulet.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "+1 Prefix Modifier allowed -1 Suffix Modifier allowed"
-    }
-  },
-  {
-    "id": "Gloam Amulet",
-    "name": "Gloam Amulet",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/gloam_amulet.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "-1 Prefix Modifier allowed +1 Suffix Modifier allowed"
-    }
-  },
-  {
-    "id": "Penumbra Amulet",
-    "name": "Penumbra Amulet",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/penumbra_amulet.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "+2 Prefix Modifiers allowed -2 Suffix Modifiers allowed"
-    }
-  },
-  {
-    "id": "Tenebrous Amulet",
-    "name": "Tenebrous Amulet",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/tenebrous_amulet.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "-2 Prefix Modifiers allowed +2 Suffix Modifiers allowed"
-    }
-  },
-  {
-    "id": "Twisted Amulet",
-    "name": "Twisted Amulet",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/twisted_amulet.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "-1 Prefix Modifier allowed"
-    }
-  },
-  {
-    "id": "Distorted Amulet",
-    "name": "Distorted Amulet",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/distorted_amulet.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "-1 Suffix Modifier allowed"
-    }
-  },
-  {
-    "id": "Ire",
-    "name": "Ire",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/ire.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Players in Area are 7% Delirious 20% increased number of Magic Monsters Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Prefix: (10—20)% increased Armour Sapphire Prefix: (10—20)% increased maximum Energy Shield Emerald Prefix: (10—20)% increased Evasion Rating"
-    }
-  },
-  {
-    "id": "Guilt",
-    "name": "Guilt",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/guilt.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Players in Area are 9% Delirious 8% increased Pack size Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Prefix: (5—15)% increased Fire Damage Sapphire Prefix: (5—15)% increased Cold Damage Emerald Prefix: (5—15)% increased Lightning Damage"
-    }
-  },
-  {
-    "id": "Greed",
-    "name": "Greed",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/greed.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Players in Area are 10% Delirious map item drop rarity +% [8] Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Prefix: (5—15)% increased Global Physical Damage Sapphire Prefix: (7—13)% increased Chaos Damage Emerald Prefix: (5—15)% increased Elemental Damage"
-    }
-  },
-  {
-    "id": "Paranoia",
-    "name": "Paranoia",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/paranoia.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Players in Area are 12% Delirious 15% increased number of Rare Monsters Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Prefix: (5—15)% increased Attack Damage Sapphire Suffix: (2—4)% increased Cast Speed Emerald Suffix: (2—4)% increased Attack Speed"
-    }
-  },
-  {
-    "id": "Envy",
-    "name": "Envy",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/envy.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Players in Area are 15% Delirious 30% increased Waystones found in Area Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Suffix: (4—6)% of Skill Mana Costs Converted to Life Costs Sapphire Prefix: (5—15)% increased Spell Damage Emerald Suffix: (3—5)% increased Cooldown Recovery Rate"
-    }
-  },
-  {
-    "id": "Disgust",
-    "name": "Disgust",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/disgust.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Players in Area are 18% Delirious 30% increased Tablets found in Area Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Suffix: (5—10)% increased Life Regeneration rate Sapphire Suffix: Recover (1—2)% of maximum Mana on Kill Emerald Suffix: Recover (1—2)% of maximum Life on Kill"
-    }
-  },
-  {
-    "id": "Despair",
-    "name": "Despair",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/despair.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Suffix: Gain 1 Rage on Melee Hit Sapphire Suffix: (5—15)% increased Critical Hit Chance for Spells Emerald Suffix: (6—16)% increased Critical Hit Chance for Attacks"
-    }
-  },
-  {
-    "id": "Fear",
-    "name": "Fear",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/fear.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Players in Area are 22% Delirious Rare Monsters have a 25% Surpassing chance to have an additional Modifier Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Suffix: (10—20)% increased Warcry Speed Sapphire Suffix: (10—20)% increased Critical Spell Damage Bonus Emerald Suffix: (10—20)% increased Critical Damage Bonus for Attack Damage"
-    }
-  },
-  {
-    "id": "Suffering",
-    "name": "Suffering",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/suffering.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Players in Area are 25% Delirious Unique Monsters have 1 additional Rare Modifiers Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Prefix: +(1—2) to Maximum Rage Sapphire Prefix: (4—6)% increased Area of Effect Emerald Suffix: (1—2)% increased Movement Speed"
-    }
-  },
-  {
-    "id": "Isolation",
-    "name": "Isolation",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/isolation.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Players in Area are 50% Delirious Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Suffix: +1% to Maximum Fire Resistance Sapphire Suffix:% to Maximum Cold Resistance Emerald Suffix: +1% to Maximum Lightning Resistance Diamond Suffix:% to Maximum Chaos Resistance"
-    }
-  },
-  {
-    "id": "Melancholy",
-    "name": "Melancholy",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/melancholy.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Players in Area are 50% Delirious Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Suffix: Debilitate Enemies on Hit while you have an Emerald and a Sapphire socketed in your tree Sapphire Suffix: Inflict Elemental Exposure on Hit while you have a Ruby and an Emerald socketed in your tree Emerald Suffix: Blind Enemies on Hit while you have a Ruby and a Sapphire socketed in your tree"
-    }
-  },
-  {
-    "id": "Ferocity",
-    "name": "Ferocity",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/ferocity.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Players in Area are 50% Delirious Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Prefix: (40—60)% increased Effect of Suffixes Ruby Suffix: (40—60)% increased Effect of Prefixes Sapphire Prefix: (40—60)% increased Effect of Suffixes Sapphire Suffix: (40—60)% increased Effect of Prefixes Emerald Prefix: (40—60)% increased Effect of Suffixes Emerald Suffix: (40—60)% increased Effect of Prefixes Diamond Prefix: (40—60)% increased Effect of Suffixes Diamond Suffix: (40—60)% increased Effect of Prefixes"
-    }
-  },
-  {
-    "id": "Contempt",
-    "name": "Contempt",
-    "categoryId": "Amulet",
-    "group": "Base",
-    "iconUrl": "assets/img/amulets/contempt.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Players in Area are 50% Delirious Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier Ruby Prefix: +1 Suffix Modifier allowed Ruby Suffix: +1 Prefix Modifier allowed Sapphire Prefix: +1 Suffix Modifier allowed Sapphire Suffix: +1 Prefix Modifier allowed Emerald Prefix: +1 Suffix Modifier allowed Emerald Suffix: +1 Prefix Modifier allowed Diamond Prefix: +1 Suffix Modifier allowed Diamond Suffix: +1 Prefix Modifier allowed"
+      "description": "Has Charm Slots Has 1 Charm Slots Adds 1 to Lightning damage to Attacks"
     }
   }
 ]

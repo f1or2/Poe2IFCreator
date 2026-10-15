@@ -24,14 +24,16 @@ export const BreachTab: React.FC = () => {
 
   const breachRings = useMemo(() => items.filter((i) => i.categoryId.includes('Ring') && i.group === 'Breach'), []);
   const breachAmulets = useMemo(() => items.filter((i) => i.categoryId.includes('Amulet') && i.group === 'Breach'), []);
+  const breachBelts = useMemo(() => items.filter((i) => i.categoryId.includes('Belt') && i.group === 'Breach'), []);
   const breachFragment = useMemo(() => items.filter((i) => i.categoryId.includes('Map Fragment') && i.group === 'Breach'), []);
-  const wombgifts = useMemo(() => items.filter((i) => i.categoryId === 'Wombgifts' && i.group === 'Breach'), []);
+  const wombgifts = useMemo(() => items.filter((i) => i.categoryId === 'Wombgifts' && i.group === 'Breach'), [])
 
   return (
     <div className="tab-container">
       <StashSection title="Breach Currency" items={breachCurrency} selection={selection} />
       <StashSection title="Breach Rings" items={breachRings} selection={selection} />
       <StashSection title="Breach Amulets" items={breachAmulets} selection={selection} />
+      <StashSection title="Breach Belts" items={breachBelts} selection={selection} />
       <StashSection title="Wombgifts" items={wombgifts} selection={selection} />
       <StashSection title="Breach Fragments" items={breachFragment} selection={selection} />
     </div>
