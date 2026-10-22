@@ -32,6 +32,7 @@ const FOLDER_RULES: FolderRule[] = [
   { cat: 'lineage', folder: 'lineage' },
   { cat: 'amulet', folder: 'amulets' },
   { cat: 'belt', folder: 'belts' },
+  { cat: 'helmet', folder: 'helmets' },
 
 ];
 

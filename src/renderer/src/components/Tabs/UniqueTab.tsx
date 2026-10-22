@@ -10,6 +10,8 @@ const UNIQUE_CATEGORIES = [
   { id: 'Ring', label: 'Rings' },
   { id: 'Amulet', label: 'Amulets' },
   { id: 'Belt', label : 'Belts' },
+  { id: 'Helmet', label: 'Helmets' },
+
 
 
 ];

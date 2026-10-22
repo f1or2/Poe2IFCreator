@@ -46,7 +46,8 @@ export const StashSection: React.FC<StashSectionProps> = ({
             <Slot
               key={item.id}
               id={item.id}
-              group={item.group} 
+              group={item.group}
+              categoryId={item.categoryId}
               width={item.width ?? 1}
               height={item.height ?? 1}
               tier={showTierBadges ? getTierBadge(item.name) : undefined}

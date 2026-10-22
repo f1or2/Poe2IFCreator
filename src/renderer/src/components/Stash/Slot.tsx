@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ItemTooltip, ItemTooltipData } from '../../ItemTooltip';
+import { ItemTooltip, ItemTooltipData } from '../ItemToolTip/ItemTooltip';
 import './Slot.css';
 
 interface SlotProps {
   id: string;
   group?: string;
+  categoryId?: string;
   width?: number;
   height?: number;
   tier?: string;
@@ -28,6 +29,7 @@ export const Slot = React.memo<SlotProps>(({
   isHidden,
   tooltip,
   group,
+  categoryId,
   onClick
 }) => {
   const { t } = useTranslation();
@@ -82,6 +84,7 @@ export const Slot = React.memo<SlotProps>(({
         <ItemTooltip
           name={id}
           group={group}
+          categoryId={categoryId}
           tooltip={tooltip}
           mousePos={mousePos}
         />

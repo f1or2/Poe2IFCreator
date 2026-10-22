@@ -10,7 +10,7 @@ const BASE_CATEGORIES = [
   { id: 'Ring', label: 'Rings' },
   { id: 'Amulet', label: 'Amulets' },
   { id: 'Belt', label: 'Belts' },
-
+  { id: 'Helmet', label: 'Helmets' },
 ];
 
 export const BaseTab: React.FC = () => {

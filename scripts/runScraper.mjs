@@ -1,0 +1,260 @@
+import fs from 'fs';
+import path from 'path';
+import * as cheerio from 'cheerio';
+import { 
+  CONFIG, sleep, extractFallbackDescription, resolveImageSource, 
+  downloadImage, fetchPage, fetchItemPageImage 
+} from './utils.mjs';
+import { mergeVariations } from './textUtils.mjs';
+
+// ==========================================
+// 1. ІМПОРТ 13 ОКРЕМИХ ЦІЛЕЙ ДЛЯ ВАЛЮТИ
+// ==========================================
+import { currencyTarget } from './targets/currency.mjs';
+import { expeditionLogbookTarget } from './targets/expeditionLogbook.mjs';
+import { mapFragmentsTarget } from './targets/mapFragments.mjs';
+import { pinnacleKeysTarget } from './targets/pinnacleKeys.mjs';
+import { breachstoneTarget } from './targets/breachstone.mjs';
+import { wombgiftsTarget } from './targets/wombgifts.mjs';
+import { omensTarget } from './targets/omens.mjs';
+import { augmentsTarget } from './targets/augments.mjs';
+import { ultimatumTarget } from './targets/ultimatum.mjs';
+import { essenceTarget } from './targets/essence.mjs';
+import { sekhemasTarget } from './targets/sekhemas.mjs';
+import { templeTarget } from './targets/temple.mjs';
+import { lineageTarget } from './targets/lineage.mjs';
+
+// ==========================================
+// 2. ІМПОРТ ЦІЛЕЙ ДЛЯ ЕКІПІРОВКИ
+// ==========================================
+import { amuletsTarget } from './targets/amulets.mjs';
+import { ringsTarget } from './targets/rings.mjs';
+import { beltsTarget } from './targets/belts.mjs';
+import { helmetsTarget } from './targets/helmets.mjs';
+
+// ==========================================
+// 3. ЗБИРАННЯ В ОДИН МАСИВ ДЛЯ ЦИКЛУ
+// ==========================================
+const SCRAPE_TARGETS = [
+  currencyTarget,
+ /* expeditionLogbookTarget,
+  mapFragmentsTarget,
+  pinnacleKeysTarget,
+  breachstoneTarget,
+  wombgiftsTarget,
+  omensTarget,
+  augmentsTarget,
+  ultimatumTarget,
+  essenceTarget,
+  sekhemasTarget,
+  templeTarget,
+  lineageTarget,
+  amuletsTarget,
+  ringsTarget,
+  beltsTarget,
+  helmetsTarget*/
+];
+
+async function fetchItemTooltip(hoverUrl, targetConfig) {
+  if (!hoverUrl) return null;
+  try {
+    const fullUrl = hoverUrl.startsWith('http') ? hoverUrl : `${CONFIG.baseUrl}${hoverUrl.startsWith('/') ? '' : '/'}${hoverUrl}`;
+    const response = await fetch(fullUrl, { headers: CONFIG.headers, signal: AbortSignal.timeout(7000) });
+    if (!response.ok) return null;
+
+    const html = await response.text();
+    const $h = cheerio.load(html);
+
+    const tooltipImg = $h('.itemboximage img, .item_format img, .icon img').first().attr('src') || $h('img[src*="item/"]').first().attr('src') || '';
+    $h('.d-none, [style*="display:none"]').remove();
+    const isUniqueItem = $h('.unique, .text-unique, [style*="#af6025"]').length > 0;
+    
+    const descList = [];
+    // ВИКОРИСТОВУЄМО СЕЛЕКТОРИ З КОНФІГУ
+    const selectors = targetConfig.selectors || '.explicitMod'; 
+    $h(selectors).each((_, el) => {
+      if ($h(el).parents(selectors).length > 0) return;
+      const $el = $h(el).clone();$el.find('br').replaceWith(' ');
+      const text = $el.text().replace(/\s+/g, ' ').trim();
+      
+      if (text && !text.toLowerCase().includes('stack size')) {
+        if (!descList.includes(text)) descList.push(text);
+      }
+    });
+
+    let description = descList.join('\n').trim();
+    if (!description) description = extractFallbackDescription($h);
+
+    // ПЕРЕДАЄМО targetConfig У ФУНКЦІЮ (для авто-префіксів)
+    description = targetConfig.formatDescriptionFn(description, targetConfig);
+
+    const instructions = $h('i, em, .text-muted i, .instruction, .flavourText, .descrText').first().text().replace(/\s+/g, ' ').trim();
+
+    return { description: description || undefined, instructions: instructions || undefined, fallbackIcon: tooltipImg || undefined, isUnique: isUniqueItem };
+  } catch { return null; }
+}
+
+async function scrapeItemClass(targetConfig) {
+  const { url, categoryId, folder, getGroup } = targetConfig;
+  const items = [];
+  const targetDir = path.resolve(path.join(CONFIG.assetsBaseDir, folder));
+  fs.mkdirSync(targetDir, { recursive: true });
+
+  const $ = await fetchPage(url);
+  const rawLinks = $('a[data-hover]').not('.KeywordPopups').filter((_, el) => {
+    const hover = $(el).attr('data-hover') || ''; const href = $(el).attr('href') || ''; const text =$(el).text().trim();
+    if (/passivetree|passiveskill|subtree|keystone|notable/i.test(hover + href)) return false;
+    return text.length > 0 && (hover.includes('BaseItemTypes') || hover.includes('Omen') || href.includes('Omen_') || href.includes('/us/'));
+  }).toArray();
+
+  const seenUrls = new Set();
+  const itemLinks = rawLinks.filter((el) => {
+    const hover = $(el).attr('data-hover') || $(el).attr('href') || '';
+    if (!hover || seenUrls.has(hover)) return false; seenUrls.add(hover); return true;
+  });
+
+  console.log(`Знайдено цільових посилань: ${itemLinks.length}`);
+  let processedCount = 0;
+
+  for (const el of itemLinks) {
+    const $el = $(el); let name =$el.text().trim();
+    if (!name) continue;
+    name = name.split('\n')[0].replace(/Stack Size.*$/i, '').trim();
+
+    // ПОПЕРЕДНІЙ ФІЛЬТР З КОНФІГУ
+    if (targetConfig.filterItem && !targetConfig.filterItem(name)) continue;
+
+    // ВИПРАВЛЕНО: Динамічна категорія для коректних логів
+    const resolvedCategoryId = typeof targetConfig.getCategoryId === 'function' ? targetConfig.getCategoryId(name) : categoryId;
+
+    processedCount++;
+    process.stdout.write(`\r[${resolvedCategoryId}] Обробка (${processedCount}/${itemLinks.length}): ${name}...      `);
+
+    let tooltipData = await fetchItemTooltip($el.attr('data-hover'), targetConfig);
+    await sleep(CONFIG.delays.betweenItems);
+
+    if (!tooltipData?.description) {
+      const $card =$el.closest('.col, tr, .d-flex');
+      if ($card.length) {
+        // ДОДАЄМО СЕЛЕКТОРИ КОНФІГУ ДО ФОЛБЕКУ
+        const fallbackSelectors = `.descrText, ${targetConfig.selectors}`;
+        const $mods =$card.find(fallbackSelectors);
+        if ($mods.length) {
+          const lines = [];
+          $mods.each((_, elem) => {
+            const clone = $(elem).clone(); clone.find('br').replaceWith(' ');
+            const txt = clone.text().replace(/\s+/g, ' ').trim();
+            if (txt && txt.length > 3 && !lines.includes(txt)) lines.push(txt);
+          });
+          if (lines.length > 0) {
+            const inlineText = targetConfig.formatDescriptionFn(lines.join('\n'), targetConfig);
+            if (inlineText && inlineText.length > 5) {
+              tooltipData = tooltipData || {}; 
+              tooltipData.description = inlineText;
+            }
+          }
+        }
+      }
+    }
+
+    // ГЛИБОКИЙ ФІЛЬТР З КОНФІГУ (з урахуванням опису)
+    if (targetConfig.filterItem && !targetConfig.filterItem(name, tooltipData?.description)) continue;
+
+    const existingItem = items.find((i) => i.id === name);
+    if (existingItem) {
+      if (tooltipData?.description) {
+        const currentDesc = existingItem.tooltip?.description || '';
+        existingItem.tooltip = existingItem.tooltip || {};
+        
+        if (targetConfig.useMergeVariations) {
+          existingItem.tooltip.description = mergeVariations(currentDesc, tooltipData.description);
+        } else if (!currentDesc.includes(tooltipData.description)) {
+          existingItem.tooltip.description = currentDesc ? `${currentDesc}\n\n${tooltipData.description}` : tooltipData.description;
+        }
+      }
+      continue;
+    }
+
+    let imgSrc = resolveImageSource($el, tooltipData);
+    if (imgSrc && /SkillIcons|SpellIcons/i.test(imgSrc)) imgSrc = null; 
+    if (!imgSrc || /site|logo/i.test(imgSrc)) {
+      imgSrc = await fetchItemPageImage($el.attr('href'), name);
+      await sleep(CONFIG.delays.betweenItems);
+    }
+    if (imgSrc && /SkillIcons|SpellIcons/i.test(imgSrc)) {
+      const fallbackImg = $el.closest('tr, .col, .d-flex, td').find('img:not([src*="SkillIcons"]):not([src*="SpellIcons"])').first().attr('src');
+      if (fallbackImg) imgSrc = fallbackImg;
+    }
+
+    let localPath = '';
+    if (imgSrc && !/site|logo/i.test(imgSrc)) {
+      localPath = await downloadImage(imgSrc.startsWith('http') ? imgSrc : `${CONFIG.baseUrl}${imgSrc.startsWith('/') ? '' : '/'}${imgSrc}`, name, folder);
+    }
+
+    // ДИНАМІЧНИЙ РОЗМІР З КОНФІГУ
+    const { width, height } = targetConfig.getDimensions ? targetConfig.getDimensions(name) : { width: 1, height: 1 };
+    
+    const isUnique = $el.attr('class')?.toLowerCase().includes('unique') || $el.attr('style')?.toLowerCase().includes('#af6025') || (tooltipData && tooltipData.isUnique) || false;
+
+    items.push({
+      id: name, 
+      name: name, 
+      categoryId: resolvedCategoryId, 
+      group: getGroup ? getGroup(name, tooltipData?.description, isUnique) : 'Basic',
+      iconUrl: localPath, 
+      width: width, 
+      height: height,
+      tooltip: (tooltipData && (tooltipData.description || tooltipData.instructions)) ? { description: tooltipData.description, instructions: tooltipData.instructions } : undefined
+    });
+  }
+  console.log(`\n[${categoryId || targetConfig.getCategoryId?.('Dynamic')}] Успішно опрацьовано предметів: ${items.length}`);
+  return items;
+}
+
+async function run() {
+  try {
+    let existingItems = [];
+    if (fs.existsSync(CONFIG.outputPath)) {
+      try { existingItems = JSON.parse(fs.readFileSync(CONFIG.outputPath, 'utf-8').trim() || '[]'); } 
+      catch { console.warn('⚠️ itemsDb.json некоректний. Починаємо заново.'); }
+    }
+
+    // ОЧИЩЕННЯ СТАРИХ ДАНИХ ДИНАМІЧНИМ ФІЛЬТРОМ
+    const filteredExisting = existingItems
+      .filter((item) => {
+        const targetConf = SCRAPE_TARGETS.find(t => (t.categoryId === item.categoryId || t.getCategoryId?.(item.name) === item.categoryId));
+        if (targetConf && targetConf.filterItem) {
+          return targetConf.filterItem(item.name, item.tooltip?.description);
+        }
+        return true; 
+      })
+      .map((item) => {
+        if (item.tooltip?.description) {
+          const targetConf = SCRAPE_TARGETS.find(t => (t.categoryId === item.categoryId || t.getCategoryId?.(item.name) === item.categoryId));
+          if (targetConf && targetConf.formatDescriptionFn) {
+             const cleanDesc = targetConf.formatDescriptionFn(item.tooltip.description, targetConf);
+             if (cleanDesc) item.tooltip.description = cleanDesc;
+             else delete item.tooltip.description;
+          }
+        }
+        if (item.tooltip && !item.tooltip.description && !item.tooltip.instructions) delete item.tooltip;
+        return item;
+      });
+
+    const itemsMap = new Map(filteredExisting.map((item) => [item.id, item]));
+
+    for (const target of SCRAPE_TARGETS) {
+      const targetItems = await scrapeItemClass(target);
+      for (const item of targetItems) itemsMap.set(item.id, item);
+      await sleep(CONFIG.delays.betweenTargets);
+    }
+
+    const allItems = Array.from(itemsMap.values());
+    fs.mkdirSync(path.dirname(CONFIG.outputPath), { recursive: true });
+    fs.writeFileSync(CONFIG.outputPath, JSON.stringify(allItems, null, 2), 'utf-8');
+
+    console.log(`\nВсього збережено: ${allItems.length} предметів у ${CONFIG.outputPath}`);
+  } catch (error) { console.error('Помилка парсингу:', error); }
+}
+
+run();
