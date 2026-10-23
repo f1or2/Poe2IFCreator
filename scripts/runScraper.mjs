@@ -37,22 +37,22 @@ import { helmetsTarget } from './targets/helmets.mjs';
 // ==========================================
 const SCRAPE_TARGETS = [
   currencyTarget,
- /* expeditionLogbookTarget,
-  mapFragmentsTarget,
-  pinnacleKeysTarget,
-  breachstoneTarget,
-  wombgiftsTarget,
-  omensTarget,
-  augmentsTarget,
-  ultimatumTarget,
-  essenceTarget,
-  sekhemasTarget,
-  templeTarget,
-  lineageTarget,
-  amuletsTarget,
-  ringsTarget,
-  beltsTarget,
-  helmetsTarget*/
+ //expeditionLogbookTarget,
+  //mapFragmentsTarget,
+  //pinnacleKeysTarget,
+  //breachstoneTarget,-
+  //wombgiftsTarget,-
+  //omensTarget,
+  //augmentsTarget,-
+  //ultimatumTarget,
+  //essenceTarget,
+  //sekhemasTarget,
+  //templeTarget,
+  //lineageTarget,
+  //amuletsTarget,
+  //ringsTarget,
+  //beltsTarget,
+  //helmetsTarget
 ];
 
 async function fetchItemTooltip(hoverUrl, targetConfig) {

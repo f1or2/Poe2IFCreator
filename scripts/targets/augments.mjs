@@ -1,19 +1,47 @@
-import { removeClassPrefixes, removeHiddenSockets, removeStackSize, removeSystemInstructions, normalizeWhitespace, removeLeadingNumbers, removeDuplicateStats } from '../textUtils.mjs';
+import { 
+  removeClassPrefixes, 
+} from '../textUtils.mjs';
 
-function formatDescription(text) {
+// 1. Додаємо необхідні селектори
+const SELECTORS = [
+  '.implicitMod', '.bondedMod', '.requirements'
+].join(', ');
+
+// 2. Виносимо заборонені слова в чистий масив
+const BAN_KEYWORDS = [
+  "artificer's orb", 'darkness enthroned fine belt', 'essence of horror', 'huntress', 'orb of extraction', 'spirit walker', 'dnt-unused'
+];
+
+// 3. додаємо targetConfig
+function formatDescription(text, targetConfig) {
   if (!text) return '';
-  text = removeClassPrefixes(text); text = removeHiddenSockets(text); text = removeStackSize(text); text = removeSystemInstructions(text); text = normalizeWhitespace(text); text = removeLeadingNumbers(text); text = removeDuplicateStats(text);
+  
+  const autoPrefix = targetConfig.url.split('/').pop().replace(/_/g, ' ');
+  const prefixesToClean = targetConfig.classPrefixes || [autoPrefix, targetConfig.categoryId];
+  
+  text = removeClassPrefixes(text, prefixesToClean);
+
+  
   return text.trim();
 }
 
 export const augmentsTarget = {
-  url: '/us/Augment', categoryId: 'Augment', folder: 'augments',
-  useMergeVariations: false, formatDescriptionFn: formatDescription,
-  filterItem: (name = '') => {
-    const lower = name.toLowerCase();
-    if (lower.includes('artificer') || lower.includes('extraction') || lower.includes('essence') || lower.includes('darkness enthroned fine belt')) return false;
+  url: '/us/Augment', 
+  categoryId: 'Augment', 
+  folder: 'augments',
+  useMergeVariations: false,
+  formatDescriptionFn: formatDescription,
+  selectors: SELECTORS,
+
+  filterItem: (name = '', description = '') => {
+    const lowerName = name.toLowerCase();
+    const lowerDesc = description.toLowerCase();
+    
+    if (BAN_KEYWORDS.some(kw => lowerName.includes(kw) || lowerDesc.includes(kw))) return false;
+    
     return true;
   },
+
   getGroup: (name = '') => {
     const lowerName = name.toLowerCase();
     if (lowerName.includes('gaze')) return 'Abyssal';

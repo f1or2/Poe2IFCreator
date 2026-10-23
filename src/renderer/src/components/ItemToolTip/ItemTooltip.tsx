@@ -10,11 +10,13 @@ export interface ItemTooltipData {
 export interface ItemTooltipProps {
   name: string;
   group?: string;
-  categoryId?: string; // ДОДАНО: Щоб знати, які правила форматування застосувати
+  categoryId?: string; 
   isUnique?: boolean;
   tooltip?: ItemTooltipData;
   mousePos: { x: number; y: number };
 }
+
+
 
 // ============================================================================
 // КОМПОНЕНТ ФОРМАТУВАННЯ
@@ -32,46 +34,79 @@ export const FormattedTooltipDescription: React.FC<FormattedTooltipProps> = ({ t
     .trim();
 
   // 1. Базові переноси (однакові для всіх)
-  cleanedText = cleanedText.replace(/\s+(Armour:|Evasion Rating:|Energy Shield:|Block Chance:|Spirit:|Requires:|Physical Damage:|Fire Damage:|Cold Damage:|Lightning Damage:|Chaos Damage:|Critical Hit Chance:|Attacks per Second:|Reload Time:)/gi, '\n$1');
+  cleanedText = cleanedText.replace(/\s+(Bonded:|Armour:|Evasion Rating:|Energy Shield:|Block Chance:|Spirit:|Requires:|Physical Damage:|Fire Damage:|Cold Damage:|Lightning Damage:|Chaos Damage:|Critical Hit Chance:|Attacks per Second:|Reload Time:)/gi, '\n$1');
   cleanedText = cleanedText.replace(/(Requires:\s*[A-Za-z0-9,\s]+?)\s+(?=[A-Z\+\-])/gi, '$1\n');
   cleanedText = cleanedText.replace(/\s*🔹\s*/g, '\n🔹 ');
   cleanedText = cleanedText.replace(/(Has Charm Slots)\s+/gi, '$1\n');
 
-  // 2. Розбиття за ключовими словами (береться з конфігу!)
+  // 2. Розбиття за ключовими словами з конфігу
   if (config.splitKeywordsRegex) {
     cleanedText = cleanedText.replace(config.splitKeywordsRegex, '\n');
   }
 
-  // 3. Специфічні патерни для Уніків (береться з конфігу!)
+  // 3. Специфічні патерни
   if (isUnique) {
     config.splitPatterns.forEach(pattern => {
       cleanedText = cleanedText.replace(pattern, '\n');
     });
   }
 
-  // Збираємо результат
-  const parts = cleanedText.split(KEYWORD_REGEX);
-  const intro = parts[0]?.trim();
-  const mods: { label: string; value: string }[] = [];
+  // ==========================================
+  // РОЗДІЛЕННЯ НА ОСНОВНУ ТА BONDED СЕКЦІЇ
+  // ==========================================
+  const splitByBonded = cleanedText.split(/(?=Bonded:)/i);
+  const mainText = splitByBonded[0];
   
-  for (let i = 1; i < parts.length; i += 2) {
-    mods.push({
-      label: parts[i].trim(),
-      value: parts[i + 1]?.trim() || ''
+  const bondedText = splitByBonded.length > 1 
+    ? splitByBonded.slice(1).join(' ').replace(/Bonded:/i, '').trim() 
+    : null;
+
+  const parseSection = (sectionText: string) => {
+    if (!sectionText) return { intro: '', mods: [] };
+    const parts = sectionText.split(KEYWORD_REGEX);
+    const intro = parts[0]?.trim();
+    const mods: { label: string; value: string }[] = [];
+    
+    for (let i = 1; i < parts.length; i += 2) {
+      mods.push({ label: parts[i].trim(), value: parts[i + 1]?.trim() || '' });
+    }
+    return { intro, mods };
+  };
+
+  const mainSection = parseSection(mainText);
+  const bondedSection = bondedText ? parseSection(bondedText) : null;
+
+  // Функція для рендеру тексту, яка робить "Requires" тьмяним
+  const renderIntro = (introText: string, isBondedSection: boolean = false) => {
+    if (!introText) return null;
+    return introText.split('\n').map((line, index) => {
+      const isRequires = line.trim().startsWith('Requires:');
+      return (
+        <div 
+          key={index} 
+          style={{ 
+            color: isRequires ? 'rgba(255, 255, 255, 0.35)' : undefined, 
+            fontSize: isRequires ? '1.0em' : undefined, 
+            fontStyle: isBondedSection ? 'italic' : 'normal',
+          }}
+        >
+          {line}
+        </div>
+      );
     });
-  }
+  };
 
   return (
     <div className="tooltip-description-text">
-      {intro && (
-        <div className="poe-tooltip-intro" style={{ whiteSpace: 'pre-line' }}>
-          {intro}
+      {mainSection.intro && (
+        <div className="poe-tooltip-intro">
+          {renderIntro(mainSection.intro)}
         </div>
       )}
-      {mods.length > 0 && (
+      {mainSection.mods.length > 0 && (
         <div className="poe-tooltip-mods">
-          {mods.map((mod, index) => (
-            <div key={index} className="poe-mod-row">
+          {mainSection.mods.map((mod, index) => (
+            <div key={`main-${index}`} className="poe-mod-row">
               <span style={{ color: getLabelColor(mod.label), fontWeight: 600, marginRight: '4px' }}>
                 {mod.label}
               </span>
@@ -82,10 +117,53 @@ export const FormattedTooltipDescription: React.FC<FormattedTooltipProps> = ({ t
           ))}
         </div>
       )}
+
+      {/* ================= ЧАСТИНА BONDED ================= */}
+      {bondedSection && (
+        <div 
+          className="poe-tooltip-bonded-section" 
+          style={{ 
+            marginTop: '12px', 
+            paddingTop: '10px', 
+            borderTop: '1px solid rgba(255, 255, 255, 0.1)',
+            opacity: 0.7
+          }}
+        >
+          <div 
+            className="poe-tooltip-bonded-title" 
+            style={{ color: '#a38d6d', textAlign: 'center', marginBottom: '6px', fontWeight: 'bold' }}
+          >
+            Bonded:
+          </div>
+          
+          {bondedSection.intro && (
+            <div className="poe-tooltip-intro">
+              {renderIntro(bondedSection.intro, true)}
+            </div>
+          )}
+          
+          {bondedSection.mods.length > 0 && (
+            <div className="poe-tooltip-mods">
+              {bondedSection.mods.map((mod, index) => (
+                <div key={`bonded-${index}`} className="poe-mod-row poe-bonded-row">
+                  <span style={{ color: getLabelColor(mod.label), fontWeight: 600, marginRight: '4px' }}>
+                    {mod.label}
+                  </span>
+                  <span 
+                    className="poe-mod-value" 
+                    style={{ whiteSpace: 'pre-line', fontStyle: 'italic', filter: 'brightness(0.85)' }} 
+                  >
+                    {mod.value}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 };
-
 // ============================================================================
 // ГОЛОВНИЙ КОМПОНЕНТ
 // ============================================================================

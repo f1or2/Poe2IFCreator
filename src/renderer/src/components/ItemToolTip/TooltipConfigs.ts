@@ -39,7 +39,7 @@ export interface TooltipFormatConfig {
   splitPatterns: RegExp[];
 }
 
-// --- КОНФІГ ДЛЯ ЕКІПІРОВКИ ---
+// КОНФІГ ДЛЯ ЕКІПІРОВКИ
 const EQUIP_SPLIT_KEYWORDS = [
   'Gain', 'You', 'Enemies', 'Adds', 'Life Regeneration', 'Leech',
   'Allies', 'Ignites?', 'Bleeding', 'Left ring slot', 'Right ring slot',
@@ -90,6 +90,26 @@ export const CURRENCY_CONFIG: TooltipFormatConfig = {
 
 
 
+// КОНФІГ ДЛЯ АУГМЕНТІВ
+const AUGMENT_SPLIT_KEYWORDS: string[] = [
+
+];
+
+const AUGMENT_DONT_SPLIT = [
+
+].join('|');
+
+export const AUGMENT_CONFIG: TooltipFormatConfig = {
+  splitKeywordsRegex: AUGMENT_SPLIT_KEYWORDS.length > 0 
+    ? new RegExp(`(?<=[a-zA-Z%\\d\\]])(?<!\\b(?:${AUGMENT_DONT_SPLIT})\\b)\\s+(?=(?:${AUGMENT_SPLIT_KEYWORDS.join('|')})\\b)`, 'gi')
+    : undefined,
+  splitPatterns: [
+    new RegExp(`(?<=[a-zA-Z%\\]])(?<!\\b(?:${AUGMENT_DONT_SPLIT})\\b)\\s+(?=[+-]\\(?\\d|\\([+-]?\\d)`, 'gi'),
+    new RegExp(`(?<!\\b(?:${AUGMENT_DONT_SPLIT})\\b)\\s+(?=\\d+% (?:increased|reduced|chance|of|more|less))`, 'gi'),
+    new RegExp(`(?<=[a-zA-Z%\\]])(?<!\\b(?:${AUGMENT_DONT_SPLIT})\\b)\\s+(?=\\d+ (?:Physical|Fire|Cold|Lightning|Chaos) Damage)`, 'gi')
+  ]
+};
+
 
 // Пустий конфіг
 const Empty_SPLIT_KEYWORDS = [];
@@ -103,9 +123,7 @@ export const Empty_CONFIG: TooltipFormatConfig = {
 
 export function getConfigForCategory(categoryId?: string): TooltipFormatConfig {
   if (!categoryId) return EQUIPMENT_CONFIG;
-  
-  const currencyCats = ['Currency',];
-  if (currencyCats.includes(categoryId)) return CURRENCY_CONFIG;
-
+  if (categoryId == 'Currency') return CURRENCY_CONFIG;
+  if (categoryId === 'Augment') return AUGMENT_CONFIG;
   return Empty_CONFIG;
 }

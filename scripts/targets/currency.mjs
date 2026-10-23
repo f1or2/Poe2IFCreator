@@ -38,8 +38,7 @@ export const currencyTarget = {
     const lowerName = name.toLowerCase();
     const lowerDesc = description.toLowerCase();
     
-    // Відсіюємо скарабеїв та старе сміття
-    //if (['rusted', 'polished', 'gilded', 'winged'].some(t => lowerName.startsWith(t))) return false;
+    // Відсіюємо непотрібне
     if (BAN_KEYWORDS.some(kw => lowerName.includes(kw) || lowerDesc.includes(kw))) return false;
     if (lowerDesc.includes('area contains an additional') || lowerDesc.includes('area contains 2 additional')) return false;
 
