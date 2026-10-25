@@ -37,12 +37,12 @@ import { helmetsTarget } from './targets/helmets.mjs';
 // ==========================================
 const SCRAPE_TARGETS = [
   currencyTarget,
- //expeditionLogbookTarget,
-  //mapFragmentsTarget,
+  //expeditionLogbookTarget,-
+  mapFragmentsTarget,
   //pinnacleKeysTarget,
   //breachstoneTarget,-
   //wombgiftsTarget,-
-  //omensTarget,
+  //omensTarget, -
   //augmentsTarget,-
   //ultimatumTarget,
   //essenceTarget,
@@ -191,8 +191,17 @@ async function scrapeItemClass(targetConfig) {
       localPath = await downloadImage(imgSrc.startsWith('http') ? imgSrc : `${CONFIG.baseUrl}${imgSrc.startsWith('/') ? '' : '/'}${imgSrc}`, name, folder);
     }
 
-    // ДИНАМІЧНИЙ РОЗМІР З КОНФІГУ
-    const { width, height } = targetConfig.getDimensions ? targetConfig.getDimensions(name) : { width: 1, height: 1 };
+// ДИНАМІЧНИЙ РОЗМІР З КОНФІГУ (підтримує і базові, і кастомні розміри)
+    let itemWidth = targetConfig.width || 1;
+    let itemHeight = targetConfig.height || 1;
+
+    if (typeof targetConfig.getDimensions === 'function') {
+      const customSize = targetConfig.getDimensions(name, tooltipData?.description);
+      if (customSize) {
+        itemWidth = customSize.width || itemWidth;
+        itemHeight = customSize.height || itemHeight;
+      }
+    }
     
     const isUnique = $el.attr('class')?.toLowerCase().includes('unique') || $el.attr('style')?.toLowerCase().includes('#af6025') || (tooltipData && tooltipData.isUnique) || false;
 
@@ -202,8 +211,8 @@ async function scrapeItemClass(targetConfig) {
       categoryId: resolvedCategoryId, 
       group: getGroup ? getGroup(name, tooltipData?.description, isUnique) : 'Basic',
       iconUrl: localPath, 
-      width: width, 
-      height: height,
+      width: itemWidth,  
+      height: itemHeight, 
       tooltip: (tooltipData && (tooltipData.description || tooltipData.instructions)) ? { description: tooltipData.description, instructions: tooltipData.instructions } : undefined
     });
   }

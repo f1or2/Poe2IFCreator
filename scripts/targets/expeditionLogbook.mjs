@@ -1,14 +1,44 @@
-import { removeClassPrefixes, removeHiddenSockets, removeStackSize, removeSystemInstructions, normalizeWhitespace, removeLeadingNumbers, removeDuplicateStats } from '../textUtils.mjs';
+import { 
+  removeClassPrefixes 
+} from '../textUtils.mjs';
 
-function formatDescription(text) {
+const SELECTORS = [
+  '.explicitMod',  '.implicitMod',
+].join(', ');
+
+const BAN_KEYWORDS = [
+  'dnt-unused'
+];
+
+function formatDescription(text, targetConfig) {
   if (!text) return '';
-  text = removeClassPrefixes(text); text = removeHiddenSockets(text); text = removeStackSize(text); text = removeSystemInstructions(text); text = normalizeWhitespace(text); text = removeLeadingNumbers(text); text = removeDuplicateStats(text);
+  
+  const autoPrefix = targetConfig.url.split('/').pop().replace(/_/g, ' ');
+  const prefixesToClean = targetConfig.classPrefixes || [autoPrefix, targetConfig.categoryId];
+  
+  text = removeClassPrefixes(text, prefixesToClean);
+  
   return text.trim();
 }
 
 export const expeditionLogbookTarget = {
-  url: '/us/Expedition_Logbook', categoryId: 'Expedition Logbook', folder: 'expedition_logbook',
-  useMergeVariations: false, formatDescriptionFn: formatDescription,
-  filterItem: (name) => name.trim().toLowerCase() === 'expedition logbook',
+  url: '/us/Expedition_Logbook', 
+  categoryId: 'Expedition Logbook', 
+  folder: 'expedition_logbook',
+  useMergeVariations: false,
+  formatDescriptionFn: formatDescription,
+  selectors: SELECTORS,
+
+  filterItem: (name = '', description = '') => {
+    const lowerName = name.toLowerCase();
+    const lowerDesc = description.toLowerCase();
+    
+
+    if (BAN_KEYWORDS.some(kw => lowerName.includes(kw.toLowerCase()) || lowerDesc.includes(kw.toLowerCase()))) return false;
+    if (name.trim().toLowerCase() !== 'expedition logbook') return false;
+    
+    return true;
+  },
+
   getGroup: () => 'Expedition'
 };

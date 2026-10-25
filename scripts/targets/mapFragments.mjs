@@ -1,15 +1,63 @@
-import { removeClassPrefixes, removeHiddenSockets, removeStackSize, removeSystemInstructions, normalizeWhitespace, removeLeadingNumbers, removeDuplicateStats } from '../textUtils.mjs';
+import { 
+  removeClassPrefixes 
+} from '../textUtils.mjs';
 
-function formatDescription(text) {
+// 1. Додаємо необхідні селектори
+const SELECTORS = [
+  '.explicitMod', '.implicitMod', '.bondedMod', '.requirements'
+].join(', ');
+
+// 2. Розширений масив заборонених слів
+const BAN_KEYWORDS = [
+  'dnt-unused',
+  'converts', 'projectiles', 'attack time', 'detonation time', 
+  'radius is', 'per clip', 'on hit', 'melee strike', 'grants skill',
+  'shred', 'cross slash', 'fragments of the past', 'scavenged plating', 'supported'
+];
+
+// 3. Функція форматування
+function formatDescription(text, targetConfig) {
   if (!text) return '';
-  text = removeClassPrefixes(text); text = removeHiddenSockets(text); text = removeStackSize(text); text = removeSystemInstructions(text); text = normalizeWhitespace(text); text = removeLeadingNumbers(text); text = removeDuplicateStats(text);
+  const autoPrefix = targetConfig.url.split('/').pop().replace(/_/g, ' ');
+  const prefixesToClean = targetConfig.classPrefixes || [autoPrefix, targetConfig.categoryId];
+  text = removeClassPrefixes(text, prefixesToClean);
   return text.trim();
 }
 
+// 4. Кастомні розміри предметів
+const CUSTOM_SIZES = {
+  'head of the king': { width: 2, height: 1 },
+  'breachlord sac': { width: 2, height: 2 },
+  'the triskelion reforged': { width: 2, height: 2 },
+};
+
 export const mapFragmentsTarget = {
-  url: '/us/Map_Fragments', categoryId: 'Map Fragments', folder: 'mapFragments',
-  useMergeVariations: false, formatDescriptionFn: formatDescription,
-  getGroup: (name) => {
+  url: '/us/Map_Fragments', 
+  categoryId: 'Map Fragments', 
+  folder: 'mapFragments',
+
+  getDimensions: (name = '') => {
+    const lowerName = name.toLowerCase();
+    if (CUSTOM_SIZES[lowerName]) {
+      return CUSTOM_SIZES[lowerName];
+    }
+    return null;
+  },
+
+  useMergeVariations: false,
+  formatDescriptionFn: formatDescription,
+  selectors: SELECTORS,
+
+  filterItem: (name = '', description = '') => {
+    const lowerName = name.toLowerCase();
+    const lowerDesc = description.toLowerCase();
+    
+    if (BAN_KEYWORDS.some(kw => lowerName.includes(kw.toLowerCase()) || lowerDesc.includes(kw.toLowerCase()))) return false;
+    
+    return true;
+  },
+
+  getGroup: (name = '') => {
     const lower = name.toLowerCase();
     if (lower.includes('breachlord')) return 'Breach';
     if (lower.includes('king')) return 'Ritual';

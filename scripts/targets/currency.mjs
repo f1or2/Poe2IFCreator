@@ -3,29 +3,27 @@ import {
   removeStackSize
 } from '../textUtils.mjs';
 
-// 1. Інкапсульовані селектори ТІЛЬКИ для базової валюти
 const SELECTORS = [
 '.explicitMod', '.property'
 ].join(', ');
 
-// 2. Заборонені слова
 const BAN_KEYWORDS = [
  "rogue's marker", 'petition splinter', 'exotic coinage', 'broken circle artifact', 'black scythe artifact', 'order artifact', 'sun artifact'
 ];
 
+const CUSTOM_SIZES = {
+  'shattered triskelion': { width: 2, height: 2 }
+};
+
 function formatDescription(text, targetConfig) {
   if (!text) return '';
-  // 1. Автоматично витягуємо назву з URL ('/us/Stackable_Currency' -> 'Stackable Currency')
   const autoPrefix = targetConfig.url.split('/').pop().replace(/_/g, ' ');
-  // 2. Якщо в конфігу є ручний список (classPrefixes) — беремо його, інакше авто-назву
   const prefixesToClean = targetConfig.classPrefixes || [autoPrefix, targetConfig.categoryId];
-  // Передаємо динамічні префікси у функцію
   text = removeClassPrefixes(text, prefixesToClean);
   text = removeStackSize(text);
   return text.trim();
 }
 
-// 3. ЄДИНИЙ ЕКСПОРТ ДЛЯ ЦЬОГО ФАЙЛУ
 export const currencyTarget = {
   url: '/us/Stackable_Currency', 
   categoryId: 'Currency', 
@@ -34,22 +32,21 @@ export const currencyTarget = {
   formatDescriptionFn: formatDescription,
   selectors: SELECTORS,
 
+  getDimensions: (name = '') => {
+    const lowerName = name.toLowerCase();
+    if (CUSTOM_SIZES[lowerName]) {
+      return CUSTOM_SIZES[lowerName];
+    }
+    return null;
+  },
+
   filterItem: (name, description = '') => {
     const lowerName = name.toLowerCase();
     const lowerDesc = description.toLowerCase();
-    
-    // Відсіюємо непотрібне
     if (BAN_KEYWORDS.some(kw => lowerName.includes(kw) || lowerDesc.includes(kw))) return false;
     if (lowerDesc.includes('area contains an additional') || lowerDesc.includes('area contains 2 additional')) return false;
 
     return true;
-  },
-
-  getDimensions: (name) => {
-    const dims = {
-
-    };
-    return dims[name] || Object.values(dims).find((_, i) => name.includes(Object.keys(dims)[i])) || { width: 1, height: 1 };
   },
 
   getGroup: (name) => {
