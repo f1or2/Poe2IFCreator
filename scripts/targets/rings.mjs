@@ -1,23 +1,94 @@
-import { removeClassPrefixes, removeHiddenSockets, normalizeWhitespace, removeLeadingNumbers, removeDuplicateStats, cleanEngineStats, formatEquipBreaks } from '../textUtils.mjs';
+import { 
+  removeClassPrefixes, 
+  removeSystemInstructions,
+  cleanEngineStats,
+  removeDuplicateStats,
+  formatEquipBreaks
+} from '../textUtils.mjs';
 
-function formatDescription(text) {
+const SELECTORS = [
+  '.explicitMod', '.implicitMod', '.requirements'
+].join(', ');
+
+const BAN_KEYWORDS = [
+  'dnt-unused',
+];
+
+const CUSTOM_SIZES = {};
+
+function formatDescription(text, targetConfig) {
   if (!text) return '';
-  text = removeClassPrefixes(text); text = removeHiddenSockets(text); text = normalizeWhitespace(text); text = removeLeadingNumbers(text); text = removeDuplicateStats(text); text = cleanEngineStats(text); text = formatEquipBreaks(text);
+  
+  const autoPrefix = targetConfig.url.split('/').pop().replace(/_/g, ' ');
+  const prefixesToClean = targetConfig.classPrefixes || [autoPrefix, targetConfig.categoryId];
+  
+  text = removeClassPrefixes(text, prefixesToClean);
+  text = removeSystemInstructions(text);
+  text = cleanEngineStats(text);
+  text = removeDuplicateStats(text);
+  
+  text = text.replace(/\n?Support Requirements:\s*\+\d+\s+(?:Int|Str|Dex)/gi, '');
+  text = text.replace(/[ \t]{2,}/g, ' '); 
+  text = text.replace(/\n\s*\n+/g, '\n'); 
+  
+  text = formatEquipBreaks(text);
+  
   return text.trim();
 }
 
 export const ringsTarget = {
-  url: '/us/Rings', categoryId: 'Ring', folder: 'rings',
-  useMergeVariations: true, formatDescriptionFn: formatDescription,
-  filterItem: (name) => {
-    const lower = name.toLowerCase();
-    const isBreach = lower.includes('breach') || lower.includes('oneiric') || lower.includes('mnemonic') || lower.includes('biostatic') || (lower.includes('grasping') && !lower.includes('pearl')) || lower.includes('kinetic') || lower.includes('vitalic');
-    return lower.includes('ring') || lower.includes('hoop') || lower.includes('signet') || isBreach;
+  url: '/us/Rings', 
+  categoryId: 'Ring', 
+  folder: 'rings',
+  useMergeVariations: true,
+  formatDescriptionFn: formatDescription,
+  selectors: SELECTORS,
+
+  getDimensions: (name = '') => {
+    const lowerName = name.toLowerCase();
+    if (CUSTOM_SIZES[lowerName]) {
+      return CUSTOM_SIZES[lowerName];
+    }
+    return null; 
   },
-  getGroup: (name, description, isUnique) => {
+
+  filterItem: (name = '', description = '') => {
+    const lowerName = name.trim().toLowerCase();
+    const lowerDesc = (description || '').toLowerCase();
+    
+ 
+    if (BAN_KEYWORDS.some(kw => lowerName.includes(kw) || lowerDesc.includes(kw))) return false;
+    const isBreach = lowerName.includes('breach') || 
+                     lowerName.includes('oneiric') || 
+                     lowerName.includes('mnemonic') || 
+                     lowerName.includes('biostatic') || 
+                     (lowerName.includes('grasping') && !lowerName.includes('pearl')) || 
+                     lowerName.includes('kinetic') || 
+                     lowerName.includes('vitalic');
+                     
+    if (!lowerName.includes('ring') && !lowerName.includes('hoop') && !lowerName.includes('signet') && !isBreach) {
+      return false;
+    }
+    
+    return true;
+  },
+
+  getGroup: (name = '', description = '', isUnique = false) => {
     if (isUnique) return 'Unique';
-    const lower = name.toLowerCase();
-    if (lower.includes('breach') || lower.includes('oneiric') || lower.includes('mnemonic') || lower.includes('biostatic') || (lower.includes('grasping') && !lower.includes('pearl')) || lower.includes('kinetic') || lower.includes('vitalic')) return 'Breach';
+    
+    const lowerName = name.toLowerCase();
+    if (
+      lowerName.includes('breach') || 
+      lowerName.includes('oneiric') || 
+      lowerName.includes('mnemonic') || 
+      lowerName.includes('biostatic') || 
+      (lowerName.includes('grasping') && !lowerName.includes('pearl')) || 
+      lowerName.includes('kinetic') || 
+      lowerName.includes('vitalic')
+    ) {
+      return 'Breach';
+    }
+    
     return 'Base';
   }
 };

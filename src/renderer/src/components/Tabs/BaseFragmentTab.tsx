@@ -11,24 +11,26 @@ export const BaseFragmentTab: React.FC = () => {
   const selection = useStashSlotSelection();
 
   const { crisisFragments, originFragments } = useMemo(() => {
-    const base = ITEMS.filter(
-      (i) => i.categoryId === 'Pinnacle Keys' && i.group === 'Pinnacle Keys'
-    );
+    const crisis = ITEMS.filter(i => i.categoryId === 'Pinnacle Keys' && i.group === 'The Arbiter of Ash');
+    const origin = ITEMS.filter(i => i.categoryId === 'Pinnacle Keys' && i.group === 'The Arbiter of Divinity');
 
-    const crisis: ItemRecord[] = [];
-    const origin: ItemRecord[] = [];
+    const originOrder = ['origin core', 'origin cradle', 'origin spark'];
 
-    for (const item of base) {
-      const itemName = (item.name || item.id || '').toLowerCase();
+    const sortedOrigin = [...origin].sort((a, b) => {
+      const nameA = (a.name || '').toLowerCase();
+      const nameB = (b.name || '').toLowerCase();
+      const indexA = originOrder.indexOf(nameA);
+      const indexB = originOrder.indexOf(nameB);
+      const weightA = indexA === -1 ? 999 : indexA;
+      const weightB = indexB === -1 ? 999 : indexB;
+      
+      return weightA - weightB;
+    });
 
-      if (itemName.includes('crisis')) {
-        crisis.push(item);
-      } else if (itemName.includes('origin')) {
-        origin.push(item);
-      }
-    }
-
-    return { crisisFragments: crisis, originFragments: origin };
+    return {
+      crisisFragments: crisis, 
+      originFragments: sortedOrigin,
+    };
   }, []); 
 
   return (

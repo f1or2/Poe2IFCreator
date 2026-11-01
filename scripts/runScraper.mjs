@@ -36,22 +36,22 @@ import { helmetsTarget } from './targets/helmets.mjs';
 // 3. ЗБИРАННЯ В ОДИН МАСИВ ДЛЯ ЦИКЛУ
 // ==========================================
 const SCRAPE_TARGETS = [
-  currencyTarget,
-  //expeditionLogbookTarget,-
+  /*currencyTarget, 
+  expeditionLogbookTarget,
   mapFragmentsTarget,
-  //pinnacleKeysTarget,
-  //breachstoneTarget,-
-  //wombgiftsTarget,-
-  //omensTarget, -
-  //augmentsTarget,-
-  //ultimatumTarget,
-  //essenceTarget,
-  //sekhemasTarget,
-  //templeTarget,
-  //lineageTarget,
-  //amuletsTarget,
-  //ringsTarget,
-  //beltsTarget,
+  pinnacleKeysTarget,
+  breachstoneTarget,
+  wombgiftsTarget,
+  omensTarget, 
+  augmentsTarget,
+  ultimatumTarget,
+  essenceTarget,
+  sekhemasTarget,
+  templeTarget,
+  lineageTarget,
+  amuletsTarget, 
+  ringsTarget,*/ 
+  beltsTarget,
   //helmetsTarget
 ];
 
@@ -108,10 +108,15 @@ async function scrapeItemClass(targetConfig) {
   }).toArray();
 
   const seenUrls = new Set();
-  const itemLinks = rawLinks.filter((el) => {
-    const hover = $(el).attr('data-hover') || $(el).attr('href') || '';
-    if (!hover || seenUrls.has(hover)) return false; seenUrls.add(hover); return true;
-  });
+const itemLinks = rawLinks.filter((el) => {
+  const uniqueKey = targetConfig.useMergeVariations 
+    ? ($(el).attr('data-hover') || $(el).attr('href') || $(el).text().trim())
+    : ($(el).attr('href') || $(el).text().trim() || $(el).attr('data-hover'));
+
+  if (!uniqueKey || seenUrls.has(uniqueKey)) return false; 
+  seenUrls.add(uniqueKey); 
+  return true;
+});
 
   console.log(`Знайдено цільових посилань: ${itemLinks.length}`);
   let processedCount = 0;
@@ -121,7 +126,6 @@ async function scrapeItemClass(targetConfig) {
     if (!name) continue;
     name = name.split('\n')[0].replace(/Stack Size.*$/i, '').trim();
 
-    // ПОПЕРЕДНІЙ ФІЛЬТР З КОНФІГУ
     if (targetConfig.filterItem && !targetConfig.filterItem(name)) continue;
 
     // ВИПРАВЛЕНО: Динамічна категорія для коректних логів

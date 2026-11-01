@@ -1,18 +1,54 @@
-import { removeClassPrefixes, removeHiddenSockets, removeStackSize, removeSystemInstructions, normalizeWhitespace, removeLeadingNumbers, removeDuplicateStats } from '../textUtils.mjs';
+import { 
+  removeClassPrefixes 
+} from '../textUtils.mjs';
 
-function formatDescription(text) {
+const SELECTORS = [
+  '.explicitMod', '.implicitMod'
+].join(', ');
+
+const BAN_KEYWORDS = [
+  'dnt-unused', 'alloy', 'omen', 'vaal orb'
+];
+
+const CUSTOM_SIZES = {
+};
+
+function formatDescription(text, targetConfig) {
   if (!text) return '';
-  text = removeClassPrefixes(text); text = removeHiddenSockets(text); text = removeStackSize(text); text = removeSystemInstructions(text); text = normalizeWhitespace(text); text = removeLeadingNumbers(text); text = removeDuplicateStats(text);
+  
+  const autoPrefix = targetConfig.url.split('/').pop().replace(/_/g, ' ');
+  const prefixesToClean = targetConfig.classPrefixes || [autoPrefix, targetConfig.categoryId];
+  
+  text = removeClassPrefixes(text, prefixesToClean);
+  
   return text.trim();
 }
 
 export const essenceTarget = {
-  url: '/us/Essence', categoryId: 'Currency', folder: 'essence',
-  useMergeVariations: false, formatDescriptionFn: formatDescription,
-  filterItem: (name = '') => {
-    const lower = name.trim().toLowerCase();
-    if (lower.includes('alloy') || lower.includes('omen') || lower.includes('vaal orb')) return false;
+  url: '/us/Essence', 
+  categoryId: 'Currency', 
+  folder: 'essence',
+  useMergeVariations: false,
+  formatDescriptionFn: formatDescription,
+  selectors: SELECTORS,
+
+  getDimensions: (name = '') => {
+    const lowerName = name.toLowerCase();
+    if (CUSTOM_SIZES[lowerName]) {
+      return CUSTOM_SIZES[lowerName];
+    }
+    return null; 
+  },
+
+  filterItem: (name = '', description = '') => {
+    const lowerName = name.toLowerCase();
+    const lowerDesc = description.toLowerCase();
+    
+    // Перевірка на заборонені слова
+    if (BAN_KEYWORDS.some(kw => lowerName.includes(kw.toLowerCase()) || lowerDesc.includes(kw.toLowerCase()))) return false;
+    
     return true;
   },
+
   getGroup: () => 'Essence'
 };

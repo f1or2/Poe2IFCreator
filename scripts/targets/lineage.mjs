@@ -1,13 +1,72 @@
-import { removeClassPrefixes, removeHiddenSockets, removeStackSize, removeSystemInstructions, normalizeWhitespace, removeLeadingNumbers, removeDuplicateStats } from '../textUtils.mjs';
+import { 
+  removeClassPrefixes, 
+  removeSystemInstructions,
+  cleanEngineStats,
+  removeDuplicateStats,
+  formatEquipBreaks
+} from '../textUtils.mjs';
 
-function formatDescription(text) {
+const SELECTORS = [
+  '.explicitMod', '.implicitMod', '.requirements'
+].join(', ');
+
+const BAN_KEYWORDS = [
+  'dnt-unused',
+  'i am boss of tier', 
+  'monster dropped item', 
+  'monster slain', 
+  'monster no drops', 
+  'monster map key',
+  'expedition relic mods',
+  'ignore actor scale',
+  'manoki, the chosen'
+];
+
+const CUSTOM_SIZES = {};
+
+function formatDescription(text, targetConfig) {
   if (!text) return '';
-  text = removeClassPrefixes(text); text = removeHiddenSockets(text); text = removeStackSize(text); text = removeSystemInstructions(text); text = normalizeWhitespace(text); text = removeLeadingNumbers(text); text = removeDuplicateStats(text);
+  
+  const autoPrefix = targetConfig.url.split('/').pop().replace(/_/g, ' ');
+  const prefixesToClean = targetConfig.classPrefixes || [autoPrefix, targetConfig.categoryId];
+  
+  text = removeClassPrefixes(text, prefixesToClean);
+  text = removeSystemInstructions(text);
+  text = cleanEngineStats(text);
+  text = removeDuplicateStats(text);
+  
+  text = text.replace(/\n?Support Requirements:\s*\+\d+\s+(?:Int|Str|Dex)/gi, '');
+  text = text.replace(/[ \t]{2,}/g, ' '); 
+  text = text.replace(/\n\s*\n+/g, '\n'); 
+  
+  text = formatEquipBreaks(text);
+  
   return text.trim();
 }
 
 export const lineageTarget = {
-  categoryId: 'Lineage', url: '/us/Lineage', folder: 'lineage',
-  useMergeVariations: false, formatDescriptionFn: formatDescription,
+  url: '/us/Lineage', 
+  categoryId: 'Lineage', 
+  folder: 'lineage',
+  useMergeVariations: false,
+  formatDescriptionFn: formatDescription,
+  selectors: SELECTORS,
+
+  getDimensions: (name = '') => {
+    const lowerName = name.toLowerCase();
+    if (CUSTOM_SIZES[lowerName]) {
+      return CUSTOM_SIZES[lowerName];
+    }
+    return null; 
+  },
+
+  filterItem: (name = '', description = '') => {
+    const lowerName = name.trim().toLowerCase();
+    const lowerDesc = (description || '').toLowerCase();
+    
+    if (BAN_KEYWORDS.some(kw => lowerName.includes(kw) || lowerDesc.includes(kw))) return false;
+    return true;
+  },
+
   getGroup: () => 'Lineage'
 };

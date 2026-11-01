@@ -16,36 +16,36 @@ export interface ItemTooltipProps {
   mousePos: { x: number; y: number };
 }
 
-
-
 // ============================================================================
 // КОМПОНЕНТ ФОРМАТУВАННЯ
 // ============================================================================
 interface FormattedTooltipProps {
   text: string;
   isUnique: boolean;
+  categoryId?: string;
   config: TooltipFormatConfig;
 }
 
-export const FormattedTooltipDescription: React.FC<FormattedTooltipProps> = ({ text, isUnique, config }) => {
+export const FormattedTooltipDescription: React.FC<FormattedTooltipProps> = ({ text, config }) => {
   let cleanedText = text
     .replace(/[\r\n]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 
-  // 1. Базові переноси (однакові для всіх)
+  // 1. Базові переноси
   cleanedText = cleanedText.replace(/\s+(Bonded:|Armour:|Evasion Rating:|Energy Shield:|Block Chance:|Spirit:|Requires:|Physical Damage:|Fire Damage:|Cold Damage:|Lightning Damage:|Chaos Damage:|Critical Hit Chance:|Attacks per Second:|Reload Time:)/gi, '\n$1');
-  cleanedText = cleanedText.replace(/(Requires:\s*[A-Za-z0-9,\s]+?)\s+(?=[A-Z\+\-])/gi, '$1\n');
+  cleanedText = cleanedText.replace(/(Requires:\s*[A-Za-z0-9,\s]+?)\s+(?=[A-Z\+\-\(])/gi, '$1\n');
   cleanedText = cleanedText.replace(/\s*🔹\s*/g, '\n🔹 ');
   cleanedText = cleanedText.replace(/(Has Charm Slots)\s+/gi, '$1\n');
+  cleanedText = cleanedText.replace(/\s*•\s*/g, '\n• ');
 
-  // 2. Розбиття за ключовими словами з конфігу
+  // 2. Розбиття за ключовими словами
   if (config.splitKeywordsRegex) {
     cleanedText = cleanedText.replace(config.splitKeywordsRegex, '\n');
   }
 
-  // 3. Специфічні патерни
-  if (isUnique) {
+// 3. Специфічні патерни (застосовуються для всіх конфігів, де вони є)
+  if (config.splitPatterns && config.splitPatterns.length > 0) {
     config.splitPatterns.forEach(pattern => {
       cleanedText = cleanedText.replace(pattern, '\n');
     });
@@ -76,18 +76,24 @@ export const FormattedTooltipDescription: React.FC<FormattedTooltipProps> = ({ t
   const mainSection = parseSection(mainText);
   const bondedSection = bondedText ? parseSection(bondedText) : null;
 
-  // Функція для рендеру тексту, яка робить "Requires" тьмяним
-  const renderIntro = (introText: string, isBondedSection: boolean = false) => {
+const renderIntro = (introText: string, isBondedSection: boolean = false) => {
     if (!introText) return null;
     return introText.split('\n').map((line, index) => {
       const isRequires = line.trim().startsWith('Requires:');
+      const isVarMarker = line.trim().startsWith('🔹');
+      const isVariation = line.trim().startsWith('•');
+
       return (
         <div 
           key={index} 
           style={{ 
-            color: isRequires ? 'rgba(255, 255, 255, 0.35)' : undefined, 
+            color: isRequires ? 'rgba(255, 255, 255, 0.35)' : (isVarMarker ? '#a38d6d' : undefined), 
             fontSize: isRequires ? '1.0em' : undefined, 
             fontStyle: isBondedSection ? 'italic' : 'normal',
+            marginLeft: isVariation ? '12px' : '0px', 
+            marginTop: isVarMarker ? '10px' : '0px', 
+            fontWeight: isVarMarker ? 'bold' : 'normal',
+            opacity: isVariation ? 0.9 : 1
           }}
         >
           {line}
@@ -118,7 +124,6 @@ export const FormattedTooltipDescription: React.FC<FormattedTooltipProps> = ({ t
         </div>
       )}
 
-      {/* ================= ЧАСТИНА BONDED ================= */}
       {bondedSection && (
         <div 
           className="poe-tooltip-bonded-section" 
@@ -164,6 +169,7 @@ export const FormattedTooltipDescription: React.FC<FormattedTooltipProps> = ({ t
     </div>
   );
 };
+
 // ============================================================================
 // ГОЛОВНИЙ КОМПОНЕНТ
 // ============================================================================
@@ -206,7 +212,6 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({ name, group, categoryI
 
   if (typeof document === 'undefined') return null;
 
-  // Отримуємо словник правил саме для цієї категорії предметів
   const currentFormatConfig = getConfigForCategory(categoryId);
 
   return createPortal(
@@ -226,7 +231,8 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({ name, group, categoryI
         <div className="poe-item-tooltip-body">
           <FormattedTooltipDescription 
             text={tooltip.description} 
-            isUnique={isItemUnique} 
+            isUnique={isItemUnique}
+            categoryId={categoryId}
             config={currentFormatConfig} 
           />
         </div>

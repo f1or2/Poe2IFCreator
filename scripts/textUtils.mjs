@@ -55,51 +55,86 @@ export function formatEquipBreaks(text) {
   return res;
 }
 
-export function mergeVariations(existingText, newText) {
-  if (!existingText) return newText;
-  if (existingText === newText || existingText.includes(newText)) return existingText;
+export function mergeVariations(desc1, desc2) {
+  if (!desc1) return desc2 || '';
+  if (!desc2) return desc1 || '';
+  if (desc1 === desc2) return desc1;
 
-  const separator = '\n 🔹 ';
-  let allStrings = [];
-  if (existingText.includes(separator)) {
-    const parts = existingText.split(separator);
-    const prefix = parts[0].trim();
-    for (let i = 1; i < parts.length; i++) allStrings.push((prefix + ' ' + parts[i]).replace(/\s+/g, ' '));
-  } else {
-    allStrings.push(existingText);
-  }
+  // Розриваємо склеєні речення
+  const prep = (text) => text.replace(/(Body Armour|Helmet|Gloves|Boots|Shield)\s+(Has\b)/gi, '$1\n$2');
+
+  // Маркер для розділення базових статів та варіацій
+  const VAR_MARKER = '🔹Variations:';
+
+  const lines1 = prep(desc1).split('\n').map(l => l.trim()).filter(Boolean);
+  const lines2 = prep(desc2).split('\n').map(l => l.trim()).filter(Boolean);
+
+  // Функція для очищення маркерів і булітів при порівнянні
+  const cleanLine = (l) => l.replace(/^•\s*/, '').trim();
+
+  const raw1 = lines1.filter(l => !l.includes('🔹'));
+  const raw2 = lines2.filter(l => !l.includes('🔹'));
+
+  const common = [];
+  const unique1 = [];
   
-  allStrings.push(newText);
-  allStrings = [...new Set(allStrings)];
-
-  let commonPrefix = allStrings[0];
-  for (let i = 1; i < allStrings.length; i++) {
-    let j = 0;
-    while (j < Math.min(commonPrefix.length, allStrings[i].length) && commonPrefix[j] === allStrings[i][j]) j++;
-    commonPrefix = commonPrefix.substring(0, j);
+  // 1. Визначаємо гарантовані базові статі (є в обох версіях)
+  for (const l1 of raw1) {
+      const c1 = cleanLine(l1);
+      if (raw2.some(l2 => cleanLine(l2) === c1)) {
+          if (!common.includes(c1)) common.push(c1);
+      } else {
+          unique1.push(c1);
+      }
   }
 
-  let isWordBroken = false;
-  for (const str of allStrings) {
-    if (str.length > commonPrefix.length) {
-      const lastChar = commonPrefix[commonPrefix.length - 1] || '';
-      const nextChar = str[commonPrefix.length];
-      if (/[a-zA-Z0-9]/.test(lastChar) && /[a-zA-Z0-9]/.test(nextChar)) { isWordBroken = true; break; }
+  const unique2 = [];
+  // 2. Визначаємо нові варіації (є лише в другій версії)
+  for (const l2 of raw2) {
+      const c2 = cleanLine(l2);
+      if (!raw1.some(l1 => cleanLine(l1) === c2)) {
+          unique2.push(c2);
+      }
+  }
+
+  const mergedUnique = [...unique1];
+
+  // 3. Злиття слотів (для "as though it was...")
+  for (const line of unique2) {
+    const match = line.match(/^(.*as though it was (?:a )?)([\w\s]+)$/i);
+    let merged = false;
+
+    if (match) {
+       const prefixToSearch = match[1].replace(/a\s*$/i, '').trim();
+       const newSlot = match[2].trim();
+
+       const existingIndex = mergedUnique.findIndex(l => l.toLowerCase().includes(prefixToSearch.toLowerCase()));
+       if (existingIndex !== -1) {
+           const existingLine = mergedUnique[existingIndex];
+           const wasIndex = existingLine.toLowerCase().lastIndexOf("was");
+           let currentSlotsStr = existingLine.substring(wasIndex + 3).trim();
+           currentSlotsStr = currentSlotsStr.replace(/^a\s+/i, '').replace(/^\(|\)$/g, '');
+           const existingSlots = currentSlotsStr.split('/').map(s => s.trim());
+           if (!existingSlots.includes(newSlot)) {
+               existingSlots.push(newSlot);
+               mergedUnique[existingIndex] = `${prefixToSearch} (${existingSlots.join(' / ')})`;
+           }
+           merged = true;
+       }
+    }
+    if (!merged) {
+      mergedUnique.push(line);
     }
   }
 
-  if (isWordBroken) {
-    const lastSpace = commonPrefix.lastIndexOf(' ');
-    if (lastSpace !== -1) commonPrefix = commonPrefix.substring(0, lastSpace + 1);
+  // 4. Формуємо фінальний результат із заголовком та булітами
+  let resultLines = [...common];
+  if (mergedUnique.length > 0) {
+      resultLines.push(VAR_MARKER);
+      mergedUnique.forEach(l => {
+          resultLines.push(`• ${l}`);
+      });
   }
 
-  const bracketMatch = commonPrefix.match(/^(.*?)(\s*[\[\(][^\]\)]*)$/);
-  if (bracketMatch) commonPrefix = bracketMatch[1];
-
-  const uniqueEnds = allStrings
-    .map(str => str.substring(commonPrefix.length).trim())
-    .filter(str => str.length > 0 && str !== 'a' && str !== 'an'); 
-
-  if (uniqueEnds.length === 0) return commonPrefix.trim();
-  return `${commonPrefix.trim()}\n 🔹 ${uniqueEnds.join('\n 🔹 ')}`;
+  return resultLines.join('\n');
 }

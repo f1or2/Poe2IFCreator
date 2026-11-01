@@ -59,7 +59,7 @@ const EQUIP_DONT_SPLIT = [
   'Elemental', 'Melee', 'Bow', 'Attack', 'Spell', 'chain', 'inflict',
   'Can', 'can', 'Cannot', 'cannot', 'enemies', 'curses', 'around',
   'while', 'shock', 'hit', 'ignite', 'increased', 'reduced', 'blackflame',
-  'withered', 'when', 'chilled', 'legacy', "mage's"
+  'withered', 'when', 'chilled', 'legacy', "mage's", 'maximum',
 ].join('|');
 
 export const EQUIPMENT_CONFIG: TooltipFormatConfig = {
@@ -72,7 +72,10 @@ export const EQUIPMENT_CONFIG: TooltipFormatConfig = {
     new RegExp(`(?<=[a-zA-Z%\\d\\]])\\s+(?=All Damage)`, 'gi'),
     new RegExp(`(?<=[a-zA-Z%\\d\\]])\\s+(?=\\[)`, 'g'),
     new RegExp(`(?<=[a-zA-Z%\\d\\]])\\s+(?=Withered)`, 'gi'),
-    new RegExp(`(?<=[a-zA-Z%\\d\\]])\\s+(?=Legacy of Mages)`, 'gi')
+    new RegExp(`(?<=[a-zA-Z%\\d\\]])\\s+(?=Legacy of Mages)`, 'gi'),
+    new RegExp(`(?<=[a-zA-Z\\d\\)])\\s+(?=Has Charm Slots)`, 'gi'),
+    new RegExp(`(?<=[a-zA-Z\\)])\\s+(?=Has 2 Augment)`, 'gi')
+
   ]
 };
 
@@ -111,7 +114,42 @@ export const AUGMENT_CONFIG: TooltipFormatConfig = {
 };
 
 
+// КОНФІГ ДЛЯ Сапортів
+const LINEAGE_SPLIT_KEYWORDS = [
+  'Supported', 'Minions', 'Totems', 'Gain', 'Lose', 'Enemies', 
+  'Explosion', 'Deals', 'Inflicts', 'Trigger', 'Limit', 'Grants', 
+  'Buff duration', 'Requires:', 'Support Requirements:', 'You Recoup', 'Counts',
+  'Maximum',
+];
 
+const LINEAGE_DONT_SPLIT = [
+  'with', 'a', 'an', 'the', 'of', 'to', 'and', 'or', 'by', 'from', 'for', 'Skills', 'Gain', 'take', 'Break',
+  'Cost', 'have', 'deal', 'on', 'casting', 'when', 'Sacrifice', 'between', 'allied', 'regenerate', 'Supported',
+  'Recoup', 'Chain', 'final', 'require', 'Lose', 'around', 'get', 'Spells', 'grant', 'using', 'Blind', 'Ignite',
+  'additional', 'every',
+].join('|');
+
+export const LINEAGE_CONFIG: TooltipFormatConfig = {
+  splitKeywordsRegex: new RegExp(`(?<=[a-z\\d%\\]\\)])(?<!\\b(?:${LINEAGE_DONT_SPLIT || 'dnt-unused'})\\b)(?<!\\bup to \\d+)(?<!\\bup to \\d+%)\\s+(?=(?:${LINEAGE_SPLIT_KEYWORDS.join('|')})\\b)`, 'g'),
+  splitPatterns: [
+    new RegExp(`(?<=[a-z])\\s+(?=All Tasalio's)`, 'gi'),
+    new RegExp(`(?<=[a-z])\\s+(?=Tasalio's Rhythm stacks)`, 'gi'),
+    new RegExp(`(?<=[a-z])\\s+(?=All Wildshards)`, 'gi'),
+    new RegExp(`(?<=[a-zA-Z\\d\\]])(?<!\\b(?:${LINEAGE_DONT_SPLIT})\\b)\\s+(?=\\d+% (?:of|increased|reduced|chance|more|less|Surpassing))`, 'gi'),
+    new RegExp(`(?<=[a-z\\d%\\]\\)])\\s+(?=(?:Physical|Fire|Cold|Lightning|Chaos) Damage from)`, 'gi'),
+    new RegExp(`(?<=[a-zA-Z\\d%\\]\\)])\\s+(?=Skills Triggered by)`, 'gi'),
+    new RegExp(`(?<=[a-zA-Z\\d%\\]\\)])(?<!\\b(?:${LINEAGE_DONT_SPLIT})\\b)\\s+(?=[+-]\\d+)`, 'gi'),
+    new RegExp(`(?<=Weapon Set I|Weapon Set II)\\s+(?=Supported)`, 'g'),
+    new RegExp(`(?<=Skills)\\s+(?=Supported)`, 'g'),
+    new RegExp(`(?<=Offerings)\\s+(?=Spells)`, 'g'),
+    new RegExp(`(?<=[a-z\\d%\\]\\)])(?<!\\bLimit \\d+)\\s+(?=Fractured Mimic)`, 'gi'),
+    new RegExp(`(?<=[a-zA-Z\\d%\\]\\)])\\s+(?=Companions from Supported)`, 'gi'),
+    new RegExp(`(?<=[a-z\\d%\\]\\)])\\s+(?=Fully Broken Armour)`, 'gi'),
+    new RegExp(`(?<=[a-z\\d%\\]\\)])\\s+(?=Returning Projectiles)`, 'gi'),
+    new RegExp(`(?<=[a-z\\d%\\]\\)])\\s+(?=Hits against targets)`, 'gi'),
+
+  ]
+};
 
 // Пустий конфіг
 const Empty_SPLIT_KEYWORDS = [];
@@ -124,8 +162,12 @@ export const Empty_CONFIG: TooltipFormatConfig = {
 
 
 export function getConfigForCategory(categoryId?: string): TooltipFormatConfig {
-  if (!categoryId) return EQUIPMENT_CONFIG;
   if (categoryId == 'Currency') return CURRENCY_CONFIG;
   if (categoryId === 'Augment') return AUGMENT_CONFIG;
+  if (categoryId === 'Lineage') return LINEAGE_CONFIG;
+  if (categoryId === 'Amulet') return EQUIPMENT_CONFIG;
+  if (categoryId === 'Ring') return EQUIPMENT_CONFIG;
+  if (categoryId === 'Belt') return EQUIPMENT_CONFIG;
+  if (categoryId === 'Helmet') return EQUIPMENT_CONFIG;
   return Empty_CONFIG;
 }
