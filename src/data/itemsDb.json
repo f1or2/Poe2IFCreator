@@ -2937,258 +2937,6 @@
     }
   },
   {
-    "id": "The Last Flame Incense Relic",
-    "name": "The Last Flame Incense Relic",
-    "categoryId": "Sekhema",
-    "group": "Unique Relic",
-    "iconUrl": "assets/img/sekhema/the_last_flame_incense_relic.webp",
-    "width": 4,
-    "height": 1,
-    "tooltip": {
-      "description": "Zarokh, the Temporal drops Temporalis\nDamage taken cannot be Absorbed\nMaximum Honour is 1\nCannot be used with Trials below level 80\nThis item is destroyed when applied to a Trial"
-    }
-  },
-  {
-    "id": "The Peacemaker's Draught Amphora Relic",
-    "name": "The Peacemaker's Draught Amphora Relic",
-    "categoryId": "Sekhema",
-    "group": "Unique Relic",
-    "iconUrl": "assets/img/sekhema/the_peacemaker_s_draught_amphora_relic.webp",
-    "width": 1,
-    "height": 3,
-    "tooltip": {
-      "description": "Zarokh, the Temporal drops 1 additional Baryas\nYour Armour, Evasion and Energy Shield are zero\nThis item is destroyed when applied to a Trial"
-    }
-  },
-  {
-    "id": "The Desperate Alliance Vase Relic",
-    "name": "The Desperate Alliance Vase Relic",
-    "categoryId": "Sekhema",
-    "group": "Unique Relic",
-    "iconUrl": "assets/img/sekhema/the_desperate_alliance_vase_relic.webp",
-    "width": 1,
-    "height": 4,
-    "tooltip": {
-      "description": "Zarokh, the Temporal drops Against the Darkness\nZarokh, the Temporal deals 100% more Damage\nZarokh, the Temporal takes 75% less Damage\nThis item is destroyed when applied to a Trial"
-    }
-  },
-  {
-    "id": "The Burden of Leadership Tapestry Relic",
-    "name": "The Burden of Leadership Tapestry Relic",
-    "categoryId": "Sekhema",
-    "group": "Unique Relic",
-    "iconUrl": "assets/img/sekhema/the_burden_of_leadership_tapestry_relic.webp",
-    "width": 3,
-    "height": 1,
-    "tooltip": {
-      "description": "Zarokh, the Temporal drops Sekhema's Resolve\nRooms are unknown on the Trial Map\nThis item is destroyed when applied to a Trial"
-    }
-  },
-  {
-    "id": "The Changing Seasons Seal Relic",
-    "name": "The Changing Seasons Seal Relic",
-    "categoryId": "Sekhema",
-    "group": "Unique Relic",
-    "iconUrl": "assets/img/sekhema/the_changing_seasons_seal_relic.webp",
-    "width": 2,
-    "height": 1,
-    "tooltip": {
-      "description": "Zarokh, the Temporal drops Sandstorm Visage\nCannot restore Honour\nThis item is destroyed when applied to a Trial"
-    }
-  },
-  {
-    "id": "Time-Lost Sapphire",
-    "name": "Time-Lost Sapphire",
-    "categoryId": "Sekhema",
-    "group": "Jewel",
-    "iconUrl": "assets/img/sekhema/time_lost_sapphire.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "local jewel effect base radius [1000]"
-    }
-  },
-  {
-    "id": "Sapphire",
-    "name": "Sapphire",
-    "categoryId": "Sekhema",
-    "group": "Jewel",
-    "iconUrl": "assets/img/sekhema/sapphire.webp",
-    "width": 1,
-    "height": 1
-  },
-  {
-    "id": "Time-Lost Emerald",
-    "name": "Time-Lost Emerald",
-    "categoryId": "Sekhema",
-    "group": "Jewel",
-    "iconUrl": "assets/img/sekhema/time_lost_emerald.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "local jewel effect base radius [1000]"
-    }
-  },
-  {
-    "id": "Emerald",
-    "name": "Emerald",
-    "categoryId": "Sekhema",
-    "group": "Jewel",
-    "iconUrl": "assets/img/sekhema/emerald.webp",
-    "width": 1,
-    "height": 1
-  },
-  {
-    "id": "Time-Lost Ruby",
-    "name": "Time-Lost Ruby",
-    "categoryId": "Sekhema",
-    "group": "Jewel",
-    "iconUrl": "assets/img/sekhema/time_lost_ruby.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "local jewel effect base radius [1000]"
-    }
-  },
-  {
-    "id": "Diamond",
-    "name": "Diamond",
-    "categoryId": "Sekhema",
-    "group": "Jewel",
-    "iconUrl": "assets/img/sekhema/diamond.webp",
-    "width": 1,
-    "height": 1
-  },
-  {
-    "id": "Time-Lost Diamond",
-    "name": "Time-Lost Diamond",
-    "categoryId": "Sekhema",
-    "group": "Jewel",
-    "iconUrl": "assets/img/sekhema/time_lost_diamond.webp",
-    "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "local jewel effect base radius [1000]"
-    }
-  },
-  {
-    "id": "Ruby",
-    "name": "Ruby",
-    "categoryId": "Sekhema",
-    "group": "Jewel",
-    "iconUrl": "assets/img/sekhema/ruby.webp",
-    "width": 1,
-    "height": 1
-  },
-  {
-    "id": "Djinn Barya",
-    "name": "Djinn Barya",
-    "categoryId": "Sekhema",
-    "group": "Map",
-    "iconUrl": "assets/img/sekhema/djinn_barya.webp",
-    "width": 1,
-    "height": 1
-  },
-  {
-    "id": "Test of Strength Barya",
-    "name": "Test of Strength Barya",
-    "categoryId": "Sekhema",
-    "group": "Map",
-    "iconUrl": "assets/img/sekhema/test_of_strength_barya.webp",
-    "width": 1,
-    "height": 1
-  },
-  {
-    "id": "Test of Will Barya",
-    "name": "Test of Will Barya",
-    "categoryId": "Sekhema",
-    "group": "Map",
-    "iconUrl": "assets/img/sekhema/test_of_will_barya.webp",
-    "width": 1,
-    "height": 1
-  },
-  {
-    "id": "Test of Cunning Barya",
-    "name": "Test of Cunning Barya",
-    "categoryId": "Sekhema",
-    "group": "Map",
-    "iconUrl": "assets/img/sekhema/test_of_cunning_barya.webp",
-    "width": 1,
-    "height": 1
-  },
-  {
-    "id": "Test of Time Barya",
-    "name": "Test of Time Barya",
-    "categoryId": "Sekhema",
-    "group": "Map",
-    "iconUrl": "assets/img/sekhema/test_of_time_barya.webp",
-    "width": 1,
-    "height": 1
-  },
-  {
-    "id": "Urn Relic",
-    "name": "Urn Relic",
-    "categoryId": "Sekhema",
-    "group": "Relic",
-    "iconUrl": "assets/img/sekhema/urn_relic.webp",
-    "width": 1,
-    "height": 2
-  },
-  {
-    "id": "Amphora Relic",
-    "name": "Amphora Relic",
-    "categoryId": "Sekhema",
-    "group": "Relic",
-    "iconUrl": "assets/img/sekhema/amphora_relic.webp",
-    "width": 1,
-    "height": 3
-  },
-  {
-    "id": "Vase Relic",
-    "name": "Vase Relic",
-    "categoryId": "Sekhema",
-    "group": "Relic",
-    "iconUrl": "assets/img/sekhema/vase_relic.webp",
-    "width": 1,
-    "height": 4
-  },
-  {
-    "id": "Seal Relic",
-    "name": "Seal Relic",
-    "categoryId": "Sekhema",
-    "group": "Relic",
-    "iconUrl": "assets/img/sekhema/seal_relic.webp",
-    "width": 2,
-    "height": 1
-  },
-  {
-    "id": "Coffer Relic",
-    "name": "Coffer Relic",
-    "categoryId": "Sekhema",
-    "group": "Relic",
-    "iconUrl": "assets/img/sekhema/coffer_relic.webp",
-    "width": 2,
-    "height": 2
-  },
-  {
-    "id": "Tapestry Relic",
-    "name": "Tapestry Relic",
-    "categoryId": "Sekhema",
-    "group": "Relic",
-    "iconUrl": "assets/img/sekhema/tapestry_relic.webp",
-    "width": 3,
-    "height": 1
-  },
-  {
-    "id": "Incense Relic",
-    "name": "Incense Relic",
-    "categoryId": "Sekhema",
-    "group": "Relic",
-    "iconUrl": "assets/img/sekhema/incense_relic.webp",
-    "width": 4,
-    "height": 1
-  },
-  {
     "id": "Expedition Logbook",
     "name": "Expedition Logbook",
     "categoryId": "Expedition Logbook",
@@ -7683,6 +7431,258 @@
     "height": 1
   },
   {
+    "id": "The Last Flame Incense Relic",
+    "name": "The Last Flame Incense Relic",
+    "categoryId": "Sekhema",
+    "group": "Unique Relic",
+    "iconUrl": "assets/img/sekhema/the_last_flame_incense_relic.webp",
+    "width": 4,
+    "height": 1,
+    "tooltip": {
+      "description": "Zarokh, the Temporal drops Temporalis\nDamage taken cannot be Absorbed\nMaximum Honour is 1\nCannot be used with Trials below level 80\nThis item is destroyed when applied to a Trial"
+    }
+  },
+  {
+    "id": "The Peacemaker's Draught Amphora Relic",
+    "name": "The Peacemaker's Draught Amphora Relic",
+    "categoryId": "Sekhema",
+    "group": "Unique Relic",
+    "iconUrl": "assets/img/sekhema/the_peacemaker_s_draught_amphora_relic.webp",
+    "width": 1,
+    "height": 3,
+    "tooltip": {
+      "description": "Zarokh, the Temporal drops 1 additional Baryas\nYour Armour, Evasion and Energy Shield are zero\nThis item is destroyed when applied to a Trial"
+    }
+  },
+  {
+    "id": "The Desperate Alliance Vase Relic",
+    "name": "The Desperate Alliance Vase Relic",
+    "categoryId": "Sekhema",
+    "group": "Unique Relic",
+    "iconUrl": "assets/img/sekhema/the_desperate_alliance_vase_relic.webp",
+    "width": 1,
+    "height": 4,
+    "tooltip": {
+      "description": "Zarokh, the Temporal drops Against the Darkness\nZarokh, the Temporal deals 100% more Damage\nZarokh, the Temporal takes 75% less Damage\nThis item is destroyed when applied to a Trial"
+    }
+  },
+  {
+    "id": "The Burden of Leadership Tapestry Relic",
+    "name": "The Burden of Leadership Tapestry Relic",
+    "categoryId": "Sekhema",
+    "group": "Unique Relic",
+    "iconUrl": "assets/img/sekhema/the_burden_of_leadership_tapestry_relic.webp",
+    "width": 3,
+    "height": 1,
+    "tooltip": {
+      "description": "Zarokh, the Temporal drops Sekhema's Resolve\nRooms are unknown on the Trial Map\nThis item is destroyed when applied to a Trial"
+    }
+  },
+  {
+    "id": "The Changing Seasons Seal Relic",
+    "name": "The Changing Seasons Seal Relic",
+    "categoryId": "Sekhema",
+    "group": "Unique Relic",
+    "iconUrl": "assets/img/sekhema/the_changing_seasons_seal_relic.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Zarokh, the Temporal drops Sandstorm Visage\nCannot restore Honour\nThis item is destroyed when applied to a Trial"
+    }
+  },
+  {
+    "id": "Time-Lost Sapphire",
+    "name": "Time-Lost Sapphire",
+    "categoryId": "Sekhema",
+    "group": "Jewel",
+    "iconUrl": "assets/img/sekhema/time_lost_sapphire.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "local jewel effect base radius [1000]"
+    }
+  },
+  {
+    "id": "Sapphire",
+    "name": "Sapphire",
+    "categoryId": "Sekhema",
+    "group": "Jewel",
+    "iconUrl": "assets/img/sekhema/sapphire.webp",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "id": "Time-Lost Emerald",
+    "name": "Time-Lost Emerald",
+    "categoryId": "Sekhema",
+    "group": "Jewel",
+    "iconUrl": "assets/img/sekhema/time_lost_emerald.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "local jewel effect base radius [1000]"
+    }
+  },
+  {
+    "id": "Emerald",
+    "name": "Emerald",
+    "categoryId": "Sekhema",
+    "group": "Jewel",
+    "iconUrl": "assets/img/sekhema/emerald.webp",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "id": "Time-Lost Ruby",
+    "name": "Time-Lost Ruby",
+    "categoryId": "Sekhema",
+    "group": "Jewel",
+    "iconUrl": "assets/img/sekhema/time_lost_ruby.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "local jewel effect base radius [1000]"
+    }
+  },
+  {
+    "id": "Diamond",
+    "name": "Diamond",
+    "categoryId": "Sekhema",
+    "group": "Jewel",
+    "iconUrl": "assets/img/sekhema/diamond.webp",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "id": "Time-Lost Diamond",
+    "name": "Time-Lost Diamond",
+    "categoryId": "Sekhema",
+    "group": "Jewel",
+    "iconUrl": "assets/img/sekhema/time_lost_diamond.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "local jewel effect base radius [1000]"
+    }
+  },
+  {
+    "id": "Ruby",
+    "name": "Ruby",
+    "categoryId": "Sekhema",
+    "group": "Jewel",
+    "iconUrl": "assets/img/sekhema/ruby.webp",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "id": "Djinn Barya",
+    "name": "Djinn Barya",
+    "categoryId": "Sekhema",
+    "group": "Map",
+    "iconUrl": "assets/img/sekhema/djinn_barya.webp",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "id": "Test of Strength Barya",
+    "name": "Test of Strength Barya",
+    "categoryId": "Sekhema",
+    "group": "Map",
+    "iconUrl": "assets/img/sekhema/test_of_strength_barya.webp",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "id": "Test of Will Barya",
+    "name": "Test of Will Barya",
+    "categoryId": "Sekhema",
+    "group": "Map",
+    "iconUrl": "assets/img/sekhema/test_of_will_barya.webp",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "id": "Test of Cunning Barya",
+    "name": "Test of Cunning Barya",
+    "categoryId": "Sekhema",
+    "group": "Map",
+    "iconUrl": "assets/img/sekhema/test_of_cunning_barya.webp",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "id": "Test of Time Barya",
+    "name": "Test of Time Barya",
+    "categoryId": "Sekhema",
+    "group": "Map",
+    "iconUrl": "assets/img/sekhema/test_of_time_barya.webp",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "id": "Urn Relic",
+    "name": "Urn Relic",
+    "categoryId": "Sekhema",
+    "group": "Relic",
+    "iconUrl": "assets/img/sekhema/urn_relic.webp",
+    "width": 1,
+    "height": 2
+  },
+  {
+    "id": "Amphora Relic",
+    "name": "Amphora Relic",
+    "categoryId": "Sekhema",
+    "group": "Relic",
+    "iconUrl": "assets/img/sekhema/amphora_relic.webp",
+    "width": 1,
+    "height": 3
+  },
+  {
+    "id": "Vase Relic",
+    "name": "Vase Relic",
+    "categoryId": "Sekhema",
+    "group": "Relic",
+    "iconUrl": "assets/img/sekhema/vase_relic.webp",
+    "width": 1,
+    "height": 4
+  },
+  {
+    "id": "Seal Relic",
+    "name": "Seal Relic",
+    "categoryId": "Sekhema",
+    "group": "Relic",
+    "iconUrl": "assets/img/sekhema/seal_relic.webp",
+    "width": 2,
+    "height": 1
+  },
+  {
+    "id": "Coffer Relic",
+    "name": "Coffer Relic",
+    "categoryId": "Sekhema",
+    "group": "Relic",
+    "iconUrl": "assets/img/sekhema/coffer_relic.webp",
+    "width": 2,
+    "height": 2
+  },
+  {
+    "id": "Tapestry Relic",
+    "name": "Tapestry Relic",
+    "categoryId": "Sekhema",
+    "group": "Relic",
+    "iconUrl": "assets/img/sekhema/tapestry_relic.webp",
+    "width": 3,
+    "height": 1
+  },
+  {
+    "id": "Incense Relic",
+    "name": "Incense Relic",
+    "categoryId": "Sekhema",
+    "group": "Relic",
+    "iconUrl": "assets/img/sekhema/incense_relic.webp",
+    "width": 4,
+    "height": 1
+  },
+  {
     "id": "Vaal Siphoner",
     "name": "Vaal Siphoner",
     "categoryId": "Incubator",
@@ -7725,10 +7725,7 @@
     "group": "Lineage",
     "iconUrl": "assets/img/lineage/brutus__brain.webp",
     "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Requires: Level 65\nMinions from Supported Skills cannot be Damaged\nMinions from Supported Skills deal no Damage"
-    }
+    "height": 1
   },
   {
     "id": "Atalui's Bloodletting",
@@ -7857,10 +7854,7 @@
     "group": "Lineage",
     "iconUrl": "assets/img/lineage/arjun_s_medal.webp",
     "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Requires: Level 65\n25% chance to load a bolt into all Crossbow skills on dealing a Killing Blow with Supported Skill"
-    }
+    "height": 1
   },
   {
     "id": "Kaom's Madness",
@@ -7881,10 +7875,7 @@
     "group": "Lineage",
     "iconUrl": "assets/img/lineage/sione_s_temper.webp",
     "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Requires: Level 65\nGain 1 Wildshards on casting Supported Spells\nSupported Skills have a 20% chance to fire 8 additional Projectiles in a circle per Wildshard All Wildshards are lost when Supported Skills fire Projectiles in a circle"
-    }
+    "height": 1
   },
   {
     "id": "Guatelitzi's Ablation",
@@ -8013,10 +8004,7 @@
     "group": "Lineage",
     "iconUrl": "assets/img/lineage/tul_s_stillness.webp",
     "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Requires: Level 65\nChaos Damage from Hits with Supported Skills also Contributes to Freeze Buildup\nSupported Skills Gain 40% of Cold Damage as Extra Chaos Damage"
-    }
+    "height": 1
   },
   {
     "id": "Uul-Netol's Embrace",
@@ -8349,10 +8337,7 @@
     "group": "Lineage",
     "iconUrl": "assets/img/lineage/prototype_seventeen.webp",
     "width": 1,
-    "height": 1,
-    "tooltip": {
-      "description": "Requires: Level 65\nSupported Skills get 20% increased Critical Hit chance per 5 Rage\nLose all Rage when you deal a Critical Hit with Supported Skills"
-    }
+    "height": 1
   },
   {
     "id": "Seraph's Heart",
@@ -9083,7 +9068,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Requires: Level 65\n🔹Variations: \n• +(30—40) to maximum Runic Ward\n• 🔹Variations:\n• +(2—3)% to Maximum Cold Resistance\n• +(1—2) to Level of all Cold Skills\n• (15—20)% increased maximum Runic Ward"
+      "description": "Requires: Level 65\n🔹Variations:\n• +(30—40) to maximum Runic Ward\n• +(2—3)% to Maximum Cold Resistance\n• +(1—2) to Level of all Cold Skills\n• (15—20)% increased maximum Runic Ward"
     }
   },
   {
@@ -9659,7 +9644,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Requires: Level 1\nInflict Abyssal Wasting on Hit\n(20—30)% reduced Presence Area of Effect\n(20—30)% reduced Light Radius\n🔹Variations: \n• 🔹Variations:\n• 🔹Variations:\n• 🔹Variations:\n• [Can gain 1 custom Desecrated Modifiers]\n• [Can gain 2 custom Desecrated Modifiers]\n• [Can gain 3 custom Desecrated Modifiers]\n• [Can gain 4 custom Desecrated Modifiers]"
+      "description": "Requires: Level 1\nInflict Abyssal Wasting on Hit\n(20—30)% reduced Presence Area of Effect\n(20—30)% reduced Light Radius\n🔹Variations:\n• [Can gain 1 custom Desecrated Modifiers]\n• [Can gain 2 custom Desecrated Modifiers]\n• [Can gain 3 custom Desecrated Modifiers]\n• [Can gain 4 custom Desecrated Modifiers]"
     }
   },
   {
@@ -9839,7 +9824,7 @@
     "width": 1,
     "height": 1,
     "tooltip": {
-      "description": "Requires: Level 35\n🔹Variations: \n• 🔹Variations:\n• +(12—16)% to Fire and Cold Resistances\n• +(12—16)% to Fire and Lightning Resistances\n• +(12—16)% to Cold and Lightning Resistances"
+      "description": "Requires: Level 35\n🔹Variations:\n• +(12—16)% to Fire and Cold Resistances\n• +(12—16)% to Fire and Lightning Resistances\n• +(12—16)% to Cold and Lightning Resistances"
     }
   },
   {

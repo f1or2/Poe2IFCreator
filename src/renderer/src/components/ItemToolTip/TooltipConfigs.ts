@@ -8,6 +8,7 @@ export const BASE_CATEGORIES = [
   'Equipment', 'Talisman', 'Buckler', 'Sceptre', 'Helmet', 'Shield', 'Quiver',
   'Amulet', 'Armour', 'Weapon', 'Staff', 'Gloves', 'Boots', 'Ring', 'Bow',
   'Wand', 'Belt', 'Foci', 'Spear', 'Focus', 'Crossbow', 'Grants Skill',
+  'Quarterstaves', 'Staves'
 ];
 
 const itemSlotWord = `(?:${BASE_CATEGORIES.join('|')})s?`;
@@ -46,7 +47,8 @@ const EQUIP_SPLIT_KEYWORDS = [
   'Projectiles', 'Reflects', 'Skills', 'All Damage', 'Regenerate',
   'Wind Skills', 'Curses', 'Minions', 'Using',  'Spells', 'This item',
   'Inflict', 'Damage Penetrates', 'Blind', 'Critical hits', 'Trigger',
-  'All Mage', 'Legacy of Mages Legacy', 'Flasks gain', 'Runic Ward'
+  'All Mage', 'Legacy of Mages Legacy', 'Flasks gain', 'Runic Ward', 'Take',
+  'Lightning Damage of Enemies'
 ];
 
 const EQUIP_DONT_SPLIT = [
@@ -74,7 +76,12 @@ export const EQUIPMENT_CONFIG: TooltipFormatConfig = {
     new RegExp(`(?<=[a-zA-Z%\\d\\]])\\s+(?=Withered)`, 'gi'),
     new RegExp(`(?<=[a-zA-Z%\\d\\]])\\s+(?=Legacy of Mages)`, 'gi'),
     new RegExp(`(?<=[a-zA-Z\\d\\)])\\s+(?=Has Charm Slots)`, 'gi'),
-    new RegExp(`(?<=[a-zA-Z\\)])\\s+(?=Has 2 Augment)`, 'gi')
+    new RegExp(`(?<=[a-zA-Z\\)])\\s+(?=Has 2 Augment)`, 'gi'),
+    new RegExp(`(?<=[a-zA-Z%\\d\\]])(?<!\\bagainst\\b)\\s+(?=You have\\b)`, 'gi'),
+    new RegExp(`(?<=[a-zA-Z\\]])(?<!\\b(?:have|has|gain|gains|grant|grants|get|gets)\\b)\\s+(?=\\(\\d+[—-]\\d+\\)%\\s+(?:increased|reduced|chance|more|less))`, 'gi'),
+    new RegExp(`(?<=[a-zA-Z\\d\\)])\\s+(?=Has \\d+ Jewel Socket)`, 'gi'),
+    new RegExp(`(?<=[a-zA-Z%\\d\\]])\\s+(?=Hits against\\b)`, 'gi'),
+    new RegExp(`(?<=[a-zA-Z%\\d\\]])\\s+(?=Wind Skills\\b)`, 'gi'),
 
   ]
 };

@@ -36,7 +36,7 @@ import { helmetsTarget } from './targets/helmets.mjs';
 // 3. ЗБИРАННЯ В ОДИН МАСИВ ДЛЯ ЦИКЛУ
 // ==========================================
 const SCRAPE_TARGETS = [
-  /*currencyTarget, 
+  currencyTarget, 
   expeditionLogbookTarget,
   mapFragmentsTarget,
   pinnacleKeysTarget,
@@ -50,7 +50,7 @@ const SCRAPE_TARGETS = [
   templeTarget,
   lineageTarget,
   amuletsTarget, 
-  ringsTarget,*/ 
+  ringsTarget,
   beltsTarget,
   //helmetsTarget
 ];
