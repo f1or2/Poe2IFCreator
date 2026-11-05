@@ -1,17 +1,16 @@
 import { 
   removeClassPrefixes, 
-  removeSystemInstructions,
-  cleanEngineStats,
-  removeDuplicateStats,
-  formatEquipBreaks
 } from '../textUtils.mjs';
 
 const SELECTORS = [
-  '.explicitMod', '.implicitMod', '.requirements'
+  '.explicitMod', '.implicitMod', '.requirements', '.property',
 ].join(', ');
 
 const BAN_KEYWORDS = [
   'dnt-unused',
+  "wildwood's gifts",
+  'runeforged',
+  'runemastered'
 ];
 
 const CUSTOM_SIZES = {};
@@ -23,15 +22,10 @@ function formatDescription(text, targetConfig) {
   const prefixesToClean = targetConfig.classPrefixes || [autoPrefix, targetConfig.categoryId];
   
   text = removeClassPrefixes(text, prefixesToClean);
-  text = removeSystemInstructions(text);
-  text = cleanEngineStats(text);
-  text = removeDuplicateStats(text);
   
   text = text.replace(/\n?Support Requirements:\s*\+\d+\s+(?:Int|Str|Dex)/gi, '');
   text = text.replace(/[ \t]{2,}/g, ' '); 
   text = text.replace(/\n\s*\n+/g, '\n'); 
-  
-  text = formatEquipBreaks(text);
   
   return text.trim();
 }
@@ -40,9 +34,14 @@ export const helmetsTarget = {
   url: '/us/Helmets', 
   categoryId: 'Helmet', 
   folder: 'helmets',
-  useMergeVariations: true,
+  useMergeVariations: false,
   formatDescriptionFn: formatDescription,
   selectors: SELECTORS,
+  classPrefixes: [
+    'Helmets',
+    'Ezomyte Helmets',
+    'Vaal Helmets',
+  ],
 
   getDimensions: (name = '') => {
     const lowerName = name.toLowerCase();

@@ -12,6 +12,8 @@ const SELECTORS = [
 
 const BAN_KEYWORDS = [
   'dnt-unused',
+  'runeforged',
+  'runemastered'
 ];
 
 const CUSTOM_SIZES = {};

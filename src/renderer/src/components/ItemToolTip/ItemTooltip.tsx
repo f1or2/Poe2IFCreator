@@ -1,7 +1,7 @@
 import React, { useLayoutEffect, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom'; 
 import './ItemTooltip.css';
-import { KEYWORD_REGEX, getLabelColor, getConfigForCategory, TooltipFormatConfig } from './TooltipConfigs';
+import { HIGHLIGHT_REGEX, getLabelColor } from './TooltipConfigs';
 
 export interface ItemTooltipData {
   description?: string;
@@ -23,108 +23,116 @@ interface FormattedTooltipProps {
   text: string;
   isUnique: boolean;
   categoryId?: string;
-  config: TooltipFormatConfig;
 }
 
-export const FormattedTooltipDescription: React.FC<FormattedTooltipProps> = ({ text, config }) => {
-  let cleanedText = text
-    .replace(/[\r\n]+/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+export const FormattedTooltipDescription: React.FC<FormattedTooltipProps> = ({ text }) => {
+  // 1. Склеюємо Requires, ТІЛЬКИ якщо наступний рядок починається з цифри атрибута (наприклад "7 Str, 7 Dex")
+  const normalizedText = text.replace(
+    /(Requires:[^\n]+)\n\s*([0-9]+\s*(?:Str|Dex|Int)\b[^\n]*)/gi,
+    '$1, $2'
+  );
 
-  // 1. Базові переноси
-  cleanedText = cleanedText.replace(/\s+(Bonded:|Armour:|Evasion Rating:|Energy Shield:|Block Chance:|Spirit:|Requires:|Physical Damage:|Fire Damage:|Cold Damage:|Lightning Damage:|Chaos Damage:|Critical Hit Chance:|Attacks per Second:|Reload Time:)/gi, '\n$1');
-  cleanedText = cleanedText.replace(/(Requires:\s*[A-Za-z0-9,\s]+?)\s+(?=[A-Z\+\-\(])/gi, '$1\n');
-  cleanedText = cleanedText.replace(/\s*🔹\s*/g, '\n🔹 ');
-  cleanedText = cleanedText.replace(/(Has Charm Slots)\s+/gi, '$1\n');
-  cleanedText = cleanedText.replace(/\s*•\s*/g, '\n• ');
-
-  // 2. Розбиття за ключовими словами
-  if (config.splitKeywordsRegex) {
-    cleanedText = cleanedText.replace(config.splitKeywordsRegex, '\n');
-  }
-
-// 3. Специфічні патерни (застосовуються для всіх конфігів, де вони є)
-  if (config.splitPatterns && config.splitPatterns.length > 0) {
-    config.splitPatterns.forEach(pattern => {
-      cleanedText = cleanedText.replace(pattern, '\n');
-    });
-  }
-
-  // ==========================================
-  // РОЗДІЛЕННЯ НА ОСНОВНУ ТА BONDED СЕКЦІЇ
-  // ==========================================
-  const splitByBonded = cleanedText.split(/(?=Bonded:)/i);
-  const mainText = splitByBonded[0];
+  // 2. Розбиваємо текст на секції Bonded
+  const splitByBonded = normalizedText.split(/(?=Bonded\s*:)/i);
   
+  const mainText = splitByBonded[0]?.trim();
   const bondedText = splitByBonded.length > 1 
-    ? splitByBonded.slice(1).join(' ').replace(/Bonded:/i, '').trim() 
+    ? splitByBonded.slice(1).join(' ').replace(/Bonded\s*:/i, '').trim() 
     : null;
 
-  const parseSection = (sectionText: string) => {
-    if (!sectionText) return { intro: '', mods: [] };
-    const parts = sectionText.split(KEYWORD_REGEX);
-    const intro = parts[0]?.trim();
-    const mods: { label: string; value: string }[] = [];
-    
-    for (let i = 1; i < parts.length; i += 2) {
-      mods.push({ label: parts[i].trim(), value: parts[i + 1]?.trim() || '' });
-    }
-    return { intro, mods };
-  };
+  // Функція для рендерингу одного рядка тексту
+  const renderLine = (line: string, index: number, isBondedSection: boolean) => {
+    const trimmedLine = line.trim();
+    if (!trimmedLine) return null;
 
-  const mainSection = parseSection(mainText);
-  const bondedSection = bondedText ? parseSection(bondedText) : null;
+    const isRequires = trimmedLine.startsWith('Requires:');
+    const isVarMarker = trimmedLine.startsWith('🔹');
+    const isVariation = trimmedLine.startsWith('•');
+    const isBaseProperty = /^(Armour|Evasion Rating|Energy Shield|Block Chance|Physical Damage|Fire Damage|Cold Damage|Lightning Damage|Chaos Damage|Critical Hit Chance|Attacks per Second|Reload Time):/i.test(trimmedLine);
 
-const renderIntro = (introText: string, isBondedSection: boolean = false) => {
-    if (!introText) return null;
-    return introText.split('\n').map((line, index) => {
-      const isRequires = line.trim().startsWith('Requires:');
-      const isVarMarker = line.trim().startsWith('🔹');
-      const isVariation = line.trim().startsWith('•');
-
+    // СПЕЦІАЛЬНИЙ РЕНДЕР ДЛЯ РЯДКА REQUIRES (з кольорами атрибутів)
+    if (isRequires) {
+      const parts = trimmedLine.split(/(Str|Dex|Int)/g);
+      const formattedRequires = parts.map((part, i) => {
+        if (part === 'Str') return <span key={i} style={{ color: '#d15353' }}>{part}</span>; 
+        if (part === 'Dex') return <span key={i} style={{ color: '#74b254' }}>{part}</span>; 
+        if (part === 'Int') return <span key={i} style={{ color: '#3a62a7' }}>{part}</span>; 
+        return <React.Fragment key={i}>{part}</React.Fragment>;
+      });
       return (
-        <div 
-          key={index} 
-          style={{ 
-            color: isRequires ? 'rgba(255, 255, 255, 0.35)' : (isVarMarker ? '#a38d6d' : undefined), 
-            fontSize: isRequires ? '1.0em' : undefined, 
-            fontStyle: isBondedSection ? 'italic' : 'normal',
-            marginLeft: isVariation ? '12px' : '0px', 
-            marginTop: isVarMarker ? '10px' : '0px', 
-            fontWeight: isVarMarker ? 'bold' : 'normal',
-            opacity: isVariation ? 0.9 : 1
-          }}
-        >
-          {line}
+        <div key={index} style={{ color: 'rgba(255, 255, 255, 0.35)', fontSize: '1.0em', whiteSpace: 'pre-line' }}>
+          {formattedRequires}
         </div>
       );
-    });
+    }
+
+// СПЕЦІАЛЬНИЙ РЕНДЕР ДЛЯ БАЗОВИХ ВЛАСТИВОСТЕЙ (Armour, Evasion, Shield тощо)
+    const basePropertyMatch = trimmedLine.match(
+      /^(Armour|Evasion Rating|Energy Shield|Block Chance|Spirit|Physical Damage|Fire Damage|Cold Damage|Lightning Damage|Chaos Damage|Critical Hit Chance|Attacks per Second|Reload Time)\s*:\s*([+-]?(?:\(?\s*\d+(?:\.\d+)?\s*[—–-]\s*\d+(?:\.\d+)?\s*\)?|\d+(?:\.\d+)?)\s*%?)$/i
+    );
+
+    if (basePropertyMatch) {
+      const [, label, value] = basePropertyMatch;
+      return (
+        <div key={index} style={{ fontSize: '1.0em', whiteSpace: 'pre-line' }}>
+          <span style={{ color: '#e5a93c', fontWeight: 600 }}>{label}: </span>
+          <span style={{ color: '#ffffff' }}>{value}</span>
+        </div>
+      );
+    }
+
+    // ЛОГІКА ДЛЯ ВСІХ ІНШИХ РЯДКІВ
+    let textColor: string | undefined = undefined;
+    if (isVarMarker) textColor = '#a38d6d';
+    else if (isBaseProperty) textColor = '#8888ff';
+
+    // Функція підсвічування ключових слів в межах рядка
+    const renderLineWithHighlight = (str: string) => {
+      if (!str) return str;
+      const parts = str.split(HIGHLIGHT_REGEX); 
+      if (parts.length === 1) return str; 
+
+      return parts.map((part, i) => {
+        if (i % 2 === 1) {
+          return (
+            <span key={i} style={{ color: getLabelColor(part), fontWeight: 600, marginRight: '4px' }}>
+              {part}
+            </span>
+          );
+        }
+        return <React.Fragment key={i}>{part}</React.Fragment>;
+      });
+    };
+
+    return (
+      <div 
+        key={index} 
+        style={{ 
+          color: textColor, 
+          fontSize: isBaseProperty ? '1.0em' : undefined, 
+          fontStyle: isBondedSection ? 'italic' : 'normal',
+          marginLeft: isVariation ? '12px' : '0px', 
+          marginTop: isVarMarker ? '10px' : '0px', 
+          fontWeight: isVarMarker ? 'bold' : 'normal',
+          opacity: isVariation ? 0.9 : 1,
+          filter: isBondedSection ? 'brightness(0.85)' : 'none',
+          whiteSpace: 'pre-line' 
+        }}
+      >
+        {renderLineWithHighlight(trimmedLine)}
+      </div>
+    );
   };
 
   return (
     <div className="tooltip-description-text">
-      {mainSection.intro && (
+      {mainText && (
         <div className="poe-tooltip-intro">
-          {renderIntro(mainSection.intro)}
-        </div>
-      )}
-      {mainSection.mods.length > 0 && (
-        <div className="poe-tooltip-mods">
-          {mainSection.mods.map((mod, index) => (
-            <div key={`main-${index}`} className="poe-mod-row">
-              <span style={{ color: getLabelColor(mod.label), fontWeight: 600, marginRight: '4px' }}>
-                {mod.label}
-              </span>
-              <span className="poe-mod-value" style={{ whiteSpace: 'pre-line' }}>
-                {mod.value}
-              </span>
-            </div>
-          ))}
+          {mainText.split('\n').map((line, idx) => renderLine(line, idx, false))}
         </div>
       )}
 
-      {bondedSection && (
+      {bondedText && (
         <div 
           className="poe-tooltip-bonded-section" 
           style={{ 
@@ -136,40 +144,19 @@ const renderIntro = (introText: string, isBondedSection: boolean = false) => {
         >
           <div 
             className="poe-tooltip-bonded-title" 
-            style={{ color: '#a38d6d', textAlign: 'center', marginBottom: '6px', fontWeight: 'bold' }}
+            style={{ color: '#e5a93c', textAlign: 'center', marginBottom: '6px', fontWeight: 'bold' }}
           >
             Bonded:
           </div>
           
-          {bondedSection.intro && (
-            <div className="poe-tooltip-intro">
-              {renderIntro(bondedSection.intro, true)}
-            </div>
-          )}
-          
-          {bondedSection.mods.length > 0 && (
-            <div className="poe-tooltip-mods">
-              {bondedSection.mods.map((mod, index) => (
-                <div key={`bonded-${index}`} className="poe-mod-row poe-bonded-row">
-                  <span style={{ color: getLabelColor(mod.label), fontWeight: 600, marginRight: '4px' }}>
-                    {mod.label}
-                  </span>
-                  <span 
-                    className="poe-mod-value" 
-                    style={{ whiteSpace: 'pre-line', fontStyle: 'italic', filter: 'brightness(0.85)' }} 
-                  >
-                    {mod.value}
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
+          <div className="poe-tooltip-intro">
+            {bondedText.split('\n').map((line, idx) => renderLine(line, idx, true))}
+          </div>
         </div>
       )}
     </div>
   );
 };
-
 // ============================================================================
 // ГОЛОВНИЙ КОМПОНЕНТ
 // ============================================================================
@@ -212,8 +199,6 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({ name, group, categoryI
 
   if (typeof document === 'undefined') return null;
 
-  const currentFormatConfig = getConfigForCategory(categoryId);
-
   return createPortal(
     <div
       ref={tooltipRef}
@@ -233,7 +218,6 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({ name, group, categoryI
             text={tooltip.description} 
             isUnique={isItemUnique}
             categoryId={categoryId}
-            config={currentFormatConfig} 
           />
         </div>
       )}

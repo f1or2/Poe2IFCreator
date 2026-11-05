@@ -9,7 +9,7 @@ const SELECTORS = [
 
 // 2. Виносимо заборонені слова в чистий масив
 const BAN_KEYWORDS = [
-  "artificer's orb", 'darkness enthroned fine belt', 'essence of horror', 'huntress', 'orb of extraction', 'spirit walker', 'dnt-unused'
+  "artificer's orb", 'darkness enthroned fine belt', 'essence of horror', 'huntress', 'orb of extraction', 'spirit walker', 'dnt-unused', 'sovereign alloy'
 ];
 
 // 3. додаємо targetConfig

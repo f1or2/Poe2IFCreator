@@ -155,3 +155,15 @@
   font-weight: bold;
   box-shadow: inset 0 -2px 0 rgba(255, 255, 255, 0.2); /* Легке підсвічування знизу */
 }
+
+/* Підсвічування рамки та тексту при збігу */
+.base-tab-button.has-match, .unique-tab-button.has-match {
+  border-color: #e5a93c;
+  color: #e5a93c;
+}
+
+/* Якщо підвкладка із збігом зараз активна, зберігаємо золоту рамку */
+.base-tab-button.active.has-match, .unique-tab-button.active.has-match {
+  border-color: #e5a93c;
+  background-color: rgba(229, 169, 60, 0.1); 
+}

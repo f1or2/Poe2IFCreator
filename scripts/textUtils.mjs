@@ -44,7 +44,6 @@ export function removeDuplicateStats(text) {
 
 export function cleanEngineStats(text) {
   let res = text.replace(/\s*(?:ignore actor scale|stance movement speed)\s*/gi, ' ');
-  // Жорсткий список класів, щоб не з'їдало статі!
   res = res.replace(/Item Class:\s*(?:Helmets|Body Armours|Boots|Gloves|Amulets|Rings|Belts|Weapons|Shields|Quivers|Focuses|Maces|Swords|Axes|Bows|Crossbows|Staves|Wands|Sceptres|Daggers|Claws|Flasks|Jewels|Relics)\b/gi, ' ');
   return res.replace(/\s+,\s+/g, ', ');
 }

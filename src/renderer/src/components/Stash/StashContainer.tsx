@@ -87,6 +87,22 @@ export const StashContainer: React.FC = () => {
     if (category === 'sekhema' || group.includes('sekhema')) {
       targetTabs.push('Sekhema');
     }
+    if (category === 'pinnacle keys' || group.includes('The Arbiter of Ash') || group.includes('The Arbiter of Divinity')) {
+      targetTabs.push('Base Pinnacle Keys');
+    }
+    if (group === 'base') {
+      targetTabs.push('Base');
+    }
+    if (group === 'unique') {
+      targetTabs.push('Unique');
+    }
+    if (category === 'lineage' || group.includes('lineage')) {
+      targetTabs.push('Lineage');
+    }
+    if (category === 'temple' || group.includes('temple')) {
+      targetTabs.push('Temple');
+    }
+
     for (const tab of TABS) {
       if (tab.id.toLowerCase() === category && !targetTabs.includes(tab.id)) {
         targetTabs.push(tab.id);
