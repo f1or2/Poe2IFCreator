@@ -12,6 +12,8 @@ const UNIQUE_CATEGORIES = [
   { id: 'Amulet', label: 'Amulets' },
   { id: 'Belt', label : 'Belts' },
   { id: 'Helmet', label: 'Helmets' },
+  { id: 'Glove', label: 'Gloves' },
+  { id: 'Boot', label: 'Boots' }
 ];
 
 export const UniqueTab: React.FC = () => {

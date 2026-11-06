@@ -12,19 +12,17 @@ const BASE_CATEGORIES = [
   { id: 'Amulet', label: 'Amulets' },
   { id: 'Belt', label: 'Belts' },
   { id: 'Helmet', label: 'Helmets' },
+  { id: 'Glove', label: 'Gloves' },
+  { id: 'Boot', label: 'Boots' }
 ];
 
 export const BaseTab: React.FC = () => {
   const selection = useStashSlotSelection();
   const items = itemsData as ItemRecord[];
   
-  // ДОДАНО: Отримуємо пошуковий запит
   const searchQuery = useSearchQuery(); 
-
-  // 2. Стан для збереження поточної активної вкладки (за замовчуванням 'Ring')
   const [activeCategory, setActiveCategory] = useState<string>('Ring');
 
-  // ДОДАНО: Знаходимо категорії, в яких є збіги з пошуком
   const matchingCategories = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
     const matches = new Set<string>();

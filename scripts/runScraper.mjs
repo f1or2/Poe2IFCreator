@@ -31,6 +31,8 @@ import { amuletsTarget } from './targets/amulets.mjs';
 import { ringsTarget } from './targets/rings.mjs';
 import { beltsTarget } from './targets/belts.mjs';
 import { helmetsTarget } from './targets/helmets.mjs';
+import { glovesTarget } from './targets/gloves.mjs';
+import { bootsTarget } from './targets/boots.mjs';
 
 // ==========================================
 // 3. ЗБИРАННЯ В ОДИН МАСИВ ДЛЯ ЦИКЛУ
@@ -51,8 +53,10 @@ const SCRAPE_TARGETS = [
   lineageTarget,
   amuletsTarget, 
   ringsTarget,
-  beltsTarget,*/
-  helmetsTarget
+  beltsTarget,
+  helmetsTarget,
+  glovesTarget*/
+  bootsTarget
 ];
 
  async function fetchItemTooltip(hoverUrl, targetConfig) {

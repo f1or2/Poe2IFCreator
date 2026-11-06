@@ -33,6 +33,8 @@ const FOLDER_RULES: FolderRule[] = [
   { cat: 'amulet', folder: 'amulets' },
   { cat: 'belt', folder: 'belts' },
   { cat: 'helmet', folder: 'helmets' },
+  { cat: 'glove', folder: 'gloves' },
+  { cat: 'boot', folder: 'boots' },
 
 ];
 
