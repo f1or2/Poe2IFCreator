@@ -167,3 +167,46 @@
   border-color: #e5a93c;
   background-color: rgba(229, 169, 60, 0.1); 
 }
+
+/* Контейнер навігації (зовнішній) */
+.unique-tabs-navigation,
+.base-tabs-navigation {
+  width: 100%;
+  position: relative;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
+  margin-bottom: 16px;
+ 
+}
+
+/* Внутрішній блок, який власне скролиться */
+.tabs-scroll-wrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px; /* Відстань між кнопками */
+  padding-bottom: 8px; /* Трохи місця знизу */
+  
+  /* Увімкнення горизонтального скролу */
+  overflow-x: auto;
+  overflow-y: hidden;
+  
+  /* Плавний скрол на мобільних */
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Приховуємо стандартний повзунок (scrollbar), залишаючи функцію скролу */
+.tabs-scroll-wrapper::-webkit-scrollbar {
+  display: none; 
+}
+.tabs-scroll-wrapper {
+  -ms-overflow-style: none; 
+  scrollbar-width: none;  
+}
+
+/* Забороняємо кнопкам стискатися */
+.unique-tab-button,
+.base-tab-button {
+  flex-shrink: 0; 
+  white-space: nowrap;
+}

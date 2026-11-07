@@ -8,7 +8,8 @@ export const BASE_CATEGORIES = [
   'Equipment', 'Talisman', 'Buckler', 'Sceptre', 'Helmet', 'Shield', 'Quiver',
   'Amulet', 'Armour', 'Weapon', 'Staff', 'Gloves', 'Boots', 'Ring', 'Bow',
   'Wand', 'Belt', 'Foci', 'Spear', 'Focus', 'Crossbow', 'Grants Skill',
-  'Quarterstaves', 'Staves', 'Mace'
+  'Quarterstaves', 'Staves', 'Mace', 'Physical Damage', 'Fire Damage', 'Lightning Damage',
+  'Cold Damage',
 ];
 
 const itemSlotWord = `(?:${BASE_CATEGORIES.join('|')})s?`;

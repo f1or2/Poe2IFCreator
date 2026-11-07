@@ -35,7 +35,23 @@ const FOLDER_RULES: FolderRule[] = [
   { cat: 'helmet', folder: 'helmets' },
   { cat: 'glove', folder: 'gloves' },
   { cat: 'boot', folder: 'boots' },
-
+  { cat: 'body armour', folder: 'body_armours' },
+  { cat: 'shield', folder: 'shields' },
+  { cat: 'focus', folder: 'foci' },
+  { cat: 'flask', folder: 'flasks'},
+  { cat: 'wand', folder: 'wands'},
+  { cat: 'one hand mace', folder: 'one_hand_maces' },
+  { cat: 'two hand mace', folder: 'two_hand_maces' },
+  { cat: 'crossbow', folder: 'crossbows' },
+  { cat: 'bow', folder: 'bows' },
+  { cat: 'quiver', folder : 'quivers' },
+  { cat: 'quarterstave', folder: 'quarterstaves' },
+  { cat: 'stave', folder: 'staves'},
+  { cat: 'talisman', folder: 'talismans' },
+  { cat: 'spear', folder: 'spears'},
+  { cat: 'sceptre', folder: 'sceptres'},
+  { cat: 'one hand sword', folder: 'one_hand_swords' },
+  { cat: 'two hand sword', folder: 'two_hand_swords'}
 ];
 
 export const getItemIconUrl = (id: string, categoryId: string, group?: string): string => {

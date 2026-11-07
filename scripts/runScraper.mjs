@@ -33,6 +33,25 @@ import { beltsTarget } from './targets/belts.mjs';
 import { helmetsTarget } from './targets/helmets.mjs';
 import { glovesTarget } from './targets/gloves.mjs';
 import { bootsTarget } from './targets/boots.mjs';
+import { bodyArmourTarget } from './targets/body.mjs';
+import { shieldTarget } from './targets/shield.mjs';
+import { focusTarget } from './targets/focus.mjs';
+import { flasksTarget} from './targets/flasks.mjs'
+import { wandsTarget} from './targets/wands.mjs'
+import { twoHMacesTarget } from './targets/twoHMace.mjs';
+import { oneHMacesTarget } from './targets/oneHMace.mjs';
+import { bowsTarget } from './targets/bows.mjs';
+import { quiversTarget } from './targets/quivers.mjs';
+import { stavesTarget } from './targets/staves.mjs';
+import { quarterstavesTarget } from './targets/quarterstaves.mjs';
+import { talismansTarget } from './targets/talismans.mjs';
+import { spearsTarget} from './targets/spears.mjs';
+import { sceptresTarget} from './targets/sceptres.mjs';
+import { crossbowsTarget } from './targets/crossbows.mjs';
+import { oneHSwordsTarget } from './targets/oneHSwords.mjs';
+import { twoHSwordsTarget} from './targets/twoHSwords.mjs'
+
+
 
 // ==========================================
 // 3. ЗБИРАННЯ В ОДИН МАСИВ ДЛЯ ЦИКЛУ
@@ -55,8 +74,25 @@ const SCRAPE_TARGETS = [
   ringsTarget,
   beltsTarget,
   helmetsTarget,
-  glovesTarget*/
-  bootsTarget
+  glovesTarget,
+  bootsTarget,
+  bodyArmourTarget,
+  shieldTarget,
+  focusTarget,
+  flasksTarget,
+  wandsTarget
+  oneHMacesTarget,
+  twoHMacesTarget
+  bowsTarget,
+  quiversTarget,
+  stavesTarget,
+  quarterstavesTarget,
+  talismansTarget,
+  spearsTarget,
+  sceptresTarget,
+  crossbowsTarget,*/
+  oneHSwordsTarget,
+  twoHSwordsTarget,
 ];
 
  async function fetchItemTooltip(hoverUrl, targetConfig) {
@@ -134,11 +170,23 @@ async function scrapeItemClass(targetConfig) {
   fs.mkdirSync(targetDir, { recursive: true });
 
   const $ = await fetchPage(url);
-const rawLinks = $('a[data-hover]').not('.KeywordPopups').filter((_, el) => {
+  
+  const containerSelector = targetConfig.containerSelector || 'body';
+  const rawLinks = $(containerSelector).find('a[data-hover]').not('.KeywordPopups').filter((_, el) => {
     const hover = $(el).attr('data-hover') || ''; const href = $(el).attr('href') || ''; const text =$(el).text().trim();
-    if (/passivetree|passiveskill|subtree|keystone|notable|monster|npc|boss/i.test(hover + href)) return false;
-    return text.length > 0 && (hover.includes('BaseItemTypes') || hover.includes('Omen') || href.includes('Omen_') || href.includes('/us/'));
+    if (/passivetree|passiveskill|subtree|keystone|notable|monster|npc|boss|skill|gem|buff|spell|ascendancy|character|class/i.test(hover + href)) return false;
+    return text.length > 0 && (
+        hover.includes('BaseItemTypes') || 
+        hover.includes('UniqueArmours') ||
+        hover.includes('UniqueWeapons') ||
+        hover.includes('UniqueItems') ||
+        hover.includes('UniqueFlasks') ||
+        hover.includes('Omen') || 
+        href.includes('Omen_') || 
+        href.includes('/us/')
+    );
   }).toArray();
+  
   const seenUrls = new Set();
   const itemLinks = rawLinks.filter((el) => {
     const uniqueKey = targetConfig.useMergeVariations 

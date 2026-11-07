@@ -10,8 +10,6 @@ const BAN_KEYWORDS = [
   'dnt-unused',
   'runeforged',
   'runemastered',
-  'decompose',
-  'black powder blitz',
 ];
 
 const CUSTOM_SIZES = {};
