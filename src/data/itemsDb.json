@@ -23419,5 +23419,2009 @@
     "tooltip": {
       "description": "Physical Damage: 72-119\nCritical Hit Chance: 5%\nAttacks per Second: 1.3\nWeapon Range: 1.6\nRequires: Level 65, 63 Str, 63 Dex"
     }
+  },
+  {
+    "id": "Dull Hatchet",
+    "name": "Dull Hatchet",
+    "categoryId": "One Hand Axe",
+    "group": "Base",
+    "iconUrl": "assets/img/one_hand_axes/dull_hatchet.webp",
+    "width": 2,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 4-10\nCritical Hit Chance: 5%\nAttacks per Second: 1.5\nWeapon Range: 1.3"
+    }
+  },
+  {
+    "id": "Hook Axe",
+    "name": "Hook Axe",
+    "categoryId": "One Hand Axe",
+    "group": "Base",
+    "iconUrl": "assets/img/one_hand_axes/hook_axe.webp",
+    "width": 2,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 5-14\nCritical Hit Chance: 5%\nAttacks per Second: 1.45\nWeapon Range: 1.3\nRequires: Level 4, 9 Str\nGrants 1 Rage on Hit"
+    }
+  },
+  {
+    "id": "Bearded Axe",
+    "name": "Bearded Axe",
+    "categoryId": "One Hand Axe",
+    "group": "Base",
+    "iconUrl": "assets/img/one_hand_axes/bearded_axe.webp",
+    "width": 2,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 8-21\nCritical Hit Chance: 5%\nAttacks per Second: 1.45\nWeapon Range: 1.3\nRequires: Level 10, 17 Str, 9 Dex"
+    }
+  },
+  {
+    "id": "Extended Cleaver",
+    "name": "Extended Cleaver",
+    "categoryId": "One Hand Axe",
+    "group": "Base",
+    "iconUrl": "assets/img/one_hand_axes/extended_cleaver.webp",
+    "width": 2,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 8-25\nCritical Hit Chance: 5%\nAttacks per Second: 1.5\nWeapon Range: 1.3\nRequires: Level 16, 25 Str, 12 Dex\nHas no Accuracy Penalty from Range"
+    }
+  },
+  {
+    "id": "Bandit Hatchet",
+    "name": "Bandit Hatchet",
+    "categoryId": "One Hand Axe",
+    "group": "Base",
+    "iconUrl": "assets/img/one_hand_axes/bandit_hatchet.webp",
+    "width": 2,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 13-31\nCritical Hit Chance: 5%\nAttacks per Second: 1.5\nWeapon Range: 1.3\nRequires: Level 20, 30 Str, 14 Dex"
+    }
+  },
+  {
+    "id": "Crescent Axe",
+    "name": "Crescent Axe",
+    "categoryId": "One Hand Axe",
+    "group": "Base",
+    "iconUrl": "assets/img/one_hand_axes/crescent_axe.webp",
+    "width": 2,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 18-37\nCritical Hit Chance: 6.5%\nAttacks per Second: 1.4\nWeapon Range: 1.3\nRequires: Level 26, 38 Str, 17 Dex"
+    }
+  },
+  {
+    "id": "Carving Hatchet",
+    "name": "Carving Hatchet",
+    "categoryId": "One Hand Axe",
+    "group": "Base",
+    "iconUrl": "assets/img/one_hand_axes/carving_hatchet.webp",
+    "width": 2,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 19-44\nCritical Hit Chance: 5%\nAttacks per Second: 1.5\nWeapon Range: 1.3\nRequires: Level 33, 47 Str, 20 Dex"
+    }
+  },
+  {
+    "id": "Sacrificial Axe",
+    "name": "Sacrificial Axe",
+    "categoryId": "One Hand Axe",
+    "group": "Base",
+    "iconUrl": "assets/img/one_hand_axes/sacrificial_axe.webp",
+    "width": 2,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 20-42\nCritical Hit Chance: 5%\nAttacks per Second: 1.5\nWeapon Range: 1.3\nRequires: Level 37, 52 Str, 22 Dex\nGain (28—35) Mana per enemy killed"
+    }
+  },
+  {
+    "id": "Boarding Hatchet",
+    "name": "Boarding Hatchet",
+    "categoryId": "One Hand Axe",
+    "group": "Base",
+    "iconUrl": "assets/img/one_hand_axes/boarding_hatchet.webp",
+    "width": 2,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 24-55\nCritical Hit Chance: 5%\nAttacks per Second: 1.55\nWeapon Range: 1.3\nRequires: Level 45, 63 Str, 26 Dex"
+    }
+  },
+  {
+    "id": "Fury Cleaver",
+    "name": "Fury Cleaver",
+    "categoryId": "One Hand Axe",
+    "group": "Base",
+    "iconUrl": "assets/img/one_hand_axes/fury_cleaver.webp",
+    "width": 2,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 30-62\nCritical Hit Chance: 5%\nAttacks per Second: 1.55\nWeapon Range: 1.3\nRequires: Level 48, 67 Str, 27 Dex\n10% increased Damage taken"
+    }
+  },
+  {
+    "id": "Battle Axe",
+    "name": "Battle Axe",
+    "categoryId": "One Hand Axe",
+    "group": "Base",
+    "iconUrl": "assets/img/one_hand_axes/battle_axe.webp",
+    "width": 2,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 28-65\nCritical Hit Chance: 5%\nAttacks per Second: 1.5\nWeapon Range: 1.3\nRequires: Level 52, 72 Str, 29 Dex"
+    }
+  },
+  {
+    "id": "Profane Cleaver",
+    "name": "Profane Cleaver",
+    "categoryId": "One Hand Axe",
+    "group": "Base",
+    "iconUrl": "assets/img/one_hand_axes/profane_cleaver.webp",
+    "width": 2,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 26-69\nCritical Hit Chance: 5%\nAttacks per Second: 1.5\nWeapon Range: 1.3\nRequires: Level 54, 75 Str, 30 Dex"
+    }
+  },
+  {
+    "id": "Dread Hatchet",
+    "name": "Dread Hatchet",
+    "categoryId": "One Hand Axe",
+    "group": "Base",
+    "iconUrl": "assets/img/one_hand_axes/dread_hatchet.webp",
+    "width": 2,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 34-79\nCritical Hit Chance: 5%\nAttacks per Second: 1.5\nWeapon Range: 1.3\nRequires: Level 65, 89 Str, 36 Dex"
+    }
+  },
+  {
+    "id": "Splitting Greataxe",
+    "name": "Splitting Greataxe",
+    "categoryId": "Two Hand Axe",
+    "group": "Base",
+    "iconUrl": "assets/img/two_hand_axes/splitting_greataxe.webp",
+    "width": 2,
+    "height": 4,
+    "tooltip": {
+      "description": "Physical Damage: 8-20\nCritical Hit Chance: 5%\nAttacks per Second: 1.2\nWeapon Range: 1.5"
+    }
+  },
+  {
+    "id": "Light Halberd",
+    "name": "Light Halberd",
+    "categoryId": "Two Hand Axe",
+    "group": "Base",
+    "iconUrl": "assets/img/two_hand_axes/light_halberd.webp",
+    "width": 2,
+    "height": 4,
+    "tooltip": {
+      "description": "Physical Damage: 10-25\nCritical Hit Chance: 5%\nAttacks per Second: 1.25\nWeapon Range: 1.5\nRequires: Level 4, 9 Str"
+    }
+  },
+  {
+    "id": "Executioner Greataxe",
+    "name": "Executioner Greataxe",
+    "categoryId": "Two Hand Axe",
+    "group": "Base",
+    "iconUrl": "assets/img/two_hand_axes/executioner_greataxe.webp",
+    "width": 2,
+    "height": 4,
+    "tooltip": {
+      "description": "Physical Damage: 10-41\nCritical Hit Chance: 5%\nAttacks per Second: 1.2\nWeapon Range: 1.5\nRequires: Level 10, 17 Str, 9 Dex\nCulling Strike"
+    }
+  },
+  {
+    "id": "Arched Greataxe",
+    "name": "Arched Greataxe",
+    "categoryId": "Two Hand Axe",
+    "group": "Base",
+    "iconUrl": "assets/img/two_hand_axes/arched_greataxe.webp",
+    "width": 2,
+    "height": 4,
+    "tooltip": {
+      "description": "Physical Damage: 17-59\nCritical Hit Chance: 5%\nAttacks per Second: 1.15\nWeapon Range: 1.5\nRequires: Level 16, 25 Str, 12 Dex"
+    }
+  },
+  {
+    "id": "Elegant Glaive",
+    "name": "Elegant Glaive",
+    "categoryId": "Two Hand Axe",
+    "group": "Base",
+    "iconUrl": "assets/img/two_hand_axes/elegant_glaive.webp",
+    "width": 2,
+    "height": 4,
+    "tooltip": {
+      "description": "Physical Damage: 19-64\nCritical Hit Chance: 5%\nAttacks per Second: 1.2\nWeapon Range: 1.5\nRequires: Level 20, 30 Str, 14 Dex"
+    }
+  },
+  {
+    "id": "Savage Greataxe",
+    "name": "Savage Greataxe",
+    "categoryId": "Two Hand Axe",
+    "group": "Base",
+    "iconUrl": "assets/img/two_hand_axes/savage_greataxe.webp",
+    "width": 2,
+    "height": 4,
+    "tooltip": {
+      "description": "Physical Damage: 23-70\nCritical Hit Chance: 5%\nAttacks per Second: 1.2\nWeapon Range: 1.5\nRequires: Level 27, 39 Str, 17 Dex\nGain (34—43) Life per enemy killed"
+    }
+  },
+  {
+    "id": "Rending Halberd",
+    "name": "Rending Halberd",
+    "categoryId": "Two Hand Axe",
+    "group": "Base",
+    "iconUrl": "assets/img/two_hand_axes/rending_halberd.webp",
+    "width": 2,
+    "height": 4,
+    "tooltip": {
+      "description": "Physical Damage: 27-91\nCritical Hit Chance: 6.5%\nAttacks per Second: 1.2\nWeapon Range: 1.5\nRequires: Level 33, 47 Str, 20 Dex"
+    }
+  },
+  {
+    "id": "Jagged Greataxe",
+    "name": "Jagged Greataxe",
+    "categoryId": "Two Hand Axe",
+    "group": "Base",
+    "iconUrl": "assets/img/two_hand_axes/jagged_greataxe.webp",
+    "width": 2,
+    "height": 4,
+    "tooltip": {
+      "description": "Physical Damage: 43-99\nCritical Hit Chance: 5%\nAttacks per Second: 1.15\nWeapon Range: 1.5\nRequires: Level 40, 56 Str, 23 Dex\n(15—25)% chance to cause Bleeding on Hit"
+    }
+  },
+  {
+    "id": "Reaver Glaive",
+    "name": "Reaver Glaive",
+    "categoryId": "Two Hand Axe",
+    "group": "Base",
+    "iconUrl": "assets/img/two_hand_axes/reaver_glaive.webp",
+    "width": 2,
+    "height": 4,
+    "tooltip": {
+      "description": "Physical Damage: 43-113\nCritical Hit Chance: 5%\nAttacks per Second: 1.2\nWeapon Range: 1.5\nRequires: Level 45, 63 Str, 26 Dex"
+    }
+  },
+  {
+    "id": "Ember Greataxe",
+    "name": "Ember Greataxe",
+    "categoryId": "Two Hand Axe",
+    "group": "Base",
+    "iconUrl": "assets/img/two_hand_axes/ember_greataxe.webp",
+    "width": 2,
+    "height": 4,
+    "tooltip": {
+      "description": "Fire Damage: 58-154\nCritical Hit Chance: 5%\nAttacks per Second: 1.2\nWeapon Range: 1.5\nRequires: Level 50, 70 Str, 28 Dex\nlocal weapon implicit hidden % base damage is fire [100]"
+    }
+  },
+  {
+    "id": "Ceremonial Halberd",
+    "name": "Ceremonial Halberd",
+    "categoryId": "Two Hand Axe",
+    "group": "Base",
+    "iconUrl": "assets/img/two_hand_axes/ceremonial_halberd.webp",
+    "width": 2,
+    "height": 4,
+    "tooltip": {
+      "description": "Physical Damage: 53-123\nCritical Hit Chance: 5%\nAttacks per Second: 1.2\nWeapon Range: 1.5\nRequires: Level 52, 72 Str, 29 Dex\nCannot use Projectile Attacks"
+    }
+  },
+  {
+    "id": "Monument Greataxe",
+    "name": "Monument Greataxe",
+    "categoryId": "Two Hand Axe",
+    "group": "Base",
+    "iconUrl": "assets/img/two_hand_axes/monument_greataxe.webp",
+    "width": 2,
+    "height": 4,
+    "tooltip": {
+      "description": "Physical Damage: 48-143\nCritical Hit Chance: 5%\nAttacks per Second: 1.2\nWeapon Range: 1.5\nRequires: Level 57, 79 Str, 32 Dex"
+    }
+  },
+  {
+    "id": "Vile Greataxe",
+    "name": "Vile Greataxe",
+    "categoryId": "Two Hand Axe",
+    "group": "Base",
+    "iconUrl": "assets/img/two_hand_axes/vile_greataxe.webp",
+    "width": 2,
+    "height": 4,
+    "tooltip": {
+      "description": "Physical Damage: 59-155\nCritical Hit Chance: 5%\nAttacks per Second: 1.2\nWeapon Range: 1.5\nRequires: Level 65, 89 Str, 36 Dex"
+    }
+  },
+  {
+    "id": "Crude Claw",
+    "name": "Crude Claw",
+    "categoryId": "Claw",
+    "group": "Base",
+    "iconUrl": "assets/img/claws/crude_claw.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Physical Damage: 4-10\nCritical Hit Chance: 5%\nAttacks per Second: 1.65\nWeapon Range: 1.1"
+    }
+  },
+  {
+    "id": "Pict Claw",
+    "name": "Pict Claw",
+    "categoryId": "Claw",
+    "group": "Base",
+    "iconUrl": "assets/img/claws/pict_claw.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Physical Damage: 4-16\nCritical Hit Chance: 5%\nAttacks per Second: 1.7\nWeapon Range: 1.1\nRequires: Level 6, 14 Dex"
+    }
+  },
+  {
+    "id": "Wolfbone Claw",
+    "name": "Wolfbone Claw",
+    "categoryId": "Claw",
+    "group": "Base",
+    "iconUrl": "assets/img/claws/wolfbone_claw.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Physical Damage: 7-23\nCritical Hit Chance: 5%\nAttacks per Second: 1.6\nWeapon Range: 1.1\nRequires: Level 12, 24 Dex\nGrants 8 Life per Enemy Hit"
+    }
+  },
+  {
+    "id": "Forked Claw",
+    "name": "Forked Claw",
+    "categoryId": "Claw",
+    "group": "Base",
+    "iconUrl": "assets/img/claws/forked_claw.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Physical Damage: 10-26\nCritical Hit Chance: 5%\nAttacks per Second: 1.55\nWeapon Range: 1.1\nRequires: Level 16, 31 Dex"
+    }
+  },
+  {
+    "id": "Plated Claw",
+    "name": "Plated Claw",
+    "categoryId": "Claw",
+    "group": "Base",
+    "iconUrl": "assets/img/claws/plated_claw.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Physical Damage: 13-31\nCritical Hit Chance: 5%\nAttacks per Second: 1.6\nWeapon Range: 1.1\nRequires: Level 22, 41 Dex"
+    }
+  },
+  {
+    "id": "Edged Claw",
+    "name": "Edged Claw",
+    "categoryId": "Claw",
+    "group": "Base",
+    "iconUrl": "assets/img/claws/edged_claw.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Physical Damage: 11-38\nCritical Hit Chance: 5%\nAttacks per Second: 1.7\nWeapon Range: 1.1\nRequires: Level 28, 52 Dex\n(15—25)% chance to Blind Enemies on hit"
+    }
+  },
+  {
+    "id": "Arced Claw",
+    "name": "Arced Claw",
+    "categoryId": "Claw",
+    "group": "Base",
+    "iconUrl": "assets/img/claws/arced_claw.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Physical Damage: 12-46\nCritical Hit Chance: 5%\nAttacks per Second: 1.65\nWeapon Range: 1.1\nRequires: Level 33, 60 Dex"
+    }
+  },
+  {
+    "id": "Hooked Claw",
+    "name": "Hooked Claw",
+    "categoryId": "Claw",
+    "group": "Base",
+    "iconUrl": "assets/img/claws/hooked_claw.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Physical Damage: 16-49\nCritical Hit Chance: 5%\nAttacks per Second: 1.55\nWeapon Range: 1.1\nRequires: Level 36, 65 Dex"
+    }
+  },
+  {
+    "id": "Razorglass Claw",
+    "name": "Razorglass Claw",
+    "categoryId": "Claw",
+    "group": "Base",
+    "iconUrl": "assets/img/claws/razorglass_claw.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Physical Damage: 23-54\nCritical Hit Chance: 5%\nAttacks per Second: 1.6\nWeapon Range: 1.1\nRequires: Level 45, 80 Dex"
+    }
+  },
+  {
+    "id": "Sharktooth Claw",
+    "name": "Sharktooth Claw",
+    "categoryId": "Claw",
+    "group": "Base",
+    "iconUrl": "assets/img/claws/sharktooth_claw.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Physical Damage: 25-52\nCritical Hit Chance: 5%\nAttacks per Second: 1.7\nWeapon Range: 1.1\nRequires: Level 49, 87 Dex"
+    }
+  },
+  {
+    "id": "Armoured Claw",
+    "name": "Armoured Claw",
+    "categoryId": "Claw",
+    "group": "Base",
+    "iconUrl": "assets/img/claws/armoured_claw.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Physical Damage: 27-63\nCritical Hit Chance: 5%\nAttacks per Second: 1.55\nWeapon Range: 1.1\nRequires: Level 52, 92 Dex"
+    }
+  },
+  {
+    "id": "Piercing Claw",
+    "name": "Piercing Claw",
+    "categoryId": "Claw",
+    "group": "Base",
+    "iconUrl": "assets/img/claws/piercing_claw.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Physical Damage: 23-68\nCritical Hit Chance: 5%\nAttacks per Second: 1.6\nWeapon Range: 1.1\nRequires: Level 55, 97 Dex"
+    }
+  },
+  {
+    "id": "Talon Claw",
+    "name": "Talon Claw",
+    "categoryId": "Claw",
+    "group": "Base",
+    "iconUrl": "assets/img/claws/talon_claw.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Physical Damage: 23-79\nCritical Hit Chance: 5%\nAttacks per Second: 1.65\nWeapon Range: 1.1\nRequires: Level 65, 114 Dex"
+    }
+  },
+  {
+    "id": "Ethereal Blade",
+    "name": "Ethereal Blade",
+    "categoryId": "Dagger",
+    "group": "Base",
+    "iconUrl": "assets/img/daggers/ethereal_blade.webp",
+    "width": 1,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 5-10\nCritical Hit Chance: 6%\nAttacks per Second: 1.5\nWeapon Range: 1"
+    }
+  },
+  {
+    "id": "Glass Shank",
+    "name": "Glass Shank",
+    "categoryId": "Dagger",
+    "group": "Base",
+    "iconUrl": "assets/img/daggers/glass_shank.webp",
+    "width": 1,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 3-10\nCritical Hit Chance: 15%\nAttacks per Second: 1.55\nWeapon Range: 1"
+    }
+  },
+  {
+    "id": "Crone Knife",
+    "name": "Crone Knife",
+    "categoryId": "Dagger",
+    "group": "Base",
+    "iconUrl": "assets/img/daggers/crone_knife.webp",
+    "width": 1,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 4-15\nCritical Hit Chance: 15%\nAttacks per Second: 1.55\nWeapon Range: 1\nRequires: Level 6, 9 Dex, 9 Int\nLeeches 4% of Physical Damage as Mana"
+    }
+  },
+  {
+    "id": "Simple Dagger",
+    "name": "Simple Dagger",
+    "categoryId": "Dagger",
+    "group": "Base",
+    "iconUrl": "assets/img/daggers/simple_dagger.webp",
+    "width": 1,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 8-19\nCritical Hit Chance: 15%\nAttacks per Second: 1.55\nWeapon Range: 1\nRequires: Level 12, 15 Dex, 15 Int"
+    }
+  },
+  {
+    "id": "Skinning Knife",
+    "name": "Skinning Knife",
+    "categoryId": "Dagger",
+    "group": "Base",
+    "iconUrl": "assets/img/daggers/skinning_knife.webp",
+    "width": 1,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 8-22\nCritical Hit Chance: 13.5%\nAttacks per Second: 1.65\nWeapon Range: 1\nRequires: Level 16, 19 Dex, 19 Int"
+    }
+  },
+  {
+    "id": "Moon Dagger",
+    "name": "Moon Dagger",
+    "categoryId": "Dagger",
+    "group": "Base",
+    "iconUrl": "assets/img/daggers/moon_dagger.webp",
+    "width": 1,
+    "height": 3,
+    "tooltip": {
+      "description": "Cold Damage: 11-26\nCritical Hit Chance: 15%\nAttacks per Second: 1.55\nWeapon Range: 1\nRequires: Level 20, 22 Dex, 22 Int\nlocal weapon implicit hidden % base damage is cold [100]"
+    }
+  },
+  {
+    "id": "Engraved Knife",
+    "name": "Engraved Knife",
+    "categoryId": "Dagger",
+    "group": "Base",
+    "iconUrl": "assets/img/daggers/engraved_knife.webp",
+    "width": 1,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 11-34\nCritical Hit Chance: 13.5%\nAttacks per Second: 1.55\nWeapon Range: 1\nRequires: Level 27, 29 Dex, 29 Int"
+    }
+  },
+  {
+    "id": "Obsidian Dagger",
+    "name": "Obsidian Dagger",
+    "categoryId": "Dagger",
+    "group": "Base",
+    "iconUrl": "assets/img/daggers/obsidian_dagger.webp",
+    "width": 1,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 13-39\nCritical Hit Chance: 15%\nAttacks per Second: 1.55\nWeapon Range: 1\nRequires: Level 33, 34 Dex, 34 Int"
+    }
+  },
+  {
+    "id": "Bloodletting Dagger",
+    "name": "Bloodletting Dagger",
+    "categoryId": "Dagger",
+    "group": "Base",
+    "iconUrl": "assets/img/daggers/bloodletting_dagger.webp",
+    "width": 1,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 18-42\nCritical Hit Chance: 15%\nAttacks per Second: 1.5\nWeapon Range: 1\nRequires: Level 39, 39 Dex, 39 Int\n25% of Spell Mana Cost Converted to Life Cost"
+    }
+  },
+  {
+    "id": "Mail Breaker",
+    "name": "Mail Breaker",
+    "categoryId": "Dagger",
+    "group": "Base",
+    "iconUrl": "assets/img/daggers/mail_breaker.webp",
+    "width": 1,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 19-44\nCritical Hit Chance: 15%\nAttacks per Second: 1.5\nWeapon Range: 1\nRequires: Level 45, 45 Dex, 45 Int\nBreaks (400—500) Armour on Critical Hit"
+    }
+  },
+  {
+    "id": "Kris Knife",
+    "name": "Kris Knife",
+    "categoryId": "Dagger",
+    "group": "Base",
+    "iconUrl": "assets/img/daggers/kris_knife.webp",
+    "width": 1,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 16-48\nCritical Hit Chance: 15%\nAttacks per Second: 1.65\nWeapon Range: 1\nRequires: Level 49, 49 Dex, 49 Int"
+    }
+  },
+  {
+    "id": "Parrying Dagger",
+    "name": "Parrying Dagger",
+    "categoryId": "Dagger",
+    "group": "Base",
+    "iconUrl": "assets/img/daggers/parrying_dagger.webp",
+    "width": 1,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 16-55\nCritical Hit Chance: 15%\nAttacks per Second: 1.55\nWeapon Range: 1\nRequires: Level 52, 51 Dex, 51 Int"
+    }
+  },
+  {
+    "id": "Arcane Dirk",
+    "name": "Arcane Dirk",
+    "categoryId": "Dagger",
+    "group": "Base",
+    "iconUrl": "assets/img/daggers/arcane_dirk.webp",
+    "width": 1,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 22-52\nCritical Hit Chance: 15%\nAttacks per Second: 1.55\nWeapon Range: 1\nRequires: Level 56, 55 Dex, 55 Int"
+    }
+  },
+  {
+    "id": "Cinquedea",
+    "name": "Cinquedea",
+    "categoryId": "Dagger",
+    "group": "Base",
+    "iconUrl": "assets/img/daggers/cinquedea.webp",
+    "width": 1,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 21-62\nCritical Hit Chance: 15%\nAttacks per Second: 1.55\nWeapon Range: 1\nRequires: Level 65, 63 Dex, 63 Int"
+    }
+  },
+  {
+    "id": "Splintered Flail",
+    "name": "Splintered Flail",
+    "categoryId": "Flail",
+    "group": "Base",
+    "iconUrl": "assets/img/flails/splintered_flail.webp",
+    "width": 2,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 6-9\nCritical Hit Chance: 10%\nAttacks per Second: 1.45\nWeapon Range: 1.3"
+    }
+  },
+  {
+    "id": "Chain Flail",
+    "name": "Chain Flail",
+    "categoryId": "Flail",
+    "group": "Base",
+    "iconUrl": "assets/img/flails/chain_flail.webp",
+    "width": 2,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 8-14\nCritical Hit Chance: 10%\nAttacks per Second: 1.45\nWeapon Range: 1.3\nRequires: Level 6, 12 Str"
+    }
+  },
+  {
+    "id": "Holy Flail",
+    "name": "Holy Flail",
+    "categoryId": "Flail",
+    "group": "Base",
+    "iconUrl": "assets/img/flails/holy_flail.webp",
+    "width": 2,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 10-17\nCritical Hit Chance: 10%\nAttacks per Second: 1.45\nWeapon Range: 1.3\nRequires: Level 11, 18 Str, 9 Int"
+    }
+  },
+  {
+    "id": "Iron Flail",
+    "name": "Iron Flail",
+    "categoryId": "Flail",
+    "group": "Base",
+    "iconUrl": "assets/img/flails/iron_flail.webp",
+    "width": 2,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 14-23\nCritical Hit Chance: 10%\nAttacks per Second: 1.45\nWeapon Range: 1.3\nRequires: Level 16, 25 Str, 12 Int"
+    }
+  },
+  {
+    "id": "Twin Flail",
+    "name": "Twin Flail",
+    "categoryId": "Flail",
+    "group": "Base",
+    "iconUrl": "assets/img/flails/twin_flail.webp",
+    "width": 2,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 8-18\nCritical Hit Chance: 10%\nAttacks per Second: 1.4\nWeapon Range: 1.3\nRequires: Level 20, 30 Str, 14 Int\nBifurcates Critical Hits"
+    }
+  },
+  {
+    "id": "Slender Flail",
+    "name": "Slender Flail",
+    "categoryId": "Flail",
+    "group": "Base",
+    "iconUrl": "assets/img/flails/slender_flail.webp",
+    "width": 2,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 19-32\nCritical Hit Chance: 8%\nAttacks per Second: 1.5\nWeapon Range: 1.3\nRequires: Level 26, 38 Str, 17 Int"
+    }
+  },
+  {
+    "id": "Stone Flail",
+    "name": "Stone Flail",
+    "categoryId": "Flail",
+    "group": "Base",
+    "iconUrl": "assets/img/flails/stone_flail.webp",
+    "width": 2,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 23-38\nCritical Hit Chance: 10%\nAttacks per Second: 1.45\nWeapon Range: 1.3\nRequires: Level 33, 47 Str, 20 Int\nUnblockable"
+    }
+  },
+  {
+    "id": "Ring Flail",
+    "name": "Ring Flail",
+    "categoryId": "Flail",
+    "group": "Base",
+    "iconUrl": "assets/img/flails/ring_flail.webp",
+    "width": 2,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 23-44\nCritical Hit Chance: 10%\nAttacks per Second: 1.45\nWeapon Range: 1.3\nRequires: Level 38, 54 Str, 23 Int"
+    }
+  },
+  {
+    "id": "Guarded Flail",
+    "name": "Guarded Flail",
+    "categoryId": "Flail",
+    "group": "Base",
+    "iconUrl": "assets/img/flails/guarded_flail.webp",
+    "width": 2,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 31-57\nCritical Hit Chance: 10%\nAttacks per Second: 1.4\nWeapon Range: 1.3\nRequires: Level 45, 63 Str, 26 Int"
+    }
+  },
+  {
+    "id": "Icicle Flail",
+    "name": "Icicle Flail",
+    "categoryId": "Flail",
+    "group": "Base",
+    "iconUrl": "assets/img/flails/icicle_flail.webp",
+    "width": 2,
+    "height": 3,
+    "tooltip": {
+      "description": "Cold Damage: 24-55\nCritical Hit Chance: 10%\nAttacks per Second: 1.45\nWeapon Range: 1.3\nRequires: Level 47, 66 Str, 27 Int\nlocal weapon implicit hidden % base damage is cold [100]"
+    }
+  },
+  {
+    "id": "Tearing Flail",
+    "name": "Tearing Flail",
+    "categoryId": "Flail",
+    "group": "Base",
+    "iconUrl": "assets/img/flails/tearing_flail.webp",
+    "width": 2,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 27-56\nCritical Hit Chance: 12.5%\nAttacks per Second: 1.4\nWeapon Range: 1.3\nRequires: Level 52, 72 Str, 29 Int"
+    }
+  },
+  {
+    "id": "Great Flail",
+    "name": "Great Flail",
+    "categoryId": "Flail",
+    "group": "Base",
+    "iconUrl": "assets/img/flails/great_flail.webp",
+    "width": 2,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 35-58\nCritical Hit Chance: 10%\nAttacks per Second: 1.45\nWeapon Range: 1.3\nRequires: Level 58, 80 Str, 32 Int"
+    }
+  },
+  {
+    "id": "Abyssal Flail",
+    "name": "Abyssal Flail",
+    "categoryId": "Flail",
+    "group": "Base",
+    "iconUrl": "assets/img/flails/abyssal_flail.webp",
+    "width": 2,
+    "height": 3,
+    "tooltip": {
+      "description": "Physical Damage: 36-66\nCritical Hit Chance: 10%\nAttacks per Second: 1.45\nWeapon Range: 1.3\nRequires: Level 65, 89 Str, 36 Int"
+    }
+  },
+  {
+    "id": "Clay Trap",
+    "name": "Clay Trap",
+    "categoryId": "Trap",
+    "group": "Base",
+    "iconUrl": "assets/img/traps/clay_trap.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Throw Time: 0.75 Sec\nDetonation Type: Proximity\nRequires: Level 2"
+    }
+  },
+  {
+    "id": "Clamping Trap",
+    "name": "Clamping Trap",
+    "categoryId": "Trap",
+    "group": "Base",
+    "iconUrl": "assets/img/traps/clamping_trap.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Throw Time: 0.80 Sec\nDetonation Type: Proximity\nRequires: Level 6"
+    }
+  },
+  {
+    "id": "Shrapnel Trap",
+    "name": "Shrapnel Trap",
+    "categoryId": "Trap",
+    "group": "Base",
+    "iconUrl": "assets/img/traps/shrapnel_trap.webp",
+    "width": 1,
+    "height": 3,
+    "tooltip": {
+      "description": "Throw Time: 0.80 Sec\nDetonation Type: Manual\nRequires: Level 10"
+    }
+  },
+  {
+    "id": "Urn Trap",
+    "name": "Urn Trap",
+    "categoryId": "Trap",
+    "group": "Base",
+    "iconUrl": "assets/img/traps/urn_trap.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Throw Time: 0.80 Sec\nDetonation Type: Proximity\nRequires: Level 16"
+    }
+  },
+  {
+    "id": "Incense Trap",
+    "name": "Incense Trap",
+    "categoryId": "Trap",
+    "group": "Base",
+    "iconUrl": "assets/img/traps/incense_trap.webp",
+    "width": 1,
+    "height": 3,
+    "tooltip": {
+      "description": "Throw Time: 0.80 Sec\nDetonation Type: Manual\nRequires: Level 22"
+    }
+  },
+  {
+    "id": "Bladed Trap",
+    "name": "Bladed Trap",
+    "categoryId": "Trap",
+    "group": "Base",
+    "iconUrl": "assets/img/traps/bladed_trap.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Throw Time: 0.80 Sec\nDetonation Type: Proximity\nRequires: Level 27"
+    }
+  },
+  {
+    "id": "Dart Trap",
+    "name": "Dart Trap",
+    "categoryId": "Trap",
+    "group": "Base",
+    "iconUrl": "assets/img/traps/dart_trap.webp",
+    "width": 1,
+    "height": 3,
+    "tooltip": {
+      "description": "Throw Time: 0.80 Sec\nDetonation Type: Manual\nRequires: Level 33"
+    }
+  },
+  {
+    "id": "Spike Trap",
+    "name": "Spike Trap",
+    "categoryId": "Trap",
+    "group": "Base",
+    "iconUrl": "assets/img/traps/spike_trap.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Throw Time: 0.80 Sec\nDetonation Type: Proximity\nRequires: Level 38"
+    }
+  },
+  {
+    "id": "Coiled Trap",
+    "name": "Coiled Trap",
+    "categoryId": "Trap",
+    "group": "Base",
+    "iconUrl": "assets/img/traps/coiled_trap.webp",
+    "width": 1,
+    "height": 3,
+    "tooltip": {
+      "description": "Throw Time: 0.80 Sec\nDetonation Type: Manual\nRequires: Level 45"
+    }
+  },
+  {
+    "id": "Lead Trap",
+    "name": "Lead Trap",
+    "categoryId": "Trap",
+    "group": "Base",
+    "iconUrl": "assets/img/traps/lead_trap.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Throw Time: 0.80 Sec\nDetonation Type: Proximity\nRequires: Level 49"
+    }
+  },
+  {
+    "id": "Medallion Trap",
+    "name": "Medallion Trap",
+    "categoryId": "Trap",
+    "group": "Base",
+    "iconUrl": "assets/img/traps/medallion_trap.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Throw Time: 0.80 Sec\nDetonation Type: Proximity\nRequires: Level 52"
+    }
+  },
+  {
+    "id": "Intricate Trap",
+    "name": "Intricate Trap",
+    "categoryId": "Trap",
+    "group": "Base",
+    "iconUrl": "assets/img/traps/intricate_trap.webp",
+    "width": 1,
+    "height": 3,
+    "tooltip": {
+      "description": "Throw Time: 0.80 Sec\nDetonation Type: Manual\nRequires: Level 56"
+    }
+  },
+  {
+    "id": "Refined Trap",
+    "name": "Refined Trap",
+    "categoryId": "Trap",
+    "group": "Base",
+    "iconUrl": "assets/img/traps/refined_trap.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Throw Time: 0.80 Sec\nDetonation Type: Proximity\nRequires: Level 65"
+    }
+  },
+  {
+    "id": "Leather Buckler",
+    "name": "Leather Buckler",
+    "categoryId": "Buckler",
+    "group": "Base",
+    "iconUrl": "assets/img/bucklers/leather_buckler.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Block chance: 20%\nEvasion Rating : 10\nGrants Skill: Parry"
+    }
+  },
+  {
+    "id": "Wooden Buckler",
+    "name": "Wooden Buckler",
+    "categoryId": "Buckler",
+    "group": "Base",
+    "iconUrl": "assets/img/bucklers/wooden_buckler.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Block chance: 20%\nEvasion Rating : 18\nRequires: Level 5, 10 Dex\nGrants Skill: Parry"
+    }
+  },
+  {
+    "id": "Plated Buckler",
+    "name": "Plated Buckler",
+    "categoryId": "Buckler",
+    "group": "Base",
+    "iconUrl": "assets/img/bucklers/plated_buckler.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Block chance: 20%\nEvasion Rating : 31\nRequires: Level 11, 18 Dex\nGrants Skill: Parry"
+    }
+  },
+  {
+    "id": "Iron Buckler",
+    "name": "Iron Buckler",
+    "categoryId": "Buckler",
+    "group": "Base",
+    "iconUrl": "assets/img/bucklers/iron_buckler.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Block chance: 20%\nEvasion Rating : 42\nRequires: Level 16, 25 Dex\nGrants Skill: Parry"
+    }
+  },
+  {
+    "id": "Ridged Buckler",
+    "name": "Ridged Buckler",
+    "categoryId": "Buckler",
+    "group": "Base",
+    "iconUrl": "assets/img/bucklers/ridged_buckler.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Block chance: 20%\nEvasion Rating : 55\nRequires: Level 22, 33 Dex\nGrants Skill: Parry"
+    }
+  },
+  {
+    "id": "Spiked Buckler",
+    "name": "Spiked Buckler",
+    "categoryId": "Buckler",
+    "group": "Base",
+    "iconUrl": "assets/img/bucklers/spiked_buckler.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Block chance: 20%\nEvasion Rating : 64\nRequires: Level 26, 38 Dex\nGrants Skill: Parry"
+    }
+  },
+  {
+    "id": "Ringed Buckler",
+    "name": "Ringed Buckler",
+    "categoryId": "Buckler",
+    "group": "Base",
+    "iconUrl": "assets/img/bucklers/ringed_buckler.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Block chance: 20%\nEvasion Rating : 79\nRequires: Level 33, 48 Dex\nGrants Skill: Parry"
+    }
+  },
+  {
+    "id": "Edged Buckler",
+    "name": "Edged Buckler",
+    "categoryId": "Buckler",
+    "group": "Base",
+    "iconUrl": "assets/img/bucklers/edged_buckler.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Block chance: 20%\nEvasion Rating : 92\nRequires: Level 39, 56 Dex\nGrants Skill: Parry"
+    }
+  },
+  {
+    "id": "Laminate Buckler",
+    "name": "Laminate Buckler",
+    "categoryId": "Buckler",
+    "group": "Base",
+    "iconUrl": "assets/img/bucklers/laminate_buckler.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Block chance: 20%\nEvasion Rating : 105\nRequires: Level 45, 64 Dex\nGrants Skill: Parry"
+    }
+  },
+  {
+    "id": "Pearl Buckler",
+    "name": "Pearl Buckler",
+    "categoryId": "Buckler",
+    "group": "Base",
+    "iconUrl": "assets/img/bucklers/pearl_buckler.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Block chance: 20%\nEvasion Rating : 116\nRequires: Level 50, 71 Dex\nGrants Skill: Parry"
+    }
+  },
+  {
+    "id": "Ornate Buckler",
+    "name": "Ornate Buckler",
+    "categoryId": "Buckler",
+    "group": "Base",
+    "iconUrl": "assets/img/bucklers/ornate_buckler.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Block chance: 20%\nEvasion Rating : 120\nRequires: Level 52, 74 Dex\nGrants Skill: Parry"
+    }
+  },
+  {
+    "id": "Array Buckler",
+    "name": "Array Buckler",
+    "categoryId": "Buckler",
+    "group": "Base",
+    "iconUrl": "assets/img/bucklers/array_buckler.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Block chance: 20%\nEvasion Rating : 126\nRequires: Level 55, 78 Dex\nGrants Skill: Parry"
+    }
+  },
+  {
+    "id": "Aegis Buckler",
+    "name": "Aegis Buckler",
+    "categoryId": "Buckler",
+    "group": "Base",
+    "iconUrl": "assets/img/bucklers/aegis_buckler.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Block chance: 20%\nEvasion Rating : 148\nRequires: Level 65, 91 Dex\nGrants Skill: Parry"
+    }
+  },
+  {
+    "id": "Oak Buckler",
+    "name": "Oak Buckler",
+    "categoryId": "Buckler",
+    "group": "Base",
+    "iconUrl": "assets/img/bucklers/oak_buckler.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Block chance: 20%\nEvasion Rating : 105\nRequires: Level 45, 64 Dex\nGrants Skill: Parry"
+    }
+  },
+  {
+    "id": "Painted Buckler",
+    "name": "Painted Buckler",
+    "categoryId": "Buckler",
+    "group": "Base",
+    "iconUrl": "assets/img/bucklers/painted_buckler.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Block chance: 20%\nEvasion Rating : 111\nRequires: Level 48, 69 Dex\nGrants Skill: Parry"
+    }
+  },
+  {
+    "id": "Coiled Buckler",
+    "name": "Coiled Buckler",
+    "categoryId": "Buckler",
+    "group": "Base",
+    "iconUrl": "assets/img/bucklers/coiled_buckler.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Block chance: 20%\nEvasion Rating : 118\nRequires: Level 51, 73 Dex\nGrants Skill: Parry"
+    }
+  },
+  {
+    "id": "Spikeward Buckler",
+    "name": "Spikeward Buckler",
+    "categoryId": "Buckler",
+    "group": "Base",
+    "iconUrl": "assets/img/bucklers/spikeward_buckler.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Block chance: 20%\nEvasion Rating : 124\nRequires: Level 54, 77 Dex\nGrants Skill: Parry"
+    }
+  },
+  {
+    "id": "Jingling Buckler",
+    "name": "Jingling Buckler",
+    "categoryId": "Buckler",
+    "group": "Base",
+    "iconUrl": "assets/img/bucklers/jingling_buckler.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Block chance: 20%\nEvasion Rating : 135\nRequires: Level 59, 83 Dex\nGrants Skill: Parry"
+    }
+  },
+  {
+    "id": "Bladeguard Buckler",
+    "name": "Bladeguard Buckler",
+    "categoryId": "Buckler",
+    "group": "Base",
+    "iconUrl": "assets/img/bucklers/bladeguard_buckler.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Block chance: 20%\nEvasion Rating : 139\nRequires: Level 61, 86 Dex\nGrants Skill: Parry"
+    }
+  },
+  {
+    "id": "Gutspike Buckler",
+    "name": "Gutspike Buckler",
+    "categoryId": "Buckler",
+    "group": "Base",
+    "iconUrl": "assets/img/bucklers/gutspike_buckler.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Block chance: 20%\nEvasion Rating : 163\nRequires: Level 70, 99 Dex\nGrants Skill: Parry"
+    }
+  },
+  {
+    "id": "Ancient Buckler",
+    "name": "Ancient Buckler",
+    "categoryId": "Buckler",
+    "group": "Base",
+    "iconUrl": "assets/img/bucklers/ancient_buckler.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Block chance: 20%\nEvasion Rating : 178\nRequires: Level 75, 107 Dex\nGrants Skill: Parry"
+    }
+  },
+  {
+    "id": "Desert Buckler",
+    "name": "Desert Buckler",
+    "categoryId": "Buckler",
+    "group": "Base",
+    "iconUrl": "assets/img/bucklers/desert_buckler.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Block chance: 20%\nEvasion Rating : 192\nRequires: Level 80, 115 Dex\nGrants Skill: Parry"
+    }
+  },
+  {
+    "id": "Dunkelhalt Leather Buckler",
+    "name": "Dunkelhalt Leather Buckler",
+    "categoryId": "Buckler",
+    "group": "Unique",
+    "iconUrl": "assets/img/bucklers/dunkelhalt_leather_buckler.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Block chance: 20%\nEvasion Rating : (30-40)\nRequires: Level 1\nGrants Skill: Parry\n(20—30)% increased Block chance\n+(20—30) to Evasion Rating\nYou take 50% of damage from Blocked Hits\n50% increased Parried Debuff Magnitude"
+    }
+  },
+  {
+    "id": "Calgyra's Arc Ornate Buckler",
+    "name": "Calgyra's Arc Ornate Buckler",
+    "categoryId": "Buckler",
+    "group": "Unique",
+    "iconUrl": "assets/img/bucklers/calgyra_s_arc_ornate_buckler.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Block chance: 20%\nEvasion Rating : (192-240)\nRequires: Level 52, 74 Dex\nGrants Skill: Parry\n(60—100)% increased Evasion Rating\n+(60—100) to maximum Mana\n+(10—20) to Intelligence\nInfinite Parry Range\n50% increased Parried Debuff Duration\nparry skill art variation from item [1]"
+    }
+  },
+  {
+    "id": "Sunsplinter Array Buckler",
+    "name": "Sunsplinter Array Buckler",
+    "categoryId": "Buckler",
+    "group": "Unique",
+    "iconUrl": "assets/img/bucklers/sunsplinter_array_buckler.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Block chance: 20%\nEvasion Rating : (252-504)\nRequires: Level 55, 78 Dex\nGrants Skill: Parry\n(100—300)% increased Evasion Rating\n+1 to Level of all Fire Skills\n+2 to Level of all Cold Skills\n+3 to Level of all Lightning Skills\n+1% to Maximum Fire Resistance\n+2% to Maximum Cold Resistance\n+3% to Maximum Lightning Resistance"
+    }
+  },
+  {
+    "id": "Nocturne Wooden Buckler",
+    "name": "Nocturne Wooden Buckler",
+    "categoryId": "Buckler",
+    "group": "Unique",
+    "iconUrl": "assets/img/bucklers/nocturne_wooden_buckler.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Block chance: 20%\nEvasion Rating : 18\nRequires: Level 5, 10 Dex\nGrants Skill: Parry\n+(60—80) to maximum Mana\n+(10—15)% to all Elemental Resistances\n20% increased Accuracy Rating\nParried enemies take more Spell Damage instead of more Attack Damage\n100% increased Parried Debuff Duration\nparry skill art variation from item [2]"
+    }
+  },
+  {
+    "id": "Rondel de Ezo Plated Buckler",
+    "name": "Rondel de Ezo Plated Buckler",
+    "categoryId": "Buckler",
+    "group": "Unique",
+    "iconUrl": "assets/img/bucklers/rondel_de_ezo_plated_buckler.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Block chance: 20%\nEvasion Rating : (46-77)\nRequires: Level 11, 18 Dex\nGrants Skill: Parry\n(50—150)% increased Evasion Rating\n+(10—20) to Dexterity\n5 Life Regeneration per second\n100% increased Block chance against Projectiles\nCurse Enemies with Enfeeble on Block"
+    }
+  },
+  {
+    "id": "Bloodbarrier Iron Buckler",
+    "name": "Bloodbarrier Iron Buckler",
+    "categoryId": "Buckler",
+    "group": "Unique",
+    "iconUrl": "assets/img/bucklers/bloodbarrier_iron_buckler.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Block chance: 20%\nEvasion Rating : 42\nRequires: Level 16, 25 Dex\nGrants Skill: Parry\n(10—15)% increased Block chance\n+(13—17)% to Chaos Resistance\n(5—10) Life Regeneration per second\nInflict Corrupted Blood for 5 seconds on Block , dealing 50% of\nyour maximum Life as Physical damage per second"
+    }
+  },
+  {
+    "id": "Kaltenhalt Ridged Buckler",
+    "name": "Kaltenhalt Ridged Buckler",
+    "categoryId": "Buckler",
+    "group": "Unique",
+    "iconUrl": "assets/img/bucklers/kaltenhalt_ridged_buckler.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Block chance: 20%\nEvasion Rating : (99-121)\nRequires: Level 22, 33 Dex\nGrants Skill: Parry\n(80—120)% increased Evasion Rating\n+5% to Maximum Cold Resistance\n+40% to Cold Resistance\nModifiers to Stun Buildup apply to Freeze Buildup instead for Parry\n100% of Parry Physical Damage Converted to Cold Damage\n25 to 35 Cold Thorns damage"
+    }
+  },
+  {
+    "id": "Silverthorne Spiked Buckler",
+    "name": "Silverthorne Spiked Buckler",
+    "categoryId": "Buckler",
+    "group": "Unique",
+    "iconUrl": "assets/img/bucklers/silverthorne_spiked_buckler.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Block chance: 20%\nEvasion Rating : (102-128)\nRequires: Level 26, 38 Dex\nGrants Skill: Parry\n(60—100)% increased Evasion Rating\n+(10—15)% to all Elemental Resistances\nParrying applies 10 Stacks of Critical Weakness\n100% increased Parry Damage"
+    }
+  },
+  {
+    "id": "Beira's Anguish Dousing Charm",
+    "name": "Beira's Anguish Dousing Charm",
+    "categoryId": "Charm",
+    "group": "Unique",
+    "iconUrl": "assets/img/charms/beira_s_anguish_dousing_charm.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Lasts 3 Second\nConsumes 30 of 40 Charges on use\nCurrently has 40 Charges\nRequires: Level 32\nUsed when you become Ignited\n(20—25)% Chance to gain a Charge when you kill an enemy\nCreates Ignited Ground for 4 seconds when used, Igniting enemies as though dealing Fire damage equal to 500% of your maximum Life"
+    }
+  },
+  {
+    "id": "The Fall of the Axe Silver Charm",
+    "name": "The Fall of the Axe Silver Charm",
+    "categoryId": "Charm",
+    "group": "Unique",
+    "iconUrl": "assets/img/charms/the_fall_of_the_axe_silver_charm.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Lasts 3 Second\nConsumes 20 of 40 Charges on use\nCurrently has 40 Charges\nRequires: Level 10\nUsed when you are affected by a Slow\nGrants Onslaught during effect"
+    }
+  },
+  {
+    "id": "Ngamahu's Chosen Ruby Charm",
+    "name": "Ngamahu's Chosen Ruby Charm",
+    "categoryId": "Charm",
+    "group": "Unique",
+    "iconUrl": "assets/img/charms/ngamahu_s_chosen_ruby_charm.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Lasts 4 Second\nConsumes 20 of 40 Charges on use\nCurrently has 40 Charges\nRequires: Level 5\nUsed when you take Fire damage from a Hit\n(30—40)% increased Charges\nGrants up to your maximum Rage on use"
+    }
+  },
+  {
+    "id": "Breath of the Mountains Sapphire Charm",
+    "name": "Breath of the Mountains Sapphire Charm",
+    "categoryId": "Charm",
+    "group": "Unique",
+    "iconUrl": "assets/img/charms/breath_of_the_mountains_sapphire_charm.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Lasts 4 Second\nConsumes 20 of 40 Charges on use\nCurrently has 40 Charges\nRequires: Level 5\nUsed when you take Cold damage from a Hit\n(10—15)% reduced Charges per use\nGrants a Power Charge on use"
+    }
+  },
+  {
+    "id": "Valako's Roar Topaz Charm",
+    "name": "Valako's Roar Topaz Charm",
+    "categoryId": "Charm",
+    "group": "Unique",
+    "iconUrl": "assets/img/charms/valako_s_roar_topaz_charm.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Lasts 4 Second\nConsumes 20 of 40 Charges on use\nCurrently has 40 Charges\nRequires: Level 5\nUsed when you take Lightning damage from a Hit\n(30—40)% increased Charges gained\nGrants a Frenzy Charge on use"
+    }
+  },
+  {
+    "id": "For Utopia Stone Charm",
+    "name": "For Utopia Stone Charm",
+    "categoryId": "Charm",
+    "group": "Unique",
+    "iconUrl": "assets/img/charms/for_utopia_stone_charm.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Lasts 3 Second\nConsumes 20 of 40 Charges on use\nCurrently has 40 Charges\nRequires: Level 8\nUsed when you become Stunned\nDefend with 200% of Armour during effect"
+    }
+  },
+  {
+    "id": "Nascent Hope Thawing Charm",
+    "name": "Nascent Hope Thawing Charm",
+    "categoryId": "Charm",
+    "group": "Unique",
+    "iconUrl": "assets/img/charms/nascent_hope_thawing_charm.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Lasts 3 Second\nConsumes 40 of 40 Charges on use\nCurrently has 40 Charges\nRequires: Level 12\nUsed when you become Frozen\n(20—25)% Chance to gain a Charge when you kill an enemy\nEnergy Shield Recharge starts on use"
+    }
+  },
+  {
+    "id": "Sanguis Heroum Staunching Charm",
+    "name": "Sanguis Heroum Staunching Charm",
+    "categoryId": "Charm",
+    "group": "Unique",
+    "iconUrl": "assets/img/charms/sanguis_heroum_staunching_charm.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Lasts 3 Second\nConsumes 30 of 40 Charges on use\nCurrently has 40 Charges\nRequires: Level 18\nUsed when you start Bleeding\nGains (0.15—0.2) Charges per Second\nCreates Consecrated Ground on use\ncharm create consecrated ground when used duration ms [4000]\ncharm create consecrated ground when used radius [14]"
+    }
+  },
+  {
+    "id": "Arakaali's Gift Antidote Charm",
+    "name": "Arakaali's Gift Antidote Charm",
+    "categoryId": "Charm",
+    "group": "Unique",
+    "iconUrl": "assets/img/charms/arakaali_s_gift_antidote_charm.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Lasts 3 Second\nConsumes 20 of 40 Charges on use\nCurrently has 40 Charges\nRequires: Level 24\nUsed when you become Poisoned\nRecover Life equal to (15—20)% of Mana Flask's Recovery Amount when used\nRecover Mana equal to (15—20)% of Life Flask's Recovery Amount when used"
+    }
+  },
+  {
+    "id": "The Black Cat Grounding Charm",
+    "name": "The Black Cat Grounding Charm",
+    "categoryId": "Charm",
+    "group": "Unique",
+    "iconUrl": "assets/img/charms/the_black_cat_grounding_charm.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Lasts 3 Second\nConsumes 30 of 40 Charges on use\nCurrently has 40 Charges\nRequires: Level 32\nUsed when you become Shocked\n(10—20)% increased Duration\nLightning Damage of Enemies Hitting you is Unlucky during effect"
+    }
+  },
+  {
+    "id": "Forsaken Bangle Amethyst Charm",
+    "name": "Forsaken Bangle Amethyst Charm",
+    "categoryId": "Charm",
+    "group": "Unique",
+    "iconUrl": "assets/img/charms/forsaken_bangle_amethyst_charm.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Lasts 4 Second\nConsumes 30 of 40 Charges on use\nCurrently has 40 Charges\nRequires: Level 40\nUsed when you take Chaos damage from a Hit\n(15—25)% increased Duration\n50% of Chaos damage you prevent when Hit Recouped as Life and Mana during effect"
+    }
+  },
+  {
+    "id": "Rite of Passage Golden Charm",
+    "name": "Rite of Passage Golden Charm",
+    "categoryId": "Charm",
+    "group": "Unique",
+    "iconUrl": "assets/img/charms/rite_of_passage_golden_charm.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Lasts 1 Second\nConsumes 80 of 80 Charges on use\nCurrently has 80 Charges\nRequires: Level 50\nUsed when you kill a Rare or Unique enemy\nPossessed by Spirit Of The [Azmeri Spirit] for (10–20) seconds on use"
+    }
+  },
+  {
+    "id": "Thawing Charm",
+    "name": "Thawing Charm",
+    "categoryId": "Charm",
+    "group": "Base",
+    "iconUrl": "assets/img/charms/thawing_charm.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Lasts 3 Second\nConsumes 40 of 40 Charges on use\nCurrently has 40 Charges\nRequires: Level 12\nUsed when you become Frozen"
+    }
+  },
+  {
+    "id": "Staunching Charm",
+    "name": "Staunching Charm",
+    "categoryId": "Charm",
+    "group": "Base",
+    "iconUrl": "assets/img/charms/staunching_charm.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Lasts 3 Second\nConsumes 30 of 40 Charges on use\nCurrently has 40 Charges\nRequires: Level 18\nUsed when you start Bleeding"
+    }
+  },
+  {
+    "id": "Antidote Charm",
+    "name": "Antidote Charm",
+    "categoryId": "Charm",
+    "group": "Base",
+    "iconUrl": "assets/img/charms/antidote_charm.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Lasts 3 Second\nConsumes 20 of 40 Charges on use\nCurrently has 40 Charges\nRequires: Level 24\nUsed when you become Poisoned"
+    }
+  },
+  {
+    "id": "Dousing Charm",
+    "name": "Dousing Charm",
+    "categoryId": "Charm",
+    "group": "Base",
+    "iconUrl": "assets/img/charms/dousing_charm.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Lasts 3 Second\nConsumes 30 of 40 Charges on use\nCurrently has 40 Charges\nRequires: Level 32\nUsed when you become Ignited"
+    }
+  },
+  {
+    "id": "Grounding Charm",
+    "name": "Grounding Charm",
+    "categoryId": "Charm",
+    "group": "Base",
+    "iconUrl": "assets/img/charms/grounding_charm.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Lasts 3 Second\nConsumes 30 of 40 Charges on use\nCurrently has 40 Charges\nRequires: Level 32\nUsed when you become Shocked"
+    }
+  },
+  {
+    "id": "Stone Charm",
+    "name": "Stone Charm",
+    "categoryId": "Charm",
+    "group": "Base",
+    "iconUrl": "assets/img/charms/stone_charm.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Lasts 3 Second\nConsumes 20 of 40 Charges on use\nCurrently has 40 Charges\nRequires: Level 8\nUsed when you become Stunned"
+    }
+  },
+  {
+    "id": "Silver Charm",
+    "name": "Silver Charm",
+    "categoryId": "Charm",
+    "group": "Base",
+    "iconUrl": "assets/img/charms/silver_charm.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Lasts 3 Second\nConsumes 20 of 40 Charges on use\nCurrently has 40 Charges\nRequires: Level 10\nUsed when you are affected by a Slow"
+    }
+  },
+  {
+    "id": "Ruby Charm",
+    "name": "Ruby Charm",
+    "categoryId": "Charm",
+    "group": "Base",
+    "iconUrl": "assets/img/charms/ruby_charm.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Lasts 4 Second\nConsumes 20 of 40 Charges on use\nCurrently has 40 Charges\nRequires: Level 5\nUsed when you take Fire damage from a Hit"
+    }
+  },
+  {
+    "id": "Sapphire Charm",
+    "name": "Sapphire Charm",
+    "categoryId": "Charm",
+    "group": "Base",
+    "iconUrl": "assets/img/charms/sapphire_charm.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Lasts 4 Second\nConsumes 20 of 40 Charges on use\nCurrently has 40 Charges\nRequires: Level 5\nUsed when you take Cold damage from a Hit"
+    }
+  },
+  {
+    "id": "Topaz Charm",
+    "name": "Topaz Charm",
+    "categoryId": "Charm",
+    "group": "Base",
+    "iconUrl": "assets/img/charms/topaz_charm.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Lasts 4 Second\nConsumes 20 of 40 Charges on use\nCurrently has 40 Charges\nRequires: Level 5\nUsed when you take Lightning damage from a Hit"
+    }
+  },
+  {
+    "id": "Amethyst Charm",
+    "name": "Amethyst Charm",
+    "categoryId": "Charm",
+    "group": "Base",
+    "iconUrl": "assets/img/charms/amethyst_charm.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Lasts 4 Second\nConsumes 30 of 40 Charges on use\nCurrently has 40 Charges\nRequires: Level 40\nUsed when you take Chaos damage from a Hit"
+    }
+  },
+  {
+    "id": "Golden Charm",
+    "name": "Golden Charm",
+    "categoryId": "Charm",
+    "group": "Base",
+    "iconUrl": "assets/img/charms/golden_charm.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Lasts 1 Second\nConsumes 80 of 80 Charges on use\nCurrently has 80 Charges\nRequires: Level 50\nUsed when you kill a Rare or Unique enemy"
+    }
+  },
+  {
+    "id": "Cleansing Charm",
+    "name": "Cleansing Charm",
+    "categoryId": "Charm",
+    "group": "Base",
+    "iconUrl": "assets/img/charms/cleansing_charm.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Lasts 3 Second\nConsumes 20 of 40 Charges on use\nCurrently has 40 Charges\nRequires: Level 40\nUsed when you become Cursed"
+    }
+  },
+  {
+    "id": "The Grand Project Irradiated Tablet",
+    "name": "The Grand Project Irradiated Tablet",
+    "categoryId": "Tablet",
+    "group": "Unique",
+    "iconUrl": "assets/img/tablets/the_grand_project_irradiated_tablet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds Irradiated to a Map\n1 uses remaining\nCan only be applied to Precursor Tower Maps\nCompleting the Tower makes all nearby Maps accessible"
+    }
+  },
+  {
+    "id": "Season of the Hunt Overseer Tablet",
+    "name": "Season of the Hunt Overseer Tablet",
+    "categoryId": "Tablet",
+    "group": "Unique",
+    "iconUrl": "assets/img/tablets/season_of_the_hunt_overseer_tablet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Empowers the Map Boss of a Map\n10 uses remaining\nMap Bosses are Hunted by Azmeri Spirits"
+    }
+  },
+  {
+    "id": "Freedom of Faith Ritual Tablet",
+    "name": "Freedom of Faith Ritual Tablet",
+    "categoryId": "Tablet",
+    "group": "Unique",
+    "iconUrl": "assets/img/tablets/freedom_of_faith_ritual_tablet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds Ritual Altars to a Map\n10 uses remaining\nFavours at Ritual Altars in Area costs (10—15)% increased Tribute\nCan Reroll Favours at Ritual Altars in your Maps twice as many times"
+    }
+  },
+  {
+    "id": "Wraeclast Besieged Breach Tablet",
+    "name": "Wraeclast Besieged Breach Tablet",
+    "categoryId": "Tablet",
+    "group": "Unique",
+    "iconUrl": "assets/img/tablets/wraeclast_besieged_breach_tablet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds an Otherworldy Breach to a Map\n10 uses remaining\nBreach Hives in Map have (2—5) additional waves of Hiveborn Monsters\nBreaches in Map have (-10—20)% reduced Pack Size\nUnstable Breaches in Map take 120 additional seconds to collapse after timer is filled\nUnstable Breaches in Map spawn (2—5) additional Rare Monsters when Stabilised"
+    }
+  },
+  {
+    "id": "Clear Skies Delirium Tablet",
+    "name": "Clear Skies Delirium Tablet",
+    "categoryId": "Tablet",
+    "group": "Unique",
+    "iconUrl": "assets/img/tablets/clear_skies_delirium_tablet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds a Mirror of Delirium to a Map\n10 uses remaining\nDelirium Fog in your Maps never dissipates\nDelirium Fog in Map applies (-10—10)% reduced Deliriousness to Players"
+    }
+  },
+  {
+    "id": "Visions of Paradise Irradiated Tablet",
+    "name": "Visions of Paradise Irradiated Tablet",
+    "categoryId": "Tablet",
+    "group": "Unique",
+    "iconUrl": "assets/img/tablets/visions_of_paradise_irradiated_tablet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds Irradiated to a Map\n1 uses remaining\nIf Map was not previously Irradiated , completing Map adds Irradiation instead"
+    }
+  },
+  {
+    "id": "Unforeseen Consequences Abyss Tablet",
+    "name": "Unforeseen Consequences Abyss Tablet",
+    "categoryId": "Tablet",
+    "group": "Unique",
+    "iconUrl": "assets/img/tablets/unforeseen_consequences_abyss_tablet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds Abysses to a Map\n1 uses remaining\n% more Waystones found in Area\nadditional Rare Monsters are spawned from Abysses in Map\nMap contains (14—18) additional Abysses\nMap is overrun by the Abyssal\nmap abyss tower augment quantity +% final from overrun unique tablet [-75]"
+    }
+  },
+  {
+    "id": "Mastered Domain Irradiated Tablet",
+    "name": "Mastered Domain Irradiated Tablet",
+    "categoryId": "Tablet",
+    "group": "Unique",
+    "iconUrl": "assets/img/tablets/mastered_domain_irradiated_tablet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds Irradiated to a Map\n1 uses remaining\nMap also counts as a Water Map"
+    }
+  },
+  {
+    "id": "Breach Tablet",
+    "name": "Breach Tablet",
+    "categoryId": "Tablet",
+    "group": "Base",
+    "iconUrl": "assets/img/tablets/breach_tablet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds an Otherworldy Breach to a Map\n10 uses remaining"
+    }
+  },
+  {
+    "id": "Expedition Tablet",
+    "name": "Expedition Tablet",
+    "categoryId": "Tablet",
+    "group": "Base",
+    "iconUrl": "assets/img/tablets/expedition_tablet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds a Kalguuran Expedition to a Map\n10 uses remaining"
+    }
+  },
+  {
+    "id": "Delirium Tablet",
+    "name": "Delirium Tablet",
+    "categoryId": "Tablet",
+    "group": "Base",
+    "iconUrl": "assets/img/tablets/delirium_tablet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds a Mirror of Delirium to a Map\n10 uses remaining"
+    }
+  },
+  {
+    "id": "Ritual Tablet",
+    "name": "Ritual Tablet",
+    "categoryId": "Tablet",
+    "group": "Base",
+    "iconUrl": "assets/img/tablets/ritual_tablet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds Ritual Altars to a Map\n10 uses remaining"
+    }
+  },
+  {
+    "id": "Irradiated Tablet",
+    "name": "Irradiated Tablet",
+    "categoryId": "Tablet",
+    "group": "Base",
+    "iconUrl": "assets/img/tablets/irradiated_tablet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds Irradiated to a Map\n10 uses remaining"
+    }
+  },
+  {
+    "id": "Overseer Tablet",
+    "name": "Overseer Tablet",
+    "categoryId": "Tablet",
+    "group": "Base",
+    "iconUrl": "assets/img/tablets/overseer_tablet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Empowers the Map Boss of a Map\n10 uses remaining"
+    }
+  },
+  {
+    "id": "Abyss Tablet",
+    "name": "Abyss Tablet",
+    "categoryId": "Tablet",
+    "group": "Base",
+    "iconUrl": "assets/img/tablets/abyss_tablet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds Abysses to a Map\n10 uses remaining"
+    }
+  },
+  {
+    "id": "Temple Tablet",
+    "name": "Temple Tablet",
+    "categoryId": "Tablet",
+    "group": "Base",
+    "iconUrl": "assets/img/tablets/temple_tablet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Adds Vaal Beacons to a Map\n10 uses remaining"
+    }
+  },
+  {
+    "id": "Cruel Hegemony Overseer Tablet",
+    "name": "Cruel Hegemony Overseer Tablet",
+    "categoryId": "Tablet",
+    "group": "Unique",
+    "iconUrl": "assets/img/tablets/cruel_hegemony_overseer_tablet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Empowers the Map Boss of a Map\n10 uses remaining\nMap Bosses have 1 additional Modifiers"
+    }
+  },
+  {
+    "id": "Waystone (Tier 1)",
+    "name": "Waystone (Tier 1)",
+    "categoryId": "Waystone",
+    "group": "Base",
+    "iconUrl": "assets/img/waystones/waystone__tier_1_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Area Level: 65"
+    }
+  },
+  {
+    "id": "Waystone (Tier 2)",
+    "name": "Waystone (Tier 2)",
+    "categoryId": "Waystone",
+    "group": "Base",
+    "iconUrl": "assets/img/waystones/waystone__tier_2_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Area Level: 66"
+    }
+  },
+  {
+    "id": "Waystone (Tier 3)",
+    "name": "Waystone (Tier 3)",
+    "categoryId": "Waystone",
+    "group": "Base",
+    "iconUrl": "assets/img/waystones/waystone__tier_3_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Area Level: 67"
+    }
+  },
+  {
+    "id": "Waystone (Tier 4)",
+    "name": "Waystone (Tier 4)",
+    "categoryId": "Waystone",
+    "group": "Base",
+    "iconUrl": "assets/img/waystones/waystone__tier_4_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Area Level: 68"
+    }
+  },
+  {
+    "id": "Waystone (Tier 5)",
+    "name": "Waystone (Tier 5)",
+    "categoryId": "Waystone",
+    "group": "Base",
+    "iconUrl": "assets/img/waystones/waystone__tier_5_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Area Level: 69"
+    }
+  },
+  {
+    "id": "Waystone (Tier 6)",
+    "name": "Waystone (Tier 6)",
+    "categoryId": "Waystone",
+    "group": "Base",
+    "iconUrl": "assets/img/waystones/waystone__tier_6_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Area Level: 70"
+    }
+  },
+  {
+    "id": "Waystone (Tier 7)",
+    "name": "Waystone (Tier 7)",
+    "categoryId": "Waystone",
+    "group": "Base",
+    "iconUrl": "assets/img/waystones/waystone__tier_7_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Area Level: 71"
+    }
+  },
+  {
+    "id": "Waystone (Tier 8)",
+    "name": "Waystone (Tier 8)",
+    "categoryId": "Waystone",
+    "group": "Base",
+    "iconUrl": "assets/img/waystones/waystone__tier_8_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Area Level: 72"
+    }
+  },
+  {
+    "id": "Waystone (Tier 9)",
+    "name": "Waystone (Tier 9)",
+    "categoryId": "Waystone",
+    "group": "Base",
+    "iconUrl": "assets/img/waystones/waystone__tier_9_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Area Level: 73"
+    }
+  },
+  {
+    "id": "Waystone (Tier 10)",
+    "name": "Waystone (Tier 10)",
+    "categoryId": "Waystone",
+    "group": "Base",
+    "iconUrl": "assets/img/waystones/waystone__tier_10_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Area Level: 74"
+    }
+  },
+  {
+    "id": "Waystone (Tier 11)",
+    "name": "Waystone (Tier 11)",
+    "categoryId": "Waystone",
+    "group": "Base",
+    "iconUrl": "assets/img/waystones/waystone__tier_11_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Area Level: 75"
+    }
+  },
+  {
+    "id": "Waystone (Tier 12)",
+    "name": "Waystone (Tier 12)",
+    "categoryId": "Waystone",
+    "group": "Base",
+    "iconUrl": "assets/img/waystones/waystone__tier_12_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Area Level: 76"
+    }
+  },
+  {
+    "id": "Waystone (Tier 13)",
+    "name": "Waystone (Tier 13)",
+    "categoryId": "Waystone",
+    "group": "Base",
+    "iconUrl": "assets/img/waystones/waystone__tier_13_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Area Level: 77"
+    }
+  },
+  {
+    "id": "Waystone (Tier 14)",
+    "name": "Waystone (Tier 14)",
+    "categoryId": "Waystone",
+    "group": "Base",
+    "iconUrl": "assets/img/waystones/waystone__tier_14_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Area Level: 78"
+    }
+  },
+  {
+    "id": "Waystone (Tier 15)",
+    "name": "Waystone (Tier 15)",
+    "categoryId": "Waystone",
+    "group": "Base",
+    "iconUrl": "assets/img/waystones/waystone__tier_15_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Area Level: 79"
+    }
+  },
+  {
+    "id": "Waystone (Tier 16)",
+    "name": "Waystone (Tier 16)",
+    "categoryId": "Waystone",
+    "group": "Base",
+    "iconUrl": "assets/img/waystones/waystone__tier_16_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Area Level: 80"
+    }
   }
 ]

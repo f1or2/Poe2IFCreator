@@ -50,6 +50,17 @@ import { sceptresTarget} from './targets/sceptres.mjs';
 import { crossbowsTarget } from './targets/crossbows.mjs';
 import { oneHSwordsTarget } from './targets/oneHSwords.mjs';
 import { twoHSwordsTarget} from './targets/twoHSwords.mjs'
+import { oneHAxesTarget } from './targets/oneHAxes.mjs';
+import { twoHAxesTarget } from './targets/twoHAxes.mjs';
+import { clawsTarget } from './targets/Claws.mjs';
+import { daggersTarget } from './targets/daggers.mjs';
+import { flailsTarget } from './targets/flails.mjs';
+import { trapsTarget } from './targets/traps.mjs';
+import { bucklersTarget } from './targets/bucklers.mjs';
+import { charmsTarget } from './targets/charms.mjs';
+import { tabletsTarget } from './targets/tablets.mjs';
+import { waystonesTarget } from './targets/waystones.mjs';
+
 
 
 
@@ -90,9 +101,20 @@ const SCRAPE_TARGETS = [
   talismansTarget,
   spearsTarget,
   sceptresTarget,
-  crossbowsTarget,*/
+  crossbowsTarget,
   oneHSwordsTarget,
   twoHSwordsTarget,
+  oneHAxesTarget,
+  twoHAxesTarget,
+  clawsTarget,
+  daggersTarget,
+  flailsTarget,
+  trapsTarget
+  bucklersTarget,
+  charmsTarget,
+  tabletsTarget*/
+  waystonesTarget
+
 ];
 
  async function fetchItemTooltip(hoverUrl, targetConfig) {
@@ -174,7 +196,9 @@ async function scrapeItemClass(targetConfig) {
   const containerSelector = targetConfig.containerSelector || 'body';
   const rawLinks = $(containerSelector).find('a[data-hover]').not('.KeywordPopups').filter((_, el) => {
     const hover = $(el).attr('data-hover') || ''; const href = $(el).attr('href') || ''; const text =$(el).text().trim();
-    if (/passivetree|passiveskill|subtree|keystone|notable|monster|npc|boss|skill|gem|buff|spell|ascendancy|character|class/i.test(hover + href)) return false;
+  if (/passivetree|passiveskill|subtree|keystone|notable|MonsterTooltip|NpcTooltip|SkillTooltip|GemTooltip|BuffTooltip|SpellTooltip|ascendancy/i.test(hover + href)) {
+    return false;
+}
     return text.length > 0 && (
         hover.includes('BaseItemTypes') || 
         hover.includes('UniqueArmours') ||

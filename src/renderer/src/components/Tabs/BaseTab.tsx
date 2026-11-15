@@ -6,7 +6,6 @@ import { ItemRecord } from '../../types/Item';
 import { StashSection } from './StashSection';
 import './TabStyle.css';
 
-// 1. Список доступних категорій
 const BASE_CATEGORIES = [
   { id: 'Ring', label: 'Rings' },
   { id: 'Amulet', label: 'Amulets' },
@@ -31,18 +30,35 @@ const BASE_CATEGORIES = [
   { id: 'Crossbow', label: 'Crossbows' },
   { id: 'One Hand Sword', label: 'One Hand Swords' },
   { id: 'Two Hand Sword', label: 'Two Hand Swords' },
-
+  { id: 'One Hand Axe', label: 'One Hand Axes' },
+  { id: 'Two Hand Axe', label: 'Two Hand Axes' },
+  { id: 'Claw', label: 'Claws' },
+  { id: 'Dagger', label: 'Daggers' },
+  { id: 'Flail', label: 'Flails' },
+  { id: 'Trap', label: 'Traps' },
+  { id: 'Buckler', label: 'Bucklers' },
+  { id: 'Charm', label: 'Charms' },
+  { id: 'Tablet', label: 'Tablets' },
 
 ];
 
 export const BaseTab: React.FC = () => {
   const selection = useStashSlotSelection();
   const items = itemsData as ItemRecord[];
-  
   const searchQuery = useSearchQuery(); 
-  const [activeCategory, setActiveCategory] = useState<string>('Ring');
 
-  // Посилання на контейнер вкладок для перехоплення скролу
+  // 1. Обчислюємо видимі категорії (тільки ті, де є хоча б один базовий предмет)
+  const visibleCategories = useMemo(() => {
+    return BASE_CATEGORIES.filter((cat) => 
+      items.some((item) => item.categoryId === cat.id && item.group !== 'Unique' && item.group !== 'Breach')
+    );
+  }, [items]);
+
+  // 2. Встановлюємо першу доступну категорію як активну за замовчуванням
+  const [activeCategory, setActiveCategory] = useState<string>(
+    visibleCategories.length > 0 ? visibleCategories[0].id : ''
+  );
+
   const tabsScrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -55,10 +71,7 @@ export const BaseTab: React.FC = () => {
         el.scrollLeft += e.deltaY; 
       }
     };
-
-    // passive: false обов'язковий для роботи e.preventDefault()
     el.addEventListener('wheel', handleWheel, { passive: false });
-    
     return () => el.removeEventListener('wheel', handleWheel);
   }, []);
 
@@ -69,7 +82,6 @@ export const BaseTab: React.FC = () => {
     if (!query) return matches;
 
     items.forEach((item) => {
-      // Перевіряємо лише предмети базового типу
       if (item.group !== 'Unique' && item.group !== 'Breach') {
         const itemName = (item.name || item.id || '').toLowerCase();
         if (itemName.includes(query) && item.categoryId) {
@@ -81,21 +93,24 @@ export const BaseTab: React.FC = () => {
     return matches;
   }, [searchQuery, items]);
 
-  // 3. Фільтруємо предмети ТІЛЬКИ для обраної категорії
   const activeItems = useMemo(() => {
-    return items.filter((i) => i.categoryId === activeCategory && i.group !== 'Unique' && i.group !== 'Breach');
+    const filtered = items.filter((i) => i.categoryId === activeCategory && i.group !== 'Unique' && i.group !== 'Breach');
+    
+    return filtered.sort((a, b) => {
+      const areaA = (a.width || 1) * (a.height || 1);
+      const areaB = (b.width || 1) * (b.height || 1);
+      
+      if (areaA !== areaB) return areaB - areaA; 
+      return (b.width || 1) - (a.width || 1);
+    });
   }, [items, activeCategory]);
 
   return (
     <div className="tab-container">
-      
-      {/* 4. Блок з кнопками (навігація під-вкладок) */}
       <div className="base-tabs-navigation">
-        <div 
-          className="tabs-scroll-wrapper"
-          ref={tabsScrollRef}
-        >
-          {BASE_CATEGORIES.map((cat) => {
+        <div className="tabs-scroll-wrapper" ref={tabsScrollRef}>
+          {/* Мапимо тільки ВИДИМІ категорії */}
+          {visibleCategories.map((cat) => {
             const isActive = activeCategory === cat.id;
             const hasMatch = matchingCategories.has(cat.id);
             const showHighlight = hasMatch && !isActive;
@@ -114,12 +129,7 @@ export const BaseTab: React.FC = () => {
         </div>
       </div>
 
-      {/* 5. Відображаємо секцію відповідно до обраної вкладки */}
-      <StashSection 
-        items={activeItems} 
-        selection={selection} 
-      />
-      
+      <StashSection items={activeItems} selection={selection} />
     </div>
   );
 };

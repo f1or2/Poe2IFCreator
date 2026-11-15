@@ -162,6 +162,7 @@
     "tabLineage": "Lineage",
     "tabUnique": "Unique",
     "tabBase": "Base",
+    "tabWaystone": "Waystones",
     "inDevelopment": "Tab {{tab}} is under development..."
   },
 

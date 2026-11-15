@@ -162,6 +162,7 @@
     "tabLineage": "Спадщина",
     "tabUnique": "Унікальні предмети",
     "tabBase": "Бази",
+    "tabWaystone": "Шляхові камені",
     "inDevelopment": "Вкладка {{tab}} в розробці..."
   },
 

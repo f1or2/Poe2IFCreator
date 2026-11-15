@@ -19,6 +19,7 @@ import {TempleTab} from '../Tabs/TempleTab';
 import { LineageTab } from '../Tabs/LineageTab';
 import { UniqueTab } from '../Tabs/UniqueTab';
 import { BaseTab } from '../Tabs/BaseTab';
+import { WaystonesTab } from '../Tabs/WaystonesTab';
 
 import './StashContainer.css';
 
@@ -42,6 +43,8 @@ const TABS: TabConfig[] = [
   { id: 'Lineage', label: 'stashContainer.tabLineage', color: '#853917bd' },
   { id: 'Unique', label: 'stashContainer.tabUnique', color: '#af6025' },
   { id: 'Base', label: 'stashContainer.tabBase', color: '#a19191' },
+  { id: 'Waystone', label: 'stashContainer.tabWaystone', color: '#8b0000' },
+
 ];
 
 export const StashContainer: React.FC = () => {
@@ -102,7 +105,9 @@ export const StashContainer: React.FC = () => {
     if (category === 'temple' || group.includes('temple')) {
       targetTabs.push('Temple');
     }
-
+    if (category === 'waystone') {
+      targetTabs.push('Waystone');
+    }
     for (const tab of TABS) {
       if (tab.id.toLowerCase() === category && !targetTabs.includes(tab.id)) {
         targetTabs.push(tab.id);
@@ -228,6 +233,8 @@ useEffect(() => {
             <UniqueTab />
           ) : activeTab === 'Base' ? (
             <BaseTab /> 
+          ) : activeTab === 'Waystone' ? (
+           <WaystonesTab />
           ) : (
             <div className="stash-placeholder-message">
               {t('stashContainer.inDevelopment', { tab: activeTab })}
