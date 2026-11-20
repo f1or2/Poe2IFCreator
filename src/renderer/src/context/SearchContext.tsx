@@ -1,5 +1,5 @@
-import React, { createContext, useContext } from 'react';
+import React, { createContext, useContext } from 'react'
 
-export const SearchContext = createContext<string>('');
+export const SearchContext = createContext<string>('')
 
-export const useSearchQuery = () => useContext(SearchContext);
+export const useSearchQuery = () => useContext(SearchContext)

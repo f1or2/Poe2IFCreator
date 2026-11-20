@@ -1,110 +1,113 @@
-import React, { useState, useEffect, useMemo } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useStore, RuleOverride, FilterCondition, ItemStyle } from '../../Store/useStore';
-import { toRgbaString } from '../../utils/filterGenerator';
-import { SharedColorPicker } from './Shared/SharedColorPicker';
-import { SharedMinimapEditor } from './Shared/SharedMinimapEditor';
-import { SharedBeamEditor } from './Shared/SharedBeamEditor';
-import { SharedSoundEditor } from './Shared/SharedSoundEditor';
-import { RuleCardItem } from './RuleCardItem';
-import './SettingsTab.css';
+import React, { useState, useEffect, useMemo } from 'react'
+import { useTranslation } from 'react-i18next'
+import { useStore, RuleOverride, FilterCondition, ItemStyle } from '../../Store/useStore'
+import { toRgbaString } from '../../utils/filterGenerator'
+import { SharedColorPicker } from './Shared/SharedColorPicker'
+import { SharedMinimapEditor } from './Shared/SharedMinimapEditor'
+import { SharedBeamEditor } from './Shared/SharedBeamEditor'
+import { SharedSoundEditor } from './Shared/SharedSoundEditor'
+import { RuleCardItem } from './RuleCardItem'
+import './SettingsTab.css'
 
-type SettingsSubTab = 'colors' | 'minimap' | 'beam' | 'sound';
+type SettingsSubTab = 'colors' | 'minimap' | 'beam' | 'sound'
 
 // ==========================================================================
 // Оптимізований повзунок шрифту (Оновлює глобальний стор лише на відпускання)
 // ==========================================================================
-const OptimizedFontSizeSlider: React.FC<{ value: number; onChange: (val: number) => void }> = ({ value, onChange }) => {
-  const { t } = useTranslation();
-  const [localSize, setLocalSize] = useState(value);
+const OptimizedFontSizeSlider: React.FC<{ value: number; onChange: (val: number) => void }> = ({
+  value,
+  onChange
+}) => {
+  const { t } = useTranslation()
+  const [localSize, setLocalSize] = useState(value)
 
   useEffect(() => {
-    setLocalSize(value);
-  }, [value]);
+    setLocalSize(value)
+  }, [value])
 
   const handleCommit = () => {
-    if (localSize !== value) onChange(localSize);
-  };
+    if (localSize !== value) onChange(localSize)
+  }
 
   return (
     <div className="settings-block">
       <div className="settings-block-title">
         {t('settings.fontSize')}: {localSize}
       </div>
-      <input 
-        type="range" 
-        min="18" 
-        max="45" 
-        value={localSize} 
-        onChange={(e) => setLocalSize(Number(e.target.value))} 
+      <input
+        type="range"
+        min="18"
+        max="45"
+        value={localSize}
+        onChange={(e) => setLocalSize(Number(e.target.value))}
         onMouseUp={handleCommit}
         onTouchEnd={handleCommit}
         onKeyUp={handleCommit}
-        className="settings-range-full" 
+        className="settings-range-full"
       />
     </div>
-  );
-};
+  )
+}
 
 // ==========================================================================
 // Головний компонент
 // ==========================================================================
 export const SettingsTab: React.FC = () => {
-  const { t } = useTranslation();
-  const { 
-    selectedItem, 
-    styles, 
-    tags, 
-    updateItemStyle, 
-    updateTagStyle, 
+  const { t } = useTranslation()
+  const {
+    selectedItem,
+    styles,
+    tags,
+    updateItemStyle,
+    updateTagStyle,
     resetItemStyle,
     createTagWithItem,
     addItemToTag,
     removeItemFromTag,
     renameTag
-  } = useStore();
+  } = useStore()
 
-  const [activeSubTab, setActiveSubTab] = useState<SettingsSubTab>('colors');
-  const [isCreatingTag, setIsCreatingTag] = useState(false);
-  const [newTagName, setNewTagName] = useState('');
-  const [isEditingTagName, setIsEditingTagName] = useState(false);
-  const [tempTagName, setTempTagName] = useState('');
-  const [showItemsList, setShowItemsList] = useState(false);
+  const [activeSubTab, setActiveSubTab] = useState<SettingsSubTab>('colors')
+  const [isCreatingTag, setIsCreatingTag] = useState(false)
+  const [newTagName, setNewTagName] = useState('')
+  const [isEditingTagName, setIsEditingTagName] = useState(false)
+  const [tempTagName, setTempTagName] = useState('')
+  const [showItemsList, setShowItemsList] = useState(false)
 
-  const parentTag = Object.values(tags).find((t) => t.items.includes(selectedItem ?? ''));
-  const isTagMode = Boolean(parentTag);
+  const parentTag = Object.values(tags).find((t) => t.items.includes(selectedItem ?? ''))
+  const isTagMode = Boolean(parentTag)
 
   useEffect(() => {
-    setIsCreatingTag(false);
-    setIsEditingTagName(false);
-    setShowItemsList(false);
-    setNewTagName('');
-  }, [selectedItem]);
+    setIsCreatingTag(false)
+    setIsEditingTagName(false)
+    setShowItemsList(false)
+    setNewTagName('')
+  }, [selectedItem])
 
   const availableTags = useMemo(() => {
-    return Object.values(tags);
-  }, [tags]);
+    return Object.values(tags)
+  }, [tags])
 
   if (!selectedItem) {
-    return <p className="settings-placeholder">{t('settings.placeholder')}</p>;
+    return <p className="settings-placeholder">{t('settings.placeholder')}</p>
   }
 
-  const currentStyle: ItemStyle = parentTag ? parentTag.style : (styles[selectedItem] ?? {});
-  const currentRules: RuleOverride[] = currentStyle.rules || [];
+  const currentStyle: ItemStyle = parentTag ? parentTag.style : (styles[selectedItem] ?? {})
+  const currentRules: RuleOverride[] = currentStyle.rules || []
 
   const handleReset = () => {
     if (window.confirm(t('settings.resetConfirm', { item: selectedItem }))) {
-      resetItemStyle(selectedItem);
+      resetItemStyle(selectedItem)
     }
-  };
+  }
 
   const handleUpdate = (updates: Partial<ItemStyle>) => {
     if (isTagMode && parentTag) {
-      updateTagStyle(parentTag.id, updates);
+      updateTagStyle(parentTag.id, updates)
     } else {
-      updateItemStyle(selectedItem, updates);
+      updateItemStyle(selectedItem, updates)
     }
-  };
+  }
 
   const handleAddRule = () => {
     const newRule: RuleOverride = {
@@ -112,67 +115,74 @@ export const SettingsTab: React.FC = () => {
       name: `${t('settings.defaultRuleName')} ${currentRules.length + 1}`,
       conditions: [{ id: `cond_${Date.now()}`, type: 'AreaLevel', operator: '<=', value: 64 }],
       style: { hidden: false }
-    };
-    handleUpdate({ rules: [...currentRules, newRule] });
-  };
+    }
+    handleUpdate({ rules: [...currentRules, newRule] })
+  }
 
   const handleRemoveRule = (ruleId: string) => {
-    handleUpdate({ rules: currentRules.filter((r) => r.id !== ruleId) });
-  };
+    handleUpdate({ rules: currentRules.filter((r) => r.id !== ruleId) })
+  }
 
   const handleNameChange = (ruleId: string, newName: string) => {
-    const updated = currentRules.map((r) => (r.id === ruleId ? { ...r, name: newName } : r));
-    handleUpdate({ rules: updated });
-  };
+    const updated = currentRules.map((r) => (r.id === ruleId ? { ...r, name: newName } : r))
+    handleUpdate({ rules: updated })
+  }
 
   const handleConditionChange = (
-    ruleId: string, 
-    condId: string, 
-    field: keyof FilterCondition, 
+    ruleId: string,
+    condId: string,
+    field: keyof FilterCondition,
     val: any
   ) => {
     const updated = currentRules.map((r) => {
-      if (r.id !== ruleId) return r;
+      if (r.id !== ruleId) return r
       return {
         ...r,
         conditions: r.conditions.map((c) => (c.id === condId ? { ...c, [field]: val } : c))
-      };
-    });
-    handleUpdate({ rules: updated });
-  };
+      }
+    })
+    handleUpdate({ rules: updated })
+  }
 
   const handleRuleStyleUpdate = (ruleId: string, styleUpdates: Partial<ItemStyle>) => {
     const updated = currentRules.map((r) => {
-      if (r.id !== ruleId) return r;
-      return { ...r, style: { ...r.style, ...styleUpdates } };
-    });
-    handleUpdate({ rules: updated });
-  };
+      if (r.id !== ruleId) return r
+      return { ...r, style: { ...r.style, ...styleUpdates } }
+    })
+    handleUpdate({ rules: updated })
+  }
 
   const handleCreateTag = () => {
     if (newTagName.trim()) {
-      createTagWithItem(newTagName.trim(), selectedItem);
-      setNewTagName('');
-      setIsCreatingTag(false);
+      createTagWithItem(newTagName.trim(), selectedItem)
+      setNewTagName('')
+      setIsCreatingTag(false)
     }
-  };
+  }
 
   const handleRenameTagSubmit = () => {
     if (parentTag && tempTagName.trim()) {
-      renameTag(parentTag.id, tempTagName.trim());
+      renameTag(parentTag.id, tempTagName.trim())
     }
-    setIsEditingTagName(false);
-  };
+    setIsEditingTagName(false)
+  }
 
   return (
     <div className="settings-tab-layout">
       <div className="settings-main-column">
-        
         {/* Шапка */}
         <div className="settings-top-header">
           <div className="settings-header-title">
             {isTagMode && parentTag ? (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', position: 'relative' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  flexWrap: 'wrap',
+                  position: 'relative'
+                }}
+              >
                 <span>{t('settings.tagPrefix')}:</span>
                 {isEditingTagName ? (
                   <input
@@ -181,19 +191,19 @@ export const SettingsTab: React.FC = () => {
                     onChange={(e) => setTempTagName(e.target.value)}
                     onBlur={handleRenameTagSubmit}
                     onKeyDown={(e) => {
-                      if (e.key === 'Enter') handleRenameTagSubmit();
-                      if (e.key === 'Escape') setIsEditingTagName(false);
+                      if (e.key === 'Enter') handleRenameTagSubmit()
+                      if (e.key === 'Escape') setIsEditingTagName(false)
                     }}
                     autoFocus
                     className="rule-card-name-input"
                     style={{ width: '140px', fontSize: '13px' }}
                   />
                 ) : (
-                  <strong 
-                    className="settings-header-highlight" 
+                  <strong
+                    className="settings-header-highlight"
                     onClick={() => {
-                      setTempTagName(parentTag.name);
-                      setIsEditingTagName(true);
+                      setTempTagName(parentTag.name)
+                      setIsEditingTagName(true)
                     }}
                     style={{ cursor: 'pointer' }}
                     title={t('settings.renameTagTooltip')}
@@ -208,10 +218,10 @@ export const SettingsTab: React.FC = () => {
                     type="button"
                     onClick={() => setShowItemsList(!showItemsList)}
                     className="rule-card-badge"
-                    style={{ 
-                      cursor: 'pointer', 
-                      border: '1px solid rgba(229, 169, 60, 0.4)', 
-                      background: showItemsList ? '#e5a93c' : 'rgba(229, 169, 60, 0.1)', 
+                    style={{
+                      cursor: 'pointer',
+                      border: '1px solid rgba(229, 169, 60, 0.4)',
+                      background: showItemsList ? '#e5a93c' : 'rgba(229, 169, 60, 0.1)',
                       color: showItemsList ? '#000' : '#e5a93c',
                       display: 'inline-flex',
                       alignItems: 'center',
@@ -223,7 +233,7 @@ export const SettingsTab: React.FC = () => {
                   </button>
 
                   {showItemsList && (
-                    <div 
+                    <div
                       style={{
                         position: 'absolute',
                         top: 'calc(100% + 6px)',
@@ -242,7 +252,14 @@ export const SettingsTab: React.FC = () => {
                         gap: '4px'
                       }}
                     >
-                      <div style={{ fontSize: '11px', color: '#888', paddingBottom: '4px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+                      <div
+                        style={{
+                          fontSize: '11px',
+                          color: '#888',
+                          paddingBottom: '4px',
+                          borderBottom: '1px solid rgba(255,255,255,0.06)'
+                        }}
+                      >
                         {t('settings.itemsWithTag')}: <strong>{parentTag.name}</strong>:
                       </div>
                       {parentTag.items.map((itemName) => (
@@ -254,20 +271,27 @@ export const SettingsTab: React.FC = () => {
                             justifyContent: 'space-between',
                             padding: '4px 6px',
                             borderRadius: '4px',
-                            backgroundColor: itemName === selectedItem ? 'rgba(229, 169, 60, 0.15)' : '#18181d',
+                            backgroundColor:
+                              itemName === selectedItem ? 'rgba(229, 169, 60, 0.15)' : '#18181d',
                             fontSize: '12px',
                             color: itemName === selectedItem ? '#e5a93c' : '#ccc'
                           }}
                         >
-                          <span 
+                          <span
                             onClick={() => {
-                              useStore.getState().setSelectedItem(itemName);
-                              setShowItemsList(false);
+                              useStore.getState().setSelectedItem(itemName)
+                              setShowItemsList(false)
                             }}
-                            style={{ cursor: 'pointer', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+                            style={{
+                              cursor: 'pointer',
+                              overflow: 'hidden',
+                              textOverflow: 'ellipsis',
+                              whiteSpace: 'nowrap'
+                            }}
                             title={t('settings.goToItemTooltip', { item: itemName })}
                           >
-                            {itemName === selectedItem ? '👉 ' : ''}{itemName}
+                            {itemName === selectedItem ? '👉 ' : ''}
+                            {itemName}
                           </span>
                           <button
                             type="button"
@@ -295,7 +319,12 @@ export const SettingsTab: React.FC = () => {
                   type="button"
                   onClick={() => removeItemFromTag(parentTag.id, selectedItem)}
                   className="settings-reset-btn"
-                  style={{ padding: '2px 8px', fontSize: '11px', color: '#ff7777', borderColor: 'rgba(255, 119, 119, 0.3)' }}
+                  style={{
+                    padding: '2px 8px',
+                    fontSize: '11px',
+                    color: '#ff7777',
+                    borderColor: 'rgba(255, 119, 119, 0.3)'
+                  }}
                   title={t('settings.removeTagTooltip')}
                 >
                   {t('settings.removeBtn')}
@@ -303,7 +332,8 @@ export const SettingsTab: React.FC = () => {
               </div>
             ) : (
               <div>
-                {t('settings.settingsTitle')}: <strong className="settings-header-highlight">{selectedItem}</strong>
+                {t('settings.settingsTitle')}:{' '}
+                <strong className="settings-header-highlight">{selectedItem}</strong>
               </div>
             )}
           </div>
@@ -319,8 +349,8 @@ export const SettingsTab: React.FC = () => {
                       value={newTagName}
                       onChange={(e) => setNewTagName(e.target.value)}
                       onKeyDown={(e) => {
-                        if (e.key === 'Enter') handleCreateTag();
-                        if (e.key === 'Escape') setIsCreatingTag(false);
+                        if (e.key === 'Enter') handleCreateTag()
+                        if (e.key === 'Escape') setIsCreatingTag(false)
                       }}
                       autoFocus
                       className="rule-card-name-input"
@@ -355,12 +385,14 @@ export const SettingsTab: React.FC = () => {
                     defaultValue=""
                     onChange={(e) => {
                       if (e.target.value) {
-                        addItemToTag(e.target.value, selectedItem);
-                        e.target.value = '';
+                        addItemToTag(e.target.value, selectedItem)
+                        e.target.value = ''
                       }
                     }}
                   >
-                    <option value="" disabled>+ {t('settings.addTagSelect')}...</option>
+                    <option value="" disabled>
+                      + {t('settings.addTagSelect')}...
+                    </option>
                     {availableTags.map((t) => (
                       <option key={t.id} value={t.id}>
                         {t.name}
@@ -371,31 +403,55 @@ export const SettingsTab: React.FC = () => {
               </>
             )}
 
-            <button type="button" onClick={handleReset} className="settings-reset-btn" title={t('settings.resetTooltip')}>
-              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></svg>
+            <button
+              type="button"
+              onClick={handleReset}
+              className="settings-reset-btn"
+              title={t('settings.resetTooltip')}
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
               {t('settings.resetBtn')}
             </button>
           </div>
         </div>
-        
+
         {/* Статус відображення */}
         <div className="settings-row-between">
           <div>
-            <span className={`settings-status-text ${currentStyle.hidden ? 'settings-status-hidden' : 'settings-status-visible'}`}>
-              {currentStyle.hidden ? `🙈 ${t('settings.hiddenStatus')}` : `👁️ ${t('settings.visibleStatus')}`}
+            <span
+              className={`settings-status-text ${currentStyle.hidden ? 'settings-status-hidden' : 'settings-status-visible'}`}
+            >
+              {currentStyle.hidden
+                ? `🙈 ${t('settings.hiddenStatus')}`
+                : `👁️ ${t('settings.visibleStatus')}`}
             </span>
             <div className="settings-description">
-              {isTagMode 
-                ? t('settings.tagStatusDesc') 
-                : (currentStyle.hidden ? t('settings.itemHiddenDesc') : t('settings.itemVisibleDesc'))}
+              {isTagMode
+                ? t('settings.tagStatusDesc')
+                : currentStyle.hidden
+                  ? t('settings.itemHiddenDesc')
+                  : t('settings.itemVisibleDesc')}
             </div>
           </div>
           <label className="settings-checkbox-label">
-            <input 
-              type="checkbox" 
-              checked={!currentStyle.hidden} 
-              onChange={(e) => handleUpdate({ hidden: !e.target.checked })} 
-              className="settings-checkbox-green" 
+            <input
+              type="checkbox"
+              checked={!currentStyle.hidden}
+              onChange={(e) => handleUpdate({ hidden: !e.target.checked })}
+              className="settings-checkbox-green"
             />
             {t('settings.showCheckbox')}
           </label>
@@ -403,51 +459,60 @@ export const SettingsTab: React.FC = () => {
 
         {/* Прев'ю */}
         <div className="settings-preview-wrapper">
-          <div className="settings-preview-text" style={{
-            color: toRgbaString(currentStyle.textColor, { r: 255, g: 255, b: 255, a: 255 }),
-            backgroundColor: toRgbaString(currentStyle.backgroundColor, { r: 0, g: 0, b: 0, a: 200 }),
-            border: `1.5px solid ${toRgbaString(currentStyle.borderColor, { r: 120, g: 120, b: 120, a: 255 })}`,
-            fontSize: `${(currentStyle.fontSize ?? 32) * 0.65}px`
-          }}>
+          <div
+            className="settings-preview-text"
+            style={{
+              color: toRgbaString(currentStyle.textColor, { r: 255, g: 255, b: 255, a: 255 }),
+              backgroundColor: toRgbaString(currentStyle.backgroundColor, {
+                r: 0,
+                g: 0,
+                b: 0,
+                a: 200
+              }),
+              border: `1.5px solid ${toRgbaString(currentStyle.borderColor, { r: 120, g: 120, b: 120, a: 255 })}`,
+              fontSize: `${(currentStyle.fontSize ?? 32) * 0.65}px`
+            }}
+          >
             {selectedItem}
           </div>
         </div>
 
         {/* ОПТИМІЗОВАНИЙ ПОВЗУНОК РОЗМІРУ ШРИФТУ */}
-        <OptimizedFontSizeSlider 
-          value={currentStyle.fontSize ?? 32} 
-          onChange={(val) => handleUpdate({ fontSize: val })} 
+        <OptimizedFontSizeSlider
+          value={currentStyle.fontSize ?? 32}
+          onChange={(val) => handleUpdate({ fontSize: val })}
         />
 
         {/* Вкладки стилів */}
         <div className="settings-subtabs-header">
-          <button 
-            type="button" 
+          <button
+            type="button"
             className={`settings-subtab-btn ${activeSubTab === 'colors' ? 'active' : ''}`}
             onClick={() => setActiveSubTab('colors')}
           >
             🎨 {t('settings.tabColors')}
           </button>
-          <button 
-            type="button" 
+          <button
+            type="button"
             className={`settings-subtab-btn ${activeSubTab === 'minimap' ? 'active' : ''}`}
             onClick={() => setActiveSubTab('minimap')}
           >
             📍 {t('settings.tabMinimap')} {currentStyle.minimapIcon && '•'}
           </button>
-          <button 
-            type="button" 
+          <button
+            type="button"
             className={`settings-subtab-btn ${activeSubTab === 'beam' ? 'active' : ''}`}
             onClick={() => setActiveSubTab('beam')}
           >
             ✨ {t('settings.tabBeam')} {currentStyle.playEffect && '•'}
           </button>
-          <button 
-            type="button" 
+          <button
+            type="button"
             className={`settings-subtab-btn ${activeSubTab === 'sound' ? 'active' : ''}`}
             onClick={() => setActiveSubTab('sound')}
           >
-            🔊 {t('settings.tabSound')} {(currentStyle.alertSound || currentStyle.customSound) && '•'}
+            🔊 {t('settings.tabSound')}{' '}
+            {(currentStyle.alertSound || currentStyle.customSound) && '•'}
           </button>
         </div>
 
@@ -455,33 +520,53 @@ export const SettingsTab: React.FC = () => {
           {activeSubTab === 'colors' && (
             <div className="settings-tab-pane">
               <div className="settings-colors-grid">
-                <SharedColorPicker label={t('settings.textColor')} color={currentStyle.textColor} onChange={(c) => handleUpdate({ textColor: c })} />
-                <SharedColorPicker label={t('settings.bgColor')} color={currentStyle.backgroundColor} onChange={(c) => handleUpdate({ backgroundColor: c })} />
-                <SharedColorPicker label={t('settings.borderColor')} color={currentStyle.borderColor} onChange={(c) => handleUpdate({ borderColor: c })} />
+                <SharedColorPicker
+                  label={t('settings.textColor')}
+                  color={currentStyle.textColor}
+                  onChange={(c) => handleUpdate({ textColor: c })}
+                />
+                <SharedColorPicker
+                  label={t('settings.bgColor')}
+                  color={currentStyle.backgroundColor}
+                  onChange={(c) => handleUpdate({ backgroundColor: c })}
+                />
+                <SharedColorPicker
+                  label={t('settings.borderColor')}
+                  color={currentStyle.borderColor}
+                  onChange={(c) => handleUpdate({ borderColor: c })}
+                />
               </div>
             </div>
           )}
 
           {activeSubTab === 'minimap' && (
             <div className="settings-tab-pane">
-              <SharedMinimapEditor label={t('settings.minimapIcon')} icon={currentStyle.minimapIcon} onChange={(i) => handleUpdate({ minimapIcon: i })} />
+              <SharedMinimapEditor
+                label={t('settings.minimapIcon')}
+                icon={currentStyle.minimapIcon}
+                onChange={(i) => handleUpdate({ minimapIcon: i })}
+              />
             </div>
           )}
 
           {activeSubTab === 'beam' && (
             <div className="settings-tab-pane">
-              <SharedBeamEditor label={t('settings.beamEffect')} beam={currentStyle.playEffect} onChange={(b) => handleUpdate({ playEffect: b })} />
+              <SharedBeamEditor
+                label={t('settings.beamEffect')}
+                beam={currentStyle.playEffect}
+                onChange={(b) => handleUpdate({ playEffect: b })}
+              />
             </div>
           )}
 
           {activeSubTab === 'sound' && (
             <div className="settings-tab-pane">
-              <SharedSoundEditor 
-                alertSound={currentStyle.alertSound} 
-                customSound={currentStyle.customSound} 
-                enableDropSound={currentStyle.enableDropSound} 
-                onChange={handleUpdate} 
-                itemKey={selectedItem} 
+              <SharedSoundEditor
+                alertSound={currentStyle.alertSound}
+                customSound={currentStyle.customSound}
+                enableDropSound={currentStyle.enableDropSound}
+                onChange={handleUpdate}
+                itemKey={selectedItem}
               />
             </div>
           )}
@@ -490,7 +575,9 @@ export const SettingsTab: React.FC = () => {
         {/* Додаткові правила */}
         <div className="rules-section-container">
           <div className="rules-section-title">
-            <span>⚙️ {t('settings.rulesTitle')} ({currentRules.length})</span>
+            <span>
+              ⚙️ {t('settings.rulesTitle')} ({currentRules.length})
+            </span>
           </div>
 
           <div className="rules-cards-list">
@@ -506,18 +593,13 @@ export const SettingsTab: React.FC = () => {
               />
             ))}
 
-            <button 
-              type="button" 
-              onClick={handleAddRule} 
-              className="rule-add-card-btn"
-            >
+            <button type="button" onClick={handleAddRule} className="rule-add-card-btn">
               <span className="rule-add-icon">+</span>
               <span className="rule-add-label">{t('settings.addRuleBtn')}</span>
             </button>
           </div>
         </div>
-
       </div>
     </div>
-  );
-};
+  )
+}

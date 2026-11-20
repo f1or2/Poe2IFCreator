@@ -34,7 +34,7 @@
 
 .tooltip-description-text {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  color: #798aff; 
+  color: #798aff;
   line-height: 1.45;
   font-size: 13px;
   text-shadow: 0 0 4px rgba(121, 138, 255, 0.3);
@@ -72,7 +72,9 @@
 /* Рамка та світіння тултіпа */
 .poe-item-tooltip--unique {
   border-color: #6e3612;
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.95), 0 0 10px rgba(175, 96, 37, 0.25);
+  box-shadow:
+    0 0 20px rgba(0, 0, 0, 0.95),
+    0 0 10px rgba(175, 96, 37, 0.25);
 }
 
 /* Шапка з помаранчево-темним градієнтом */
@@ -84,18 +86,19 @@
 /* Фірмовий помаранчевий заголовок */
 .poe-item-tooltip--unique .poe-item-tooltip-title {
   color: #af6025;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 8px rgba(175, 96, 37, 0.45);
+  text-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.9),
+    0 0 8px rgba(175, 96, 37, 0.45);
 }
-
 
 /* ==========================================================================
    Стиль тултіпа з обмеженою висотою та кастомним скролбаром
    ========================================================================== */
 
 .poe-item-tooltip-body {
-  max-height: 300px; 
+  max-height: 300px;
   overflow-y: auto;
-  padding-right: 6px; 
+  padding-right: 6px;
 }
 
 .poe-item-tooltip-body::-webkit-scrollbar {
@@ -108,10 +111,10 @@
 }
 
 .poe-item-tooltip-body::-webkit-scrollbar-thumb {
-  background: #555; 
+  background: #555;
   border-radius: 4px;
 }
 
 .poe-item-tooltip-body::-webkit-scrollbar-thumb:hover {
-  background: #e5a93c; 
+  background: #e5a93c;
 }

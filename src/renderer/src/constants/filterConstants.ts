@@ -1,29 +1,69 @@
-import i18n from '../i18n';
-import { MinimapColor, MinimapShape, EffectColor } from '../Store/useStore';
+import i18n from '../i18n'
+import { MinimapColor, MinimapShape, EffectColor } from '../Store/useStore'
 
 export const MINIMAP_COLORS: MinimapColor[] = [
-  'Red', 'Green', 'Blue', 'Brown', 'White', 'Yellow', 'Cyan', 'Grey', 'Orange', 'Pink', 'Purple'
-];
+  'Red',
+  'Green',
+  'Blue',
+  'Brown',
+  'White',
+  'Yellow',
+  'Cyan',
+  'Grey',
+  'Orange',
+  'Pink',
+  'Purple'
+]
 
 export const MINIMAP_SHAPES: MinimapShape[] = [
-  'Circle', 'Diamond', 'Hexagon', 'Square', 'Star', 'Triangle', 'Cross', 'Moon', 'Raindrop', 'Kite', 'Pentagon', 'UpsideDownHouse'
-];
+  'Circle',
+  'Diamond',
+  'Hexagon',
+  'Square',
+  'Star',
+  'Triangle',
+  'Cross',
+  'Moon',
+  'Raindrop',
+  'Kite',
+  'Pentagon',
+  'UpsideDownHouse'
+]
 
 export const EFFECT_COLORS: EffectColor[] = [
-  'Red', 'Green', 'Blue', 'Brown', 'White', 'Yellow', 'Cyan', 'Grey', 'Orange', 'Pink', 'Purple'
-];
+  'Red',
+  'Green',
+  'Blue',
+  'Brown',
+  'White',
+  'Yellow',
+  'Cyan',
+  'Grey',
+  'Orange',
+  'Pink',
+  'Purple'
+]
 
-export const ICON_COLOR_TRANSLATIONS: Record<MinimapColor, string> = new Proxy({} as Record<MinimapColor, string>, {
-  get: (_, prop: string) => i18n.t(`constants.colors.${prop}`)
-});
+export const ICON_COLOR_TRANSLATIONS: Record<MinimapColor, string> = new Proxy(
+  {} as Record<MinimapColor, string>,
+  {
+    get: (_, prop: string) => i18n.t(`constants.colors.${prop}`)
+  }
+)
 
-export const EFFECT_COLOR_TRANSLATIONS: Record<EffectColor, string> = new Proxy({} as Record<EffectColor, string>, {
-  get: (_, prop: string) => i18n.t(`constants.colors.${prop}`)
-});
+export const EFFECT_COLOR_TRANSLATIONS: Record<EffectColor, string> = new Proxy(
+  {} as Record<EffectColor, string>,
+  {
+    get: (_, prop: string) => i18n.t(`constants.colors.${prop}`)
+  }
+)
 
-export const SHAPE_TRANSLATIONS: Record<MinimapShape, string> = new Proxy({} as Record<MinimapShape, string>, {
-  get: (_, prop: string) => i18n.t(`constants.shapes.${prop}`)
-});
+export const SHAPE_TRANSLATIONS: Record<MinimapShape, string> = new Proxy(
+  {} as Record<MinimapShape, string>,
+  {
+    get: (_, prop: string) => i18n.t(`constants.shapes.${prop}`)
+  }
+)
 
 // Індекси колонок на спрайті (зліва направо 0..10)
 export const MINIMAP_COLOR_INDEX: Record<MinimapColor, number> = {
@@ -38,7 +78,7 @@ export const MINIMAP_COLOR_INDEX: Record<MinimapColor, number> = {
   Orange: 8,
   Pink: 9,
   Purple: 10
-};
+}
 
 // Індекси рядків на спрайті (зверху вниз 0..11)
 export const MINIMAP_SHAPE_INDEX: Record<MinimapShape, number> = {
@@ -54,4 +94,4 @@ export const MINIMAP_SHAPE_INDEX: Record<MinimapShape, number> = {
   Kite: 9,
   Pentagon: 10,
   UpsideDownHouse: 11
-};
+}

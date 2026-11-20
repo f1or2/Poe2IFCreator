@@ -231,8 +231,14 @@
 }
 
 @keyframes fadeInSoft {
-  from { opacity: 0; transform: translateY(3px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* --- СІТКА КОЛЬОРІВ --- */
@@ -549,7 +555,9 @@
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.8);
   pointer-events: none;
   z-index: 100;
-  transition: opacity 0.15s ease, visibility 0.15s ease;
+  transition:
+    opacity 0.15s ease,
+    visibility 0.15s ease;
 }
 
 .settings-tooltip-container:hover .settings-tooltip-text {
@@ -747,7 +755,9 @@
 .rule-overrides-icon {
   color: #888;
   font-size: 11px;
-  transition: transform 0.2s ease, color 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
   line-height: 1;
 }
 

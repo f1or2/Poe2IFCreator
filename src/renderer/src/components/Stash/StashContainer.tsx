@@ -1,31 +1,32 @@
-import React, { useState, useRef, useEffect, useMemo, createContext, useContext } from 'react';
-import { useTranslation } from 'react-i18next';
-import { TabConfig, TabId } from '../../types/stash';
-import { ItemRecord } from '../../types/Item';
-import itemsData from '../../../../data/itemsDb.json';
+import React, { useState, useRef, useEffect, useMemo, createContext, useContext } from 'react'
+import { useTranslation } from 'react-i18next'
+import { TabConfig, TabId } from '../../types/stash'
+import { ItemRecord } from '../../types/Item'
+import itemsData from '../../../../data/itemsDb.json'
 
-import { CurrencyTab } from '../Tabs/CurrencyTab';
-import { BreachTab } from '../Tabs/BreachTab';
-import { AbyssalTab } from '../Tabs/AbyssalTab';
-import { RitualTab } from '../Tabs/RitualTab';
-import { DeliriumTab } from '../Tabs/DeliriumTab';
-import { ExpeditionTab } from '../Tabs/ExpeditionTab';
-import { RunesTab } from '../Tabs/RunesTab';
-import { UltimatumTab } from '../Tabs/UltimatumTab';
-import { EssenceTab } from '../Tabs/EssenceTab';
-import { SekhemaTab } from '../Tabs/SekhemaTab';
-import { BaseFragmentTab } from '../Tabs/BaseFragmentTab';
-import {TempleTab} from '../Tabs/TempleTab'; 
-import { LineageTab } from '../Tabs/LineageTab';
-import { UniqueTab } from '../Tabs/UniqueTab';
-import { BaseTab } from '../Tabs/BaseTab';
-import { WaystonesTab } from '../Tabs/WaystonesTab';
+import { CurrencyTab } from '../Tabs/CurrencyTab'
+import { BreachTab } from '../Tabs/BreachTab'
+import { AbyssalTab } from '../Tabs/AbyssalTab'
+import { RitualTab } from '../Tabs/RitualTab'
+import { DeliriumTab } from '../Tabs/DeliriumTab'
+import { ExpeditionTab } from '../Tabs/ExpeditionTab'
+import { RunesTab } from '../Tabs/RunesTab'
+import { UltimatumTab } from '../Tabs/UltimatumTab'
+import { EssenceTab } from '../Tabs/EssenceTab'
+import { SekhemaTab } from '../Tabs/SekhemaTab'
+import { BaseFragmentTab } from '../Tabs/BaseFragmentTab'
+import { TempleTab } from '../Tabs/TempleTab'
+import { LineageTab } from '../Tabs/LineageTab'
+import { UniqueTab } from '../Tabs/UniqueTab'
+import { BaseTab } from '../Tabs/BaseTab'
+import { WaystonesTab } from '../Tabs/WaystonesTab'
+import { UncutGemsTab } from '../Tabs/UncutGemsTab'
 
-import './StashContainer.css';
+import './StashContainer.css'
 
 // Експортуємо контекст та хук пошуку для використання в StashSection
-export const SearchContext = createContext<string>('');
-export const useSearchQuery = () => useContext(SearchContext);
+export const SearchContext = createContext<string>('')
+export const useSearchQuery = () => useContext(SearchContext)
 
 const TABS: TabConfig[] = [
   { id: 'Currency', label: 'stashContainer.tabCurrency', color: '#c58b2b' },
@@ -44,117 +45,124 @@ const TABS: TabConfig[] = [
   { id: 'Unique', label: 'stashContainer.tabUnique', color: '#af6025' },
   { id: 'Base', label: 'stashContainer.tabBase', color: '#a19191' },
   { id: 'Waystone', label: 'stashContainer.tabWaystone', color: '#8b0000' },
-
-];
+  { id: 'Uncut Gems', label: 'stashContainer.tabGems', color: '#25a8d0' }
+]
 
 export const StashContainer: React.FC = () => {
-  const { t } = useTranslation();
-  const [activeTab, setActiveTab] = useState<TabId>('Currency');
-  const [searchQuery, setSearchQuery] = useState('');
+  const { t } = useTranslation()
+  const [activeTab, setActiveTab] = useState<TabId>('Currency')
+  const [searchQuery, setSearchQuery] = useState('')
 
-  const tabsRef = useRef<HTMLDivElement>(null);
+  const tabsRef = useRef<HTMLDivElement>(null)
 
   const getItemTabs = (item: ItemRecord): TabId[] => {
-    const category = (item.categoryId || '').toLowerCase();
-    const group = (item.group || '').toLowerCase();
-    const targetTabs: TabId[] = [];
+    const category = (item.categoryId || '').toLowerCase()
+    const group = (item.group || '').toLowerCase()
+    const targetTabs: TabId[] = []
 
     if (category === 'breach' || group.includes('breach')) {
-      targetTabs.push('Breach');
+      targetTabs.push('Breach')
     }
     if (category === 'essence' || group.includes('essence')) {
-      targetTabs.push('Essence');
+      targetTabs.push('Essence')
     }
     if (category === 'currency' && !group.includes('essence')) {
-      targetTabs.push('Currency');
+      targetTabs.push('Currency')
     }
     if (category === 'abyss' || category === 'abyssal' || group.includes('abyss')) {
-      targetTabs.push('Abyss');
+      targetTabs.push('Abyss')
     }
     if (category === 'ritual' || group.includes('ritual')) {
-      targetTabs.push('Ritual');
+      targetTabs.push('Ritual')
     }
     if (category === 'delirium' || group.includes('delirium')) {
-      targetTabs.push('Delirium');
+      targetTabs.push('Delirium')
     }
     if (category === 'expedition' || group.includes('expedition')) {
-      targetTabs.push('Expedition');
+      targetTabs.push('Expedition')
     }
     if (category === 'runes' || category === 'rune' || group.includes('rune')) {
-      targetTabs.push('Runes');
+      targetTabs.push('Runes')
     }
     if (category === 'ultimatum' || group.includes('ultimatum')) {
-      targetTabs.push('Ultimatum');
+      targetTabs.push('Ultimatum')
     }
 
     if (category === 'sekhema' || group.includes('sekhema')) {
-      targetTabs.push('Sekhema');
+      targetTabs.push('Sekhema')
     }
-    if (category === 'pinnacle keys' || group.includes('The Arbiter of Ash') || group.includes('The Arbiter of Divinity')) {
-      targetTabs.push('Base Pinnacle Keys');
+    if (
+      category === 'pinnacle keys' ||
+      group.includes('the arbiter of ash') ||
+      group.includes('the arbiter of divinity')
+    ) {
+      targetTabs.push('Base Pinnacle Keys')
     }
     if (group === 'base') {
-      targetTabs.push('Base');
+      targetTabs.push('Base')
     }
     if (group === 'unique') {
-      targetTabs.push('Unique');
+      targetTabs.push('Unique')
     }
     if (category === 'lineage' || group.includes('lineage')) {
-      targetTabs.push('Lineage');
+      targetTabs.push('Lineage')
     }
     if (category === 'temple' || group.includes('temple')) {
-      targetTabs.push('Temple');
+      targetTabs.push('Temple')
     }
     if (category === 'waystone') {
-      targetTabs.push('Waystone');
+      targetTabs.push('Waystone')
+    }
+    if (category === 'uncut gem' || category === 'uncut gems') {
+      targetTabs.push('Uncut Gems')
     }
     for (const tab of TABS) {
       if (tab.id.toLowerCase() === category && !targetTabs.includes(tab.id)) {
-        targetTabs.push(tab.id);
+        targetTabs.push(tab.id)
       }
     }
 
-    return targetTabs;
-  };
+    return targetTabs
+  }
 
   // Підсвічування вкладок, у яких знайдено збіги
   const matchingTabs = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase();
-    if (!query) return new Set<TabId>();
+    const query = searchQuery.trim().toLowerCase()
+    if (!query) return new Set<TabId>()
 
-    const matches = new Set<TabId>();
-    const allItems = itemsData as ItemRecord[];
+    const matches = new Set<TabId>()
+    const allItems = itemsData as ItemRecord[]
 
     for (const item of allItems) {
-      const name = (item.name || item.id || '').toLowerCase();
+      const name = (item.name || item.id || '').toLowerCase()
       if (name.includes(query)) {
-        const itemTabs = getItemTabs(item);
+        const itemTabs = getItemTabs(item)
         for (const tabId of itemTabs) {
-          matches.add(tabId);
+          matches.add(tabId)
         }
       }
     }
 
-    return matches;
-  }, [searchQuery]);
+    return matches
+  }, [searchQuery])
 
-useEffect(() => {
-    const el = tabsRef.current;
-    if (!el) return;
+  useEffect(() => {
+    const el = tabsRef.current
+    if (!el) return
 
     const handleWheel = (e: WheelEvent) => {
       if (e.deltaY !== 0) {
-        e.preventDefault(); // Забороняємо сторінці смикатися вниз
-        
+        e.preventDefault() // Забороняємо сторінці смикатися вниз
+
         // Math.sign визначає напрямок (1 або -1).
         // 50 — це стабільний крок прокрутки у пікселях, який працюватиме на будь-якій миші.
-        el.scrollLeft += Math.sign(e.deltaY) * 50;
+        el.scrollLeft += Math.sign(e.deltaY) * 50
       }
-    };
+    }
 
-    el.addEventListener('wheel', handleWheel, { passive: false });
-    return () => el.removeEventListener('wheel', handleWheel);
-  }, []);
+    el.addEventListener('wheel', handleWheel, { passive: false })
+    return () => el.removeEventListener('wheel', handleWheel)
+  }, [])
 
   return (
     <div className="stash-container">
@@ -162,8 +170,16 @@ useEffect(() => {
       <div className="stash-nav-bar">
         {/* 1. Пошук перед вкладками */}
         <div className="stash-search-wrapper">
-          <svg className="stash-search-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 001.48-5.34c-.47-2.78-2.79-5-5.59-5.34a6.505 6.505 0 00-7.27 7.27c.34 2.8 2.56 5.12 5.34 5.59a6.5 6.5 0 005.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" fill="#a47d43"/>
+          <svg
+            className="stash-search-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 001.48-5.34c-.47-2.78-2.79-5-5.59-5.34a6.505 6.505 0 00-7.27 7.27c.34 2.8 2.56 5.12 5.34 5.59a6.5 6.5 0 005.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+              fill="#a47d43"
+            />
           </svg>
           <input
             type="text"
@@ -182,20 +198,22 @@ useEffect(() => {
         {/* 2. Контейнер вкладок */}
         <div className="stash-header-tabs" ref={tabsRef}>
           {TABS.map((tab) => {
-            const isActive = activeTab === tab.id;
-            const hasMatches = matchingTabs.has(tab.id);
+            const isActive = activeTab === tab.id
+            const hasMatches = matchingTabs.has(tab.id)
 
             return (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
                 className={`stash-tab-btn ${isActive ? 'stash-tab-btn-active' : 'stash-tab-btn-inactive'} ${hasMatches && !isActive ? 'stash-tab-btn-match' : ''}`}
-                style={isActive ? { backgroundColor: tab.color, borderColor: tab.color } : undefined}
+                style={
+                  isActive ? { backgroundColor: tab.color, borderColor: tab.color } : undefined
+                }
               >
                 {t(tab.label)}
                 {hasMatches && !isActive && <span className="tab-match-dot" />}
               </button>
-            );
+            )
           })}
         </div>
       </div>
@@ -232,9 +250,11 @@ useEffect(() => {
           ) : activeTab === 'Unique' ? (
             <UniqueTab />
           ) : activeTab === 'Base' ? (
-            <BaseTab /> 
+            <BaseTab />
           ) : activeTab === 'Waystone' ? (
-           <WaystonesTab />
+            <WaystonesTab />
+          ) : activeTab === 'Uncut Gems' ? (
+            <UncutGemsTab />
           ) : (
             <div className="stash-placeholder-message">
               {t('stashContainer.inDevelopment', { tab: activeTab })}
@@ -243,5 +263,5 @@ useEffect(() => {
         </div>
       </SearchContext.Provider>
     </div>
-  );
-};
+  )
+}

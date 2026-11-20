@@ -4,12 +4,15 @@ import { electronAPI } from '@electron-toolkit/preload'
 // Custom APIs for renderer
 const api = {
   openProjectFile: () => ipcRenderer.invoke('project:open-file'),
-  saveProjectFile: (filePath: string, content: string) => ipcRenderer.invoke('project:save-file', filePath, content),
-  saveProjectFileAs: (defaultName: string, content: string) => ipcRenderer.invoke('project:save-file-as', defaultName, content),
-  exportGameFilter: (defaultName: string, content: string) => ipcRenderer.invoke('project:export-filter', defaultName, content),
-  
+  saveProjectFile: (filePath: string, content: string) =>
+    ipcRenderer.invoke('project:save-file', filePath, content),
+  saveProjectFileAs: (defaultName: string, content: string) =>
+    ipcRenderer.invoke('project:save-file-as', defaultName, content),
+  exportGameFilter: (defaultName: string, content: string) =>
+    ipcRenderer.invoke('project:export-filter', defaultName, content),
+
   // Додано синхронний виклик для закриття вікна
-  askCloseConfirmation: () => ipcRenderer.sendSync('project:ask-close'),
+  askCloseConfirmation: () => ipcRenderer.sendSync('project:ask-close')
 }
 
 // Use `contextBridge` APIs to expose Electron APIs to

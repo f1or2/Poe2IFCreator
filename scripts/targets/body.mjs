@@ -1,65 +1,51 @@
-import { 
-  removeClassPrefixes, 
-} from '../textUtils.mjs';
+import { removeClassPrefixes } from '../textUtils.mjs'
 
-const SELECTORS = [
-  '.explicitMod', '.implicitMod', '.requirements', '.property',
-].join(', ');
+const SELECTORS = ['.explicitMod', '.implicitMod', '.requirements', '.property'].join(', ')
 
-const BAN_KEYWORDS = [
-  'dnt-unused',
-  'runeforged',
-  'runemastered',
-  "runefather's",
-];
+const BAN_KEYWORDS = ['dnt-unused', 'runeforged', 'runemastered', "runefather's"]
 
-const CUSTOM_SIZES = {};
+const CUSTOM_SIZES = {}
 
 function formatDescription(text, targetConfig) {
-  if (!text) return '';
-  
-  const autoPrefix = targetConfig.url.split('/').pop().replace(/_/g, ' ');
-  const prefixesToClean = targetConfig.classPrefixes || [autoPrefix, targetConfig.categoryId];
-  
-  text = removeClassPrefixes(text, prefixesToClean);
-  text = text.replace(/[ \t]{2,}/g, ' '); 
-  text = text.replace(/\n\s*\n+/g, '\n'); 
-  
-  return text.trim();
+  if (!text) return ''
+
+  const autoPrefix = targetConfig.url.split('/').pop().replace(/_/g, ' ')
+  const prefixesToClean = targetConfig.classPrefixes || [autoPrefix, targetConfig.categoryId]
+
+  text = removeClassPrefixes(text, prefixesToClean)
+  text = text.replace(/[ \t]{2,}/g, ' ')
+  text = text.replace(/\n\s*\n+/g, '\n')
+
+  return text.trim()
 }
 
 export const bodyArmourTarget = {
-  url: '/us/Body_Armours', 
-  categoryId: 'Body Armour', 
+  url: '/us/Body_Armours',
+  categoryId: 'Body Armour',
   folder: 'body_armours',
   useMergeVariations: false,
   formatDescriptionFn: formatDescription,
   selectors: SELECTORS,
 
-    classPrefixes: [
-    'Body Armour',
-    'Ezomyte Body Armour',
-    'Vaal Body Armour',
-  ],
-
+  classPrefixes: ['Body Armour', 'Ezomyte Body Armour', 'Vaal Body Armour'],
 
   getDimensions: (name = '') => {
-    const lowerName = name.toLowerCase();
+    const lowerName = name.toLowerCase()
     if (CUSTOM_SIZES[lowerName]) {
-      return CUSTOM_SIZES[lowerName];
+      return CUSTOM_SIZES[lowerName]
     }
-    return { width: 2, height: 3 };
+    return { width: 2, height: 3 }
   },
 
   filterItem: (name = '', description = '') => {
-    const lowerName = name.trim().toLowerCase();
-    const lowerDesc = (description || '').toLowerCase();
-    if (BAN_KEYWORDS.some(kw => lowerName.includes(kw) || lowerDesc.includes(kw))) return false;
-    return true;
+    const lowerName = name.trim().toLowerCase()
+    const lowerDesc = (description || '').toLowerCase()
+    if (BAN_KEYWORDS.some((kw) => lowerName.includes(kw) || lowerDesc.includes(kw))) return false
+    return true
   },
 
   getGroup: (name = '', description = '', isUnique = false) => {
-    if (isUnique) return 'Unique';
-    return 'Base';
+    if (isUnique) return 'Unique'
+    return 'Base'
   }
-};
+}

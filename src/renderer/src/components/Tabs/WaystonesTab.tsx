@@ -1,20 +1,22 @@
-import React, { useMemo } from 'react';
-import { useStashSlotSelection } from '../../hooks/useStashSlotSelection';
-import itemsData from '../../../../data/itemsDb.json';
-import { ItemRecord } from '../../types/Item';
-import { StashSection } from './StashSection';
-import './TabStyle.css';
+import React, { useMemo } from 'react'
+import { useStashSlotSelection } from '../../hooks/useStashSlotSelection'
+import itemsData from '../../../../data/itemsDb.json'
+import { ItemRecord } from '../../types/Item'
+import { StashSection } from './StashSection'
+import './TabStyle.css'
 
 export const WaystonesTab: React.FC = () => {
-  const selection = useStashSlotSelection();
-  const items = itemsData as ItemRecord[];
+  const selection = useStashSlotSelection()
+  const items = itemsData as ItemRecord[]
 
-  const Waystones = useMemo(() => items.filter((i) => i.categoryId === 'Waystone' && i.group === 'Base'), []);
-  
+  const Waystones = useMemo(
+    () => items.filter((i) => i.categoryId === 'Waystone' && i.group === 'Base'),
+    []
+  )
 
   return (
     <div className="tab-container">
       <StashSection title="Waystones" items={Waystones} selection={selection} />
     </div>
-  );
-};
+  )
+}

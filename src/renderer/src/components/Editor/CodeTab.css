@@ -44,15 +44,15 @@
 }
 
 .code-tab-textarea::-webkit-scrollbar-track {
-  background: #0a0a0a; 
+  background: #0a0a0a;
   border-radius: 4px;
 }
 
 .code-tab-textarea::-webkit-scrollbar-thumb {
-  background: #262626; 
+  background: #262626;
   border-radius: 4px;
 }
 
 .code-tab-textarea::-webkit-scrollbar-thumb:hover {
-  background: #3a3a3a; 
+  background: #3a3a3a;
 }

@@ -1,10 +1,6 @@
-import { 
-  removeClassPrefixes, 
-} from '../textUtils.mjs';
+import { removeClassPrefixes } from '../textUtils.mjs'
 
-const SELECTORS = [
-  '.explicitMod', '.implicitMod', '.requirements', '.property',
-].join(', ');
+const SELECTORS = ['.explicitMod', '.implicitMod', '.requirements', '.property'].join(', ')
 
 const BAN_KEYWORDS = [
   'dnt-unused',
@@ -22,56 +18,50 @@ const BAN_KEYWORDS = [
   'fists of stone',
   'smash to smithereens',
   'gelid palm'
+]
 
-];
-
-const CUSTOM_SIZES = {};
+const CUSTOM_SIZES = {}
 
 function formatDescription(text, targetConfig) {
-  if (!text) return '';
-  
-  const autoPrefix = targetConfig.url.split('/').pop().replace(/_/g, ' ');
-  const prefixesToClean = targetConfig.classPrefixes || [autoPrefix, targetConfig.categoryId];
-  
-  text = removeClassPrefixes(text, prefixesToClean);
-  text = text.replace(/[ \t]{2,}/g, ' '); 
-  text = text.replace(/\n\s*\n+/g, '\n'); 
-  
-  return text.trim();
+  if (!text) return ''
+
+  const autoPrefix = targetConfig.url.split('/').pop().replace(/_/g, ' ')
+  const prefixesToClean = targetConfig.classPrefixes || [autoPrefix, targetConfig.categoryId]
+
+  text = removeClassPrefixes(text, prefixesToClean)
+  text = text.replace(/[ \t]{2,}/g, ' ')
+  text = text.replace(/\n\s*\n+/g, '\n')
+
+  return text.trim()
 }
 
 export const glovesTarget = {
-  url: '/us/Gloves', 
-  categoryId: 'Glove', 
+  url: '/us/Gloves',
+  categoryId: 'Glove',
   folder: 'gloves',
   useMergeVariations: false,
   formatDescriptionFn: formatDescription,
   selectors: SELECTORS,
 
-    classPrefixes: [
-    'Gloves',
-    'Ezomyte Gloves',
-    'Vaal Gloves',
-  ],
-
+  classPrefixes: ['Gloves', 'Ezomyte Gloves', 'Vaal Gloves'],
 
   getDimensions: (name = '') => {
-    const lowerName = name.toLowerCase();
+    const lowerName = name.toLowerCase()
     if (CUSTOM_SIZES[lowerName]) {
-      return CUSTOM_SIZES[lowerName];
+      return CUSTOM_SIZES[lowerName]
     }
-    return { width: 2, height: 2 };
+    return { width: 2, height: 2 }
   },
 
   filterItem: (name = '', description = '') => {
-    const lowerName = name.trim().toLowerCase();
-    const lowerDesc = (description || '').toLowerCase();
-    if (BAN_KEYWORDS.some(kw => lowerName.includes(kw) || lowerDesc.includes(kw))) return false;
-    return true;
+    const lowerName = name.trim().toLowerCase()
+    const lowerDesc = (description || '').toLowerCase()
+    if (BAN_KEYWORDS.some((kw) => lowerName.includes(kw) || lowerDesc.includes(kw))) return false
+    return true
   },
 
   getGroup: (name = '', description = '', isUnique = false) => {
-    if (isUnique) return 'Unique';
-    return 'Base';
+    if (isUnique) return 'Unique'
+    return 'Base'
   }
-};
+}

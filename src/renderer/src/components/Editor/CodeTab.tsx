@@ -1,13 +1,13 @@
-import React from 'react';
-import { useTranslation } from 'react-i18next';
-import './CodeTab.css'; 
+import React from 'react'
+import { useTranslation } from 'react-i18next'
+import './CodeTab.css'
 
 interface CodeTabProps {
-  filterText: string;
+  filterText: string
 }
 
 export const CodeTab: React.FC<CodeTabProps> = ({ filterText }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation()
 
   return (
     <div className="code-tab-container">
@@ -23,5 +23,5 @@ export const CodeTab: React.FC<CodeTabProps> = ({ filterText }) => {
         className="code-tab-textarea"
       />
     </div>
-  );
-};
+  )
+}

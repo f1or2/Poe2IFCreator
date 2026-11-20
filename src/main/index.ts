@@ -6,10 +6,10 @@ import icon from '../../resources/icon.png?asset'
 
 function createWindow(): void {
   const mainWindow = new BrowserWindow({
-    width: 1280,       
-    height: 720,       
-    minWidth: 1280,    
-    minHeight: 720,   
+    width: 1280,
+    height: 720,
+    minWidth: 1280,
+    minHeight: 720,
     show: false,
     autoHideMenuBar: true,
     ...(process.platform === 'linux' ? { icon } : {}),
@@ -57,48 +57,48 @@ app.whenReady().then(() => {
         { name: 'Усі файли (*.*)', extensions: ['*'] }
       ],
       properties: ['openFile']
-    });
-  
-    if (canceled || filePaths.length === 0) return null;
-  
-    const filePath = filePaths[0];
-    const content = await fs.readFile(filePath, 'utf-8');
-    return { filePath, content };
-  });
-  
+    })
+
+    if (canceled || filePaths.length === 0) return null
+
+    const filePath = filePaths[0]
+    const content = await fs.readFile(filePath, 'utf-8')
+    return { filePath, content }
+  })
+
   // 2. Зберегти у відкритий файл (перезапис)
   ipcMain.handle('project:save-file', async (_event, filePath: string, content: string) => {
-    await fs.writeFile(filePath, content, 'utf-8');
-    return true;
-  });
-  
+    await fs.writeFile(filePath, content, 'utf-8')
+    return true
+  })
+
   // 3. Зберегти як новий файл
   ipcMain.handle('project:save-file-as', async (_event, defaultName: string, content: string) => {
     const { canceled, filePath } = await dialog.showSaveDialog({
       title: 'Зберегти проєкт як...',
       defaultPath: `${defaultName}.poe2proj`,
       filters: [{ name: 'PoE2 Filter Project', extensions: ['poe2proj', 'json'] }]
-    });
-  
-    if (canceled || !filePath) return null;
-  
-    await fs.writeFile(filePath, content, 'utf-8');
-    return filePath;
-  });
-  
+    })
+
+    if (canceled || !filePath) return null
+
+    await fs.writeFile(filePath, content, 'utf-8')
+    return filePath
+  })
+
   // 4. Експорт .filter для гри
   ipcMain.handle('project:export-filter', async (_event, defaultName: string, content: string) => {
     const { canceled, filePath } = await dialog.showSaveDialog({
       title: 'Експорт фільтра у гру',
       defaultPath: `${defaultName}.filter`,
       filters: [{ name: 'PoE Filter', extensions: ['filter'] }]
-    });
-  
-    if (canceled || !filePath) return false;
-  
-    await fs.writeFile(filePath, content, 'utf-8');
-    return true;
-  });
+    })
+
+    if (canceled || !filePath) return false
+
+    await fs.writeFile(filePath, content, 'utf-8')
+    return true
+  })
 
   // 5. Системний діалог при закритті вікна (СИНХРОННИЙ)
   ipcMain.on('project:ask-close', (event) => {
@@ -109,10 +109,10 @@ app.whenReady().then(() => {
       cancelId: 1,
       title: 'Незбережені зміни',
       message: 'У вас є незбережені зміни. Якщо ви вийдете, вони будуть втрачені. Дійсно вийти?'
-    });
-    
-    event.returnValue = (choice === 0);
-  });
+    })
+
+    event.returnValue = choice === 0
+  })
 
   createWindow()
 

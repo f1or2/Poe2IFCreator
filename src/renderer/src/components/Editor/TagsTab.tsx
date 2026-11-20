@@ -1,55 +1,55 @@
-import React, { useState, useMemo } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useStore, FilterTag } from '../../Store/useStore';
-import { toRgbaString } from '../../utils/filterGenerator';
-import './TagsTab.css';
+import React, { useState, useMemo } from 'react'
+import { useTranslation } from 'react-i18next'
+import { useStore, FilterTag } from '../../Store/useStore'
+import { toRgbaString } from '../../utils/filterGenerator'
+import './TagsTab.css'
 
 export const TagsTab: React.FC = () => {
-  const { t } = useTranslation();
-  const { tags = {}, setSelectedItem, selectedItem, renameTag, removeItemFromTag } = useStore();
-  const [search, setSearch] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
-  const [selectedTagId, setSelectedTagId] = useState<string | null>(null);
-  const [editingTagId, setEditingTagId] = useState<string | null>(null);
-  const [editingName, setEditingName] = useState('');
+  const { t } = useTranslation()
+  const { tags = {}, setSelectedItem, selectedItem, renameTag, removeItemFromTag } = useStore()
+  const [search, setSearch] = useState('')
+  const [selectedCategory, setSelectedCategory] = useState<string>('All')
+  const [selectedTagId, setSelectedTagId] = useState<string | null>(null)
+  const [editingTagId, setEditingTagId] = useState<string | null>(null)
+  const [editingName, setEditingName] = useState('')
 
   const categories = useMemo(() => {
-    const set = new Set<string>();
+    const set = new Set<string>()
     Object.values(tags || {}).forEach((t) => {
-      if (t.category) set.add(t.category);
-    });
-    return ['All', ...Array.from(set).sort()];
-  }, [tags]);
+      if (t.category) set.add(t.category)
+    })
+    return ['All', ...Array.from(set).sort()]
+  }, [tags])
 
   const filteredTags = useMemo(() => {
     return Object.values(tags || {}).filter((tag) => {
-      const matchesCategory = selectedCategory === 'All' || tag.category === selectedCategory;
-      const matchesSearch = 
+      const matchesCategory = selectedCategory === 'All' || tag.category === selectedCategory
+      const matchesSearch =
         tag.name.toLowerCase().includes(search.toLowerCase()) ||
-        tag.items.some((it) => it.toLowerCase().includes(search.toLowerCase()));
+        tag.items.some((it) => it.toLowerCase().includes(search.toLowerCase()))
 
-      return matchesCategory && matchesSearch;
-    });
-  }, [tags, selectedCategory, search]);
+      return matchesCategory && matchesSearch
+    })
+  }, [tags, selectedCategory, search])
 
   const activeTag: FilterTag | undefined = useMemo(() => {
     if (selectedTagId && tags[selectedTagId]) {
-      return tags[selectedTagId];
+      return tags[selectedTagId]
     }
-    return filteredTags[0];
-  }, [selectedTagId, tags, filteredTags]);
+    return filteredTags[0]
+  }, [selectedTagId, tags, filteredTags])
 
   const handleStartRename = (tag: FilterTag) => {
-    setEditingTagId(tag.id);
-    setEditingName(tag.name);
-  };
+    setEditingTagId(tag.id)
+    setEditingName(tag.name)
+  }
 
   const handleFinishRename = (tagId: string) => {
     if (editingName.trim()) {
-      renameTag(tagId, editingName.trim());
+      renameTag(tagId, editingName.trim())
     }
-    setEditingTagId(null);
-  };
+    setEditingTagId(null)
+  }
 
   return (
     <div className="tiers-tab-container">
@@ -84,7 +84,7 @@ export const TagsTab: React.FC = () => {
             <div className="tiers-empty-hint">{t('tiersTab.emptyCategory')}</div>
           ) : (
             filteredTags.map((tag) => {
-              const isSelected = activeTag?.id === tag.id;
+              const isSelected = activeTag?.id === tag.id
               return (
                 <div
                   key={tag.id}
@@ -103,7 +103,7 @@ export const TagsTab: React.FC = () => {
                     </span>
                   )}
                 </div>
-              );
+              )
             })
           )}
         </div>
@@ -122,24 +122,29 @@ export const TagsTab: React.FC = () => {
                     onChange={(e) => setEditingName(e.target.value)}
                     onBlur={() => handleFinishRename(activeTag.id)}
                     onKeyDown={(e) => {
-                      if (e.key === 'Enter') handleFinishRename(activeTag.id);
-                      if (e.key === 'Escape') setEditingTagId(null);
+                      if (e.key === 'Enter') handleFinishRename(activeTag.id)
+                      if (e.key === 'Escape') setEditingTagId(null)
                     }}
                     autoFocus
                     className="rule-card-name-input"
                   />
                 ) : (
-                  <h3 onClick={() => handleStartRename(activeTag)} title={t('tiersTab.renameTagTooltip')}>
+                  <h3
+                    onClick={() => handleStartRename(activeTag)}
+                    title={t('tiersTab.renameTagTooltip')}
+                  >
                     🏷️ {activeTag.name} ✏️
                   </h3>
                 )}
 
                 <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                  {activeTag.category && (
-                    <span className="tier-cat-tag">{activeTag.category}</span>
-                  )}
-                  <span className={`settings-status-text ${activeTag.style.hidden ? 'settings-status-hidden' : 'settings-status-visible'}`}>
-                    {activeTag.style.hidden ? `🙈 ${t('tiersTab.statusHidden')}` : `👁️ ${t('tiersTab.statusVisible')}`}
+                  {activeTag.category && <span className="tier-cat-tag">{activeTag.category}</span>}
+                  <span
+                    className={`settings-status-text ${activeTag.style.hidden ? 'settings-status-hidden' : 'settings-status-visible'}`}
+                  >
+                    {activeTag.style.hidden
+                      ? `🙈 ${t('tiersTab.statusHidden')}`
+                      : `👁️ ${t('tiersTab.statusVisible')}`}
                   </span>
                 </div>
               </div>
@@ -149,8 +154,18 @@ export const TagsTab: React.FC = () => {
                 <div
                   className="settings-preview-text"
                   style={{
-                    color: toRgbaString(activeTag.style.textColor, { r: 255, g: 255, b: 255, a: 255 }),
-                    backgroundColor: toRgbaString(activeTag.style.backgroundColor, { r: 0, g: 0, b: 0, a: 200 }),
+                    color: toRgbaString(activeTag.style.textColor, {
+                      r: 255,
+                      g: 255,
+                      b: 255,
+                      a: 255
+                    }),
+                    backgroundColor: toRgbaString(activeTag.style.backgroundColor, {
+                      r: 0,
+                      g: 0,
+                      b: 0,
+                      a: 200
+                    }),
                     border: `1.5px solid ${toRgbaString(activeTag.style.borderColor, { r: 120, g: 120, b: 120, a: 255 })}`,
                     fontSize: `${(activeTag.style.fontSize ?? 32) * 0.6}px`
                   }}
@@ -197,5 +212,5 @@ export const TagsTab: React.FC = () => {
         )}
       </div>
     </div>
-  );
-};
+  )
+}

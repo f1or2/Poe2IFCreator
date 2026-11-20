@@ -25423,5 +25423,449 @@
     "tooltip": {
       "description": "Area Level: 80"
     }
+  },
+  {
+    "id": "Uncut Skill Gem (Level 1)",
+    "name": "Uncut Skill Gem (Level 1)",
+    "categoryId": "Uncut Gem",
+    "group": "Skill Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_skill_gem__level_1_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Skill Gem up to level 1"
+    }
+  },
+  {
+    "id": "Uncut Skill Gem (Level 2)",
+    "name": "Uncut Skill Gem (Level 2)",
+    "categoryId": "Uncut Gem",
+    "group": "Skill Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_skill_gem__level_2_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Skill Gem or Level an existing gem to level 2"
+    }
+  },
+  {
+    "id": "Uncut Skill Gem (Level 3)",
+    "name": "Uncut Skill Gem (Level 3)",
+    "categoryId": "Uncut Gem",
+    "group": "Skill Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_skill_gem__level_3_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Skill Gem or Level an existing gem to level 3"
+    }
+  },
+  {
+    "id": "Uncut Skill Gem (Level 4)",
+    "name": "Uncut Skill Gem (Level 4)",
+    "categoryId": "Uncut Gem",
+    "group": "Skill Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_skill_gem__level_4_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Skill Gem or Level an existing gem to level 4"
+    }
+  },
+  {
+    "id": "Uncut Skill Gem (Level 5)",
+    "name": "Uncut Skill Gem (Level 5)",
+    "categoryId": "Uncut Gem",
+    "group": "Skill Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_skill_gem__level_5_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Skill Gem or Level an existing gem to level 5"
+    }
+  },
+  {
+    "id": "Uncut Skill Gem (Level 6)",
+    "name": "Uncut Skill Gem (Level 6)",
+    "categoryId": "Uncut Gem",
+    "group": "Skill Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_skill_gem__level_6_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Skill Gem or Level an existing gem to level 6"
+    }
+  },
+  {
+    "id": "Uncut Skill Gem (Level 7)",
+    "name": "Uncut Skill Gem (Level 7)",
+    "categoryId": "Uncut Gem",
+    "group": "Skill Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_skill_gem__level_7_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Skill Gem or Level an existing gem to level 7"
+    }
+  },
+  {
+    "id": "Uncut Skill Gem (Level 8)",
+    "name": "Uncut Skill Gem (Level 8)",
+    "categoryId": "Uncut Gem",
+    "group": "Skill Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_skill_gem__level_8_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Skill Gem or Level an existing gem to level 8"
+    }
+  },
+  {
+    "id": "Uncut Skill Gem (Level 9)",
+    "name": "Uncut Skill Gem (Level 9)",
+    "categoryId": "Uncut Gem",
+    "group": "Skill Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_skill_gem__level_9_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Skill Gem or Level an existing gem to level 9"
+    }
+  },
+  {
+    "id": "Uncut Skill Gem (Level 10)",
+    "name": "Uncut Skill Gem (Level 10)",
+    "categoryId": "Uncut Gem",
+    "group": "Skill Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_skill_gem__level_10_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Skill Gem or Level an existing gem to level 10"
+    }
+  },
+  {
+    "id": "Uncut Skill Gem (Level 11)",
+    "name": "Uncut Skill Gem (Level 11)",
+    "categoryId": "Uncut Gem",
+    "group": "Skill Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_skill_gem__level_11_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Skill Gem or Level an existing gem to level 11"
+    }
+  },
+  {
+    "id": "Uncut Skill Gem (Level 12)",
+    "name": "Uncut Skill Gem (Level 12)",
+    "categoryId": "Uncut Gem",
+    "group": "Skill Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_skill_gem__level_12_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Skill Gem or Level an existing gem to level 12"
+    }
+  },
+  {
+    "id": "Uncut Skill Gem (Level 13)",
+    "name": "Uncut Skill Gem (Level 13)",
+    "categoryId": "Uncut Gem",
+    "group": "Skill Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_skill_gem__level_13_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Skill Gem or Level an existing gem to level 13"
+    }
+  },
+  {
+    "id": "Uncut Skill Gem (Level 14)",
+    "name": "Uncut Skill Gem (Level 14)",
+    "categoryId": "Uncut Gem",
+    "group": "Skill Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_skill_gem__level_14_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Skill Gem or Level an existing gem to level 14"
+    }
+  },
+  {
+    "id": "Uncut Skill Gem (Level 15)",
+    "name": "Uncut Skill Gem (Level 15)",
+    "categoryId": "Uncut Gem",
+    "group": "Skill Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_skill_gem__level_15_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Skill Gem or Level an existing gem to level 15"
+    }
+  },
+  {
+    "id": "Uncut Skill Gem (Level 16)",
+    "name": "Uncut Skill Gem (Level 16)",
+    "categoryId": "Uncut Gem",
+    "group": "Skill Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_skill_gem__level_16_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Skill Gem or Level an existing gem to level 16"
+    }
+  },
+  {
+    "id": "Uncut Skill Gem (Level 17)",
+    "name": "Uncut Skill Gem (Level 17)",
+    "categoryId": "Uncut Gem",
+    "group": "Skill Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_skill_gem__level_17_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Skill Gem or Level an existing gem to level 17"
+    }
+  },
+  {
+    "id": "Uncut Skill Gem (Level 18)",
+    "name": "Uncut Skill Gem (Level 18)",
+    "categoryId": "Uncut Gem",
+    "group": "Skill Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_skill_gem__level_18_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Skill Gem or Level an existing gem to level 18"
+    }
+  },
+  {
+    "id": "Uncut Skill Gem (Level 19)",
+    "name": "Uncut Skill Gem (Level 19)",
+    "categoryId": "Uncut Gem",
+    "group": "Skill Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_skill_gem__level_19_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Skill Gem or Level an existing gem to level 19"
+    }
+  },
+  {
+    "id": "Uncut Skill Gem (Level 20)",
+    "name": "Uncut Skill Gem (Level 20)",
+    "categoryId": "Uncut Gem",
+    "group": "Skill Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_skill_gem__level_20_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Skill Gem or Level an existing gem to level 20"
+    }
+  },
+  {
+    "id": "Uncut Spirit Gem (Level 4)",
+    "name": "Uncut Spirit Gem (Level 4)",
+    "categoryId": "Uncut Gem",
+    "group": "Spirit Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_spirit_gem__level_4_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Persistent Skill Gem at Level 4"
+    }
+  },
+  {
+    "id": "Uncut Spirit Gem (Level 5)",
+    "name": "Uncut Spirit Gem (Level 5)",
+    "categoryId": "Uncut Gem",
+    "group": "Spirit Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_spirit_gem__level_5_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Persistent Skill Gem or Level an existing gem to Level 5"
+    }
+  },
+  {
+    "id": "Uncut Spirit Gem (Level 6)",
+    "name": "Uncut Spirit Gem (Level 6)",
+    "categoryId": "Uncut Gem",
+    "group": "Spirit Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_spirit_gem__level_6_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Persistent Skill Gem or Level an existing gem to Level 6"
+    }
+  },
+  {
+    "id": "Uncut Spirit Gem (Level 7)",
+    "name": "Uncut Spirit Gem (Level 7)",
+    "categoryId": "Uncut Gem",
+    "group": "Spirit Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_spirit_gem__level_7_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Persistent Skill Gem or Level an existing gem to Level 7"
+    }
+  },
+  {
+    "id": "Uncut Spirit Gem (Level 8)",
+    "name": "Uncut Spirit Gem (Level 8)",
+    "categoryId": "Uncut Gem",
+    "group": "Spirit Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_spirit_gem__level_8_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Persistent Skill Gem or Level an existing gem to Level 8"
+    }
+  },
+  {
+    "id": "Uncut Spirit Gem (Level 9)",
+    "name": "Uncut Spirit Gem (Level 9)",
+    "categoryId": "Uncut Gem",
+    "group": "Spirit Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_spirit_gem__level_9_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Persistent Skill Gem or Level an existing gem to Level 9"
+    }
+  },
+  {
+    "id": "Uncut Spirit Gem (Level 10)",
+    "name": "Uncut Spirit Gem (Level 10)",
+    "categoryId": "Uncut Gem",
+    "group": "Spirit Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_spirit_gem__level_10_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Persistent Skill Gem or Level an existing gem to Level 10"
+    }
+  },
+  {
+    "id": "Uncut Spirit Gem (Level 11)",
+    "name": "Uncut Spirit Gem (Level 11)",
+    "categoryId": "Uncut Gem",
+    "group": "Spirit Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_spirit_gem__level_11_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Persistent Skill Gem or Level an existing gem to Level 11"
+    }
+  },
+  {
+    "id": "Uncut Spirit Gem (Level 12)",
+    "name": "Uncut Spirit Gem (Level 12)",
+    "categoryId": "Uncut Gem",
+    "group": "Spirit Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_spirit_gem__level_12_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Persistent Skill Gem or Level an existing gem to Level 12"
+    }
+  },
+  {
+    "id": "Uncut Spirit Gem (Level 13)",
+    "name": "Uncut Spirit Gem (Level 13)",
+    "categoryId": "Uncut Gem",
+    "group": "Spirit Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_spirit_gem__level_13_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Persistent Skill Gem or Level an existing gem to Level 13"
+    }
+  },
+  {
+    "id": "Uncut Spirit Gem (Level 14)",
+    "name": "Uncut Spirit Gem (Level 14)",
+    "categoryId": "Uncut Gem",
+    "group": "Spirit Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_spirit_gem__level_14_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Persistent Skill Gem or Level an existing gem to Level 14"
+    }
+  },
+  {
+    "id": "Uncut Spirit Gem (Level 15)",
+    "name": "Uncut Spirit Gem (Level 15)",
+    "categoryId": "Uncut Gem",
+    "group": "Spirit Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_spirit_gem__level_15_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Persistent Skill Gem or Level an existing gem to Level 15"
+    }
+  },
+  {
+    "id": "Uncut Spirit Gem (Level 16)",
+    "name": "Uncut Spirit Gem (Level 16)",
+    "categoryId": "Uncut Gem",
+    "group": "Spirit Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_spirit_gem__level_16_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Persistent Skill Gem or Level an existing gem to Level 16"
+    }
+  },
+  {
+    "id": "Uncut Spirit Gem (Level 17)",
+    "name": "Uncut Spirit Gem (Level 17)",
+    "categoryId": "Uncut Gem",
+    "group": "Spirit Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_spirit_gem__level_17_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Persistent Skill Gem or Level an existing gem to Level 17"
+    }
+  },
+  {
+    "id": "Uncut Spirit Gem (Level 18)",
+    "name": "Uncut Spirit Gem (Level 18)",
+    "categoryId": "Uncut Gem",
+    "group": "Spirit Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_spirit_gem__level_18_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Persistent Skill Gem or Level an existing gem to Level 18"
+    }
+  },
+  {
+    "id": "Uncut Spirit Gem (Level 19)",
+    "name": "Uncut Spirit Gem (Level 19)",
+    "categoryId": "Uncut Gem",
+    "group": "Spirit Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_spirit_gem__level_19_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Persistent Skill Gem or Level an existing gem to Level 19"
+    }
+  },
+  {
+    "id": "Uncut Spirit Gem (Level 20)",
+    "name": "Uncut Spirit Gem (Level 20)",
+    "categoryId": "Uncut Gem",
+    "group": "Spirit Gems",
+    "iconUrl": "assets/img/uncut_gems/uncut_spirit_gem__level_20_.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Creates a Persistent Skill Gem or Level an existing gem to Level 20"
+    }
   }
 ]

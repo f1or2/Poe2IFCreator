@@ -163,6 +163,7 @@
     "tabUnique": "Unique",
     "tabBase": "Base",
     "tabWaystone": "Waystones",
+    "tabGems": "Uncut Gems",
     "inDevelopment": "Tab {{tab}} is under development..."
   },
 
@@ -248,5 +249,4 @@
     "exportFilter": "Export .filter",
     "toggleLanguageTooltip": "Switch language"
   }
-
 }
