@@ -5,9 +5,10 @@ import { ItemRecord } from '../../types/Item'
 import { StashSection } from './StashSection'
 import './TabStyle.css'
 
+const items = itemsData as ItemRecord[]
+
 export const BreachTab: React.FC = () => {
   const selection = useStashSlotSelection()
-  const items = itemsData as ItemRecord[]
 
   const breachCurrency = useMemo(() => {
     const rawCurrency = items.filter((i) => i.categoryId === 'Currency' && i.group === 'Breach')

@@ -65,7 +65,7 @@ export const parseFilterText = (
   let blockCounter = 1
   let currentSection = 'General'
 
-  const processBlock = (blockLines: string[], comments: string[], section: string) => {
+  const processBlock = (blockLines: string[], comments: string[], section: string): void => {
     if (blockLines.length === 0) return
 
     const blockText = blockLines.join('\n')

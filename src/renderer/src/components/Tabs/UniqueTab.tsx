@@ -1,6 +1,6 @@
 import React, { useMemo, useState, useRef, useEffect } from 'react'
 import { useStashSlotSelection } from '../../hooks/useStashSlotSelection'
-import { useSearchQuery } from '../Stash/StashContainer'
+import { useSearchQuery } from '../../context/SearchContext'
 import itemsData from '../../../../data/itemsDb.json'
 import { ItemRecord } from '../../types/Item'
 import { StashSection } from './StashSection'
@@ -64,7 +64,7 @@ export const UniqueTab: React.FC = () => {
     const el = tabsScrollRef.current
     if (!el) return
 
-    const handleWheel = (e: WheelEvent) => {
+    const handleWheel = (e: WheelEvent): void => {
       if (e.deltaY !== 0) {
         e.preventDefault()
         el.scrollLeft += e.deltaY

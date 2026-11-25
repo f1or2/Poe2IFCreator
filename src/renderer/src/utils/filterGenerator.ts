@@ -1,10 +1,10 @@
 import { ItemStyle, FilterTag, Color } from '../Store/useStore'
 
-export const rgbToHex = (r: number, g: number, b: number) => {
+export const rgbToHex = (r: number, g: number, b: number): string => {
   return '#' + ((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1)
 }
 
-export const hexToRgb = (hex: string) => {
+export const hexToRgb = (hex: string): { r: number; g: number; b: number } => {
   const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex)
   return result
     ? {
@@ -15,7 +15,10 @@ export const hexToRgb = (hex: string) => {
     : { r: 255, g: 255, b: 255 }
 }
 
-export const toRgbaString = (color?: Color, defaultColor = { r: 255, g: 255, b: 255, a: 255 }) => {
+export const toRgbaString = (
+  color?: Color,
+  defaultColor = { r: 255, g: 255, b: 255, a: 255 }
+): string => {
   const c = color || defaultColor
   const alpha = (c.a ?? 255) / 255
   return `rgba(${c.r}, ${c.g}, ${c.b}, ${alpha})`
@@ -23,7 +26,7 @@ export const toRgbaString = (color?: Color, defaultColor = { r: 255, g: 255, b: 
 
 const DEFAULT_COLOR: Color = { r: 255, g: 255, b: 255, a: 255 }
 
-const generateStyleCommands = (style: ItemStyle) => {
+const generateStyleCommands = (style: ItemStyle): string => {
   let text = ''
 
   // Перевіряємо, чи користувач налаштовував хоча б один із кольорів
@@ -66,7 +69,7 @@ const generateStyleCommands = (style: ItemStyle) => {
 export const generateFilterText = (
   styles: Record<string, ItemStyle>,
   tags: Record<string, FilterTag> = {}
-) => {
+): string => {
   let text = ''
 
   // 1. Спочатку Тіри / Теги

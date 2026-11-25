@@ -1,4 +1,5 @@
-import React, { useState, useRef, useEffect, useMemo, createContext, useContext } from 'react'
+import React, { useState, useRef, useEffect, useMemo } from 'react'
+import { SearchContext } from '../../context/SearchContext'
 import { useTranslation } from 'react-i18next'
 import { TabConfig, TabId } from '../../types/stash'
 import { ItemRecord } from '../../types/Item'
@@ -23,10 +24,6 @@ import { WaystonesTab } from '../Tabs/WaystonesTab'
 import { UncutGemsTab } from '../Tabs/UncutGemsTab'
 
 import './StashContainer.css'
-
-// Експортуємо контекст та хук пошуку для використання в StashSection
-export const SearchContext = createContext<string>('')
-export const useSearchQuery = () => useContext(SearchContext)
 
 const TABS: TabConfig[] = [
   { id: 'Currency', label: 'stashContainer.tabCurrency', color: '#c58b2b' },
@@ -150,7 +147,7 @@ export const StashContainer: React.FC = () => {
     const el = tabsRef.current
     if (!el) return
 
-    const handleWheel = (e: WheelEvent) => {
+    const handleWheel = (e: WheelEvent): void => {
       if (e.deltaY !== 0) {
         e.preventDefault() // Забороняємо сторінці смикатися вниз
 

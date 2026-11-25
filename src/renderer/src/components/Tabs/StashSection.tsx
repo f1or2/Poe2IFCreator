@@ -2,12 +2,13 @@ import React from 'react'
 import { Slot } from '../Stash/Slot'
 import { ItemRecord } from '../../types/Item'
 import { getItemIconUrl, getTierBadge } from './itemHelper'
-import { useSearchQuery } from '../Stash/StashContainer'
+import { useSearchQuery } from '../../context/SearchContext'
+import { StashSlotSelection } from '../../hooks/useStashSlotSelection'
 
 interface StashSectionProps {
   title?: string
   items: ItemRecord[]
-  selection: any
+  selection: StashSlotSelection
   showTierBadges?: boolean
 }
 

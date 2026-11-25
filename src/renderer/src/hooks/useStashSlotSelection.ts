@@ -1,7 +1,14 @@
 import React, { useCallback, useMemo } from 'react'
 import { useStore } from '../Store/useStore'
 
-export const useStashSlotSelection = () => {
+export interface StashSlotSelection {
+  selectedItem: string | null
+  checkIsHidden: (id: string) => boolean
+  handleSlotClick: (id: string, e: React.MouseEvent<HTMLDivElement>) => void
+  checkIsSameTag: (id: string) => boolean
+}
+
+export const useStashSlotSelection = (): StashSlotSelection => {
   const { selectedItem, tags, styles } = useStore()
 
   // Хелпер: чи прихований предмет

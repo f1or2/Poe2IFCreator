@@ -5,9 +5,10 @@ import { ItemRecord } from '../../types/Item'
 import { StashSection } from './StashSection'
 import './TabStyle.css'
 
+const items = itemsData as ItemRecord[]
+
 export const ExpeditionTab: React.FC = () => {
   const selection = useStashSlotSelection()
-  const items = itemsData as ItemRecord[]
 
   const expeditionCurrency = useMemo(
     () =>

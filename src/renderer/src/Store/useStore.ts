@@ -2,6 +2,9 @@ import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
 import i18n from '../i18n'
 import itemsDataRaw from '../../../data/itemsDb.json'
+import { ItemRecord } from '../types/Item'
+
+const itemsData = itemsDataRaw as ItemRecord[]
 
 export interface Color {
   r: number
@@ -121,7 +124,7 @@ const calculateTagCategory = (itemIds: string[]): string => {
   const groups = new Set<string>()
 
   itemIds.forEach((id) => {
-    const item = (itemsDataRaw as Array<any>).find((i) => i.id === id)
+    const item = itemsData.find((i) => i.id === id)
     if (item) {
       categories.add(item.categoryId || 'Custom')
       groups.add(item.group || 'Custom')

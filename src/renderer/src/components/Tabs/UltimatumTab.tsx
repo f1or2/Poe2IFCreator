@@ -5,9 +5,10 @@ import { ItemRecord } from '../../types/Item'
 import { StashSection } from './StashSection'
 import './TabStyle.css'
 
+const items = itemsData as ItemRecord[]
+
 export const UltimatumTab: React.FC = () => {
   const selection = useStashSlotSelection()
-  const items = itemsData as ItemRecord[]
 
   const ultimatumAugments = useMemo(
     () => items.filter((i) => i.categoryId === 'Augment' && i.group === 'Soul Core'),

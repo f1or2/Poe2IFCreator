@@ -21,7 +21,7 @@ const END_RUNES_KEYWORDS = [
 
 // Функція компаратора для сортування рун за сім'ями та тирами
 const sortRunes = (aName: string, bName: string): number => {
-  const parseRune = (rawName: string) => {
+  const parseRune = (rawName: string): { family: string; tier: number } => {
     const name = rawName.toLowerCase().trim()
 
     // 1. Руни зі спеціальними іменами
@@ -79,15 +79,16 @@ const sortRunes = (aName: string, bName: string): number => {
   return itemA.tier - itemB.tier
 }
 
+const items = itemsData as ItemRecord[]
+
 export const RunesTab: React.FC = () => {
   const selection = useStashSlotSelection()
-  const items = itemsData as ItemRecord[]
 
   const runeItems = useMemo(() => {
     const filtered = items.filter((i) => i.categoryId === 'Augment' && i.group === 'Rune')
 
     return [...filtered].sort((a, b) => sortRunes(a.name, b.name))
-  }, [items])
+  }, [])
 
   const idolItems = useMemo(
     () => items.filter((i) => i.categoryId === 'Augment' && i.group === 'Idol'),

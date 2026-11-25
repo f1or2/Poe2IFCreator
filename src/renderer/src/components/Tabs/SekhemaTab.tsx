@@ -20,7 +20,7 @@ const RELIC_SORT_ORDER: Record<string, number> = {
 }
 
 function sortRelics(a: ItemRecord, b: ItemRecord): number {
-  const getOrder = (name: string) => {
+  const getOrder = (name: string): number => {
     const lower = name.toLowerCase()
     for (const [key, order] of Object.entries(RELIC_SORT_ORDER)) {
       if (lower.includes(key)) return order
@@ -54,7 +54,7 @@ function sortJewels(a: ItemRecord, b: ItemRecord): number {
   }
 
   // Визначаємо ранг кольору (Ruby -> Sapphire -> Emerald -> Diamond)
-  const getGemRank = (name: string) => {
+  const getGemRank = (name: string): number => {
     for (const [gem, rank] of Object.entries(GEM_ORDER)) {
       if (name.includes(gem)) return rank
     }

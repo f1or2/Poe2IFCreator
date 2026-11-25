@@ -5,9 +5,10 @@ import { ItemRecord } from '../../types/Item'
 import { StashSection } from './StashSection'
 import './TabStyle.css'
 
+const items = itemsData as ItemRecord[]
+
 export const RitualTab: React.FC = () => {
   const selection = useStashSlotSelection()
-  const items = itemsData as ItemRecord[]
 
   const ritualOmens = useMemo(
     () => items.filter((i) => i.categoryId === 'Omen' && i.group === 'Ritual'),

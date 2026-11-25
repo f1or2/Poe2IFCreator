@@ -12,7 +12,7 @@ export interface FilterProjectData {
 export const saveProjectFile = (
   styles: Record<string, ItemStyle>,
   projectName = 'my_filter_project'
-) => {
+): void => {
   const data: FilterProjectData = {
     version: '1.0.0',
     updatedAt: new Date().toISOString(),
@@ -33,7 +33,7 @@ export const loadProjectFile = (
   file: File,
   onSuccess: (styles: Record<string, ItemStyle>) => void,
   onError?: (err: string) => void
-) => {
+): void => {
   const reader = new FileReader()
   reader.onload = (e) => {
     try {
@@ -43,7 +43,7 @@ export const loadProjectFile = (
       } else {
         throw new Error(i18n.t('projectFileManager.invalidFileStructure'))
       }
-    } catch (err) {
+    } catch {
       const errorMsg = i18n.t('projectFileManager.readErrorDetail')
       if (onError) onError(errorMsg)
       else alert(i18n.t('projectFileManager.readErrorSimple'))
@@ -56,7 +56,7 @@ export const loadProjectFile = (
 export const exportGameFilter = (
   styles: Record<string, ItemStyle>,
   filterName = 'CustomFilter'
-) => {
+): void => {
   const content = generateFilterText(styles)
   const blob = new Blob([content], { type: 'text/plain;charset=utf-8' })
   const url = URL.createObjectURL(blob)

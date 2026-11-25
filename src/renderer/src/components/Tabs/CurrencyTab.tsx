@@ -5,9 +5,10 @@ import { ItemRecord } from '../../types/Item'
 import { StashSection } from './StashSection'
 import './TabStyle.css'
 
+const items = itemsData as ItemRecord[]
+
 export const CurrencyTab: React.FC = () => {
   const selection = useStashSlotSelection()
-  const items = itemsData as ItemRecord[]
 
   const basicCurrencyItems = useMemo(() => {
     const currency = items.filter((i) => i.categoryId === 'Currency')
