@@ -46,7 +46,7 @@ export const FormattedTooltipDescription: React.FC<FormattedTooltipProps> = ({ t
       : null
 
   // Функція для рендерингу одного рядка тексту
-  const renderLine = (line: string, index: number, isBondedSection: boolean) => {
+  const renderLine = (line: string, index: number, isBondedSection: boolean): React.ReactNode => {
     const trimmedLine = line.trim()
     if (!trimmedLine) return null
 
@@ -113,7 +113,7 @@ export const FormattedTooltipDescription: React.FC<FormattedTooltipProps> = ({ t
     else if (isBaseProperty) textColor = '#8888ff'
 
     // Функція підсвічування ключових слів в межах рядка
-    const renderLineWithHighlight = (str: string) => {
+    const renderLineWithHighlight = (str: string): React.ReactNode => {
       if (!str) return str
       const parts = str.split(HIGHLIGHT_REGEX)
       if (parts.length === 1) return str
@@ -223,7 +223,7 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
   }, [mousePos])
 
   useEffect(() => {
-    const handleWheel = (e: WheelEvent) => {
+    const handleWheel = (e: WheelEvent): void => {
       const scrollableBody = tooltipRef.current?.querySelector('.poe-item-tooltip-body')
 
       if (scrollableBody) {

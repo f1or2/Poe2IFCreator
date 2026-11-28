@@ -58,7 +58,7 @@ export const HIGHLIGHT_KEYWORDS = [
 ]
 export const HIGHLIGHT_REGEX = new RegExp(`(${HIGHLIGHT_KEYWORDS.join('|')})`, 'gi')
 
-export const getLabelColor = (label: string) => {
+export const getLabelColor = (label: string): string => {
   const lower = label.toLowerCase()
   if (lower.includes('ruby')) return '#ff5555'
   if (lower.includes('sapphire')) return '#4da6ff'

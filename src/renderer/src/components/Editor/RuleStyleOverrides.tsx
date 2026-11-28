@@ -21,7 +21,7 @@ export const RuleStyleOverrides: React.FC<RuleStyleOverridesProps> = ({
   const [isOverridesOpen, setIsOverridesOpen] = useState(false)
   const [activeTab, setActiveTab] = useState<RuleSubTab>('colors')
 
-  const handleUpdate = (updates: Partial<ItemStyle>) => {
+  const handleUpdate = (updates: Partial<ItemStyle>): void => {
     onUpdateStyle(activeRule.id, updates)
   }
 

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Color } from '../../../Store/useStore'
 import { rgbToHex, hexToRgb } from '@renderer/utils/filterGenerator'
@@ -20,17 +20,20 @@ export const SharedColorPicker: React.FC<SharedColorPickerProps> = ({
   const isActive = isOverrideMode ? !!color : true
   const safeColor = color || { r: 255, g: 255, b: 255, a: 255 }
   const hexColor = rgbToHex(safeColor.r, safeColor.g, safeColor.b)
+  const incomingAlpha = safeColor.a ?? 255
 
   // 1. ЛОКАЛЬНИЙ СТАН для повзунка прозорості
-  const [localAlpha, setLocalAlpha] = useState(safeColor.a ?? 255)
+  const [localAlpha, setLocalAlpha] = useState(incomingAlpha)
+  const [prevAlpha, setPrevAlpha] = useState(incomingAlpha)
 
-  // Синхронізуємо локальний стан, якщо колір змінився ззовні (наприклад, вибрали інший предмет)
-  useEffect(() => {
-    setLocalAlpha(safeColor.a ?? 255)
-  }, [safeColor.a])
+  // Синхронізуємо локальний стан, якщо прозорість змінилася ззовні (наприклад, вибрали інший предмет)
+  if (incomingAlpha !== prevAlpha) {
+    setPrevAlpha(incomingAlpha)
+    setLocalAlpha(incomingAlpha)
+  }
 
   // Відправляємо значення в глобальний стор ТІЛЬКИ коли відпустили мишку
-  const handleAlphaCommit = () => {
+  const handleAlphaCommit = (): void => {
     if (localAlpha !== safeColor.a) {
       onChange({ ...safeColor, a: localAlpha })
     }

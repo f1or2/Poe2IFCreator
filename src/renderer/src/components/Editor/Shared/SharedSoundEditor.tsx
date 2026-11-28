@@ -3,12 +3,27 @@ import { useTranslation } from 'react-i18next'
 import { ItemStyle } from '../../../Store/useStore'
 import { soundService } from '../../../utils/audioService'
 
+interface AlertSoundConfig {
+  id: number
+  volume: number
+}
+
+interface CustomSoundConfig {
+  soundFile: string
+  soundDataUrl?: string
+  volume: number
+  optional?: boolean
+}
+
 const customSoundFileCache: Record<string, string> = {}
-const previousSoundSettings: Record<string, { custom?: any; builtin?: any }> = {}
+const previousSoundSettings: Record<
+  string,
+  { custom?: CustomSoundConfig; builtin?: AlertSoundConfig }
+> = {}
 
 interface SharedSoundEditorProps {
-  alertSound?: { id: number; volume: number }
-  customSound?: { soundFile: string; soundDataUrl?: string; volume: number; optional?: boolean }
+  alertSound?: AlertSoundConfig
+  customSound?: CustomSoundConfig
   enableDropSound?: boolean
   onChange: (updates: Partial<ItemStyle>) => void
   isOverrideMode?: boolean
@@ -30,11 +45,12 @@ export const SharedSoundEditor: React.FC<SharedSoundEditorProps> = ({
   const [soundMode, setSoundMode] = useState<'builtin' | 'custom'>(
     customSound ? 'custom' : 'builtin'
   )
+  const [prevItemKey, setPrevItemKey] = useState(itemKey)
 
-  useEffect(() => {
-    if (customSound) setSoundMode('custom')
-    else setSoundMode('builtin')
-  }, [itemKey])
+  if (itemKey !== prevItemKey) {
+    setPrevItemKey(itemKey)
+    setSoundMode(customSound ? 'custom' : 'builtin')
+  }
 
   useEffect(() => {
     if (customSound)
@@ -47,7 +63,7 @@ export const SharedSoundEditor: React.FC<SharedSoundEditorProps> = ({
   useEffect(() => {
     const el = soundInputRef.current
     if (!el || !alertSound || soundMode !== 'builtin') return
-    const handleWheelNative = (e: WheelEvent) => {
+    const handleWheelNative = (e: WheelEvent): void => {
       e.preventDefault()
       const delta = e.deltaY < 0 ? 1 : -1
       const currentId = alertSound.id ?? 1
@@ -59,7 +75,7 @@ export const SharedSoundEditor: React.FC<SharedSoundEditorProps> = ({
 
   const hasAnySound = !!(alertSound || customSound)
 
-  const handleSoundCheckbox = (enabled: boolean) => {
+  const handleSoundCheckbox = (enabled: boolean): void => {
     if (!enabled) {
       onChange({ alertSound: undefined, customSound: undefined })
     } else {
@@ -82,7 +98,7 @@ export const SharedSoundEditor: React.FC<SharedSoundEditorProps> = ({
     }
   }
 
-  const handleModeSwitch = (mode: 'builtin' | 'custom') => {
+  const handleModeSwitch = (mode: 'builtin' | 'custom'): void => {
     setSoundMode(mode)
     if (!hasAnySound) return
     if (mode === 'builtin') {
@@ -109,7 +125,7 @@ export const SharedSoundEditor: React.FC<SharedSoundEditorProps> = ({
     }
   }
 
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>): void => {
     const file = e.target.files?.[0]
     if (!file) return
     const reader = new FileReader()

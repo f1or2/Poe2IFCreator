@@ -39,12 +39,12 @@ export const TagsTab: React.FC = () => {
     return filteredTags[0]
   }, [selectedTagId, tags, filteredTags])
 
-  const handleStartRename = (tag: FilterTag) => {
+  const handleStartRename = (tag: FilterTag): void => {
     setEditingTagId(tag.id)
     setEditingName(tag.name)
   }
 
-  const handleFinishRename = (tagId: string) => {
+  const handleFinishRename = (tagId: string): void => {
     if (editingName.trim()) {
       renameTag(tagId, editingName.trim())
     }

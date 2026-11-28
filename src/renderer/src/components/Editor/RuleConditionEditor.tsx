@@ -8,7 +8,7 @@ interface RuleConditionEditorProps {
     ruleId: string,
     condId: string,
     field: keyof FilterCondition,
-    val: any
+    val: FilterCondition[keyof FilterCondition]
   ) => void
 }
 

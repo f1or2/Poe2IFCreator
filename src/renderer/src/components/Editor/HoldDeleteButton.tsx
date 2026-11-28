@@ -15,7 +15,7 @@ export const HoldDeleteButton: React.FC<HoldDeleteButtonProps> = ({
   const [isHolding, setIsHolding] = useState(false)
   const timerRef = useRef<NodeJS.Timeout | null>(null)
 
-  const startHold = (e: React.MouseEvent) => {
+  const startHold = (e: React.MouseEvent): void => {
     e.stopPropagation()
     setIsHolding(true)
     timerRef.current = setTimeout(() => {
@@ -24,7 +24,7 @@ export const HoldDeleteButton: React.FC<HoldDeleteButtonProps> = ({
     }, holdDuration)
   }
 
-  const cancelHold = (e: React.MouseEvent) => {
+  const cancelHold = (e: React.MouseEvent): void => {
     e.stopPropagation()
     if (timerRef.current) {
       clearTimeout(timerRef.current)

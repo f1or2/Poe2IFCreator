@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react'
+import React, { useState, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useStore, RuleOverride, FilterCondition, ItemStyle } from '../../Store/useStore'
 import { toRgbaString } from '../../utils/filterGenerator'
@@ -20,12 +20,14 @@ const OptimizedFontSizeSlider: React.FC<{ value: number; onChange: (val: number)
 }) => {
   const { t } = useTranslation()
   const [localSize, setLocalSize] = useState(value)
+  const [prevValue, setPrevValue] = useState(value)
 
-  useEffect(() => {
+  if (value !== prevValue) {
+    setPrevValue(value)
     setLocalSize(value)
-  }, [value])
+  }
 
-  const handleCommit = () => {
+  const handleCommit = (): void => {
     if (localSize !== value) onChange(localSize)
   }
 
@@ -73,16 +75,18 @@ export const SettingsTab: React.FC = () => {
   const [isEditingTagName, setIsEditingTagName] = useState(false)
   const [tempTagName, setTempTagName] = useState('')
   const [showItemsList, setShowItemsList] = useState(false)
+  const [prevSelectedItem, setPrevSelectedItem] = useState(selectedItem)
 
-  const parentTag = Object.values(tags).find((t) => t.items.includes(selectedItem ?? ''))
-  const isTagMode = Boolean(parentTag)
-
-  useEffect(() => {
+  if (selectedItem !== prevSelectedItem) {
+    setPrevSelectedItem(selectedItem)
     setIsCreatingTag(false)
     setIsEditingTagName(false)
     setShowItemsList(false)
     setNewTagName('')
-  }, [selectedItem])
+  }
+
+  const parentTag = Object.values(tags).find((t) => t.items.includes(selectedItem ?? ''))
+  const isTagMode = Boolean(parentTag)
 
   const availableTags = useMemo(() => {
     return Object.values(tags)
@@ -95,13 +99,13 @@ export const SettingsTab: React.FC = () => {
   const currentStyle: ItemStyle = parentTag ? parentTag.style : (styles[selectedItem] ?? {})
   const currentRules: RuleOverride[] = currentStyle.rules || []
 
-  const handleReset = () => {
+  const handleReset = (): void => {
     if (window.confirm(t('settings.resetConfirm', { item: selectedItem }))) {
       resetItemStyle(selectedItem)
     }
   }
 
-  const handleUpdate = (updates: Partial<ItemStyle>) => {
+  const handleUpdate = (updates: Partial<ItemStyle>): void => {
     if (isTagMode && parentTag) {
       updateTagStyle(parentTag.id, updates)
     } else {
@@ -109,7 +113,7 @@ export const SettingsTab: React.FC = () => {
     }
   }
 
-  const handleAddRule = () => {
+  const handleAddRule = (): void => {
     const newRule: RuleOverride = {
       id: `rule_${Date.now()}`,
       name: `${t('settings.defaultRuleName')} ${currentRules.length + 1}`,
@@ -119,11 +123,11 @@ export const SettingsTab: React.FC = () => {
     handleUpdate({ rules: [...currentRules, newRule] })
   }
 
-  const handleRemoveRule = (ruleId: string) => {
+  const handleRemoveRule = (ruleId: string): void => {
     handleUpdate({ rules: currentRules.filter((r) => r.id !== ruleId) })
   }
 
-  const handleNameChange = (ruleId: string, newName: string) => {
+  const handleNameChange = (ruleId: string, newName: string): void => {
     const updated = currentRules.map((r) => (r.id === ruleId ? { ...r, name: newName } : r))
     handleUpdate({ rules: updated })
   }
@@ -132,8 +136,8 @@ export const SettingsTab: React.FC = () => {
     ruleId: string,
     condId: string,
     field: keyof FilterCondition,
-    val: any
-  ) => {
+    val: FilterCondition[keyof FilterCondition]
+  ): void => {
     const updated = currentRules.map((r) => {
       if (r.id !== ruleId) return r
       return {
@@ -144,7 +148,7 @@ export const SettingsTab: React.FC = () => {
     handleUpdate({ rules: updated })
   }
 
-  const handleRuleStyleUpdate = (ruleId: string, styleUpdates: Partial<ItemStyle>) => {
+  const handleRuleStyleUpdate = (ruleId: string, styleUpdates: Partial<ItemStyle>): void => {
     const updated = currentRules.map((r) => {
       if (r.id !== ruleId) return r
       return { ...r, style: { ...r.style, ...styleUpdates } }
@@ -152,7 +156,7 @@ export const SettingsTab: React.FC = () => {
     handleUpdate({ rules: updated })
   }
 
-  const handleCreateTag = () => {
+  const handleCreateTag = (): void => {
     if (newTagName.trim()) {
       createTagWithItem(newTagName.trim(), selectedItem)
       setNewTagName('')
@@ -160,7 +164,7 @@ export const SettingsTab: React.FC = () => {
     }
   }
 
-  const handleRenameTagSubmit = () => {
+  const handleRenameTagSubmit = (): void => {
     if (parentTag && tempTagName.trim()) {
       renameTag(parentTag.id, tempTagName.trim())
     }

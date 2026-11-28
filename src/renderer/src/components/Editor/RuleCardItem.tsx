@@ -14,7 +14,7 @@ interface RuleCardItemProps {
     ruleId: string,
     condId: string,
     field: keyof FilterCondition,
-    val: any
+    val: FilterCondition[keyof FilterCondition]
   ) => void
   onRuleStyleUpdate: (ruleId: string, styleUpdates: Partial<ItemStyle>) => void
 }

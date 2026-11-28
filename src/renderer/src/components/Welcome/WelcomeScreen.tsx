@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useStore, ItemStyle, FilterTier } from '../../Store/useStore'
+import { useStore, ItemStyle, FilterTag } from '../../Store/useStore'
 import './WelcomeScreen.css'
 
 export interface FilterProjectData {
@@ -8,20 +8,24 @@ export interface FilterProjectData {
   projectName?: string
   updatedAt: string
   styles: Record<string, ItemStyle>
-  tiers?: Record<string, FilterTier>
+  tags?: Record<string, FilterTag>
+  tiers?: Record<string, FilterTag> // для зворотної сумісності зі старими файлами проєктів
 }
 
-declare global {
-  interface Window {
-    api: any
-  }
+interface OpenProjectFileResult {
+  filePath: string
+  content: string | FilterProjectData
+}
+
+interface WelcomeWindowApi {
+  openProjectFile?: () => Promise<OpenProjectFileResult | null>
 }
 
 export const WelcomeScreen: React.FC = () => {
   const { t } = useTranslation()
   const {
     createNewProject,
-    setAllStylesAndTiers,
+    setAllStylesAndTags,
     setProjectName,
     setCurrentFilePath,
     setIsProjectOpen
@@ -29,16 +33,17 @@ export const WelcomeScreen: React.FC = () => {
   const [newProjectNameInput, setNewProjectNameInput] = useState('')
   const [isCreatingNew, setIsCreatingNew] = useState(false)
 
-  const handleStartNew = (e: React.FormEvent) => {
+  const handleStartNew = (e: React.FormEvent): void => {
     e.preventDefault()
     const name = newProjectNameInput.trim() || t('welcome.defaultProjectName')
     createNewProject(name)
   }
 
-  const handleOpenNative = async () => {
+  const handleOpenNative = async (): Promise<void> => {
     try {
-      if (window.api?.openProjectFile) {
-        const result = await window.api.openProjectFile()
+      const api = (window as unknown as { api?: WelcomeWindowApi }).api
+      if (api?.openProjectFile) {
+        const result = await api.openProjectFile()
         if (!result) return
 
         const cleanContent =
@@ -58,7 +63,7 @@ export const WelcomeScreen: React.FC = () => {
               .pop()
               ?.replace(/\.(poe2proj|json)$/i, '') || t('welcome.defaultFallbackName')
 
-          setAllStylesAndTiers(parsed.styles || {}, parsed.tiers || {})
+          setAllStylesAndTags(parsed.styles || {}, parsed.tags || parsed.tiers || {})
           setProjectName(parsed.projectName || fileName)
           setCurrentFilePath(result.filePath)
           setIsProjectOpen(true)

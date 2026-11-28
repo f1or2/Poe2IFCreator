@@ -14,11 +14,11 @@ export const EditorPanel: React.FC = () => {
   const [activeTab, setActiveTab] = useState<EditorTabId>('settings')
   const { styles, tags } = useStore()
 
-  const handleTabChange = (tab: EditorTabId) => {
+  const handleTabChange = (tab: EditorTabId): void => {
     setActiveTab(tab)
   }
 
-  const getNavBtnClass = (tab: EditorTabId) => {
+  const getNavBtnClass = (tab: EditorTabId): string => {
     return `editor-panel-nav-btn ${activeTab === tab ? 'editor-panel-nav-btn-active' : 'editor-panel-nav-btn-inactive'}`
   }
 
