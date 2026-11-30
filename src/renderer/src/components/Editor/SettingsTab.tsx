@@ -1,6 +1,6 @@
-import React, { useState, useMemo } from 'react'
+import React, { useState, useMemo, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useStore, RuleOverride, FilterCondition, ItemStyle } from '../../Store/useStore'
+import { useStore, RuleOverride, FilterCondition, ItemStyle, Color } from '../../Store/useStore'
 import { toRgbaString } from '../../utils/filterGenerator'
 import { SharedColorPicker } from './Shared/SharedColorPicker'
 import { SharedMinimapEditor } from './Shared/SharedMinimapEditor'
@@ -14,10 +14,11 @@ type SettingsSubTab = 'colors' | 'minimap' | 'beam' | 'sound'
 // ==========================================================================
 // Оптимізований повзунок шрифту (Оновлює глобальний стор лише на відпускання)
 // ==========================================================================
-const OptimizedFontSizeSlider: React.FC<{ value: number; onChange: (val: number) => void }> = ({
-  value,
-  onChange
-}) => {
+const OptimizedFontSizeSlider: React.FC<{
+  value: number
+  onChange: (val: number) => void
+  onPreviewChange?: (val: number) => void
+}> = ({ value, onChange, onPreviewChange }) => {
   const { t } = useTranslation()
   const [localSize, setLocalSize] = useState(value)
   const [prevValue, setPrevValue] = useState(value)
@@ -41,7 +42,11 @@ const OptimizedFontSizeSlider: React.FC<{ value: number; onChange: (val: number)
         min="18"
         max="45"
         value={localSize}
-        onChange={(e) => setLocalSize(Number(e.target.value))}
+        onChange={(e) => {
+          const nextSize = Number(e.target.value)
+          setLocalSize(nextSize)
+          onPreviewChange?.(nextSize)
+        }}
         onMouseUp={handleCommit}
         onTouchEnd={handleCommit}
         onKeyUp={handleCommit}
@@ -63,12 +68,14 @@ export const SettingsTab: React.FC = () => {
     updateItemStyle,
     updateTagStyle,
     resetItemStyle,
+    resetTagStyle,
     createTagWithItem,
     addItemToTag,
     removeItemFromTag,
     renameTag
   } = useStore()
 
+  const previewTextRef = useRef<HTMLDivElement>(null)
   const [activeSubTab, setActiveSubTab] = useState<SettingsSubTab>('colors')
   const [isCreatingTag, setIsCreatingTag] = useState(false)
   const [newTagName, setNewTagName] = useState('')
@@ -99,9 +106,39 @@ export const SettingsTab: React.FC = () => {
   const currentStyle: ItemStyle = parentTag ? parentTag.style : (styles[selectedItem] ?? {})
   const currentRules: RuleOverride[] = currentStyle.rules || []
 
+  // Прямі оновлення DOM для 60 FPS прев'ю без запису в Zustand і без перерендеру SettingsTab
+  const handlePreviewFontSize = (size: number): void => {
+    if (previewTextRef.current) {
+      previewTextRef.current.style.fontSize = `${size * 0.65}px`
+    }
+  }
+
+  const handlePreviewTextColor = (c: Color): void => {
+    if (previewTextRef.current) {
+      previewTextRef.current.style.color = toRgbaString(c, { r: 255, g: 255, b: 255, a: 255 })
+    }
+  }
+
+  const handlePreviewBgColor = (c: Color): void => {
+    if (previewTextRef.current) {
+      previewTextRef.current.style.backgroundColor = toRgbaString(c, { r: 0, g: 0, b: 0, a: 200 })
+    }
+  }
+
+  const handlePreviewBorderColor = (c: Color): void => {
+    if (previewTextRef.current) {
+      previewTextRef.current.style.border = `1.5px solid ${toRgbaString(c, { r: 120, g: 120, b: 120, a: 255 })}`
+    }
+  }
+
   const handleReset = (): void => {
-    if (window.confirm(t('settings.resetConfirm', { item: selectedItem }))) {
-      resetItemStyle(selectedItem)
+    const targetName = isTagMode && parentTag ? parentTag.name : selectedItem
+    if (window.confirm(t('settings.resetConfirm', { item: targetName }))) {
+      if (isTagMode && parentTag) {
+        resetTagStyle(parentTag.id)
+      } else {
+        resetItemStyle(selectedItem)
+      }
     }
   }
 
@@ -464,6 +501,7 @@ export const SettingsTab: React.FC = () => {
         {/* Прев'ю */}
         <div className="settings-preview-wrapper">
           <div
+            ref={previewTextRef}
             className="settings-preview-text"
             style={{
               color: toRgbaString(currentStyle.textColor, { r: 255, g: 255, b: 255, a: 255 }),
@@ -485,6 +523,7 @@ export const SettingsTab: React.FC = () => {
         <OptimizedFontSizeSlider
           value={currentStyle.fontSize ?? 32}
           onChange={(val) => handleUpdate({ fontSize: val })}
+          onPreviewChange={handlePreviewFontSize}
         />
 
         {/* Вкладки стилів */}
@@ -528,16 +567,19 @@ export const SettingsTab: React.FC = () => {
                   label={t('settings.textColor')}
                   color={currentStyle.textColor}
                   onChange={(c) => handleUpdate({ textColor: c })}
+                  onPreviewChange={handlePreviewTextColor}
                 />
                 <SharedColorPicker
                   label={t('settings.bgColor')}
                   color={currentStyle.backgroundColor}
                   onChange={(c) => handleUpdate({ backgroundColor: c })}
+                  onPreviewChange={handlePreviewBgColor}
                 />
                 <SharedColorPicker
                   label={t('settings.borderColor')}
                   color={currentStyle.borderColor}
                   onChange={(c) => handleUpdate({ borderColor: c })}
+                  onPreviewChange={handlePreviewBorderColor}
                 />
               </div>
             </div>

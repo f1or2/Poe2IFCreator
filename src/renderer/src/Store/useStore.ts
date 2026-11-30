@@ -5,6 +5,7 @@ import itemsDataRaw from '../../../data/itemsDb.json'
 import { ItemRecord } from '../types/Item'
 
 const itemsData = itemsDataRaw as ItemRecord[]
+const itemsById = new Map<string, ItemRecord>(itemsData.map((item) => [item.id, item]))
 
 export interface Color {
   r: number
@@ -96,6 +97,7 @@ interface AppState {
   updateItemStyle: (id: string, newStyle: Partial<ItemStyle>) => void
   updateTagStyle: (tagId: string, newStyle: Partial<ItemStyle>) => void
   resetItemStyle: (id: string) => void
+  resetTagStyle: (tagId: string) => void
   setAllStylesAndTags: (
     newStyles: Record<string, ItemStyle>,
     newTags: Record<string, FilterTag>
@@ -124,7 +126,7 @@ const calculateTagCategory = (itemIds: string[]): string => {
   const groups = new Set<string>()
 
   itemIds.forEach((id) => {
-    const item = itemsData.find((i) => i.id === id)
+    const item = itemsById.get(id)
     if (item) {
       categories.add(item.categoryId || 'Custom')
       groups.add(item.group || 'Custom')
@@ -146,6 +148,69 @@ const calculateTagCategory = (itemIds: string[]): string => {
 
   // 3. Якщо і categoryId, і group різні, повертаємо Mixed
   return 'Mixed'
+}
+
+// Видаляє base64-дані аудіофайлів перед записом у localStorage, щоб не перевищити ліміт 5 МБ
+const stripCustomSoundData = (
+  customSound: NonNullable<ItemStyle['customSound']>
+): NonNullable<ItemStyle['customSound']> => ({
+  soundFile: customSound.soundFile,
+  volume: customSound.volume,
+  ...(customSound.optional !== undefined ? { optional: customSound.optional } : {})
+})
+
+const stripSoundDataFromStyle = (style: ItemStyle): ItemStyle => {
+  let changed = false
+  let cleanedCustomSound = style.customSound
+
+  if (style.customSound?.soundDataUrl) {
+    cleanedCustomSound = stripCustomSoundData(style.customSound)
+    changed = true
+  }
+
+  let cleanedRules = style.rules
+  if (style.rules && style.rules.length > 0) {
+    cleanedRules = style.rules.map((rule) => {
+      if (rule.style.customSound?.soundDataUrl) {
+        changed = true
+        return {
+          ...rule,
+          style: {
+            ...rule.style,
+            customSound: stripCustomSoundData(rule.style.customSound)
+          }
+        }
+      }
+      return rule
+    })
+  }
+
+  if (!changed) return style
+
+  return {
+    ...style,
+    customSound: cleanedCustomSound,
+    rules: cleanedRules
+  }
+}
+
+const stripSoundDataFromStylesMap = (
+  styles: Record<string, ItemStyle>
+): Record<string, ItemStyle> => {
+  const result: Record<string, ItemStyle> = {}
+  Object.entries(styles).forEach(([key, style]) => {
+    result[key] = stripSoundDataFromStyle(style)
+  })
+  return result
+}
+
+const stripSoundDataFromTagsMap = (tags: Record<string, FilterTag>): Record<string, FilterTag> => {
+  const result: Record<string, FilterTag> = {}
+  Object.entries(tags).forEach(([key, tag]) => {
+    const cleanedStyle = stripSoundDataFromStyle(tag.style)
+    result[key] = cleanedStyle === tag.style ? tag : { ...tag, style: cleanedStyle }
+  })
+  return result
 }
 
 export const useStore = create<AppState>()(
@@ -219,6 +284,20 @@ export const useStore = create<AppState>()(
           }
         }),
 
+      resetTagStyle: (tagId) =>
+        set((state) => {
+          const tag = state.tags[tagId]
+          if (!tag) return state
+
+          return {
+            isDirty: true,
+            tags: {
+              ...state.tags,
+              [tagId]: { ...tag, style: {} }
+            }
+          }
+        }),
+
       createTagWithItem: (tagName, initialItem) =>
         set((state) => {
           const tagId = `tag_${Date.now()}`
@@ -229,13 +308,12 @@ export const useStore = create<AppState>()(
 
           const updatedTags = { ...state.tags }
           Object.keys(updatedTags).forEach((tKey) => {
+            const filteredItems = updatedTags[tKey].items.filter((i) => i !== initialItem)
             updatedTags[tKey] = {
               ...updatedTags[tKey],
-              items: updatedTags[tKey].items.filter((i) => i !== initialItem),
+              items: filteredItems,
               // Якщо предмет був в іншому тегу, оновлюємо категорію того тегу
-              category: calculateTagCategory(
-                updatedTags[tKey].items.filter((i) => i !== initialItem)
-              )
+              category: calculateTagCategory(filteredItems)
             }
           })
 
@@ -266,10 +344,11 @@ export const useStore = create<AppState>()(
 
           const updatedTags = { ...state.tags }
           Object.keys(updatedTags).forEach((tKey) => {
+            const filteredItems = updatedTags[tKey].items.filter((i) => i !== item)
             updatedTags[tKey] = {
               ...updatedTags[tKey],
-              items: updatedTags[tKey].items.filter((i) => i !== item),
-              category: calculateTagCategory(updatedTags[tKey].items.filter((i) => i !== item))
+              items: filteredItems,
+              category: calculateTagCategory(filteredItems)
             }
           })
 
@@ -367,8 +446,8 @@ export const useStore = create<AppState>()(
       partialize: (state) => ({
         projectName: state.projectName,
         currentFilePath: state.currentFilePath,
-        styles: state.styles,
-        tags: state.tags,
+        styles: stripSoundDataFromStylesMap(state.styles),
+        tags: stripSoundDataFromTagsMap(state.tags),
         isAdvancedOpen: state.isAdvancedOpen,
         isProjectOpen: state.isProjectOpen
       })

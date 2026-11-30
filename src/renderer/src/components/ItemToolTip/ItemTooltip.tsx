@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useEffect, useRef, useState } from 'react'
+import React, { useLayoutEffect, useEffect, useRef, useCallback } from 'react'
 import { createPortal } from 'react-dom'
 import './ItemTooltip.css'
 import { HIGHLIGHT_REGEX, getLabelColor } from './TooltipConfigs'
@@ -25,7 +25,7 @@ interface FormattedTooltipProps {
   categoryId?: string
 }
 
-export const FormattedTooltipDescription: React.FC<FormattedTooltipProps> = ({ text }) => {
+const FormattedTooltipDescriptionComponent: React.FC<FormattedTooltipProps> = ({ text }) => {
   // 1. Склеюємо Requires, ТІЛЬКИ якщо наступний рядок починається з цифри атрибута (наприклад "7 Str, 7 Dex")
   const normalizedText = text.replace(
     /(Requires:[^\n]+)\n\s*([0-9]+\s*(?:Str|Dex|Int)\b[^\n]*)/gi,
@@ -191,6 +191,9 @@ export const FormattedTooltipDescription: React.FC<FormattedTooltipProps> = ({ t
     </div>
   )
 }
+
+export const FormattedTooltipDescription = React.memo(FormattedTooltipDescriptionComponent)
+
 // ============================================================================
 // ГОЛОВНИЙ КОМПОНЕНТ
 // ============================================================================
@@ -203,26 +206,39 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
   mousePos
 }) => {
   const tooltipRef = useRef<HTMLDivElement>(null)
-  const [adjustedPos, setAdjustedPos] = useState({ x: mousePos.x + 16, y: mousePos.y + 16 })
   const isItemUnique = isUnique ?? (group ? group.toLowerCase().includes('unique') : false)
 
-  useLayoutEffect(() => {
-    if (!tooltipRef.current) return
-    const { offsetWidth, offsetHeight } = tooltipRef.current
+  const updatePosition = useCallback((clientX: number, clientY: number): void => {
+    const el = tooltipRef.current
+    if (!el) return
+
+    const { offsetWidth, offsetHeight } = el
     const padding = 12
 
-    let targetX = mousePos.x + 16
-    let targetY = mousePos.y + 16
+    let targetX = clientX + 16
+    let targetY = clientY + 16
 
-    if (targetX + offsetWidth > window.innerWidth - padding) targetX = mousePos.x - offsetWidth - 12
-    if (targetY + offsetHeight > window.innerHeight - padding)
+    if (targetX + offsetWidth > window.innerWidth - padding) {
+      targetX = clientX - offsetWidth - 12
+    }
+    if (targetY + offsetHeight > window.innerHeight - padding) {
       targetY = window.innerHeight - offsetHeight - padding
+    }
     if (targetY < padding) targetY = padding
 
-    setAdjustedPos({ x: targetX, y: targetY })
-  }, [mousePos])
+    el.style.left = `${targetX}px`
+    el.style.top = `${targetY}px`
+  }, [])
+
+  useLayoutEffect(() => {
+    updatePosition(mousePos.x, mousePos.y)
+  }, [mousePos, updatePosition])
 
   useEffect(() => {
+    const handleMouseMove = (e: MouseEvent): void => {
+      updatePosition(e.clientX, e.clientY)
+    }
+
     const handleWheel = (e: WheelEvent): void => {
       const scrollableBody = tooltipRef.current?.querySelector('.poe-item-tooltip-body')
 
@@ -235,9 +251,13 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
       }
     }
 
+    window.addEventListener('mousemove', handleMouseMove, { passive: true })
     window.addEventListener('wheel', handleWheel, { passive: false })
-    return () => window.removeEventListener('wheel', handleWheel)
-  }, [])
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove)
+      window.removeEventListener('wheel', handleWheel)
+    }
+  }, [updatePosition])
 
   if (typeof document === 'undefined') return null
 
@@ -246,8 +266,8 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
       ref={tooltipRef}
       className={`poe-item-tooltip ${isItemUnique ? 'poe-item-tooltip--unique' : ''}`}
       style={{
-        left: `${adjustedPos.x}px`,
-        top: `${adjustedPos.y}px`
+        left: `${mousePos.x + 16}px`,
+        top: `${mousePos.y + 16}px`
       }}
     >
       <div className="poe-item-tooltip-header">

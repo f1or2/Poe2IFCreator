@@ -33,8 +33,7 @@ const SlotComponent: React.FC<SlotProps> = ({
   onClick
 }) => {
   const { t } = useTranslation()
-  const [isHovered, setIsHovered] = useState(false)
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 })
+  const [hoverPos, setHoverPos] = useState<{ x: number; y: number } | null>(null)
 
   const classes = [
     'item-slot',
@@ -52,16 +51,11 @@ const SlotComponent: React.FC<SlotProps> = ({
   }
 
   const handleMouseEnter = (e: React.MouseEvent<HTMLDivElement>): void => {
-    setMousePos({ x: e.clientX, y: e.clientY })
-    setIsHovered(true)
-  }
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>): void => {
-    setMousePos({ x: e.clientX, y: e.clientY })
+    setHoverPos({ x: e.clientX, y: e.clientY })
   }
 
   const handleMouseLeave = (): void => {
-    setIsHovered(false)
+    setHoverPos(null)
   }
 
   return (
@@ -70,7 +64,6 @@ const SlotComponent: React.FC<SlotProps> = ({
         className={classes}
         onClick={handleClick}
         onMouseEnter={handleMouseEnter}
-        onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         style={{
           gridColumn: width && width > 1 ? `span ${width}` : undefined,
@@ -86,13 +79,13 @@ const SlotComponent: React.FC<SlotProps> = ({
         )}
       </div>
 
-      {isHovered && (
+      {hoverPos && (
         <ItemTooltip
           name={id}
           group={group}
           categoryId={categoryId}
           tooltip={tooltip}
-          mousePos={mousePos}
+          mousePos={hoverPos}
         />
       )}
     </>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useRef, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Color } from '../../../Store/useStore'
 import { rgbToHex, hexToRgb } from '@renderer/utils/filterGenerator'
@@ -7,6 +7,7 @@ interface SharedColorPickerProps {
   label: string
   color?: Color
   onChange: (c: Color | undefined) => void
+  onPreviewChange?: (c: Color) => void
   isOverrideMode?: boolean
 }
 
@@ -14,6 +15,7 @@ export const SharedColorPicker: React.FC<SharedColorPickerProps> = ({
   label,
   color,
   onChange,
+  onPreviewChange,
   isOverrideMode
 }) => {
   const { t } = useTranslation()
@@ -22,21 +24,44 @@ export const SharedColorPicker: React.FC<SharedColorPickerProps> = ({
   const hexColor = rgbToHex(safeColor.r, safeColor.g, safeColor.b)
   const incomingAlpha = safeColor.a ?? 255
 
-  // 1. ЛОКАЛЬНИЙ СТАН для повзунка прозорості
+  const [localHex, setLocalHex] = useState(hexColor)
+  const [prevHex, setPrevHex] = useState(hexColor)
   const [localAlpha, setLocalAlpha] = useState(incomingAlpha)
   const [prevAlpha, setPrevAlpha] = useState(incomingAlpha)
 
-  // Синхронізуємо локальний стан, якщо прозорість змінилася ззовні (наприклад, вибрали інший предмет)
+  const commitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  if (hexColor !== prevHex) {
+    setPrevHex(hexColor)
+    setLocalHex(hexColor)
+  }
+
   if (incomingAlpha !== prevAlpha) {
     setPrevAlpha(incomingAlpha)
     setLocalAlpha(incomingAlpha)
   }
 
-  // Відправляємо значення в глобальний стор ТІЛЬКИ коли відпустили мишку
-  const handleAlphaCommit = (): void => {
-    if (localAlpha !== safeColor.a) {
-      onChange({ ...safeColor, a: localAlpha })
+  useEffect(() => {
+    return () => {
+      if (commitTimerRef.current) {
+        clearTimeout(commitTimerRef.current)
+      }
     }
+  }, [])
+
+  const commitColor = (hex: string, alpha: number): void => {
+    if (commitTimerRef.current) {
+      clearTimeout(commitTimerRef.current)
+      commitTimerRef.current = null
+    }
+    const { r, g, b } = hexToRgb(hex)
+    if (r !== safeColor.r || g !== safeColor.g || b !== safeColor.b || alpha !== safeColor.a) {
+      onChange({ r, g, b, a: alpha })
+    }
+  }
+
+  const handleAlphaCommit = (): void => {
+    commitColor(localHex, localAlpha)
   }
 
   return (
@@ -64,11 +89,22 @@ export const SharedColorPicker: React.FC<SharedColorPickerProps> = ({
         <div className="compact-color-card-body">
           <input
             type="color"
-            value={hexColor}
+            value={localHex}
             onChange={(e) => {
-              const { r, g, b } = hexToRgb(e.target.value)
-              onChange({ r, g, b, a: localAlpha })
+              const nextHex = e.target.value
+              setLocalHex(nextHex)
+              const { r, g, b } = hexToRgb(nextHex)
+              onPreviewChange?.({ r, g, b, a: localAlpha })
+
+              if (commitTimerRef.current) {
+                clearTimeout(commitTimerRef.current)
+              }
+              commitTimerRef.current = setTimeout(() => {
+                commitTimerRef.current = null
+                onChange({ r, g, b, a: localAlpha })
+              }, 120)
             }}
+            onBlur={(e) => commitColor(e.target.value, localAlpha)}
             className="compact-color-input"
             title={t('sharedColorPicker.pickColorTooltip')}
           />
@@ -80,10 +116,15 @@ export const SharedColorPicker: React.FC<SharedColorPickerProps> = ({
               min="0"
               max="255"
               value={localAlpha}
-              onChange={(e) => setLocalAlpha(Number(e.target.value))} // Швидке оновлення (60 FPS)
-              onMouseUp={handleAlphaCommit} // Збереження при відпусканні миші
-              onTouchEnd={handleAlphaCommit} // Збереження на сенсорах
-              onKeyUp={handleAlphaCommit} // Збереження при керуванні стрілками клавіатури
+              onChange={(e) => {
+                const nextAlpha = Number(e.target.value)
+                setLocalAlpha(nextAlpha)
+                const { r, g, b } = hexToRgb(localHex)
+                onPreviewChange?.({ r, g, b, a: nextAlpha })
+              }}
+              onMouseUp={handleAlphaCommit}
+              onTouchEnd={handleAlphaCommit}
+              onKeyUp={handleAlphaCommit}
               className="compact-alpha-slider"
             />
             <span className="compact-alpha-val">{localAlpha}</span>
