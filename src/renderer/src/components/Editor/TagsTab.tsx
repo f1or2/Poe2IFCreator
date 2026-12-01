@@ -1,36 +1,73 @@
-import React, { useState, useMemo } from 'react'
+import React, { useState, useMemo, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useStore, FilterTag } from '../../Store/useStore'
 import { toRgbaString } from '../../utils/filterGenerator'
+import { GLOBAL_RULES, getGlobalRuleById } from '../../utils/globalRulesConfig'
+import itemsDataRaw from '../../../../data/itemsDb.json'
+import { ItemRecord } from '../../types/Item'
 import './TagsTab.css'
+
+const allItems = itemsDataRaw as ItemRecord[]
+
+interface AddableItemOption {
+  id: string
+  displayName: string
+  metaLabel: string
+}
 
 export const TagsTab: React.FC = () => {
   const { t } = useTranslation()
-  const { tags = {}, setSelectedItem, selectedItem, renameTag, removeItemFromTag } = useStore()
+  const {
+    tags = {},
+    setSelectedItem,
+    selectedItem,
+    createTag,
+    addItemToTag,
+    updateTagStyle,
+    renameTag,
+    deleteTag,
+    removeItemFromTag
+  } = useStore()
+
   const [search, setSearch] = useState('')
   const [selectedCategory, setSelectedCategory] = useState<string>('All')
   const [selectedTagId, setSelectedTagId] = useState<string | null>(null)
   const [editingTagId, setEditingTagId] = useState<string | null>(null)
   const [editingName, setEditingName] = useState('')
 
+  const [isCreatingTag, setIsCreatingTag] = useState(false)
+  const [newTagName, setNewTagName] = useState('')
+  const [itemSearch, setItemSearch] = useState('')
+
+  const getDisplayItemName = useCallback(
+    (id: string): string => {
+      const globalRule = getGlobalRuleById(id)
+      return globalRule ? t(globalRule.labelKey) : id
+    },
+    [t]
+  )
+
   const categories = useMemo(() => {
     const set = new Set<string>()
-    Object.values(tags || {}).forEach((t) => {
-      if (t.category) set.add(t.category)
+    Object.values(tags || {}).forEach((tag) => {
+      if (tag.category) set.add(tag.category)
     })
     return ['All', ...Array.from(set).sort()]
   }, [tags])
 
   const filteredTags = useMemo(() => {
+    const q = search.toLowerCase()
     return Object.values(tags || {}).filter((tag) => {
       const matchesCategory = selectedCategory === 'All' || tag.category === selectedCategory
       const matchesSearch =
-        tag.name.toLowerCase().includes(search.toLowerCase()) ||
-        tag.items.some((it) => it.toLowerCase().includes(search.toLowerCase()))
+        tag.name.toLowerCase().includes(q) ||
+        tag.items.some(
+          (it) => it.toLowerCase().includes(q) || getDisplayItemName(it).toLowerCase().includes(q)
+        )
 
       return matchesCategory && matchesSearch
     })
-  }, [tags, selectedCategory, search])
+  }, [tags, selectedCategory, search, getDisplayItemName])
 
   const activeTag: FilterTag | undefined = useMemo(() => {
     if (selectedTagId && tags[selectedTagId]) {
@@ -38,6 +75,74 @@ export const TagsTab: React.FC = () => {
     }
     return filteredTags[0]
   }, [selectedTagId, tags, filteredTags])
+
+  const itemToTagName = useMemo(() => {
+    const map = new Map<string, string>()
+    Object.values(tags || {}).forEach((tag) => {
+      tag.items.forEach((itemId) => {
+        map.set(itemId, tag.name)
+      })
+    })
+    return map
+  }, [tags])
+
+  const addableItems = useMemo((): AddableItemOption[] => {
+    const q = itemSearch.trim().toLowerCase()
+    if (!q || !activeTag) return []
+
+    const existingSet = new Set(activeTag.items)
+    const results: AddableItemOption[] = []
+
+    // 1. Пошук серед глобальних правил
+    for (const rule of GLOBAL_RULES) {
+      if (existingSet.has(rule.id)) continue
+      const label = t(rule.labelKey)
+      if (label.toLowerCase().includes(q) || rule.rulePreview.toLowerCase().includes(q)) {
+        const otherTag = itemToTagName.get(rule.id)
+        results.push({
+          id: rule.id,
+          displayName: label,
+          metaLabel: otherTag ? `🏷️ ${otherTag}` : t('stashContainer.groupGeneral')
+        })
+        if (results.length >= 15) return results
+      }
+    }
+
+    // 2. Пошук серед звичайних предметів із itemsDb.json
+    for (const item of allItems) {
+      if (existingSet.has(item.id)) continue
+      const name = item.name || item.id
+      if (name.toLowerCase().includes(q)) {
+        const otherTag = itemToTagName.get(item.id)
+        const metaLabel = otherTag
+          ? `🏷️ ${otherTag}`
+          : item.group
+            ? `${item.group} • ${item.categoryId}`
+            : item.categoryId
+
+        results.push({
+          id: item.id,
+          displayName: name,
+          metaLabel
+        })
+        if (results.length >= 15) break
+      }
+    }
+
+    return results
+  }, [itemSearch, activeTag, itemToTagName, t])
+
+  const handleCreateTag = (): void => {
+    const trimmed = newTagName.trim()
+    if (!trimmed) return
+
+    const newId = createTag(trimmed)
+    setSelectedCategory('All')
+    setSearch('')
+    setSelectedTagId(newId)
+    setNewTagName('')
+    setIsCreatingTag(false)
+  }
 
   const handleStartRename = (tag: FilterTag): void => {
     setEditingTagId(tag.id)
@@ -51,9 +156,22 @@ export const TagsTab: React.FC = () => {
     setEditingTagId(null)
   }
 
+  const handleDeleteTag = (tag: FilterTag): void => {
+    deleteTag(tag.id)
+    if (selectedTagId === tag.id) {
+      setSelectedTagId(null)
+    }
+  }
+
+  const handleAddItem = (itemId: string): void => {
+    if (!activeTag) return
+    addItemToTag(activeTag.id, itemId)
+    setItemSearch('')
+  }
+
   return (
     <div className="tiers-tab-container">
-      {/* Ліва колонка: Фільтр категорій, пошук і список тегів */}
+      {/* Ліва колонка: Фільтр категорій, створення, пошук і список тегів */}
       <div className="tiers-list-column">
         <div className="tiers-categories-bar">
           {categories.map((cat) => (
@@ -66,6 +184,49 @@ export const TagsTab: React.FC = () => {
               {cat === 'All' ? t('tiersTab.categoryAll') : cat}
             </button>
           ))}
+        </div>
+
+        <div className="tiers-create-row">
+          {isCreatingTag ? (
+            <div className="tiers-create-form">
+              <input
+                type="text"
+                placeholder={t('tiersTab.newTagPlaceholder')}
+                value={newTagName}
+                onChange={(e) => setNewTagName(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') handleCreateTag()
+                  if (e.key === 'Escape') {
+                    setIsCreatingTag(false)
+                    setNewTagName('')
+                  }
+                }}
+                autoFocus
+                className="tiers-search-input"
+              />
+              <button type="button" onClick={handleCreateTag} className="tiers-create-confirm-btn">
+                ✓
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsCreatingTag(false)
+                  setNewTagName('')
+                }}
+                className="tiers-create-cancel-btn"
+              >
+                ✕
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setIsCreatingTag(true)}
+              className="tiers-create-btn"
+            >
+              + {t('tiersTab.createTagBtn')}
+            </button>
+          )}
         </div>
 
         <div className="tiers-search-box">
@@ -89,7 +250,10 @@ export const TagsTab: React.FC = () => {
                 <div
                   key={tag.id}
                   className={`tier-list-item ${isSelected ? 'active' : ''}`}
-                  onClick={() => setSelectedTagId(tag.id)}
+                  onClick={() => {
+                    setSelectedTagId(tag.id)
+                    setItemSearch('')
+                  }}
                 >
                   <div className="tier-item-info">
                     <span className="tier-item-name">{tag.name}</span>
@@ -137,15 +301,29 @@ export const TagsTab: React.FC = () => {
                   </h3>
                 )}
 
-                <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                <div className="tier-detail-actions">
                   {activeTag.category && <span className="tier-cat-tag">{activeTag.category}</span>}
-                  <span
-                    className={`settings-status-text ${activeTag.style.hidden ? 'settings-status-hidden' : 'settings-status-visible'}`}
+
+                  <button
+                    type="button"
+                    className={`tier-visibility-btn ${activeTag.style.hidden ? 'is-hidden' : 'is-visible'}`}
+                    onClick={() =>
+                      updateTagStyle(activeTag.id, { hidden: !activeTag.style.hidden })
+                    }
                   >
                     {activeTag.style.hidden
                       ? `🙈 ${t('tiersTab.statusHidden')}`
                       : `👁️ ${t('tiersTab.statusVisible')}`}
-                  </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    className="tier-delete-btn"
+                    onClick={() => handleDeleteTag(activeTag)}
+                    title={t('tiersTab.deleteTagTooltip')}
+                  >
+                    🗑️ {t('tiersTab.deleteTagTooltip')}
+                  </button>
                 </div>
               </div>
 
@@ -170,9 +348,46 @@ export const TagsTab: React.FC = () => {
                     fontSize: `${(activeTag.style.fontSize ?? 32) * 0.6}px`
                   }}
                 >
-                  {activeTag.items[0] || activeTag.name}
+                  {activeTag.items[0] ? getDisplayItemName(activeTag.items[0]) : activeTag.name}
                 </div>
               </div>
+            </div>
+
+            {/* Пошук і додавання предметів у тег */}
+            <div className="tier-add-item-box">
+              <input
+                type="text"
+                placeholder={t('tiersTab.addItemPlaceholder')}
+                value={itemSearch}
+                onChange={(e) => setItemSearch(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && addableItems.length > 0) {
+                    handleAddItem(addableItems[0].id)
+                  }
+                  if (e.key === 'Escape') setItemSearch('')
+                }}
+                className="tiers-search-input"
+              />
+
+              {itemSearch.trim() && (
+                <div className="tier-add-item-dropdown">
+                  {addableItems.length === 0 ? (
+                    <div className="tier-add-item-empty">{t('tiersTab.noItemsFound')}</div>
+                  ) : (
+                    addableItems.map((option) => (
+                      <button
+                        key={option.id}
+                        type="button"
+                        className="tier-add-item-option"
+                        onClick={() => handleAddItem(option.id)}
+                      >
+                        <span className="tier-add-item-name">{option.displayName}</span>
+                        <span className="tier-add-item-meta">{option.metaLabel}</span>
+                      </button>
+                    ))
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Список предметів під цим тегом */}
@@ -182,28 +397,35 @@ export const TagsTab: React.FC = () => {
               </div>
 
               <div className="tier-items-grid">
-                {activeTag.items.map((itemName) => (
-                  <div
-                    key={itemName}
-                    className={`tier-item-chip ${selectedItem === itemName ? 'selected' : ''}`}
-                  >
-                    <span
-                      className="tier-chip-label"
-                      onClick={() => setSelectedItem(itemName)}
-                      title={t('tiersTab.selectItemTooltip')}
-                    >
-                      {itemName}
-                    </span>
-                    <button
-                      type="button"
-                      className="tier-chip-remove"
-                      onClick={() => removeItemFromTag(activeTag.id, itemName)}
-                      title={t('tiersTab.removeItemFromTagTooltip', { item: itemName })}
-                    >
-                      ×
-                    </button>
-                  </div>
-                ))}
+                {activeTag.items.length === 0 ? (
+                  <div className="tiers-empty-hint">{t('tiersTab.emptyItemsHint')}</div>
+                ) : (
+                  activeTag.items.map((itemName) => {
+                    const displayName = getDisplayItemName(itemName)
+                    return (
+                      <div
+                        key={itemName}
+                        className={`tier-item-chip ${selectedItem === itemName ? 'selected' : ''}`}
+                      >
+                        <span
+                          className="tier-chip-label"
+                          onClick={() => setSelectedItem(itemName)}
+                          title={t('tiersTab.selectItemTooltip')}
+                        >
+                          {displayName}
+                        </span>
+                        <button
+                          type="button"
+                          className="tier-chip-remove"
+                          onClick={() => removeItemFromTag(activeTag.id, itemName)}
+                          title={t('tiersTab.removeItemFromTagTooltip', { item: displayName })}
+                        >
+                          ×
+                        </button>
+                      </div>
+                    )
+                  })
+                )}
               </div>
             </div>
           </>

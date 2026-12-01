@@ -207,3 +207,45 @@
   color: #666;
   text-align: center;
 }
+
+/* Другий рядок: підвкладки */
+.stash-subtabs-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 0;
+  background-color: #141418;
+  border-bottom: 1px solid #2b251c;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.stash-subtabs-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.stash-subtab-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  white-space: nowrap;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: #9e9589;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.stash-subtab-btn:hover {
+  color: #e6dfd5;
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.stash-subtab-btn-active {
+  font-weight: 600;
+  background-color: rgba(255, 255, 255, 0.05);
+}

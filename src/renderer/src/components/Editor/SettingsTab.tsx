@@ -2,6 +2,8 @@ import React, { useState, useMemo, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useStore, RuleOverride, FilterCondition, ItemStyle, Color } from '../../Store/useStore'
 import { toRgbaString } from '../../utils/filterGenerator'
+import { getUniqueBaseInfo } from '../../utils/uniqueBaseHelper'
+import { getGlobalRuleById } from '../../utils/globalRulesConfig'
 import { SharedColorPicker } from './Shared/SharedColorPicker'
 import { SharedMinimapEditor } from './Shared/SharedMinimapEditor'
 import { SharedBeamEditor } from './Shared/SharedBeamEditor'
@@ -103,8 +105,21 @@ export const SettingsTab: React.FC = () => {
     return <p className="settings-placeholder">{t('settings.placeholder')}</p>
   }
 
+  const getDisplayItemName = (id: string): string => {
+    const globalRule = getGlobalRuleById(id)
+    return globalRule ? t(globalRule.labelKey) : id
+  }
+
+  const selectedDisplayName = getDisplayItemName(selectedItem)
+
   const currentStyle: ItemStyle = parentTag ? parentTag.style : (styles[selectedItem] ?? {})
   const currentRules: RuleOverride[] = currentStyle.rules || []
+
+  const uniqueBaseInfo = getUniqueBaseInfo(selectedItem)
+  const sharedBaseSiblings =
+    uniqueBaseInfo && uniqueBaseInfo.siblings.length > 1
+      ? uniqueBaseInfo.siblings.filter((id) => id !== selectedItem)
+      : []
 
   // Прямі оновлення DOM для 60 FPS прев'ю без запису в Zustand і без перерендеру SettingsTab
   const handlePreviewFontSize = (size: number): void => {
@@ -132,7 +147,7 @@ export const SettingsTab: React.FC = () => {
   }
 
   const handleReset = (): void => {
-    const targetName = isTagMode && parentTag ? parentTag.name : selectedItem
+    const targetName = isTagMode && parentTag ? parentTag.name : selectedDisplayName
     if (window.confirm(t('settings.resetConfirm', { item: targetName }))) {
       if (isTagMode && parentTag) {
         resetTagStyle(parentTag.id)
@@ -303,55 +318,58 @@ export const SettingsTab: React.FC = () => {
                       >
                         {t('settings.itemsWithTag')}: <strong>{parentTag.name}</strong>:
                       </div>
-                      {parentTag.items.map((itemName) => (
-                        <div
-                          key={itemName}
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'space-between',
-                            padding: '4px 6px',
-                            borderRadius: '4px',
-                            backgroundColor:
-                              itemName === selectedItem ? 'rgba(229, 169, 60, 0.15)' : '#18181d',
-                            fontSize: '12px',
-                            color: itemName === selectedItem ? '#e5a93c' : '#ccc'
-                          }}
-                        >
-                          <span
-                            onClick={() => {
-                              useStore.getState().setSelectedItem(itemName)
-                              setShowItemsList(false)
-                            }}
+                      {parentTag.items.map((itemName) => {
+                        const displayName = getDisplayItemName(itemName)
+                        return (
+                          <div
+                            key={itemName}
                             style={{
-                              cursor: 'pointer',
-                              overflow: 'hidden',
-                              textOverflow: 'ellipsis',
-                              whiteSpace: 'nowrap'
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'space-between',
+                              padding: '4px 6px',
+                              borderRadius: '4px',
+                              backgroundColor:
+                                itemName === selectedItem ? 'rgba(229, 169, 60, 0.15)' : '#18181d',
+                              fontSize: '12px',
+                              color: itemName === selectedItem ? '#e5a93c' : '#ccc'
                             }}
-                            title={t('settings.goToItemTooltip', { item: itemName })}
                           >
-                            {itemName === selectedItem ? '👉 ' : ''}
-                            {itemName}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => removeItemFromTag(parentTag.id, itemName)}
-                            style={{
-                              background: 'none',
-                              border: 'none',
-                              color: '#ff6666',
-                              cursor: 'pointer',
-                              fontSize: '13px',
-                              padding: '0 2px',
-                              lineHeight: 1
-                            }}
-                            title={t('settings.removeItemFromTagTooltip', { item: itemName })}
-                          >
-                            ×
-                          </button>
-                        </div>
-                      ))}
+                            <span
+                              onClick={() => {
+                                useStore.getState().setSelectedItem(itemName)
+                                setShowItemsList(false)
+                              }}
+                              style={{
+                                cursor: 'pointer',
+                                overflow: 'hidden',
+                                textOverflow: 'ellipsis',
+                                whiteSpace: 'nowrap'
+                              }}
+                              title={t('settings.goToItemTooltip', { item: displayName })}
+                            >
+                              {itemName === selectedItem ? '👉 ' : ''}
+                              {displayName}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => removeItemFromTag(parentTag.id, itemName)}
+                              style={{
+                                background: 'none',
+                                border: 'none',
+                                color: '#ff6666',
+                                cursor: 'pointer',
+                                fontSize: '13px',
+                                padding: '0 2px',
+                                lineHeight: 1
+                              }}
+                              title={t('settings.removeItemFromTagTooltip', { item: displayName })}
+                            >
+                              ×
+                            </button>
+                          </div>
+                        )
+                      })}
                     </div>
                   )}
                 </div>
@@ -374,7 +392,7 @@ export const SettingsTab: React.FC = () => {
             ) : (
               <div>
                 {t('settings.settingsTitle')}:{' '}
-                <strong className="settings-header-highlight">{selectedItem}</strong>
+                <strong className="settings-header-highlight">{selectedDisplayName}</strong>
               </div>
             )}
           </div>
@@ -469,6 +487,45 @@ export const SettingsTab: React.FC = () => {
           </div>
         </div>
 
+        {/* Плашка пов'язаних уніків зі спільною базою */}
+        {uniqueBaseInfo && sharedBaseSiblings.length > 0 && (
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '6px',
+              padding: '6px 10px',
+              marginBottom: '8px',
+              borderRadius: '6px',
+              backgroundColor: 'rgba(175, 96, 37, 0.12)',
+              border: '1px solid rgba(175, 96, 37, 0.35)',
+              fontSize: '12px',
+              color: '#e6c39c'
+            }}
+          >
+            <span>🔗 {t('settings.sharedUniqueBase', { base: uniqueBaseInfo.baseType })}:</span>
+            {sharedBaseSiblings.map((siblingId) => (
+              <button
+                key={siblingId}
+                type="button"
+                onClick={() => useStore.getState().setSelectedItem(siblingId)}
+                style={{
+                  background: 'rgba(175, 96, 37, 0.2)',
+                  border: '1px solid rgba(175, 96, 37, 0.45)',
+                  borderRadius: '4px',
+                  color: '#f5d7b5',
+                  fontSize: '11px',
+                  padding: '1px 6px',
+                  cursor: 'pointer'
+                }}
+              >
+                {siblingId}
+              </button>
+            ))}
+          </div>
+        )}
+
         {/* Статус відображення */}
         <div className="settings-row-between">
           <div>
@@ -515,7 +572,7 @@ export const SettingsTab: React.FC = () => {
               fontSize: `${(currentStyle.fontSize ?? 32) * 0.65}px`
             }}
           >
-            {selectedItem}
+            {selectedDisplayName}
           </div>
         </div>
 

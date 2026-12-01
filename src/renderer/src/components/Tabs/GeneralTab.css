@@ -1,0 +1,104 @@
+.general-tab-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 4px 2px;
+}
+
+.general-rules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.general-rule-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  background: #16161b;
+  border: 1px solid #2c2822;
+  border-left-width: 3px;
+  border-radius: 6px;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.general-rule-btn:hover {
+  background: #1d1d24;
+  border-color: #463d30;
+}
+
+.general-rule-btn.selected {
+  background: rgba(229, 169, 60, 0.12);
+  border-color: #e5a93c;
+  box-shadow: 0 0 0 1px rgba(229, 169, 60, 0.35);
+}
+
+.general-rule-btn.same-tier {
+  border-style: dashed;
+  border-color: #e5a93c;
+}
+
+.general-rule-btn.is-hidden {
+  opacity: 0.5;
+}
+
+.general-rule-btn.is-dimmed {
+  opacity: 0.2;
+}
+
+.general-rule-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.general-rule-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.general-rule-hidden-icon {
+  font-size: 12px;
+}
+
+.general-rule-desc {
+  font-size: 11px;
+  color: #9e9689;
+  line-height: 1.35;
+}
+
+.general-rule-code {
+  margin-top: 4px;
+  font-size: 10px;
+  color: #777067;
+  background: #101014;
+  padding: 2px 6px;
+  border-radius: 4px;
+  align-self: flex-start;
+}
+
+.general-rules-grid-compact {
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 8px;
+}
+
+.general-rule-btn-compact {
+  padding: 8px 10px;
+}
+
+.general-rule-btn-compact .general-rule-title {
+  font-size: 12px;
+}
+
+.general-rule-btn-compact .general-rule-code {
+  margin-top: 2px;
+  font-size: 9.5px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

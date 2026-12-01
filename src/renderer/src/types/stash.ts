@@ -1,4 +1,7 @@
+export type TabGroupId = 'general' | 'currency' | 'leagues' | 'trials' | 'endgame' | 'items'
+
 export type TabId =
+  | 'General'
   | 'Currency'
   | 'Breach'
   | 'Abyss'
@@ -21,4 +24,11 @@ export interface TabConfig {
   id: TabId
   label: string
   color: string
+}
+
+export interface TabGroupConfig {
+  id: TabGroupId
+  label: string
+  color: string
+  tabs: TabConfig[]
 }

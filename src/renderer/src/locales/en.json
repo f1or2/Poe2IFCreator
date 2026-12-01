@@ -102,7 +102,13 @@
     "itemsSectionHeader": "Items under this tag ({{count}})",
     "selectItemTooltip": "Select for editing in settings panel",
     "removeItemFromTagTooltip": "Remove \"{{item}}\" from this tag",
-    "emptySelectionHint": "Select a tag from the list on the left"
+    "emptySelectionHint": "Select a tag from the list on the left",
+    "createTagBtn": "Create Tag",
+    "newTagPlaceholder": "New tag name...",
+    "deleteTagTooltip": "Delete tag",
+    "addItemPlaceholder": "+ Add item (type item name)...",
+    "noItemsFound": "No items found",
+    "emptyItemsHint": "No items in this tag yet — add them using the search above."
   },
 
   "sharedBeam": {
@@ -164,8 +170,39 @@
     "tabBase": "Base",
     "tabWaystone": "Waystones",
     "tabGems": "Uncut Gems",
+    "groupCurrency": "Currency",
+    "groupLeagues": "Leagues",
+    "groupTrials": "Trials",
+    "groupEndgame": "Endgame",
+    "groupItems": "Items",
+    "groupGeneral": "General",
+    "tabGeneral": "General",
     "inDevelopment": "Tab {{tab}} is under development..."
   },
+
+  "generalTab": {
+  "sectionBasic": "Basic",
+  "sectionRarity": "By Rarity",
+  "sectionClass": "By Item Class",
+  "gold": "Gold",
+  "goldDesc": "All gold piles",
+  "questItems": "Quest Items",
+  "questItemsDesc": "Campaign and quest items",
+  "allCurrency": "All Other Currency",
+  "allCurrencyDesc": "Currency without an individual rule",
+  "allWaystones": "All Waystones",
+  "allWaystonesDesc": "Waystones without specific rules",
+  "allJewels": "All Jewels",
+  "allJewelsDesc": "All Jewels",
+  "allUnique": "All Uniques",
+  "allUniqueDesc": "Remaining unique items",
+  "allRare": "All Rares",
+  "allRareDesc": "Rare gear",
+  "allMagic": "All Magic",
+  "allMagicDesc": "Magic gear",
+  "allNormal": "All Normal",
+  "allNormalDesc": "Normal white items"
+},
 
   "welcome": {
     "defaultProjectName": "My PoE2 Filter",

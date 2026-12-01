@@ -1,5 +1,6 @@
 import React, { useCallback, useMemo } from 'react'
 import { useStore } from '../Store/useStore'
+import { getLinkedItemIds } from '../utils/uniqueBaseHelper'
 
 export interface StashSlotSelection {
   selectedItem: string | null
@@ -13,7 +14,7 @@ export const useStashSlotSelection = (): StashSlotSelection => {
 
   // Хелпер: чи прихований предмет
   const checkIsHidden = useCallback(
-    (id: string) => {
+    (id: string): boolean => {
       const parent = Object.values(tags).find((t) => t.items.includes(id))
       if (parent) {
         return Boolean(parent.style?.hidden)
@@ -28,16 +29,23 @@ export const useStashSlotSelection = (): StashSlotSelection => {
     return Object.values(tags).find((t) => t.items.includes(selectedItem || ''))
   }, [tags, selectedItem])
 
-  // Хелпер: чи належить до того ж тегу
+  // Кешуємо пов'язані уніки зі спільною базою для вибраного предмета
+  const linkedSelectedIds = useMemo(() => {
+    if (!selectedItem) return new Set<string>()
+    return new Set(getLinkedItemIds(selectedItem))
+  }, [selectedItem])
+
+  // Хелпер: чи належить до того ж тегу або має спільну унікальну базу
   const checkIsSameTag = useCallback(
-    (id: string) => {
-      if (!activeTag) return false
-      return activeTag.items.includes(id) && id !== selectedItem
+    (id: string): boolean => {
+      if (id === selectedItem) return false
+      if (activeTag && activeTag.items.includes(id)) return true
+      return linkedSelectedIds.has(id)
     },
-    [activeTag, selectedItem]
+    [activeTag, selectedItem, linkedSelectedIds]
   )
 
-  const handleSlotClick = useCallback((id: string, e: React.MouseEvent<HTMLDivElement>) => {
+  const handleSlotClick = useCallback((id: string, e: React.MouseEvent<HTMLDivElement>): void => {
     const state = useStore.getState()
     const currentTags = state.tags
     const currentStyles = state.styles
@@ -50,10 +58,8 @@ export const useStashSlotSelection = (): StashSlotSelection => {
         : Boolean(currentStyles[id]?.hidden)
 
       if (parentTier) {
-        // Оновлюємо весь тег
         state.updateTagStyle(parentTier.id, { hidden: !currentHidden })
       } else {
-        // Оновлюємо індивідуальний предмет
         state.updateItemStyle(id, { hidden: !currentHidden })
       }
       return

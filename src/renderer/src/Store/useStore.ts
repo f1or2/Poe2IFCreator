@@ -1,11 +1,7 @@
 import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
 import i18n from '../i18n'
-import itemsDataRaw from '../../../data/itemsDb.json'
-import { ItemRecord } from '../types/Item'
-
-const itemsData = itemsDataRaw as ItemRecord[]
-const itemsById = new Map<string, ItemRecord>(itemsData.map((item) => [item.id, item]))
+import { getItemMeta, getLinkedItemIds } from '../utils/uniqueBaseHelper'
 
 export interface Color {
   r: number
@@ -103,6 +99,7 @@ interface AppState {
     newTags: Record<string, FilterTag>
   ) => void
 
+  createTag: (tagName: string) => string
   createTagWithItem: (tagName: string, initialItem: string, category?: string) => void
   addItemToTag: (tagId: string, item: string) => void
   removeItemFromTag: (tagId: string, item: string) => void
@@ -126,7 +123,7 @@ const calculateTagCategory = (itemIds: string[]): string => {
   const groups = new Set<string>()
 
   itemIds.forEach((id) => {
-    const item = itemsById.get(id)
+    const item = getItemMeta(id)
     if (item) {
       categories.add(item.categoryId || 'Custom')
       groups.add(item.group || 'Custom')
@@ -233,16 +230,22 @@ export const useStore = create<AppState>()(
       isDirty: false,
 
       updateItemStyle: (id, newStyle) =>
-        set((state) => ({
-          isDirty: true,
-          styles: {
-            ...state.styles,
-            [id]: {
-              ...(state.styles[id] || {}),
+        set((state) => {
+          const linkedIds = getLinkedItemIds(id)
+          const updatedStyles = { ...state.styles }
+
+          linkedIds.forEach((linkedId) => {
+            updatedStyles[linkedId] = {
+              ...(updatedStyles[linkedId] || {}),
               ...newStyle
             }
+          })
+
+          return {
+            isDirty: true,
+            styles: updatedStyles
           }
-        })),
+        }),
 
       updateTagStyle: (tagId, newStyle) =>
         set((state) => ({
@@ -261,18 +264,27 @@ export const useStore = create<AppState>()(
 
       resetItemStyle: (id) =>
         set((state) => {
+          const linkedIds = getLinkedItemIds(id)
+          const linkedSet = new Set(linkedIds)
+
           const updatedStyles = { ...state.styles }
-          delete updatedStyles[id]
+          linkedIds.forEach((linkedId) => {
+            delete updatedStyles[linkedId]
+          })
 
           const updatedTags = { ...state.tags }
           Object.keys(updatedTags).forEach((tagId) => {
             const tag = updatedTags[tagId]
-            if (tag.items.includes(id)) {
-              const newItems = tag.items.filter((item) => item !== id)
-              updatedTags[tagId] = {
-                ...tag,
-                items: newItems,
-                category: calculateTagCategory(newItems) // Оновлюємо категорію після видалення
+            if (tag.items.some((item) => linkedSet.has(item))) {
+              const newItems = tag.items.filter((item) => !linkedSet.has(item))
+              if (newItems.length === 0) {
+                delete updatedTags[tagId]
+              } else {
+                updatedTags[tagId] = {
+                  ...tag,
+                  items: newItems,
+                  category: calculateTagCategory(newItems)
+                }
               }
             }
           })
@@ -298,27 +310,51 @@ export const useStore = create<AppState>()(
           }
         }),
 
+      createTag: (tagName) => {
+        const tagId = `tag_${Date.now()}`
+        set((state) => ({
+          isDirty: true,
+          tags: {
+            ...state.tags,
+            [tagId]: {
+              id: tagId,
+              name: tagName.trim() || i18n.t('store.defaultTagName'),
+              category: 'Custom',
+              items: [],
+              style: { hidden: false }
+            }
+          }
+        }))
+        return tagId
+      },
+
       createTagWithItem: (tagName, initialItem) =>
         set((state) => {
           const tagId = `tag_${Date.now()}`
+          const linkedIds = getLinkedItemIds(initialItem)
+          const linkedSet = new Set(linkedIds)
           const baseStyle = state.styles[initialItem] || { hidden: false }
 
           const updatedStyles = { ...state.styles }
-          delete updatedStyles[initialItem]
+          linkedIds.forEach((linkedId) => {
+            delete updatedStyles[linkedId]
+          })
 
           const updatedTags = { ...state.tags }
           Object.keys(updatedTags).forEach((tKey) => {
-            const filteredItems = updatedTags[tKey].items.filter((i) => i !== initialItem)
-            updatedTags[tKey] = {
-              ...updatedTags[tKey],
-              items: filteredItems,
-              // Якщо предмет був в іншому тегу, оновлюємо категорію того тегу
-              category: calculateTagCategory(filteredItems)
+            const filteredItems = updatedTags[tKey].items.filter((i) => !linkedSet.has(i))
+            if (filteredItems.length === 0) {
+              delete updatedTags[tKey]
+            } else {
+              updatedTags[tKey] = {
+                ...updatedTags[tKey],
+                items: filteredItems,
+                category: calculateTagCategory(filteredItems)
+              }
             }
           })
 
-          // Розраховуємо категорію для нового тегу
-          const newCategory = calculateTagCategory([initialItem])
+          const newCategory = calculateTagCategory(linkedIds)
 
           return {
             isDirty: true,
@@ -327,10 +363,9 @@ export const useStore = create<AppState>()(
               ...updatedTags,
               [tagId]: {
                 id: tagId,
-                // Переконайтеся, що ключ перекладу 'store.defaultTagName' існує у файлах локалізації
                 name: tagName.trim() || i18n.t('store.defaultTagName'),
                 category: newCategory,
-                items: [initialItem],
+                items: linkedIds,
                 style: baseStyle
               }
             }
@@ -340,27 +375,41 @@ export const useStore = create<AppState>()(
       addItemToTag: (tagId, item) =>
         set((state) => {
           const tag = state.tags[tagId]
-          if (!tag || tag.items.includes(item)) return state
+          if (!tag) return state
+
+          const linkedIds = getLinkedItemIds(item)
+          const linkedSet = new Set(linkedIds)
 
           const updatedTags = { ...state.tags }
           Object.keys(updatedTags).forEach((tKey) => {
-            const filteredItems = updatedTags[tKey].items.filter((i) => i !== item)
-            updatedTags[tKey] = {
-              ...updatedTags[tKey],
-              items: filteredItems,
-              category: calculateTagCategory(filteredItems)
+            if (tKey === tagId) return
+            const filteredItems = updatedTags[tKey].items.filter((i) => !linkedSet.has(i))
+            if (filteredItems.length === 0) {
+              delete updatedTags[tKey]
+            } else {
+              updatedTags[tKey] = {
+                ...updatedTags[tKey],
+                items: filteredItems,
+                category: calculateTagCategory(filteredItems)
+              }
             }
           })
 
-          const newItems = [...tag.items, item]
+          const existingSet = new Set(tag.items)
+          const itemsToAdd = linkedIds.filter((linkedId) => !existingSet.has(linkedId))
+          if (itemsToAdd.length === 0) return state
+
+          const newItems = [...tag.items, ...itemsToAdd]
           updatedTags[tagId] = {
             ...tag,
             items: newItems,
-            category: calculateTagCategory(newItems) // Перераховуємо категорію при додаванні
+            category: calculateTagCategory(newItems)
           }
 
           const updatedStyles = { ...state.styles }
-          delete updatedStyles[item]
+          linkedIds.forEach((linkedId) => {
+            delete updatedStyles[linkedId]
+          })
 
           return {
             isDirty: true,
@@ -374,7 +423,10 @@ export const useStore = create<AppState>()(
           const tag = state.tags[tagId]
           if (!tag) return state
 
-          const newItems = tag.items.filter((i) => i !== item)
+          const linkedIds = getLinkedItemIds(item)
+          const linkedSet = new Set(linkedIds)
+
+          const newItems = tag.items.filter((i) => !linkedSet.has(i))
           const updatedTags = { ...state.tags }
 
           if (newItems.length === 0) {
@@ -383,17 +435,19 @@ export const useStore = create<AppState>()(
             updatedTags[tagId] = {
               ...tag,
               items: newItems,
-              category: calculateTagCategory(newItems) // Перераховуємо категорію при видаленні
+              category: calculateTagCategory(newItems)
             }
           }
+
+          const updatedStyles = { ...state.styles }
+          linkedIds.forEach((linkedId) => {
+            updatedStyles[linkedId] = { ...tag.style }
+          })
 
           return {
             isDirty: true,
             tags: updatedTags,
-            styles: {
-              ...state.styles,
-              [item]: { ...tag.style }
-            }
+            styles: updatedStyles
           }
         }),
 

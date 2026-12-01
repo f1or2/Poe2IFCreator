@@ -102,7 +102,13 @@
     "itemsSectionHeader": "Предмети під цим тегом ({{count}})",
     "selectItemTooltip": "Вибрати для редагування в панелі налаштувань",
     "removeItemFromTagTooltip": "Видалити \"{{item}}\" з цього тегу",
-    "emptySelectionHint": "Оберіть тег зі списку ліворуч"
+    "emptySelectionHint": "Оберіть тег зі списку ліворуч",
+    "createTagBtn": "Створити тег",
+    "newTagPlaceholder": "Назва нового тегу...",
+    "deleteTagTooltip": "Видалити тег",
+    "addItemPlaceholder": "+ Додати предмет (почніть вводити назву)...",
+    "noItemsFound": "Предметів не знайдено",
+    "emptyItemsHint": "У тезі ще немає предметів — додайте їх через пошук вище."
   },
 
   "sharedBeam": {
@@ -164,8 +170,39 @@
     "tabBase": "Бази",
     "tabWaystone": "Шляхові камені",
     "tabGems": "Неограновані камені",
+    "groupCurrency": "Валюта",
+    "groupLeagues": "Ліги",
+    "groupTrials": "Випробування",
+    "groupEndgame": "Ендгейм",
+    "groupItems": "Предмети",
+    "groupGeneral": "Загальні",
+    "tabGeneral": "Загальні",
     "inDevelopment": "Вкладка {{tab}} в розробці..."
   },
+
+  "generalTab": {
+  "sectionBasic": "Базове",
+  "sectionRarity": "За рідкістю ",
+  "sectionClass": "За класом предмета",
+  "gold": "Золото",
+  "goldDesc": "Усі купки золота ",
+  "questItems": "Квестові предмети",
+  "questItemsDesc": "Сюжетні та квестові предмети",
+  "allCurrency": "Уся інша валюта",
+  "allCurrencyDesc": "Валюта, для якої немає окремого правила",
+  "allWaystones": "Усі камені шляху",
+  "allWaystonesDesc": "Камені шляху без індивідуальних налаштувань",
+  "allJewels": "Усі самоцвіти",
+  "allJewelsDesc": "Усі самоцвіти (Jewels)",
+  "allUnique": "Усі унікальні",
+  "allUniqueDesc": "Решта уніків без індивідуального стилю",
+  "allRare": "Усі рідкісні",
+  "allRareDesc": "Рідкісна екіпіровка (Rare)",
+  "allMagic": "Усі магічні",
+  "allMagicDesc": "Магічна екіпіровка (Magic)",
+  "allNormal": "Усі звичайні",
+  "allNormalDesc": "Звичайні білі предмети (Normal)"
+},
 
   "welcome": {
     "defaultProjectName": "Мій фільтр PoE2",

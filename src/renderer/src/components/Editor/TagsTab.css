@@ -1,6 +1,6 @@
 .tiers-tab-container {
   display: grid;
-  grid-template-columns: 240px 1fr;
+  grid-template-columns: minmax(180px, 210px) minmax(0, 1fr);
   height: calc(100vh - 120px);
   gap: 12px;
   box-sizing: border-box;
@@ -9,6 +9,7 @@
 .tiers-list-column {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   background: #111115;
   border: 1px solid #28241f;
   border-radius: 6px;
@@ -23,9 +24,15 @@
   border-bottom: 1px solid #28241f;
   overflow-x: auto;
   white-space: nowrap;
+  scrollbar-width: none;
+}
+
+.tiers-categories-bar::-webkit-scrollbar {
+  display: none;
 }
 
 .tier-cat-pill {
+  flex-shrink: 0;
   background: #1c1c22;
   border: 1px solid #332d24;
   color: #999;
@@ -47,6 +54,57 @@
   color: #e5a93c;
 }
 
+.tiers-create-row {
+  padding: 8px;
+  background: #141418;
+  border-bottom: 1px solid #28241f;
+}
+
+.tiers-create-btn {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #e5a93c;
+  background: rgba(229, 169, 60, 0.1);
+  border: 1px dashed rgba(229, 169, 60, 0.4);
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.tiers-create-btn:hover {
+  background: rgba(229, 169, 60, 0.2);
+}
+
+.tiers-create-form {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.tiers-create-form .tiers-search-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.tiers-create-confirm-btn,
+.tiers-create-cancel-btn {
+  flex-shrink: 0;
+  padding: 4px 8px;
+  font-size: 12px;
+  border-radius: 4px;
+  border: 1px solid #332b20;
+  background: #1c1c22;
+  color: #e5a93c;
+  cursor: pointer;
+}
+
+.tiers-create-cancel-btn {
+  color: #ff6666;
+}
+
 .tiers-search-box {
   display: flex;
   align-items: center;
@@ -58,16 +116,23 @@
 
 .tiers-search-input {
   flex: 1;
+  min-width: 0;
   background: #0f0f13;
   border: 1px solid #3a3428;
   border-radius: 4px;
   color: #ddd;
   font-size: 11px;
-  padding: 4px 6px;
+  padding: 5px 7px;
   outline: none;
+  box-sizing: border-box;
+}
+
+.tiers-search-input:focus {
+  border-color: #e5a93c;
 }
 
 .tiers-counter {
+  flex-shrink: 0;
   font-size: 11px;
   color: #888;
 }
@@ -85,6 +150,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 6px;
   padding: 6px 8px;
   border-radius: 4px;
   cursor: pointer;
@@ -106,6 +172,8 @@
   display: flex;
   align-items: center;
   gap: 6px;
+  min-width: 0;
+  flex: 1;
   overflow: hidden;
 }
 
@@ -118,6 +186,8 @@
 }
 
 .tier-badge {
+  flex-shrink: 0;
+  white-space: nowrap;
   font-size: 10px;
   background: #25242b;
   color: #aaa;
@@ -125,9 +195,15 @@
   border-radius: 10px;
 }
 
+.tier-hidden-mark {
+  flex-shrink: 0;
+  font-size: 12px;
+}
+
 .tiers-detail-column {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   background: #111115;
   border: 1px solid #28241f;
   border-radius: 6px;
@@ -137,31 +213,176 @@
 
 .tier-detail-title-row {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 6px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
 }
 
 .tier-detail-title-row h3 {
   margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font-size: 14px;
   color: #e5a93c;
   cursor: pointer;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tier-detail-title-row .rule-card-name-input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.tier-detail-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
 }
 
 .tier-cat-tag {
   font-size: 11px;
   background: #25242b;
   color: #e5a93c;
-  padding: 2px 6px;
+  padding: 2px 8px;
   border-radius: 4px;
   border: 1px solid rgba(229, 169, 60, 0.3);
+  white-space: nowrap;
+}
+
+.tier-visibility-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.tier-visibility-btn.is-visible {
+  background: rgba(74, 222, 128, 0.1);
+  border: 1px solid rgba(74, 222, 128, 0.35);
+  color: #4ade80;
+}
+
+.tier-visibility-btn.is-visible:hover {
+  background: rgba(74, 222, 128, 0.2);
+}
+
+.tier-visibility-btn.is-hidden {
+  background: rgba(248, 113, 113, 0.1);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  color: #f87171;
+}
+
+.tier-visibility-btn.is-hidden:hover {
+  background: rgba(248, 113, 113, 0.2);
+}
+
+.tier-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 102, 102, 0.08);
+  border: 1px solid rgba(255, 102, 102, 0.3);
+  border-radius: 4px;
+  color: #ff7777;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.tier-delete-btn:hover {
+  background: rgba(255, 102, 102, 0.18);
+}
+
+.tier-add-item-box {
+  position: relative;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.tier-add-item-box .tiers-search-input {
+  width: 100%;
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+.tier-add-item-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  background: #141418;
+  border: 1px solid #332b20;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+}
+
+.tier-add-item-option {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  color: #e0dcd5;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tier-add-item-option:hover {
+  background: rgba(229, 169, 60, 0.14);
+}
+
+.tier-add-item-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tier-add-item-meta {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: #8c857b;
+  white-space: nowrap;
+}
+
+.tier-add-item-empty {
+  padding: 8px 10px;
+  font-size: 12px;
+  color: #888;
 }
 
 .tier-items-section {
   display: flex;
   flex-direction: column;
-  margin-top: 10px;
+  flex: 1;
+  min-height: 0;
+  margin-top: 6px;
 }
 
 .tier-items-header {
@@ -173,8 +394,9 @@
 .tier-items-grid {
   display: flex;
   flex-wrap: wrap;
+  align-content: flex-start;
   gap: 6px;
-  max-height: 280px;
+  flex: 1;
   overflow-y: auto;
   padding-right: 4px;
 }
@@ -219,4 +441,10 @@
   color: #666;
   text-align: center;
   padding: 20px;
+}
+
+.tier-items-grid .tiers-empty-hint {
+  width: 100%;
+  padding: 12px 4px;
+  text-align: left;
 }
