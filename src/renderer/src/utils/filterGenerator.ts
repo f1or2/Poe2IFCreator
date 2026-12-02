@@ -136,7 +136,10 @@ const CONDITION_FORMATTERS: Record<string, ConditionFormatter> = {
   Quality: formatNumericCondition,
   GemLevel: formatNumericCondition,
   Sockets: formatNumericCondition,
-  Rarity: (cond) => `Rarity ${cond.operator} ${cond.value}`,
+  Rarity: (cond) => {
+    const rarityVal = String(cond.value)
+    return cond.operator === '==' ? `Rarity ${rarityVal}` : `Rarity ${cond.operator} ${rarityVal}`
+  },
   Corrupted: (cond) => `Corrupted ${cond.value ? 'True' : 'False'}`,
   Identified: (cond) => `Identified ${cond.value ? 'True' : 'False'}`,
   Mirrored: (cond) => `Mirrored ${cond.value ? 'True' : 'False'}`
@@ -199,7 +202,7 @@ const buildMatchLines = (
   const lines: string[] = []
   const sample = matchers[0]
 
-  const hasCustomRarity = extraConditions.some((c) => (c.type as string) === 'Rarity')
+  const hasCustomRarity = extraConditions.some((c) => c.type === 'Rarity')
   const hasCustomClass = extraConditions.some((c) => (c.type as string) === 'Class')
 
   if (sample.itemClass && !hasCustomClass) {

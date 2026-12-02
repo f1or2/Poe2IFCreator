@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useStore, RuleOverride, FilterCondition, ItemStyle, Color } from '../../Store/useStore'
 import { toRgbaString } from '../../utils/filterGenerator'
 import { getUniqueBaseInfo } from '../../utils/uniqueBaseHelper'
-import { getGlobalRuleById } from '../../utils/globalRulesConfig'
+import { getGlobalRuleById, getGlobalRuleLabel } from '../../utils/globalRulesConfig'
 import { SharedColorPicker } from './Shared/SharedColorPicker'
 import { SharedMinimapEditor } from './Shared/SharedMinimapEditor'
 import { SharedBeamEditor } from './Shared/SharedBeamEditor'
@@ -107,7 +107,7 @@ export const SettingsTab: React.FC = () => {
 
   const getDisplayItemName = (id: string): string => {
     const globalRule = getGlobalRuleById(id)
-    return globalRule ? t(globalRule.labelKey) : id
+    return globalRule ? getGlobalRuleLabel(globalRule, t) : id
   }
 
   const selectedDisplayName = getDisplayItemName(selectedItem)

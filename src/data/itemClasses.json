@@ -1,287 +1,100 @@
 [
   {
-    "section": "Gems",
-    "classes": [
-      {
-        "itemClass": "Meta Skill Gem",
-        "sourceUrl": "/us/Skill_Gems",
-        "verified": true
-      },
-      {
-        "itemClass": "Stackable Currency",
-        "sourceUrl": "/us/Support_Gems",
-        "verified": true
-      },
-      {
-        "itemClass": "Skill Gems",
-        "sourceUrl": "/us/Spirit_Gems",
-        "verified": true
-      },
-      {
-        "itemClass": "Support Gems",
-        "sourceUrl": "/us/Lineage_Supports",
-        "verified": true
-      }
-    ]
-  },
-  {
     "section": "One Handed Weapons",
     "classes": [
-      {
-        "itemClass": "Claws",
-        "sourceUrl": "/us/Claws",
-        "verified": true
-      },
-      {
-        "itemClass": "Daggers",
-        "sourceUrl": "/us/Daggers",
-        "verified": true
-      },
-      {
-        "itemClass": "Wands",
-        "sourceUrl": "/us/Wands",
-        "verified": true
-      },
-      {
-        "itemClass": "One Hand Swords",
-        "sourceUrl": "/us/One_Hand_Swords",
-        "verified": true
-      },
-      {
-        "itemClass": "One Hand Axes",
-        "sourceUrl": "/us/One_Hand_Axes",
-        "verified": true
-      },
-      {
-        "itemClass": "One Hand Maces",
-        "sourceUrl": "/us/One_Hand_Maces",
-        "verified": true
-      },
-      {
-        "itemClass": "Sceptres",
-        "sourceUrl": "/us/Sceptres",
-        "verified": true
-      },
-      {
-        "itemClass": "Spears",
-        "sourceUrl": "/us/Spears",
-        "verified": true
-      },
-      {
-        "itemClass": "Flails",
-        "sourceUrl": "/us/Flails",
-        "verified": true
-      }
+      { "itemClass": "Claws" },
+      { "itemClass": "Daggers" },
+      { "itemClass": "Wands" },
+      { "itemClass": "One Hand Swords" },
+      { "itemClass": "One Hand Axes" },
+      { "itemClass": "One Hand Maces" },
+      { "itemClass": "Sceptres" },
+      { "itemClass": "Spears" },
+      { "itemClass": "Flails" }
     ]
   },
   {
     "section": "Two Handed Weapons",
     "classes": [
-      {
-        "itemClass": "Bows",
-        "sourceUrl": "/us/Bows",
-        "verified": true
-      },
-      {
-        "itemClass": "Staves",
-        "sourceUrl": "/us/Staves",
-        "verified": true
-      },
-      {
-        "itemClass": "Two Hand Axes",
-        "sourceUrl": "/us/Two_Hand_Axes",
-        "verified": true
-      },
-      {
-        "itemClass": "Two Hand Maces",
-        "sourceUrl": "/us/Two_Hand_Maces",
-        "verified": true
-      },
-      {
-        "itemClass": "Quarterstaves",
-        "sourceUrl": "/us/Quarterstaves",
-        "verified": true
-      },
-      {
-        "itemClass": "Crossbows",
-        "sourceUrl": "/us/Crossbows",
-        "verified": true
-      },
-      {
-        "itemClass": "Traps",
-        "sourceUrl": "/us/Traps",
-        "verified": true
-      },
-      {
-        "itemClass": "Talismans",
-        "sourceUrl": "/us/Talismans",
-        "verified": true
-      }
+      { "itemClass": "Bows" },
+      { "itemClass": "Staves" },
+      { "itemClass": "Two Hand Swords" },
+      { "itemClass": "Two Hand Axes" },
+      { "itemClass": "Two Hand Maces" },
+      { "itemClass": "Quarterstaves" },
+      { "itemClass": "Crossbows" },
+      { "itemClass": "Traps" },
+      { "itemClass": "Talismans" }
     ]
   },
   {
     "section": "Off-hand",
     "classes": [
-      {
-        "itemClass": "Quivers",
-        "sourceUrl": "/us/Quivers",
-        "verified": true
-      },
-      {
-        "itemClass": "Shields",
-        "sourceUrl": "/us/Shields",
-        "verified": true
-      },
-      {
-        "itemClass": "Bucklers",
-        "sourceUrl": "/us/Bucklers",
-        "verified": true
-      },
-      {
-        "itemClass": "Foci",
-        "sourceUrl": "/us/Foci",
-        "verified": true
-      }
+      { "itemClass": "Quivers" },
+      { "itemClass": "Shields" },
+      { "itemClass": "Bucklers" },
+      { "itemClass": "Targes" },
+      { "itemClass": "Tower Shields" },
+      { "itemClass": "Foci" }
     ]
   },
   {
     "section": "Armour",
     "classes": [
-      {
-        "itemClass": "Gloves",
-        "sourceUrl": "/us/Gloves",
-        "verified": true
-      },
-      {
-        "itemClass": "Boots",
-        "sourceUrl": "/us/Boots",
-        "verified": true
-      },
-      {
-        "itemClass": "Body Armours",
-        "sourceUrl": "/us/Body_Armours",
-        "verified": true
-      },
-      {
-        "itemClass": "Helmets",
-        "sourceUrl": "/us/Helmets",
-        "verified": true
-      }
+      { "itemClass": "Gloves" },
+      { "itemClass": "Boots" },
+      { "itemClass": "Body Armours" },
+      { "itemClass": "Helmets" }
     ]
   },
   {
     "section": "Jewellery",
     "classes": [
-      {
-        "itemClass": "Amulets",
-        "sourceUrl": "/us/Amulets",
-        "verified": true
-      },
-      {
-        "itemClass": "Rings",
-        "sourceUrl": "/us/Rings",
-        "verified": true
-      }
-    ]
-  },
-  {
-    "section": "Belt",
-    "classes": [
-      {
-        "itemClass": "Belts",
-        "sourceUrl": "/us/Belts",
-        "verified": true
-      }
+      { "itemClass": "Amulets" },
+      { "itemClass": "Rings" },
+      { "itemClass": "Belts" }
     ]
   },
   {
     "section": "Flasks",
     "classes": [
-      {
-        "itemClass": "Life Flasks",
-        "sourceUrl": "/us/Life_Flasks",
-        "verified": true
-      },
-      {
-        "itemClass": "Mana Flasks",
-        "sourceUrl": "/us/Mana_Flasks",
-        "verified": true
-      },
-      {
-        "itemClass": "Charms",
-        "sourceUrl": "/us/Charms",
-        "verified": true
-      }
-    ]
-  },
-  {
-    "section": "Currency",
-    "classes": [
-      {
-        "itemClass": "Augment",
-        "sourceUrl": "/us/Augment",
-        "verified": true
-      },
-      {
-        "itemClass": "Omen",
-        "sourceUrl": "/us/Omen",
-        "verified": true
-      },
-      {
-        "itemClass": "Incubators",
-        "sourceUrl": "/us/Incubators",
-        "verified": true
-      },
-      {
-        "itemClass": "Modifier",
-        "sourceUrl": "/us/Essence",
-        "verified": true
-      }
-    ]
-  },
-  {
-    "section": "Waystones",
-    "classes": [
-      {
-        "itemClass": "Waystones",
-        "sourceUrl": "/us/Waystones",
-        "verified": true
-      },
-      {
-        "itemClass": "Map Fragments",
-        "sourceUrl": "/us/Map_Fragments",
-        "verified": true
-      },
-      {
-        "itemClass": "Inscribed Ultimatum",
-        "sourceUrl": "/us/Inscribed_Ultimatum",
-        "verified": true
-      },
-      {
-        "itemClass": "Tablet",
-        "sourceUrl": "/us/Tablet",
-        "verified": true
-      }
+      { "itemClass": "Life Flasks" },
+      { "itemClass": "Mana Flasks" },
+      { "itemClass": "Charms" }
     ]
   },
   {
     "section": "Jewels",
     "classes": [
-      {
-        "itemClass": "Jewels",
-        "sourceUrl": "/us/Jewels",
-        "verified": true
-      }
+      { "itemClass": "Jewels" }
     ]
   },
   {
-    "section": "Other",
+    "section": "Gems",
     "classes": [
-      {
-        "itemClass": "Relics",
-        "sourceUrl": "/us/Relics",
-        "verified": true
-      }
+      { "itemClass": "Skill Gems" },
+      { "itemClass": "Support Gems" },
+      { "itemClass": "Spirit Gems" }
+    ]
+  },
+  {
+    "section": "Currency",
+    "classes": [
+      { "itemClass": "Stackable Currency" },
+      { "itemClass": "Augments" },
+      { "itemClass": "Omens" }
+    ]
+  },
+  {
+    "section": "Endgame & Maps",
+    "classes": [
+      { "itemClass": "Waystones" },
+      { "itemClass": "Map Fragments" },
+      { "itemClass": "Tablets" },
+      { "itemClass": "Trial Coins" },
+      { "itemClass": "Pinnacle Keys" },
+      { "itemClass": "Expedition Logbooks" },
+      { "itemClass": "Relics" }
     ]
   }
 ]

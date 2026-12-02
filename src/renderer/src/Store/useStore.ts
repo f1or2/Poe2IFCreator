@@ -35,14 +35,15 @@ export type MinimapShape =
   | 'Pentagon'
   | 'UpsideDownHouse'
 export type EffectColor = MinimapColor
-export type ConditionType = 'AreaLevel' | 'StackSize'
+export type ConditionType = 'AreaLevel' | 'StackSize' | 'Rarity'
 export type ComparisonOp = '<=' | '>=' | '==' | '<' | '>'
+export type RarityValue = 'Normal' | 'Magic' | 'Rare' | 'Unique'
 
 export interface FilterCondition {
   id: string
   type: ConditionType
   operator: ComparisonOp
-  value: number
+  value: number | RarityValue
 }
 
 export interface RuleOverride {

@@ -23,7 +23,7 @@ import { BaseTab } from '../Tabs/BaseTab'
 import { WaystonesTab } from '../Tabs/WaystonesTab'
 import { UncutGemsTab } from '../Tabs/UncutGemsTab'
 import { GeneralTab } from '../Tabs/GeneralTab'
-import { GLOBAL_RULES } from '../../utils/globalRulesConfig'
+import { GLOBAL_RULES, getGlobalRuleLabel } from '../../utils/globalRulesConfig'
 
 import './StashContainer.css'
 
@@ -220,8 +220,8 @@ export const StashContainer: React.FC = () => {
     }
 
     for (const rule of GLOBAL_RULES) {
-      const label = t(rule.labelKey).toLowerCase()
-      const desc = t(rule.descKey).toLowerCase()
+      const label = getGlobalRuleLabel(rule, t).toLowerCase()
+      const desc = rule.descKey ? t(rule.descKey, { defaultValue: '' }).toLowerCase() : ''
       if (
         label.includes(query) ||
         desc.includes(query) ||

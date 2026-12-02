@@ -2,14 +2,8 @@ import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { useStashSlotSelection } from '../../hooks/useStashSlotSelection'
 import { useSearchQuery } from '../../context/SearchContext'
-import { GLOBAL_RULES, GlobalRuleSection } from '../../utils/globalRulesConfig'
+import { GLOBAL_RULES, GLOBAL_SECTIONS, getGlobalRuleLabel } from '../../utils/globalRulesConfig'
 import './GeneralTab.css'
-
-const SECTIONS: { id: GlobalRuleSection; titleKey: string }[] = [
-  { id: 'basic', titleKey: 'generalTab.sectionBasic' },
-  { id: 'rarity', titleKey: 'generalTab.sectionRarity' },
-  { id: 'class', titleKey: 'generalTab.sectionClass' }
-]
 
 export const GeneralTab: React.FC = () => {
   const { t } = useTranslation()
@@ -18,16 +12,21 @@ export const GeneralTab: React.FC = () => {
 
   return (
     <div className="general-tab-container">
-      {SECTIONS.map((section) => {
+      {GLOBAL_SECTIONS.map((section) => {
         const rules = GLOBAL_RULES.filter((rule) => rule.section === section.id)
+        if (rules.length === 0) return null
 
         return (
           <div key={section.id} className="section">
-            <h3 className="section-title">{t(section.titleKey)}</h3>
-            <div className="general-rules-grid">
+            <h3 className="section-title">
+              {t(section.titleKey, { defaultValue: section.fallbackTitle })}
+            </h3>
+            <div
+              className={`general-rules-grid ${section.isCompact ? 'general-rules-grid-compact' : ''}`}
+            >
               {rules.map((rule) => {
-                const label = t(rule.labelKey)
-                const desc = t(rule.descKey)
+                const label = getGlobalRuleLabel(rule, t)
+                const desc = rule.descKey ? t(rule.descKey, { defaultValue: '' }) : ''
                 const matchesSearch =
                   !searchQuery ||
                   label.toLowerCase().includes(searchQuery) ||
@@ -40,6 +39,7 @@ export const GeneralTab: React.FC = () => {
 
                 const classes = [
                   'general-rule-btn',
+                  section.isCompact ? 'general-rule-btn-compact' : '',
                   isSelected ? 'selected' : '',
                   isSameTag ? 'same-tier' : '',
                   isHidden ? 'is-hidden' : '',
@@ -72,7 +72,7 @@ export const GeneralTab: React.FC = () => {
                       </span>
                       {isHidden && <span className="general-rule-hidden-icon">🙈</span>}
                     </div>
-                    <div className="general-rule-desc">{desc}</div>
+                    {desc && <div className="general-rule-desc">{desc}</div>}
                     <code className="general-rule-code">{rule.rulePreview}</code>
                   </div>
                 )

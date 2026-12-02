@@ -2,7 +2,7 @@ import React, { useState, useMemo, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useStore, FilterTag } from '../../Store/useStore'
 import { toRgbaString } from '../../utils/filterGenerator'
-import { GLOBAL_RULES, getGlobalRuleById } from '../../utils/globalRulesConfig'
+import { GLOBAL_RULES, getGlobalRuleById, getGlobalRuleLabel } from '../../utils/globalRulesConfig'
 import itemsDataRaw from '../../../../data/itemsDb.json'
 import { ItemRecord } from '../../types/Item'
 import './TagsTab.css'
@@ -42,7 +42,7 @@ export const TagsTab: React.FC = () => {
   const getDisplayItemName = useCallback(
     (id: string): string => {
       const globalRule = getGlobalRuleById(id)
-      return globalRule ? t(globalRule.labelKey) : id
+      return globalRule ? getGlobalRuleLabel(globalRule, t) : id
     },
     [t]
   )
@@ -96,7 +96,7 @@ export const TagsTab: React.FC = () => {
     // 1. Пошук серед глобальних правил
     for (const rule of GLOBAL_RULES) {
       if (existingSet.has(rule.id)) continue
-      const label = t(rule.labelKey)
+      const label = getGlobalRuleLabel(rule, t)
       if (label.toLowerCase().includes(q) || rule.rulePreview.toLowerCase().includes(q)) {
         const otherTag = itemToTagName.get(rule.id)
         results.push({
