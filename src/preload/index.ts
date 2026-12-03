@@ -1,23 +1,42 @@
 import { contextBridge, ipcRenderer } from 'electron'
-import { electronAPI } from '@electron-toolkit/preload'
+import { electronAPI, ElectronAPI } from '@electron-toolkit/preload'
 
-// Custom APIs for renderer
-const api = {
-  openProjectFile: () => ipcRenderer.invoke('project:open-file'),
-  saveProjectFile: (filePath: string, content: string) =>
-    ipcRenderer.invoke('project:save-file', filePath, content),
-  saveProjectFileAs: (defaultName: string, content: string) =>
-    ipcRenderer.invoke('project:save-file-as', defaultName, content),
-  exportGameFilter: (defaultName: string, content: string) =>
-    ipcRenderer.invoke('project:export-filter', defaultName, content),
-
-  // Додано синхронний виклик для закриття вікна
-  askCloseConfirmation: () => ipcRenderer.sendSync('project:ask-close')
+export interface AppAPI {
+  onRequestCloseConfirmation?: (callback: () => void) => () => void
+  forceCloseWindow?: () => void
+  saveProjectFileAs?: (projectName: string, content: string) => Promise<string | null>
+  saveProjectFile?: (filePath: string, content: string) => Promise<void>
+  openProjectFile?: () => Promise<{ filePath: string; content: string } | null>
+  exportGameFilter?: (projectName: string, content: string) => Promise<void>
 }
 
-// Use `contextBridge` APIs to expose Electron APIs to
-// renderer only if context isolated is enabled, otherwise
-// just add to the DOM global.
+declare global {
+  interface Window {
+    electron: ElectronAPI
+    api: AppAPI
+  }
+}
+
+const api: AppAPI = {
+  onRequestCloseConfirmation: (callback) => {
+    const listener = (): void => callback()
+    ipcRenderer.on('project:request-close', listener)
+    return () => {
+      ipcRenderer.removeListener('project:request-close', listener)
+    }
+  },
+  forceCloseWindow: () => {
+    ipcRenderer.send('project:force-close')
+  },
+  saveProjectFileAs: (projectName, content) =>
+    ipcRenderer.invoke('project:save-file-as', projectName, content),
+  saveProjectFile: (filePath, content) =>
+    ipcRenderer.invoke('project:save-file', filePath, content),
+  openProjectFile: () => ipcRenderer.invoke('project:open-file'),
+  exportGameFilter: (projectName, content) =>
+    ipcRenderer.invoke('project:export-filter', projectName, content)
+}
+
 if (process.contextIsolated) {
   try {
     contextBridge.exposeInMainWorld('electron', electronAPI)
@@ -26,8 +45,6 @@ if (process.contextIsolated) {
     console.error(error)
   }
 } else {
-  // @ts-ignore (define in dts)
   window.electron = electronAPI
-  // @ts-ignore (define in dts)
   window.api = api
 }

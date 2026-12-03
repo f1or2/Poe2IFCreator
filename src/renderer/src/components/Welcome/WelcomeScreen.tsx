@@ -1,6 +1,7 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useStore, ItemStyle, FilterTag } from '../../Store/useStore'
+import { parseFilterText } from '../../utils/filterParser'
 import './WelcomeScreen.css'
 
 export interface FilterProjectData {
@@ -9,7 +10,7 @@ export interface FilterProjectData {
   updatedAt: string
   styles: Record<string, ItemStyle>
   tags?: Record<string, FilterTag>
-  tiers?: Record<string, FilterTag> // для зворотної сумісності зі старими файлами проєктів
+  tiers?: Record<string, FilterTag>
 }
 
 interface OpenProjectFileResult {
@@ -28,10 +29,28 @@ export const WelcomeScreen: React.FC = () => {
     setAllStylesAndTags,
     setProjectName,
     setCurrentFilePath,
-    setIsProjectOpen
+    setIsProjectOpen,
+    hasActiveSession,
+    projectName,
+    dialog,
+    showAlert
   } = useStore()
   const [newProjectNameInput, setNewProjectNameInput] = useState('')
   const [isCreatingNew, setIsCreatingNew] = useState(false)
+
+  useEffect(() => {
+    if (!hasActiveSession || isCreatingNew || dialog) return
+
+    const handleKeyDown = (e: KeyboardEvent): void => {
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        setIsProjectOpen(true)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [hasActiveSession, isCreatingNew, dialog, setIsProjectOpen])
 
   const handleStartNew = (e: React.FormEvent): void => {
     e.preventDefault()
@@ -45,6 +64,23 @@ export const WelcomeScreen: React.FC = () => {
       if (api?.openProjectFile) {
         const result = await api.openProjectFile()
         if (!result) return
+
+        const isFilterFile = /\.filter$/i.test(result.filePath)
+        if (isFilterFile && typeof result.content === 'string') {
+          useStore.persist.clearStorage()
+          const fileName =
+            result.filePath
+              .split(/[\\/]/)
+              .pop()
+              ?.replace(/\.filter$/i, '') || t('welcome.defaultFallbackName')
+
+          const { styles: parsedStyles, tags: parsedTags } = parseFilterText(result.content)
+          setAllStylesAndTags(parsedStyles, parsedTags)
+          setProjectName(fileName)
+          setCurrentFilePath(null)
+          setIsProjectOpen(true)
+          return
+        }
 
         const cleanContent =
           typeof result.content === 'string'
@@ -73,13 +109,32 @@ export const WelcomeScreen: React.FC = () => {
       }
     } catch (error) {
       console.error('Помилка читання файлу:', error)
-      alert(t('welcome.readErrorAlert'))
+      showAlert(t('welcome.readErrorAlert'))
     }
   }
 
   return (
-    <div className="welcome-container">
-      <div className="welcome-card">
+    <div
+      className="welcome-container"
+      onClick={() => {
+        if (hasActiveSession && !isCreatingNew) {
+          setIsProjectOpen(true)
+        }
+      }}
+    >
+      <div className="welcome-card" onClick={(e) => e.stopPropagation()}>
+        {hasActiveSession && (
+          <div className="welcome-top-bar">
+            <button
+              type="button"
+              onClick={() => setIsProjectOpen(true)}
+              className="welcome-back-btn"
+            >
+              ← {t('welcome.backToProjectBtn', { project: projectName })} (Esc)
+            </button>
+          </div>
+        )}
+
         <div className="welcome-icon">⚔️</div>
         <h1 className="welcome-title">PoE2 Item Filter Creator</h1>
         <p className="welcome-subtitle">{t('welcome.subtitle')}</p>

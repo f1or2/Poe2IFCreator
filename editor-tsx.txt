@@ -1,0 +1,5075 @@
+﻿
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\App.tsx ===
+
+import { useEffect, useState, useRef, type JSX } from 'react'
+import { useTranslation } from 'react-i18next'
+import { StashContainer } from './components/Stash/StashContainer'
+import { EditorPanel } from './components/Editor/EditorPanel'
+import { WelcomeScreen } from './components/Welcome/WelcomeScreen'
+import { useStore, ItemStyle, FilterTag } from './Store/useStore'
+import { generateFilterText } from './utils/filterGenerator'
+import './App.css'
+
+export interface FilterProjectData {
+  version: string
+  projectName: string
+  updatedAt: string
+  styles: Record<string, ItemStyle>
+  tags?: Record<string, FilterTag>
+  tiers?: Record<string, FilterTag> // Р”Р»СЏ Р·РІРѕСЂРѕС‚РЅРѕС— СЃСѓРјС–СЃРЅРѕСЃС‚С– Р·С– СЃС‚Р°СЂРёРјРё Р·Р±РµСЂРµР¶РµРЅРЅСЏРјРё
+}
+
+function App(): JSX.Element {
+  const { t, i18n } = useTranslation()
+  const {
+    isProjectOpen,
+    setIsProjectOpen,
+    projectName,
+    setProjectName,
+    currentFilePath,
+    setCurrentFilePath,
+    isAdvancedOpen,
+    isDirty,
+    styles,
+    tags,
+    setAllStylesAndTags,
+    markAsSaved
+  } = useStore()
+
+  const [isEditingName, setIsEditingName] = useState(false)
+  const [tempName, setTempName] = useState(projectName)
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const dropdownRef = useRef<HTMLDivElement | null>(null)
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent): void => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setIsMenuOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
+
+  useEffect(() => {
+    const handleBeforeUnload = (e: BeforeUnloadEvent): void => {
+      if (isDirty) {
+        if (window.api?.askCloseConfirmation) {
+          const shouldClose = window.api.askCloseConfirmation()
+          if (!shouldClose) {
+            e.preventDefault()
+            e.returnValue = false
+          }
+        } else {
+          e.preventDefault()
+          e.returnValue = ''
+        }
+      }
+    }
+
+    window.addEventListener('beforeunload', handleBeforeUnload)
+    return () => window.removeEventListener('beforeunload', handleBeforeUnload)
+  }, [isDirty])
+
+  if (!isProjectOpen) {
+    return <WelcomeScreen />
+  }
+
+  const serializeProject = (): string => {
+    const data: FilterProjectData = {
+      version: '1.1.0',
+      projectName: projectName.trim() || 'my_filter_project',
+      updatedAt: new Date().toISOString(),
+      styles,
+      tags
+    }
+    return JSON.stringify(data, null, 2)
+  }
+
+  const handleToggleLanguage = (): void => {
+    const currentLang = i18n.resolvedLanguage || i18n.language || 'uk'
+    const nextLang = currentLang.startsWith('uk') ? 'en' : 'uk'
+    i18n.changeLanguage(nextLang)
+    localStorage.setItem('app_language', nextLang)
+  }
+
+  const currentLang = i18n.resolvedLanguage || i18n.language || 'uk'
+  const isUkrainian = currentLang.startsWith('uk')
+
+  // 1. Р—Р‘Р•Р Р•Р“РўР РЇРљ...
+  const handleSaveAs = async (): Promise<void> => {
+    setIsMenuOpen(false)
+    if (!window.api?.saveProjectFileAs) return
+    const content = serializeProject()
+    const savedPath = await window.api.saveProjectFileAs(projectName, content)
+    if (savedPath) {
+      setCurrentFilePath(savedPath)
+      markAsSaved()
+    }
+  }
+
+  // 2. Р—Р‘Р•Р Р•Р“РўР
+  const handleSave = async (): Promise<void> => {
+    setIsMenuOpen(false)
+    if (!currentFilePath) {
+      await handleSaveAs()
+      return
+    }
+    if (window.api?.saveProjectFile) {
+      await window.api.saveProjectFile(currentFilePath, serializeProject())
+      markAsSaved()
+    }
+  }
+
+  // 3. Р’Р†Р”РљР РРўР РџР РћР„РљРў (Р· РїС–РґС‚СЂРёРјРєРѕСЋ СЏРє РЅРѕРІРёС… tags, С‚Р°Рє С– СЃС‚Р°СЂРёС… tiers)
+  const handleOpen = async (): Promise<void> => {
+    setIsMenuOpen(false)
+    if (isDirty) {
+      const confirmOpen = window.confirm(t('app.confirmUnsavedOpen'))
+      if (!confirmOpen) return
+    }
+
+    if (window.api?.openProjectFile) {
+      const result = await window.api.openProjectFile()
+      if (!result) return
+      try {
+        const parsed: FilterProjectData = JSON.parse(result.content)
+        if (parsed && typeof parsed.styles === 'object') {
+          useStore.persist.clearStorage()
+
+          const fileName =
+            result.filePath
+              .split(/[\\/]/)
+              .pop()
+              ?.replace(/\.(poe2proj|json)$/i, '') || t('app.defaultFileName')
+          const loadedTags = parsed.tags || parsed.tiers || {}
+
+          setAllStylesAndTags(parsed.styles || {}, loadedTags)
+          setProjectName(parsed.projectName || fileName)
+          setCurrentFilePath(result.filePath)
+        } else {
+          alert(t('app.invalidProjectFileFormat'))
+        }
+      } catch {
+        alert(t('app.readProjectFileError'))
+      }
+    }
+  }
+
+  // 4. Р•РљРЎРџРћР Рў .FILTER
+  const handleExportFilter = async (): Promise<void> => {
+    if (!window.api?.exportGameFilter) return
+    const content = generateFilterText(styles, tags)
+    await window.api.exportGameFilter(projectName, content)
+  }
+
+  const handleCloseProject = (): void => {
+    if (isDirty) {
+      const confirmClose = window.confirm(t('app.confirmUnsavedHome'))
+      if (!confirmClose) return
+    }
+    setIsProjectOpen(false)
+  }
+
+  const handleNameSubmit = (): void => {
+    if (tempName.trim()) {
+      setProjectName(tempName.trim())
+    } else {
+      setTempName(projectName)
+    }
+    setIsEditingName(false)
+  }
+
+  return (
+    <div className="app-container">
+      <header className="app-header">
+        <div className="app-header-left">
+          <button
+            type="button"
+            onClick={handleCloseProject}
+            className="app-home-btn"
+            title={t('app.homeBtnTitle')}
+          >
+            рџЏ  {t('app.homeBtn')}
+          </button>
+          <span className="app-header-divider">|</span>
+          {isEditingName ? (
+            <input
+              type="text"
+              autoFocus
+              value={tempName}
+              onChange={(e) => setTempName(e.target.value)}
+              onBlur={handleNameSubmit}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') handleNameSubmit()
+                if (e.key === 'Escape') {
+                  setTempName(projectName)
+                  setIsEditingName(false)
+                }
+              }}
+              className="app-name-input"
+            />
+          ) : (
+            <div
+              onClick={() => {
+                setTempName(projectName)
+                setIsEditingName(true)
+              }}
+              className="app-project-name-badge"
+              title={t('app.editProjectNameTooltip')}
+            >
+              <span className="app-project-title">рџ“Ѓ {projectName}</span>
+              <span className="app-edit-icon">вњЏпёЏ</span>
+            </div>
+          )}
+          {isDirty && <span className="app-unsaved-badge">в—Џ {t('app.unsavedBadge')}</span>}
+        </div>
+
+        <div className="app-header-right">
+          <button
+            type="button"
+            onClick={handleToggleLanguage}
+            className="app-btn app-lang-btn"
+            title={t('app.toggleLanguageTooltip')}
+          >
+            {isUkrainian ? 'рџ‡єрџ‡¦ UA' : 'рџ‡¬рџ‡§ EN'}
+          </button>
+
+          <div className="app-dropdown-container" ref={dropdownRef}>
+            <button
+              type="button"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className={`app-btn ${isMenuOpen ? 'app-btn-active' : ''}`}
+            >
+              рџ“Ѓ {t('app.fileMenu')}{' '}
+              <span style={{ fontSize: '10px', marginLeft: '2px' }}>{isMenuOpen ? 'в–І' : 'в–ј'}</span>
+            </button>
+
+            {isMenuOpen && (
+              <div className="app-dropdown-menu">
+                <button type="button" onClick={handleOpen} className="app-dropdown-item">
+                  <span>рџ“‚</span> {t('app.openProject')}
+                </button>
+                <button type="button" onClick={handleSave} className="app-dropdown-item">
+                  <span>рџ’ѕ</span> {t('app.save')}
+                </button>
+                <button type="button" onClick={handleSaveAs} className="app-dropdown-item">
+                  <span>рџ“‹</span> {t('app.saveAs')}
+                </button>
+              </div>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={handleExportFilter}
+            className="app-btn app-btn-primary"
+            title={t('app.exportFilterTooltip')}
+          >
+            рџ“Ґ {t('app.exportFilter')}
+          </button>
+        </div>
+      </header>
+
+      <div className="app-workspace">
+        <div
+          className={`app-stash-column ${isAdvancedOpen ? 'hidden' : ''}`}
+          style={{ width: isAdvancedOpen ? '0%' : '60%', opacity: isAdvancedOpen ? 0 : 1 }}
+        >
+          {!isAdvancedOpen && (
+            <div className="app-stash-inner">
+              <StashContainer />
+            </div>
+          )}
+        </div>
+
+        <div className="app-editor-column" style={{ width: isAdvancedOpen ? '100%' : '40%' }}>
+          <EditorPanel />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default App
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\main.tsx ===
+
+import './assets/main.css'
+
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import App from './App'
+import './i18n'
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+)
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Versions.tsx ===
+
+import { useState } from 'react'
+
+function Versions(): React.JSX.Element {
+  const [versions] = useState(window.electron.process.versions)
+
+  return (
+    <ul className="versions">
+      <li className="electron-version">Electron v{versions.electron}</li>
+      <li className="chrome-version">Chromium v{versions.chrome}</li>
+      <li className="node-version">Node v{versions.node}</li>
+    </ul>
+  )
+}
+
+export default Versions
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Editor\CodeTab.tsx ===
+
+import React from 'react'
+import { useTranslation } from 'react-i18next'
+import './CodeTab.css'
+
+interface CodeTabProps {
+  filterText: string
+}
+
+export const CodeTab: React.FC<CodeTabProps> = ({ filterText }) => {
+  const { t } = useTranslation()
+
+  return (
+    <div className="code-tab-container">
+      <div className="code-tab-header">
+        <h3 className="code-tab-title">{t('codeTab.title')}</h3>
+      </div>
+
+      <textarea
+        value={filterText}
+        readOnly
+        spellCheck={false}
+        placeholder={t('codeTab.placeholder')}
+        className="code-tab-textarea"
+      />
+    </div>
+  )
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Editor\EditorPanel.tsx ===
+
+import React, { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { useStore } from '../../Store/useStore'
+import { generateFilterText } from '../../utils/filterGenerator'
+import { SettingsTab } from './SettingsTab'
+import { TagsTab } from './TagsTab'
+import { CodeTab } from './CodeTab'
+import './EditorPanel.css'
+
+type EditorTabId = 'settings' | 'tags' | 'code'
+
+export const EditorPanel: React.FC = () => {
+  const { t } = useTranslation()
+  const [activeTab, setActiveTab] = useState<EditorTabId>('settings')
+  const { styles, tags } = useStore()
+
+  const handleTabChange = (tab: EditorTabId): void => {
+    setActiveTab(tab)
+  }
+
+  const getNavBtnClass = (tab: EditorTabId): string => {
+    return `editor-panel-nav-btn ${activeTab === tab ? 'editor-panel-nav-btn-active' : 'editor-panel-nav-btn-inactive'}`
+  }
+
+  const currentFilterText = activeTab === 'code' ? generateFilterText(styles, tags) : ''
+
+  return (
+    <div className="editor-panel-container">
+      <div className="editor-panel-nav">
+        <button
+          type="button"
+          onClick={() => handleTabChange('settings')}
+          className={getNavBtnClass('settings')}
+        >
+          вљ™пёЏ {t('editorPanel.settingsTab')}
+        </button>
+
+        <button
+          type="button"
+          onClick={() => handleTabChange('tags')}
+          className={getNavBtnClass('tags')}
+        >
+          рџЏ·пёЏ {t('editorPanel.tagsTab', { defaultValue: t('editorPanel.tiersTab') })}
+        </button>
+
+        <button
+          type="button"
+          onClick={() => handleTabChange('code')}
+          className={getNavBtnClass('code')}
+        >
+          рџ“ќ {t('editorPanel.codeTab')}
+        </button>
+      </div>
+
+      <div className="editor-panel-content">
+        {activeTab === 'settings' && <SettingsTab />}
+        {activeTab === 'tags' && <TagsTab />}
+        {activeTab === 'code' && <CodeTab filterText={currentFilterText} />}
+      </div>
+    </div>
+  )
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Editor\HoldDeleteButton.tsx ===
+
+import React, { useState, useRef, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
+import './HoldDeleteButton.css'
+
+interface HoldDeleteButtonProps {
+  onDelete: () => void
+  holdDuration?: number // С‚СЂРёРІР°Р»С–СЃС‚СЊ Сѓ РјС–Р»С–СЃРµРєСѓРЅРґР°С… (Р·Р° Р·Р°РјРѕРІС‡СѓРІР°РЅРЅСЏРј 5000 = 5СЃ)
+}
+
+export const HoldDeleteButton: React.FC<HoldDeleteButtonProps> = ({
+  onDelete,
+  holdDuration = 5000
+}) => {
+  const { t } = useTranslation()
+  const [isHolding, setIsHolding] = useState(false)
+  const timerRef = useRef<NodeJS.Timeout | null>(null)
+
+  const startHold = (e: React.MouseEvent): void => {
+    e.stopPropagation()
+    setIsHolding(true)
+    timerRef.current = setTimeout(() => {
+      setIsHolding(false)
+      onDelete()
+    }, holdDuration)
+  }
+
+  const cancelHold = (e: React.MouseEvent): void => {
+    e.stopPropagation()
+    if (timerRef.current) {
+      clearTimeout(timerRef.current)
+      timerRef.current = null
+    }
+    setIsHolding(false)
+  }
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current)
+    }
+  }, [])
+
+  const seconds = Math.round(holdDuration / 1000)
+
+  return (
+    <button
+      type="button"
+      className={`hold-delete-btn ${isHolding ? 'is-holding' : ''}`}
+      onMouseDown={startHold}
+      onMouseUp={cancelHold}
+      onMouseLeave={cancelHold}
+      onClick={(e) => e.stopPropagation()}
+      title={t('common.holdToDeleteTooltip', { seconds })}
+      style={{ '--hold-time': `${holdDuration}ms` } as React.CSSProperties}
+    >
+      {/* Р†РЅРґРёРєР°С‚РѕСЂ Р·Р°РїРѕРІРЅРµРЅРЅСЏ */}
+      <span className="hold-delete-fill" />
+      <span className="hold-delete-icon">вњ–</span>
+    </button>
+  )
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Editor\PoeBeamIcon.tsx ===
+
+import React from 'react'
+import { useTranslation } from 'react-i18next'
+import { EffectColor } from '../../Store/useStore'
+import './PoeBeamIcon.css' // РџС–РґРєР»СЋС‡Р°С”РјРѕ СЃС‚РёР»С–
+
+// РЎРєР°РЅСѓС”РјРѕ РІСЃС– РєР°СЂС‚РёРЅРєРё РїСЂРѕРјРµРЅС–РІ
+const beamIcons = import.meta.glob('../../assets/img/beams/*_Beam.png', {
+  eager: true,
+  import: 'default'
+}) as Record<string, string>
+
+interface Props {
+  color: EffectColor
+}
+
+export const PoeBeamIcon: React.FC<Props> = ({ color }) => {
+  const { t } = useTranslation()
+
+  // Р¤РѕСЂРјСѓС”РјРѕ С€Р»СЏС… РґРѕ РєРѕРЅРєСЂРµС‚РЅРѕРіРѕ РєРѕР»СЊРѕСЂСѓ
+  const src = beamIcons[`../../assets/img/beams/${color}_Beam.png`]
+
+  if (!src) {
+    return <div className="beam-icon-fallback">{t('beamIcon.notFound')}</div>
+  }
+
+  return <img src={src} alt={t('beamIcon.alt', { color })} className="beam-icon-img" />
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Editor\PoeMinimapIcon.tsx ===
+
+import React from 'react'
+import { useTranslation } from 'react-i18next'
+import { MinimapColor, MinimapShape } from '../../Store/useStore'
+import { MINIMAP_COLOR_INDEX, MINIMAP_SHAPE_INDEX } from '../../constants/filterConstants'
+import './PoeMinimapIcon.css'
+
+interface Props {
+  shape: MinimapShape
+  color: MinimapColor
+  size: 0 | 1 | 2
+}
+
+export const PoeMinimapIcon: React.FC<Props> = ({ shape, color, size }) => {
+  const { t } = useTranslation()
+  const safeColor = color || 'Red'
+  const safeShape = shape || 'Star'
+  const safeSize = size ?? 0
+
+  // Р‘Р°Р¶Р°РЅРёР№ СЂРѕР·РјС–СЂ С–РєРѕРЅРєРё РЅР° РµРєСЂР°РЅС–
+  const displayPx = safeSize === 0 ? 80 : safeSize === 1 ? 60 : 40
+
+  // --- Р’РРџР РђР’Р›Р•РќРђ РњРђРўР•РњРђРўРРљРђ РЎРџР РђР™РўР†Р’ ---
+  const ICON_SIZE = 64 // Р РѕР·РјС–СЂ СЃР°РјРѕС— С–РєРѕРЅРєРё (Р·Р°С„С–РєСЃРѕРІР°РЅРѕ РІ CSS)
+  const STRIDE_X = 192 // Р’С–РґСЃС‚Р°РЅСЊ РјС–Р¶ РєРѕР»РѕРЅРєР°РјРё (РєРѕР»СЊРѕСЂР°РјРё)
+  const STRIDE_Y = 64 // Р’С–РґСЃС‚Р°РЅСЊ РјС–Р¶ СЂСЏРґРєР°РјРё (С„РѕСЂРјР°РјРё)
+
+  const colIdx = MINIMAP_COLOR_INDEX[safeColor] ?? 0
+  const rowIdx = MINIMAP_SHAPE_INDEX[safeShape] ?? 0
+
+  // Р’РёСЂР°С…РѕРІСѓС”РјРѕ С‚РѕС‡РЅС– РєРѕРѕСЂРґРёРЅР°С‚Рё
+  const posX = colIdx * STRIDE_X
+  const posY = rowIdx * STRIDE_Y
+
+  // РљРѕРµС„С–С†С–С”РЅС‚ РјР°СЃС€С‚Р°Р±СѓРІР°РЅРЅСЏ (РЅР°РїСЂРёРєР»Р°Рґ, 80 / 64 = 1.25)
+  const scaleRatio = displayPx / ICON_SIZE
+
+  return (
+    <div
+      className="minimap-icon-wrapper"
+      style={{
+        width: `${displayPx}px`,
+        height: `${displayPx}px`
+      }}
+      title={t('minimapIcon.tooltip', { shape: safeShape, color: safeColor, posX, posY })}
+    >
+      <div
+        className="minimap-icon-sprite"
+        style={{
+          backgroundPosition: `-${posX}px -${posY}px`,
+          transform: `scale(${scaleRatio})`
+        }}
+      />
+    </div>
+  )
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Editor\RuleCardItem.tsx ===
+
+import React, { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { RuleOverride, FilterCondition, ItemStyle } from '../../Store/useStore'
+import { RuleConditionEditor } from './RuleConditionEditor'
+import { RuleStyleOverrides } from './RuleStyleOverrides'
+import { HoldDeleteButton } from './HoldDeleteButton'
+
+interface RuleCardItemProps {
+  rule: RuleOverride
+  index: number
+  onNameChange: (ruleId: string, newName: string) => void
+  onRemoveRule: (ruleId: string) => void
+  onConditionChange: (
+    ruleId: string,
+    condId: string,
+    field: keyof FilterCondition,
+    val: FilterCondition[keyof FilterCondition]
+  ) => void
+  onRuleStyleUpdate: (ruleId: string, styleUpdates: Partial<ItemStyle>) => void
+}
+
+export const RuleCardItem: React.FC<RuleCardItemProps> = ({
+  rule,
+  index,
+  onNameChange,
+  onRemoveRule,
+  onConditionChange,
+  onRuleStyleUpdate
+}) => {
+  const { t } = useTranslation()
+  const [isOpen, setIsOpen] = useState(false)
+
+  return (
+    <div className={`rule-card ${isOpen ? 'is-open' : 'is-collapsed'}`}>
+      <div className="rule-card-header" onClick={() => setIsOpen(!isOpen)}>
+        <div className="rule-card-header-left">
+          <span className="rule-card-badge">#{index + 1}</span>
+          <input
+            type="text"
+            value={rule.name || ''}
+            onChange={(e) => onNameChange(rule.id, e.target.value)}
+            onClick={(e) => e.stopPropagation()}
+            className="rule-card-name-input"
+            placeholder={t('ruleCard.ruleNamePlaceholder')}
+          />
+        </div>
+
+        <div className="rule-card-header-right">
+          <div className={`rule-card-arrow ${isOpen ? 'is-open' : ''}`}>в–ј</div>
+
+          {/* РљРЅРѕРїРєР° РІРёРґР°Р»РµРЅРЅСЏ С–Р· Р·Р°С‚РёСЃРєР°РЅРЅСЏРј */}
+          <HoldDeleteButton onDelete={() => onRemoveRule(rule.id)} holdDuration={5000} />
+        </div>
+      </div>
+
+      {isOpen && (
+        <div className="rule-card-body">
+          <RuleConditionEditor activeRule={rule} onConditionChange={onConditionChange} />
+
+          <div className="rule-action-section">
+            <label className="settings-checkbox-label">
+              <input
+                type="checkbox"
+                checked={!rule.style.hidden}
+                onChange={(e) => onRuleStyleUpdate(rule.id, { hidden: !e.target.checked })}
+                className="settings-checkbox-green"
+              />
+              {t('ruleCard.showOnCondition')}
+            </label>
+          </div>
+
+          {!rule.style.hidden && (
+            <RuleStyleOverrides activeRule={rule} onUpdateStyle={onRuleStyleUpdate} />
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Editor\RuleConditionEditor.tsx ===
+
+import React from 'react'
+import { useTranslation } from 'react-i18next'
+import {
+  RuleOverride,
+  FilterCondition,
+  ConditionType,
+  ComparisonOp,
+  RarityValue
+} from '../../Store/useStore'
+
+interface RuleConditionEditorProps {
+  activeRule: RuleOverride
+  onConditionChange: (
+    ruleId: string,
+    condId: string,
+    field: keyof FilterCondition,
+    val: FilterCondition[keyof FilterCondition]
+  ) => void
+}
+
+const RARITY_OPTIONS: RarityValue[] = ['Normal', 'Magic', 'Rare', 'Unique']
+
+export const RuleConditionEditor: React.FC<RuleConditionEditorProps> = ({
+  activeRule,
+  onConditionChange
+}) => {
+  const { t } = useTranslation()
+
+  const handleTypeChange = (cond: FilterCondition, nextType: ConditionType): void => {
+    onConditionChange(activeRule.id, cond.id, 'type', nextType)
+
+    if (nextType === 'Rarity') {
+      if (!RARITY_OPTIONS.includes(cond.value as RarityValue)) {
+        onConditionChange(activeRule.id, cond.id, 'value', 'Rare')
+      }
+    } else if (typeof cond.value !== 'number' || Number.isNaN(cond.value)) {
+      onConditionChange(activeRule.id, cond.id, 'value', 64)
+    }
+  }
+
+  return (
+    <div>
+      <div className="settings-block-title">{t('ruleConditionEditor.triggerCondition')}</div>
+      {activeRule.conditions.map((cond) => {
+        const isRarity = cond.type === 'Rarity'
+
+        return (
+          <div key={cond.id} className="rule-condition-wrapper" style={{ marginBottom: '8px' }}>
+            <div className="rule-condition-row">
+              <select
+                value={cond.type}
+                onChange={(e) => handleTypeChange(cond, e.target.value as ConditionType)}
+                className="settings-select"
+                style={{ flex: 1 }}
+              >
+                <option value="AreaLevel">{t('ruleConditionEditor.areaLevel')}</option>
+                <option value="StackSize">{t('ruleConditionEditor.stackSize')}</option>
+                <option value="Rarity">
+                  {t('ruleConditionEditor.rarity', { defaultValue: 'Rarity' })}
+                </option>
+              </select>
+
+              <select
+                value={cond.operator}
+                onChange={(e) =>
+                  onConditionChange(
+                    activeRule.id,
+                    cond.id,
+                    'operator',
+                    e.target.value as ComparisonOp
+                  )
+                }
+                className="settings-select rule-operator-select"
+              >
+                <option value="<=">&le;</option>
+                <option value=">=">&ge;</option>
+                <option value="==">==</option>
+                <option value="<">&lt;</option>
+                <option value=">">&gt;</option>
+              </select>
+
+              {isRarity ? (
+                <select
+                  value={RARITY_OPTIONS.includes(cond.value as RarityValue) ? cond.value : 'Rare'}
+                  onChange={(e) =>
+                    onConditionChange(
+                      activeRule.id,
+                      cond.id,
+                      'value',
+                      e.target.value as RarityValue
+                    )
+                  }
+                  className="settings-select rule-value-input"
+                >
+                  {RARITY_OPTIONS.map((rarity) => (
+                    <option key={rarity} value={rarity}>
+                      {rarity}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <input
+                  type="number"
+                  value={typeof cond.value === 'number' ? cond.value : 64}
+                  onChange={(e) =>
+                    onConditionChange(activeRule.id, cond.id, 'value', Number(e.target.value))
+                  }
+                  className="settings-select rule-value-input"
+                />
+              )}
+            </div>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Editor\RuleStyleOverrides.tsx ===
+
+import React, { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { RuleOverride, ItemStyle } from '../../Store/useStore'
+import { SharedColorPicker } from './Shared/SharedColorPicker'
+import { SharedMinimapEditor } from './Shared/SharedMinimapEditor'
+import { SharedBeamEditor } from './Shared/SharedBeamEditor'
+import { SharedSoundEditor } from './Shared/SharedSoundEditor'
+
+type RuleSubTab = 'colors' | 'minimap' | 'beam' | 'sound'
+
+interface RuleStyleOverridesProps {
+  activeRule: RuleOverride
+  onUpdateStyle: (ruleId: string, styleUpdates: Partial<ItemStyle>) => void
+}
+
+export const RuleStyleOverrides: React.FC<RuleStyleOverridesProps> = ({
+  activeRule,
+  onUpdateStyle
+}) => {
+  const { t } = useTranslation()
+  const [isOverridesOpen, setIsOverridesOpen] = useState(false)
+  const [activeTab, setActiveTab] = useState<RuleSubTab>('colors')
+
+  const handleUpdate = (updates: Partial<ItemStyle>): void => {
+    onUpdateStyle(activeRule.id, updates)
+  }
+
+  const hasFontSize = activeRule.style.fontSize !== undefined
+  const hasColors = !!(
+    activeRule.style.textColor ||
+    activeRule.style.backgroundColor ||
+    activeRule.style.borderColor
+  )
+  const hasMinimap = !!activeRule.style.minimapIcon
+  const hasBeam = !!activeRule.style.playEffect
+  const hasSound = !!(
+    activeRule.style.alertSound ||
+    activeRule.style.customSound ||
+    activeRule.style.enableDropSound !== undefined
+  )
+
+  return (
+    <div className="rule-overrides-section">
+      {/* РљР»С–РєР°Р±РµР»СЊРЅР° С€Р°РїРєР° Р°РєРѕСЂРґРµРѕРЅР° */}
+      <div className="rule-overrides-header" onClick={() => setIsOverridesOpen(!isOverridesOpen)}>
+        <div className="settings-block-title rule-overrides-title">
+          рџЋЁ {t('ruleOverrides.title')}
+        </div>
+        <div className={`rule-overrides-icon ${isOverridesOpen ? 'is-open' : ''}`}>в–ј</div>
+      </div>
+
+      {/* РђРєРѕСЂРґРµРѕРЅ */}
+      <div className={`rule-overrides-grid ${isOverridesOpen ? 'is-open' : 'is-closed'}`}>
+        <div className="rule-overrides-grid-inner">
+          <div className={`rule-overrides-content ${isOverridesOpen ? 'is-open' : 'is-closed'}`}>
+            <div className="settings-description rule-overrides-desc">
+              {t('ruleOverrides.description')}
+            </div>
+
+            <div className="rule-overrides-controls">
+              {/* Р РѕР·РјС–СЂ С€СЂРёС„С‚Сѓ РЅР°Рґ С‚Р°Р±Р°РјРё */}
+              <div className="settings-block rule-override-block">
+                <div className="settings-row-between">
+                  <label
+                    className={`settings-checkbox-label rule-override-label ${hasFontSize ? 'is-active' : 'is-inactive'}`}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={hasFontSize}
+                      onChange={(e) =>
+                        handleUpdate({ fontSize: e.target.checked ? 32 : undefined })
+                      }
+                      className="settings-checkbox-green"
+                    />
+                    {t('ruleOverrides.changeFontSize')}{' '}
+                    {hasFontSize && `(${activeRule.style.fontSize})`}
+                  </label>
+                </div>
+                {hasFontSize && (
+                  <div className="rule-override-range-wrapper">
+                    <input
+                      type="range"
+                      min="18"
+                      max="45"
+                      value={activeRule.style.fontSize}
+                      onChange={(e) => handleUpdate({ fontSize: Number(e.target.value) })}
+                      className="settings-range-full"
+                    />
+                  </div>
+                )}
+              </div>
+
+              {/* Р’РєР»Р°РґРєРё РїРµСЂРµРІРёР·РЅР°С‡РµРЅСЊ */}
+              <div className="settings-subtabs-header">
+                <button
+                  type="button"
+                  className={`settings-subtab-btn ${activeTab === 'colors' ? 'active' : ''}`}
+                  onClick={() => setActiveTab('colors')}
+                >
+                  рџЋЁ {t('ruleOverrides.tabColors')} {hasColors && 'вЂў'}
+                </button>
+                <button
+                  type="button"
+                  className={`settings-subtab-btn ${activeTab === 'minimap' ? 'active' : ''}`}
+                  onClick={() => setActiveTab('minimap')}
+                >
+                  рџ“Ќ {t('ruleOverrides.tabMinimap')} {hasMinimap && 'вЂў'}
+                </button>
+                <button
+                  type="button"
+                  className={`settings-subtab-btn ${activeTab === 'beam' ? 'active' : ''}`}
+                  onClick={() => setActiveTab('beam')}
+                >
+                  вњЁ {t('ruleOverrides.tabBeam')} {hasBeam && 'вЂў'}
+                </button>
+                <button
+                  type="button"
+                  className={`settings-subtab-btn ${activeTab === 'sound' ? 'active' : ''}`}
+                  onClick={() => setActiveTab('sound')}
+                >
+                  рџ”Љ {t('ruleOverrides.tabSound')} {hasSound && 'вЂў'}
+                </button>
+              </div>
+
+              {/* Р’РјС–СЃС‚ РІРєР»Р°РґРѕРє */}
+              <div className="settings-subtabs-content">
+                {activeTab === 'colors' && (
+                  <div className="settings-tab-pane">
+                    <div className="settings-colors-grid">
+                      <SharedColorPicker
+                        isOverrideMode
+                        label={t('ruleOverrides.textColor')}
+                        color={activeRule.style.textColor}
+                        onChange={(c) => handleUpdate({ textColor: c })}
+                      />
+                      <SharedColorPicker
+                        isOverrideMode
+                        label={t('ruleOverrides.bgColor')}
+                        color={activeRule.style.backgroundColor}
+                        onChange={(c) => handleUpdate({ backgroundColor: c })}
+                      />
+                      <SharedColorPicker
+                        isOverrideMode
+                        label={t('ruleOverrides.borderColor')}
+                        color={activeRule.style.borderColor}
+                        onChange={(c) => handleUpdate({ borderColor: c })}
+                      />
+                    </div>
+                  </div>
+                )}
+
+                {activeTab === 'minimap' && (
+                  <div className="settings-tab-pane">
+                    <SharedMinimapEditor
+                      isOverrideMode
+                      label={t('ruleOverrides.overrideMinimap')}
+                      icon={activeRule.style.minimapIcon}
+                      onChange={(i) => handleUpdate({ minimapIcon: i })}
+                    />
+                  </div>
+                )}
+
+                {activeTab === 'beam' && (
+                  <div className="settings-tab-pane">
+                    <SharedBeamEditor
+                      isOverrideMode
+                      label={t('ruleOverrides.overrideBeam')}
+                      beam={activeRule.style.playEffect}
+                      onChange={(b) => handleUpdate({ playEffect: b })}
+                    />
+                  </div>
+                )}
+
+                {activeTab === 'sound' && (
+                  <div className="settings-tab-pane">
+                    <SharedSoundEditor
+                      isOverrideMode
+                      alertSound={activeRule.style.alertSound}
+                      customSound={activeRule.style.customSound}
+                      enableDropSound={activeRule.style.enableDropSound}
+                      onChange={handleUpdate}
+                      itemKey={activeRule.id}
+                    />
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Editor\SettingsTab.tsx ===
+
+import React, { useState, useMemo, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
+import { useStore, RuleOverride, FilterCondition, ItemStyle, Color } from '../../Store/useStore'
+import { toRgbaString } from '../../utils/filterGenerator'
+import { getUniqueBaseInfo } from '../../utils/uniqueBaseHelper'
+import { getGlobalRuleById, getGlobalRuleLabel } from '../../utils/globalRulesConfig'
+import { SharedColorPicker } from './Shared/SharedColorPicker'
+import { SharedMinimapEditor } from './Shared/SharedMinimapEditor'
+import { SharedBeamEditor } from './Shared/SharedBeamEditor'
+import { SharedSoundEditor } from './Shared/SharedSoundEditor'
+import { RuleCardItem } from './RuleCardItem'
+import './SettingsTab.css'
+
+type SettingsSubTab = 'colors' | 'minimap' | 'beam' | 'sound'
+
+// ==========================================================================
+// РћРїС‚РёРјС–Р·РѕРІР°РЅРёР№ РїРѕРІР·СѓРЅРѕРє С€СЂРёС„С‚Сѓ (РћРЅРѕРІР»СЋС” РіР»РѕР±Р°Р»СЊРЅРёР№ СЃС‚РѕСЂ Р»РёС€Рµ РЅР° РІС–РґРїСѓСЃРєР°РЅРЅСЏ)
+// ==========================================================================
+const OptimizedFontSizeSlider: React.FC<{
+  value: number
+  onChange: (val: number) => void
+  onPreviewChange?: (val: number) => void
+}> = ({ value, onChange, onPreviewChange }) => {
+  const { t } = useTranslation()
+  const [localSize, setLocalSize] = useState(value)
+  const [prevValue, setPrevValue] = useState(value)
+
+  if (value !== prevValue) {
+    setPrevValue(value)
+    setLocalSize(value)
+  }
+
+  const handleCommit = (): void => {
+    if (localSize !== value) onChange(localSize)
+  }
+
+  return (
+    <div className="settings-block">
+      <div className="settings-block-title">
+        {t('settings.fontSize')}: {localSize}
+      </div>
+      <input
+        type="range"
+        min="18"
+        max="45"
+        value={localSize}
+        onChange={(e) => {
+          const nextSize = Number(e.target.value)
+          setLocalSize(nextSize)
+          onPreviewChange?.(nextSize)
+        }}
+        onMouseUp={handleCommit}
+        onTouchEnd={handleCommit}
+        onKeyUp={handleCommit}
+        className="settings-range-full"
+      />
+    </div>
+  )
+}
+
+// ==========================================================================
+// Р“РѕР»РѕРІРЅРёР№ РєРѕРјРїРѕРЅРµРЅС‚
+// ==========================================================================
+export const SettingsTab: React.FC = () => {
+  const { t } = useTranslation()
+  const {
+    selectedItem,
+    styles,
+    tags,
+    updateItemStyle,
+    updateTagStyle,
+    resetItemStyle,
+    resetTagStyle,
+    createTagWithItem,
+    addItemToTag,
+    removeItemFromTag,
+    renameTag
+  } = useStore()
+
+  const previewTextRef = useRef<HTMLDivElement>(null)
+  const [activeSubTab, setActiveSubTab] = useState<SettingsSubTab>('colors')
+  const [isCreatingTag, setIsCreatingTag] = useState(false)
+  const [newTagName, setNewTagName] = useState('')
+  const [isEditingTagName, setIsEditingTagName] = useState(false)
+  const [tempTagName, setTempTagName] = useState('')
+  const [showItemsList, setShowItemsList] = useState(false)
+  const [prevSelectedItem, setPrevSelectedItem] = useState(selectedItem)
+
+  if (selectedItem !== prevSelectedItem) {
+    setPrevSelectedItem(selectedItem)
+    setIsCreatingTag(false)
+    setIsEditingTagName(false)
+    setShowItemsList(false)
+    setNewTagName('')
+  }
+
+  const parentTag = Object.values(tags).find((t) => t.items.includes(selectedItem ?? ''))
+  const isTagMode = Boolean(parentTag)
+
+  const availableTags = useMemo(() => {
+    return Object.values(tags)
+  }, [tags])
+
+  if (!selectedItem) {
+    return <p className="settings-placeholder">{t('settings.placeholder')}</p>
+  }
+
+  const getDisplayItemName = (id: string): string => {
+    const globalRule = getGlobalRuleById(id)
+    return globalRule ? getGlobalRuleLabel(globalRule, t) : id
+  }
+
+  const selectedDisplayName = getDisplayItemName(selectedItem)
+
+  const currentStyle: ItemStyle = parentTag ? parentTag.style : (styles[selectedItem] ?? {})
+  const currentRules: RuleOverride[] = currentStyle.rules || []
+
+  const uniqueBaseInfo = getUniqueBaseInfo(selectedItem)
+  const sharedBaseSiblings =
+    uniqueBaseInfo && uniqueBaseInfo.siblings.length > 1
+      ? uniqueBaseInfo.siblings.filter((id) => id !== selectedItem)
+      : []
+
+  // РџСЂСЏРјС– РѕРЅРѕРІР»РµРЅРЅСЏ DOM РґР»СЏ 60 FPS РїСЂРµРІ'СЋ Р±РµР· Р·Р°РїРёСЃСѓ РІ Zustand С– Р±РµР· РїРµСЂРµСЂРµРЅРґРµСЂСѓ SettingsTab
+  const handlePreviewFontSize = (size: number): void => {
+    if (previewTextRef.current) {
+      previewTextRef.current.style.fontSize = `${size * 0.65}px`
+    }
+  }
+
+  const handlePreviewTextColor = (c: Color): void => {
+    if (previewTextRef.current) {
+      previewTextRef.current.style.color = toRgbaString(c, { r: 255, g: 255, b: 255, a: 255 })
+    }
+  }
+
+  const handlePreviewBgColor = (c: Color): void => {
+    if (previewTextRef.current) {
+      previewTextRef.current.style.backgroundColor = toRgbaString(c, { r: 0, g: 0, b: 0, a: 200 })
+    }
+  }
+
+  const handlePreviewBorderColor = (c: Color): void => {
+    if (previewTextRef.current) {
+      previewTextRef.current.style.border = `1.5px solid ${toRgbaString(c, { r: 120, g: 120, b: 120, a: 255 })}`
+    }
+  }
+
+  const handleReset = (): void => {
+    const targetName = isTagMode && parentTag ? parentTag.name : selectedDisplayName
+    if (window.confirm(t('settings.resetConfirm', { item: targetName }))) {
+      if (isTagMode && parentTag) {
+        resetTagStyle(parentTag.id)
+      } else {
+        resetItemStyle(selectedItem)
+      }
+    }
+  }
+
+  const handleUpdate = (updates: Partial<ItemStyle>): void => {
+    if (isTagMode && parentTag) {
+      updateTagStyle(parentTag.id, updates)
+    } else {
+      updateItemStyle(selectedItem, updates)
+    }
+  }
+
+  const handleAddRule = (): void => {
+    const newRule: RuleOverride = {
+      id: `rule_${Date.now()}`,
+      name: `${t('settings.defaultRuleName')} ${currentRules.length + 1}`,
+      conditions: [{ id: `cond_${Date.now()}`, type: 'AreaLevel', operator: '<=', value: 64 }],
+      style: { hidden: false }
+    }
+    handleUpdate({ rules: [...currentRules, newRule] })
+  }
+
+  const handleRemoveRule = (ruleId: string): void => {
+    handleUpdate({ rules: currentRules.filter((r) => r.id !== ruleId) })
+  }
+
+  const handleNameChange = (ruleId: string, newName: string): void => {
+    const updated = currentRules.map((r) => (r.id === ruleId ? { ...r, name: newName } : r))
+    handleUpdate({ rules: updated })
+  }
+
+  const handleConditionChange = (
+    ruleId: string,
+    condId: string,
+    field: keyof FilterCondition,
+    val: FilterCondition[keyof FilterCondition]
+  ): void => {
+    const updated = currentRules.map((r) => {
+      if (r.id !== ruleId) return r
+      return {
+        ...r,
+        conditions: r.conditions.map((c) => (c.id === condId ? { ...c, [field]: val } : c))
+      }
+    })
+    handleUpdate({ rules: updated })
+  }
+
+  const handleRuleStyleUpdate = (ruleId: string, styleUpdates: Partial<ItemStyle>): void => {
+    const updated = currentRules.map((r) => {
+      if (r.id !== ruleId) return r
+      return { ...r, style: { ...r.style, ...styleUpdates } }
+    })
+    handleUpdate({ rules: updated })
+  }
+
+  const handleCreateTag = (): void => {
+    if (newTagName.trim()) {
+      createTagWithItem(newTagName.trim(), selectedItem)
+      setNewTagName('')
+      setIsCreatingTag(false)
+    }
+  }
+
+  const handleRenameTagSubmit = (): void => {
+    if (parentTag && tempTagName.trim()) {
+      renameTag(parentTag.id, tempTagName.trim())
+    }
+    setIsEditingTagName(false)
+  }
+
+  return (
+    <div className="settings-tab-layout">
+      <div className="settings-main-column">
+        {/* РЁР°РїРєР° */}
+        <div className="settings-top-header">
+          <div className="settings-header-title">
+            {isTagMode && parentTag ? (
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  flexWrap: 'wrap',
+                  position: 'relative'
+                }}
+              >
+                <span>{t('settings.tagPrefix')}:</span>
+                {isEditingTagName ? (
+                  <input
+                    type="text"
+                    value={tempTagName}
+                    onChange={(e) => setTempTagName(e.target.value)}
+                    onBlur={handleRenameTagSubmit}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') handleRenameTagSubmit()
+                      if (e.key === 'Escape') setIsEditingTagName(false)
+                    }}
+                    autoFocus
+                    className="rule-card-name-input"
+                    style={{ width: '140px', fontSize: '13px' }}
+                  />
+                ) : (
+                  <strong
+                    className="settings-header-highlight"
+                    onClick={() => {
+                      setTempTagName(parentTag.name)
+                      setIsEditingTagName(true)
+                    }}
+                    style={{ cursor: 'pointer' }}
+                    title={t('settings.renameTagTooltip')}
+                  >
+                    рџЏ·пёЏ {parentTag.name} вњЏпёЏ
+                  </strong>
+                )}
+
+                {/* РЎРїРёСЃРѕРє РїСЂРµРґРјРµС‚С–РІ Сѓ С‚РµР·С– */}
+                <div style={{ position: 'relative' }}>
+                  <button
+                    type="button"
+                    onClick={() => setShowItemsList(!showItemsList)}
+                    className="rule-card-badge"
+                    style={{
+                      cursor: 'pointer',
+                      border: '1px solid rgba(229, 169, 60, 0.4)',
+                      background: showItemsList ? '#e5a93c' : 'rgba(229, 169, 60, 0.1)',
+                      color: showItemsList ? '#000' : '#e5a93c',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '4px'
+                    }}
+                    title={t('settings.showTaggedItemsTooltip')}
+                  >
+                    {parentTag.items.length} {t('settings.itemsShort')} в–ѕ
+                  </button>
+
+                  {showItemsList && (
+                    <div
+                      style={{
+                        position: 'absolute',
+                        top: 'calc(100% + 6px)',
+                        left: 0,
+                        width: '240px',
+                        maxHeight: '260px',
+                        overflowY: 'auto',
+                        backgroundColor: '#121216',
+                        border: '1px solid #332b20',
+                        borderRadius: '6px',
+                        boxShadow: '0 8px 24px rgba(0,0,0,0.8)',
+                        padding: '8px',
+                        zIndex: 1000,
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '4px'
+                      }}
+                    >
+                      <div
+                        style={{
+                          fontSize: '11px',
+                          color: '#888',
+                          paddingBottom: '4px',
+                          borderBottom: '1px solid rgba(255,255,255,0.06)'
+                        }}
+                      >
+                        {t('settings.itemsWithTag')}: <strong>{parentTag.name}</strong>:
+                      </div>
+                      {parentTag.items.map((itemName) => {
+                        const displayName = getDisplayItemName(itemName)
+                        return (
+                          <div
+                            key={itemName}
+                            style={{
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'space-between',
+                              padding: '4px 6px',
+                              borderRadius: '4px',
+                              backgroundColor:
+                                itemName === selectedItem ? 'rgba(229, 169, 60, 0.15)' : '#18181d',
+                              fontSize: '12px',
+                              color: itemName === selectedItem ? '#e5a93c' : '#ccc'
+                            }}
+                          >
+                            <span
+                              onClick={() => {
+                                useStore.getState().setSelectedItem(itemName)
+                                setShowItemsList(false)
+                              }}
+                              style={{
+                                cursor: 'pointer',
+                                overflow: 'hidden',
+                                textOverflow: 'ellipsis',
+                                whiteSpace: 'nowrap'
+                              }}
+                              title={t('settings.goToItemTooltip', { item: displayName })}
+                            >
+                              {itemName === selectedItem ? 'рџ‘‰ ' : ''}
+                              {displayName}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => removeItemFromTag(parentTag.id, itemName)}
+                              style={{
+                                background: 'none',
+                                border: 'none',
+                                color: '#ff6666',
+                                cursor: 'pointer',
+                                fontSize: '13px',
+                                padding: '0 2px',
+                                lineHeight: 1
+                              }}
+                              title={t('settings.removeItemFromTagTooltip', { item: displayName })}
+                            >
+                              Г—
+                            </button>
+                          </div>
+                        )
+                      })}
+                    </div>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => removeItemFromTag(parentTag.id, selectedItem)}
+                  className="settings-reset-btn"
+                  style={{
+                    padding: '2px 8px',
+                    fontSize: '11px',
+                    color: '#ff7777',
+                    borderColor: 'rgba(255, 119, 119, 0.3)'
+                  }}
+                  title={t('settings.removeTagTooltip')}
+                >
+                  {t('settings.removeBtn')}
+                </button>
+              </div>
+            ) : (
+              <div>
+                {t('settings.settingsTitle')}:{' '}
+                <strong className="settings-header-highlight">{selectedDisplayName}</strong>
+              </div>
+            )}
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            {!isTagMode && (
+              <>
+                {isCreatingTag ? (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                    <input
+                      type="text"
+                      placeholder={t('settings.newTagPlaceholder')}
+                      value={newTagName}
+                      onChange={(e) => setNewTagName(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') handleCreateTag()
+                        if (e.key === 'Escape') setIsCreatingTag(false)
+                      }}
+                      autoFocus
+                      className="rule-card-name-input"
+                      style={{ width: '130px', fontSize: '12px' }}
+                    />
+                    <button
+                      type="button"
+                      onClick={handleCreateTag}
+                      className="settings-sound-btn"
+                      style={{ padding: '4px 8px', fontSize: '11px' }}
+                    >
+                      {t('settings.okBtn')}
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setIsCreatingTag(true)}
+                    className="settings-sound-btn"
+                    style={{ padding: '4px 8px', fontSize: '11px' }}
+                    title={t('settings.newTagTooltip')}
+                  >
+                    + {t('settings.newTagBtn')}
+                  </button>
+                )}
+
+                {/* Р”РѕРґР°С‚Рё РґРѕ РІР¶Рµ СЃС‚РІРѕСЂРµРЅРёС… РІР»Р°СЃРЅРёС… С‚РµРіС–РІ */}
+                {availableTags.length > 0 && (
+                  <select
+                    className="settings-select"
+                    style={{ fontSize: '11px', padding: '4px 6px', maxWidth: '140px' }}
+                    defaultValue=""
+                    onChange={(e) => {
+                      if (e.target.value) {
+                        addItemToTag(e.target.value, selectedItem)
+                        e.target.value = ''
+                      }
+                    }}
+                  >
+                    <option value="" disabled>
+                      + {t('settings.addTagSelect')}...
+                    </option>
+                    {availableTags.map((t) => (
+                      <option key={t.id} value={t.id}>
+                        {t.name}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </>
+            )}
+
+            <button
+              type="button"
+              onClick={handleReset}
+              className="settings-reset-btn"
+              title={t('settings.resetTooltip')}
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+              {t('settings.resetBtn')}
+            </button>
+          </div>
+        </div>
+
+        {/* РџР»Р°С€РєР° РїРѕРІ'СЏР·Р°РЅРёС… СѓРЅС–РєС–РІ Р·С– СЃРїС–Р»СЊРЅРѕСЋ Р±Р°Р·РѕСЋ */}
+        {uniqueBaseInfo && sharedBaseSiblings.length > 0 && (
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '6px',
+              padding: '6px 10px',
+              marginBottom: '8px',
+              borderRadius: '6px',
+              backgroundColor: 'rgba(175, 96, 37, 0.12)',
+              border: '1px solid rgba(175, 96, 37, 0.35)',
+              fontSize: '12px',
+              color: '#e6c39c'
+            }}
+          >
+            <span>рџ”— {t('settings.sharedUniqueBase', { base: uniqueBaseInfo.baseType })}:</span>
+            {sharedBaseSiblings.map((siblingId) => (
+              <button
+                key={siblingId}
+                type="button"
+                onClick={() => useStore.getState().setSelectedItem(siblingId)}
+                style={{
+                  background: 'rgba(175, 96, 37, 0.2)',
+                  border: '1px solid rgba(175, 96, 37, 0.45)',
+                  borderRadius: '4px',
+                  color: '#f5d7b5',
+                  fontSize: '11px',
+                  padding: '1px 6px',
+                  cursor: 'pointer'
+                }}
+              >
+                {siblingId}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* РЎС‚Р°С‚СѓСЃ РІС–РґРѕР±СЂР°Р¶РµРЅРЅСЏ */}
+        <div className="settings-row-between">
+          <div>
+            <span
+              className={`settings-status-text ${currentStyle.hidden ? 'settings-status-hidden' : 'settings-status-visible'}`}
+            >
+              {currentStyle.hidden
+                ? `рџ™€ ${t('settings.hiddenStatus')}`
+                : `рџ‘ЃпёЏ ${t('settings.visibleStatus')}`}
+            </span>
+            <div className="settings-description">
+              {isTagMode
+                ? t('settings.tagStatusDesc')
+                : currentStyle.hidden
+                  ? t('settings.itemHiddenDesc')
+                  : t('settings.itemVisibleDesc')}
+            </div>
+          </div>
+          <label className="settings-checkbox-label">
+            <input
+              type="checkbox"
+              checked={!currentStyle.hidden}
+              onChange={(e) => handleUpdate({ hidden: !e.target.checked })}
+              className="settings-checkbox-green"
+            />
+            {t('settings.showCheckbox')}
+          </label>
+        </div>
+
+        {/* РџСЂРµРІ'СЋ */}
+        <div className="settings-preview-wrapper">
+          <div
+            ref={previewTextRef}
+            className="settings-preview-text"
+            style={{
+              color: toRgbaString(currentStyle.textColor, { r: 255, g: 255, b: 255, a: 255 }),
+              backgroundColor: toRgbaString(currentStyle.backgroundColor, {
+                r: 0,
+                g: 0,
+                b: 0,
+                a: 200
+              }),
+              border: `1.5px solid ${toRgbaString(currentStyle.borderColor, { r: 120, g: 120, b: 120, a: 255 })}`,
+              fontSize: `${(currentStyle.fontSize ?? 32) * 0.65}px`
+            }}
+          >
+            {selectedDisplayName}
+          </div>
+        </div>
+
+        {/* РћРџРўРРњР†Р—РћР’РђРќРР™ РџРћР’Р—РЈРќРћРљ Р РћР—РњР†Р РЈ РЁР РР¤РўРЈ */}
+        <OptimizedFontSizeSlider
+          value={currentStyle.fontSize ?? 32}
+          onChange={(val) => handleUpdate({ fontSize: val })}
+          onPreviewChange={handlePreviewFontSize}
+        />
+
+        {/* Р’РєР»Р°РґРєРё СЃС‚РёР»С–РІ */}
+        <div className="settings-subtabs-header">
+          <button
+            type="button"
+            className={`settings-subtab-btn ${activeSubTab === 'colors' ? 'active' : ''}`}
+            onClick={() => setActiveSubTab('colors')}
+          >
+            рџЋЁ {t('settings.tabColors')}
+          </button>
+          <button
+            type="button"
+            className={`settings-subtab-btn ${activeSubTab === 'minimap' ? 'active' : ''}`}
+            onClick={() => setActiveSubTab('minimap')}
+          >
+            рџ“Ќ {t('settings.tabMinimap')} {currentStyle.minimapIcon && 'вЂў'}
+          </button>
+          <button
+            type="button"
+            className={`settings-subtab-btn ${activeSubTab === 'beam' ? 'active' : ''}`}
+            onClick={() => setActiveSubTab('beam')}
+          >
+            вњЁ {t('settings.tabBeam')} {currentStyle.playEffect && 'вЂў'}
+          </button>
+          <button
+            type="button"
+            className={`settings-subtab-btn ${activeSubTab === 'sound' ? 'active' : ''}`}
+            onClick={() => setActiveSubTab('sound')}
+          >
+            рџ”Љ {t('settings.tabSound')}{' '}
+            {(currentStyle.alertSound || currentStyle.customSound) && 'вЂў'}
+          </button>
+        </div>
+
+        <div className="settings-subtabs-content">
+          {activeSubTab === 'colors' && (
+            <div className="settings-tab-pane">
+              <div className="settings-colors-grid">
+                <SharedColorPicker
+                  label={t('settings.textColor')}
+                  color={currentStyle.textColor}
+                  onChange={(c) => handleUpdate({ textColor: c })}
+                  onPreviewChange={handlePreviewTextColor}
+                />
+                <SharedColorPicker
+                  label={t('settings.bgColor')}
+                  color={currentStyle.backgroundColor}
+                  onChange={(c) => handleUpdate({ backgroundColor: c })}
+                  onPreviewChange={handlePreviewBgColor}
+                />
+                <SharedColorPicker
+                  label={t('settings.borderColor')}
+                  color={currentStyle.borderColor}
+                  onChange={(c) => handleUpdate({ borderColor: c })}
+                  onPreviewChange={handlePreviewBorderColor}
+                />
+              </div>
+            </div>
+          )}
+
+          {activeSubTab === 'minimap' && (
+            <div className="settings-tab-pane">
+              <SharedMinimapEditor
+                label={t('settings.minimapIcon')}
+                icon={currentStyle.minimapIcon}
+                onChange={(i) => handleUpdate({ minimapIcon: i })}
+              />
+            </div>
+          )}
+
+          {activeSubTab === 'beam' && (
+            <div className="settings-tab-pane">
+              <SharedBeamEditor
+                label={t('settings.beamEffect')}
+                beam={currentStyle.playEffect}
+                onChange={(b) => handleUpdate({ playEffect: b })}
+              />
+            </div>
+          )}
+
+          {activeSubTab === 'sound' && (
+            <div className="settings-tab-pane">
+              <SharedSoundEditor
+                alertSound={currentStyle.alertSound}
+                customSound={currentStyle.customSound}
+                enableDropSound={currentStyle.enableDropSound}
+                onChange={handleUpdate}
+                itemKey={selectedItem}
+              />
+            </div>
+          )}
+        </div>
+
+        {/* Р”РѕРґР°С‚РєРѕРІС– РїСЂР°РІРёР»Р° */}
+        <div className="rules-section-container">
+          <div className="rules-section-title">
+            <span>
+              вљ™пёЏ {t('settings.rulesTitle')} ({currentRules.length})
+            </span>
+          </div>
+
+          <div className="rules-cards-list">
+            {currentRules.map((rule, idx) => (
+              <RuleCardItem
+                key={rule.id}
+                rule={rule}
+                index={idx}
+                onNameChange={handleNameChange}
+                onRemoveRule={handleRemoveRule}
+                onConditionChange={handleConditionChange}
+                onRuleStyleUpdate={handleRuleStyleUpdate}
+              />
+            ))}
+
+            <button type="button" onClick={handleAddRule} className="rule-add-card-btn">
+              <span className="rule-add-icon">+</span>
+              <span className="rule-add-label">{t('settings.addRuleBtn')}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Editor\TagsTab.tsx ===
+
+import React, { useState, useMemo, useCallback } from 'react'
+import { useTranslation } from 'react-i18next'
+import { useStore, FilterTag } from '../../Store/useStore'
+import { toRgbaString } from '../../utils/filterGenerator'
+import { GLOBAL_RULES, getGlobalRuleById, getGlobalRuleLabel } from '../../utils/globalRulesConfig'
+import itemsDataRaw from '../../../../data/itemsDb.json'
+import { ItemRecord } from '../../types/Item'
+import './TagsTab.css'
+
+const allItems = itemsDataRaw as ItemRecord[]
+
+interface AddableItemOption {
+  id: string
+  displayName: string
+  metaLabel: string
+}
+
+export const TagsTab: React.FC = () => {
+  const { t } = useTranslation()
+  const {
+    tags = {},
+    setSelectedItem,
+    selectedItem,
+    createTag,
+    addItemToTag,
+    updateTagStyle,
+    renameTag,
+    deleteTag,
+    removeItemFromTag
+  } = useStore()
+
+  const [search, setSearch] = useState('')
+  const [selectedCategory, setSelectedCategory] = useState<string>('All')
+  const [selectedTagId, setSelectedTagId] = useState<string | null>(null)
+  const [editingTagId, setEditingTagId] = useState<string | null>(null)
+  const [editingName, setEditingName] = useState('')
+
+  const [isCreatingTag, setIsCreatingTag] = useState(false)
+  const [newTagName, setNewTagName] = useState('')
+  const [itemSearch, setItemSearch] = useState('')
+
+  const getDisplayItemName = useCallback(
+    (id: string): string => {
+      const globalRule = getGlobalRuleById(id)
+      return globalRule ? getGlobalRuleLabel(globalRule, t) : id
+    },
+    [t]
+  )
+
+  const categories = useMemo(() => {
+    const set = new Set<string>()
+    Object.values(tags || {}).forEach((tag) => {
+      if (tag.category) set.add(tag.category)
+    })
+    return ['All', ...Array.from(set).sort()]
+  }, [tags])
+
+  const filteredTags = useMemo(() => {
+    const q = search.toLowerCase()
+    return Object.values(tags || {}).filter((tag) => {
+      const matchesCategory = selectedCategory === 'All' || tag.category === selectedCategory
+      const matchesSearch =
+        tag.name.toLowerCase().includes(q) ||
+        tag.items.some(
+          (it) => it.toLowerCase().includes(q) || getDisplayItemName(it).toLowerCase().includes(q)
+        )
+
+      return matchesCategory && matchesSearch
+    })
+  }, [tags, selectedCategory, search, getDisplayItemName])
+
+  const activeTag: FilterTag | undefined = useMemo(() => {
+    if (selectedTagId && tags[selectedTagId]) {
+      return tags[selectedTagId]
+    }
+    return filteredTags[0]
+  }, [selectedTagId, tags, filteredTags])
+
+  const itemToTagName = useMemo(() => {
+    const map = new Map<string, string>()
+    Object.values(tags || {}).forEach((tag) => {
+      tag.items.forEach((itemId) => {
+        map.set(itemId, tag.name)
+      })
+    })
+    return map
+  }, [tags])
+
+  const addableItems = useMemo((): AddableItemOption[] => {
+    const q = itemSearch.trim().toLowerCase()
+    if (!q || !activeTag) return []
+
+    const existingSet = new Set(activeTag.items)
+    const results: AddableItemOption[] = []
+
+    // 1. РџРѕС€СѓРє СЃРµСЂРµРґ РіР»РѕР±Р°Р»СЊРЅРёС… РїСЂР°РІРёР»
+    for (const rule of GLOBAL_RULES) {
+      if (existingSet.has(rule.id)) continue
+      const label = getGlobalRuleLabel(rule, t)
+      if (label.toLowerCase().includes(q) || rule.rulePreview.toLowerCase().includes(q)) {
+        const otherTag = itemToTagName.get(rule.id)
+        results.push({
+          id: rule.id,
+          displayName: label,
+          metaLabel: otherTag ? `рџЏ·пёЏ ${otherTag}` : t('stashContainer.groupGeneral')
+        })
+        if (results.length >= 15) return results
+      }
+    }
+
+    // 2. РџРѕС€СѓРє СЃРµСЂРµРґ Р·РІРёС‡Р°Р№РЅРёС… РїСЂРµРґРјРµС‚С–РІ С–Р· itemsDb.json
+    for (const item of allItems) {
+      if (existingSet.has(item.id)) continue
+      const name = item.name || item.id
+      if (name.toLowerCase().includes(q)) {
+        const otherTag = itemToTagName.get(item.id)
+        const metaLabel = otherTag
+          ? `рџЏ·пёЏ ${otherTag}`
+          : item.group
+            ? `${item.group} вЂў ${item.categoryId}`
+            : item.categoryId
+
+        results.push({
+          id: item.id,
+          displayName: name,
+          metaLabel
+        })
+        if (results.length >= 15) break
+      }
+    }
+
+    return results
+  }, [itemSearch, activeTag, itemToTagName, t])
+
+  const handleCreateTag = (): void => {
+    const trimmed = newTagName.trim()
+    if (!trimmed) return
+
+    const newId = createTag(trimmed)
+    setSelectedCategory('All')
+    setSearch('')
+    setSelectedTagId(newId)
+    setNewTagName('')
+    setIsCreatingTag(false)
+  }
+
+  const handleStartRename = (tag: FilterTag): void => {
+    setEditingTagId(tag.id)
+    setEditingName(tag.name)
+  }
+
+  const handleFinishRename = (tagId: string): void => {
+    if (editingName.trim()) {
+      renameTag(tagId, editingName.trim())
+    }
+    setEditingTagId(null)
+  }
+
+  const handleDeleteTag = (tag: FilterTag): void => {
+    deleteTag(tag.id)
+    if (selectedTagId === tag.id) {
+      setSelectedTagId(null)
+    }
+  }
+
+  const handleAddItem = (itemId: string): void => {
+    if (!activeTag) return
+    addItemToTag(activeTag.id, itemId)
+    setItemSearch('')
+  }
+
+  return (
+    <div className="tiers-tab-container">
+      {/* Р›С–РІР° РєРѕР»РѕРЅРєР°: Р¤С–Р»СЊС‚СЂ РєР°С‚РµРіРѕСЂС–Р№, СЃС‚РІРѕСЂРµРЅРЅСЏ, РїРѕС€СѓРє С– СЃРїРёСЃРѕРє С‚РµРіС–РІ */}
+      <div className="tiers-list-column">
+        <div className="tiers-categories-bar">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              className={`tier-cat-pill ${selectedCategory === cat ? 'active' : ''}`}
+              onClick={() => setSelectedCategory(cat)}
+            >
+              {cat === 'All' ? t('tiersTab.categoryAll') : cat}
+            </button>
+          ))}
+        </div>
+
+        <div className="tiers-create-row">
+          {isCreatingTag ? (
+            <div className="tiers-create-form">
+              <input
+                type="text"
+                placeholder={t('tiersTab.newTagPlaceholder')}
+                value={newTagName}
+                onChange={(e) => setNewTagName(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') handleCreateTag()
+                  if (e.key === 'Escape') {
+                    setIsCreatingTag(false)
+                    setNewTagName('')
+                  }
+                }}
+                autoFocus
+                className="tiers-search-input"
+              />
+              <button type="button" onClick={handleCreateTag} className="tiers-create-confirm-btn">
+                вњ“
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsCreatingTag(false)
+                  setNewTagName('')
+                }}
+                className="tiers-create-cancel-btn"
+              >
+                вњ•
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setIsCreatingTag(true)}
+              className="tiers-create-btn"
+            >
+              + {t('tiersTab.createTagBtn')}
+            </button>
+          )}
+        </div>
+
+        <div className="tiers-search-box">
+          <input
+            type="text"
+            placeholder={t('tiersTab.searchPlaceholder')}
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="tiers-search-input"
+          />
+          <span className="tiers-counter">{filteredTags.length}</span>
+        </div>
+
+        <div className="tiers-scrollable-list">
+          {filteredTags.length === 0 ? (
+            <div className="tiers-empty-hint">{t('tiersTab.emptyCategory')}</div>
+          ) : (
+            filteredTags.map((tag) => {
+              const isSelected = activeTag?.id === tag.id
+              return (
+                <div
+                  key={tag.id}
+                  className={`tier-list-item ${isSelected ? 'active' : ''}`}
+                  onClick={() => {
+                    setSelectedTagId(tag.id)
+                    setItemSearch('')
+                  }}
+                >
+                  <div className="tier-item-info">
+                    <span className="tier-item-name">{tag.name}</span>
+                    <span className="tier-badge">
+                      {tag.items.length} {t('tiersTab.pcsShort')}
+                    </span>
+                  </div>
+                  {tag.style.hidden && (
+                    <span className="tier-hidden-mark" title={t('tiersTab.hiddenTooltip')}>
+                      рџ™€
+                    </span>
+                  )}
+                </div>
+              )
+            })
+          )}
+        </div>
+      </div>
+
+      {/* РџСЂР°РІР° РєРѕР»РѕРЅРєР°: Р”РµС‚Р°Р»С– РІРёР±СЂР°РЅРѕРіРѕ С‚РµРіСѓ */}
+      <div className="tiers-detail-column">
+        {activeTag ? (
+          <>
+            <div className="tier-detail-header">
+              <div className="tier-detail-title-row">
+                {editingTagId === activeTag.id ? (
+                  <input
+                    type="text"
+                    value={editingName}
+                    onChange={(e) => setEditingName(e.target.value)}
+                    onBlur={() => handleFinishRename(activeTag.id)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') handleFinishRename(activeTag.id)
+                      if (e.key === 'Escape') setEditingTagId(null)
+                    }}
+                    autoFocus
+                    className="rule-card-name-input"
+                  />
+                ) : (
+                  <h3
+                    onClick={() => handleStartRename(activeTag)}
+                    title={t('tiersTab.renameTagTooltip')}
+                  >
+                    рџЏ·пёЏ {activeTag.name} вњЏпёЏ
+                  </h3>
+                )}
+
+                <div className="tier-detail-actions">
+                  {activeTag.category && <span className="tier-cat-tag">{activeTag.category}</span>}
+
+                  <button
+                    type="button"
+                    className={`tier-visibility-btn ${activeTag.style.hidden ? 'is-hidden' : 'is-visible'}`}
+                    onClick={() =>
+                      updateTagStyle(activeTag.id, { hidden: !activeTag.style.hidden })
+                    }
+                  >
+                    {activeTag.style.hidden
+                      ? `рџ™€ ${t('tiersTab.statusHidden')}`
+                      : `рџ‘ЃпёЏ ${t('tiersTab.statusVisible')}`}
+                  </button>
+
+                  <button
+                    type="button"
+                    className="tier-delete-btn"
+                    onClick={() => handleDeleteTag(activeTag)}
+                    title={t('tiersTab.deleteTagTooltip')}
+                  >
+                    рџ—‘пёЏ {t('tiersTab.deleteTagTooltip')}
+                  </button>
+                </div>
+              </div>
+
+              {/* РџСЂРµРІ'СЋ */}
+              <div className="settings-preview-wrapper" style={{ margin: '8px 0' }}>
+                <div
+                  className="settings-preview-text"
+                  style={{
+                    color: toRgbaString(activeTag.style.textColor, {
+                      r: 255,
+                      g: 255,
+                      b: 255,
+                      a: 255
+                    }),
+                    backgroundColor: toRgbaString(activeTag.style.backgroundColor, {
+                      r: 0,
+                      g: 0,
+                      b: 0,
+                      a: 200
+                    }),
+                    border: `1.5px solid ${toRgbaString(activeTag.style.borderColor, { r: 120, g: 120, b: 120, a: 255 })}`,
+                    fontSize: `${(activeTag.style.fontSize ?? 32) * 0.6}px`
+                  }}
+                >
+                  {activeTag.items[0] ? getDisplayItemName(activeTag.items[0]) : activeTag.name}
+                </div>
+              </div>
+            </div>
+
+            {/* РџРѕС€СѓРє С– РґРѕРґР°РІР°РЅРЅСЏ РїСЂРµРґРјРµС‚С–РІ Сѓ С‚РµРі */}
+            <div className="tier-add-item-box">
+              <input
+                type="text"
+                placeholder={t('tiersTab.addItemPlaceholder')}
+                value={itemSearch}
+                onChange={(e) => setItemSearch(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && addableItems.length > 0) {
+                    handleAddItem(addableItems[0].id)
+                  }
+                  if (e.key === 'Escape') setItemSearch('')
+                }}
+                className="tiers-search-input"
+              />
+
+              {itemSearch.trim() && (
+                <div className="tier-add-item-dropdown">
+                  {addableItems.length === 0 ? (
+                    <div className="tier-add-item-empty">{t('tiersTab.noItemsFound')}</div>
+                  ) : (
+                    addableItems.map((option) => (
+                      <button
+                        key={option.id}
+                        type="button"
+                        className="tier-add-item-option"
+                        onClick={() => handleAddItem(option.id)}
+                      >
+                        <span className="tier-add-item-name">{option.displayName}</span>
+                        <span className="tier-add-item-meta">{option.metaLabel}</span>
+                      </button>
+                    ))
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* РЎРїРёСЃРѕРє РїСЂРµРґРјРµС‚С–РІ РїС–Рґ С†РёРј С‚РµРіРѕРј */}
+            <div className="tier-items-section">
+              <div className="tier-items-header">
+                <span>{t('tiersTab.itemsSectionHeader', { count: activeTag.items.length })}:</span>
+              </div>
+
+              <div className="tier-items-grid">
+                {activeTag.items.length === 0 ? (
+                  <div className="tiers-empty-hint">{t('tiersTab.emptyItemsHint')}</div>
+                ) : (
+                  activeTag.items.map((itemName) => {
+                    const displayName = getDisplayItemName(itemName)
+                    return (
+                      <div
+                        key={itemName}
+                        className={`tier-item-chip ${selectedItem === itemName ? 'selected' : ''}`}
+                      >
+                        <span
+                          className="tier-chip-label"
+                          onClick={() => setSelectedItem(itemName)}
+                          title={t('tiersTab.selectItemTooltip')}
+                        >
+                          {displayName}
+                        </span>
+                        <button
+                          type="button"
+                          className="tier-chip-remove"
+                          onClick={() => removeItemFromTag(activeTag.id, itemName)}
+                          title={t('tiersTab.removeItemFromTagTooltip', { item: displayName })}
+                        >
+                          Г—
+                        </button>
+                      </div>
+                    )
+                  })
+                )}
+              </div>
+            </div>
+          </>
+        ) : (
+          <div className="tiers-empty-hint">{t('tiersTab.emptySelectionHint')}</div>
+        )}
+      </div>
+    </div>
+  )
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Editor\Shared\SharedBeamEditor.tsx ===
+
+import React from 'react'
+import { useTranslation } from 'react-i18next'
+import { EffectColor } from '../../../Store/useStore'
+import { EFFECT_COLORS, EFFECT_COLOR_TRANSLATIONS } from '../../../constants/filterConstants'
+import { PoeBeamIcon } from '../PoeBeamIcon'
+
+interface SharedBeamEditorProps {
+  label: string
+  beam?: { color: EffectColor; temp?: boolean }
+  onChange: (val: { color: EffectColor; temp?: boolean } | undefined) => void
+  isOverrideMode?: boolean
+}
+
+export const SharedBeamEditor: React.FC<SharedBeamEditorProps> = ({
+  label,
+  beam,
+  onChange,
+  isOverrideMode
+}) => {
+  const { t } = useTranslation()
+  const isActive = !!beam
+  const containerStyle = isOverrideMode
+    ? {
+        backgroundColor: '#121215',
+        padding: '12px',
+        borderRadius: '6px',
+        border: '1px solid #262626'
+      }
+    : {}
+
+  return (
+    <div className="settings-block" style={containerStyle}>
+      <div className="settings-row-between" style={!isOverrideMode ? { marginBottom: 0 } : {}}>
+        {isOverrideMode ? (
+          <label
+            className="settings-checkbox-label"
+            style={{
+              fontSize: '14px',
+              color: isActive ? '#e5a93c' : '#ccc',
+              margin: 0,
+              width: '100%',
+              cursor: 'pointer'
+            }}
+          >
+            <input
+              type="checkbox"
+              checked={isActive}
+              onChange={(e) =>
+                onChange(e.target.checked ? { color: 'Red', temp: false } : undefined)
+              }
+              className="settings-checkbox-green"
+            />
+            {label}
+          </label>
+        ) : (
+          <>
+            <span className="settings-block-title" style={{ marginBottom: 0 }}>
+              {label}
+            </span>
+            <input
+              type="checkbox"
+              checked={isActive}
+              onChange={(e) =>
+                onChange(e.target.checked ? { color: 'Red', temp: false } : undefined)
+              }
+              className="settings-checkbox"
+            />
+          </>
+        )}
+      </div>
+
+      {isActive && beam && (
+        <div className="settings-preview-card" style={isOverrideMode ? { marginTop: '12px' } : {}}>
+          <div className="settings-preview-controls">
+            <div className="settings-control-row">
+              <span className="settings-control-label">{t('sharedBeam.color')}</span>
+              <select
+                value={beam.color}
+                onChange={(e) => onChange({ ...beam, color: e.target.value as EffectColor })}
+                className="settings-select"
+              >
+                {EFFECT_COLORS.map((c) => (
+                  <option key={c} value={c}>
+                    {EFFECT_COLOR_TRANSLATIONS[c]}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="settings-control-row">
+              <span className="settings-control-label">{t('sharedBeam.style')}</span>
+              <label className="settings-checkbox-label-small" style={{ margin: 0 }}>
+                <input
+                  type="checkbox"
+                  checked={beam.temp ?? false}
+                  onChange={(e) => onChange({ ...beam, temp: e.target.checked })}
+                  className="settings-checkbox"
+                />
+                {t('sharedBeam.temp')}
+              </label>
+            </div>
+          </div>
+          <div className="settings-preview-box">
+            <PoeBeamIcon color={beam.color} />
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Editor\Shared\SharedColorPicker.tsx ===
+
+import React, { useState, useRef, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Color } from '../../../Store/useStore'
+import { rgbToHex, hexToRgb } from '@renderer/utils/filterGenerator'
+
+interface SharedColorPickerProps {
+  label: string
+  color?: Color
+  onChange: (c: Color | undefined) => void
+  onPreviewChange?: (c: Color) => void
+  isOverrideMode?: boolean
+}
+
+export const SharedColorPicker: React.FC<SharedColorPickerProps> = ({
+  label,
+  color,
+  onChange,
+  onPreviewChange,
+  isOverrideMode
+}) => {
+  const { t } = useTranslation()
+  const isActive = isOverrideMode ? !!color : true
+  const safeColor = color || { r: 255, g: 255, b: 255, a: 255 }
+  const hexColor = rgbToHex(safeColor.r, safeColor.g, safeColor.b)
+  const incomingAlpha = safeColor.a ?? 255
+
+  const [localHex, setLocalHex] = useState(hexColor)
+  const [prevHex, setPrevHex] = useState(hexColor)
+  const [localAlpha, setLocalAlpha] = useState(incomingAlpha)
+  const [prevAlpha, setPrevAlpha] = useState(incomingAlpha)
+
+  const commitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  if (hexColor !== prevHex) {
+    setPrevHex(hexColor)
+    setLocalHex(hexColor)
+  }
+
+  if (incomingAlpha !== prevAlpha) {
+    setPrevAlpha(incomingAlpha)
+    setLocalAlpha(incomingAlpha)
+  }
+
+  useEffect(() => {
+    return () => {
+      if (commitTimerRef.current) {
+        clearTimeout(commitTimerRef.current)
+      }
+    }
+  }, [])
+
+  const commitColor = (hex: string, alpha: number): void => {
+    if (commitTimerRef.current) {
+      clearTimeout(commitTimerRef.current)
+      commitTimerRef.current = null
+    }
+    const { r, g, b } = hexToRgb(hex)
+    if (r !== safeColor.r || g !== safeColor.g || b !== safeColor.b || alpha !== safeColor.a) {
+      onChange({ r, g, b, a: alpha })
+    }
+  }
+
+  const handleAlphaCommit = (): void => {
+    commitColor(localHex, localAlpha)
+  }
+
+  return (
+    <div className={`compact-color-card ${!isActive ? 'inactive' : ''}`}>
+      <div className="compact-color-card-header">
+        {isOverrideMode ? (
+          <label
+            className="settings-checkbox-label"
+            style={{ margin: 0, fontSize: '12px', color: isActive ? '#e5a93c' : '#888' }}
+          >
+            <input
+              type="checkbox"
+              checked={isActive}
+              onChange={(e) => (e.target.checked ? onChange(safeColor) : onChange(undefined))}
+              className="settings-checkbox-green"
+            />
+            {label}
+          </label>
+        ) : (
+          <span className="compact-color-card-title">{label}</span>
+        )}
+      </div>
+
+      {isActive && (
+        <div className="compact-color-card-body">
+          <input
+            type="color"
+            value={localHex}
+            onChange={(e) => {
+              const nextHex = e.target.value
+              setLocalHex(nextHex)
+              const { r, g, b } = hexToRgb(nextHex)
+              onPreviewChange?.({ r, g, b, a: localAlpha })
+
+              if (commitTimerRef.current) {
+                clearTimeout(commitTimerRef.current)
+              }
+              commitTimerRef.current = setTimeout(() => {
+                commitTimerRef.current = null
+                onChange({ r, g, b, a: localAlpha })
+              }, 120)
+            }}
+            onBlur={(e) => commitColor(e.target.value, localAlpha)}
+            className="compact-color-input"
+            title={t('sharedColorPicker.pickColorTooltip')}
+          />
+
+          <div className="compact-alpha-group" title={t('sharedColorPicker.alphaTooltip')}>
+            <span className="compact-alpha-icon">О±</span>
+            <input
+              type="range"
+              min="0"
+              max="255"
+              value={localAlpha}
+              onChange={(e) => {
+                const nextAlpha = Number(e.target.value)
+                setLocalAlpha(nextAlpha)
+                const { r, g, b } = hexToRgb(localHex)
+                onPreviewChange?.({ r, g, b, a: nextAlpha })
+              }}
+              onMouseUp={handleAlphaCommit}
+              onTouchEnd={handleAlphaCommit}
+              onKeyUp={handleAlphaCommit}
+              className="compact-alpha-slider"
+            />
+            <span className="compact-alpha-val">{localAlpha}</span>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Editor\Shared\SharedMinimapEditor.tsx ===
+
+import React from 'react'
+import { useTranslation } from 'react-i18next'
+import { MinimapColor, MinimapShape } from '../../../Store/useStore'
+import {
+  MINIMAP_COLORS,
+  MINIMAP_SHAPES,
+  ICON_COLOR_TRANSLATIONS,
+  SHAPE_TRANSLATIONS
+} from '../../../constants/filterConstants'
+import { PoeMinimapIcon } from '../PoeMinimapIcon'
+
+interface SharedMinimapEditorProps {
+  label: string
+  icon?: { size: 0 | 1 | 2; color: MinimapColor; shape: MinimapShape }
+  onChange: (val: { size: 0 | 1 | 2; color: MinimapColor; shape: MinimapShape } | undefined) => void
+  isOverrideMode?: boolean
+}
+
+export const SharedMinimapEditor: React.FC<SharedMinimapEditorProps> = ({
+  label,
+  icon,
+  onChange,
+  isOverrideMode
+}) => {
+  const { t } = useTranslation()
+  const isActive = !!icon
+  const containerStyle = isOverrideMode
+    ? {
+        backgroundColor: '#121215',
+        padding: '12px',
+        borderRadius: '6px',
+        border: '1px solid #262626'
+      }
+    : {}
+
+  return (
+    <div className="settings-block" style={containerStyle}>
+      <div className="settings-row-between" style={!isOverrideMode ? { marginBottom: 0 } : {}}>
+        {isOverrideMode ? (
+          <label
+            className="settings-checkbox-label"
+            style={{
+              fontSize: '14px',
+              color: isActive ? '#e5a93c' : '#ccc',
+              margin: 0,
+              width: '100%',
+              cursor: 'pointer'
+            }}
+          >
+            <input
+              type="checkbox"
+              checked={isActive}
+              onChange={(e) =>
+                onChange(e.target.checked ? { size: 0, color: 'Red', shape: 'Star' } : undefined)
+              }
+              className="settings-checkbox-green"
+            />
+            {label}
+          </label>
+        ) : (
+          <>
+            <span className="settings-block-title" style={{ marginBottom: 0 }}>
+              {label}
+            </span>
+            <input
+              type="checkbox"
+              checked={isActive}
+              onChange={(e) =>
+                onChange(e.target.checked ? { size: 0, color: 'Red', shape: 'Star' } : undefined)
+              }
+              className="settings-checkbox"
+            />
+          </>
+        )}
+      </div>
+
+      {isActive && icon && (
+        <div className="settings-preview-card" style={isOverrideMode ? { marginTop: '12px' } : {}}>
+          <div className="settings-preview-controls">
+            <div className="settings-control-row">
+              <span className="settings-control-label">{t('sharedMinimap.size')}</span>
+              <select
+                value={icon.size}
+                onChange={(e) => onChange({ ...icon, size: Number(e.target.value) as 0 | 1 | 2 })}
+                className="settings-select"
+              >
+                <option value={0}>{t('sharedMinimap.sizeLarge')}</option>
+                <option value={1}>{t('sharedMinimap.sizeMedium')}</option>
+                <option value={2}>{t('sharedMinimap.sizeSmall')}</option>
+              </select>
+            </div>
+            <div className="settings-control-row">
+              <span className="settings-control-label">{t('sharedMinimap.color')}</span>
+              <select
+                value={icon.color}
+                onChange={(e) => onChange({ ...icon, color: e.target.value as MinimapColor })}
+                className="settings-select"
+              >
+                {MINIMAP_COLORS.map((c) => (
+                  <option key={c} value={c}>
+                    {ICON_COLOR_TRANSLATIONS[c]}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="settings-control-row">
+              <span className="settings-control-label">{t('sharedMinimap.shape')}</span>
+              <select
+                value={icon.shape}
+                onChange={(e) => onChange({ ...icon, shape: e.target.value as MinimapShape })}
+                className="settings-select"
+              >
+                {MINIMAP_SHAPES.map((s) => (
+                  <option key={s} value={s}>
+                    {SHAPE_TRANSLATIONS[s]}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+          <div className="settings-preview-box">
+            <PoeMinimapIcon shape={icon.shape} color={icon.color} size={icon.size} />
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Editor\Shared\SharedSoundEditor.tsx ===
+
+import React, { useState, useEffect, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
+import { ItemStyle } from '../../../Store/useStore'
+import { soundService } from '../../../utils/audioService'
+
+interface AlertSoundConfig {
+  id: number
+  volume: number
+}
+
+interface CustomSoundConfig {
+  soundFile: string
+  soundDataUrl?: string
+  volume: number
+  optional?: boolean
+}
+
+const customSoundFileCache: Record<string, string> = {}
+const previousSoundSettings: Record<
+  string,
+  { custom?: CustomSoundConfig; builtin?: AlertSoundConfig }
+> = {}
+
+interface SharedSoundEditorProps {
+  alertSound?: AlertSoundConfig
+  customSound?: CustomSoundConfig
+  enableDropSound?: boolean
+  onChange: (updates: Partial<ItemStyle>) => void
+  isOverrideMode?: boolean
+  itemKey: string
+}
+
+export const SharedSoundEditor: React.FC<SharedSoundEditorProps> = ({
+  alertSound,
+  customSound,
+  enableDropSound,
+  onChange,
+  isOverrideMode,
+  itemKey
+}) => {
+  const { t } = useTranslation()
+  const soundInputRef = useRef<HTMLInputElement | null>(null)
+  const fileInputRef = useRef<HTMLInputElement | null>(null)
+
+  const [soundMode, setSoundMode] = useState<'builtin' | 'custom'>(
+    customSound ? 'custom' : 'builtin'
+  )
+  const [prevItemKey, setPrevItemKey] = useState(itemKey)
+
+  if (itemKey !== prevItemKey) {
+    setPrevItemKey(itemKey)
+    setSoundMode(customSound ? 'custom' : 'builtin')
+  }
+
+  useEffect(() => {
+    if (customSound)
+      previousSoundSettings[itemKey] = { ...previousSoundSettings[itemKey], custom: customSound }
+    if (alertSound)
+      previousSoundSettings[itemKey] = { ...previousSoundSettings[itemKey], builtin: alertSound }
+  }, [itemKey, customSound, alertSound])
+
+  // Scroll listener for volume inputs
+  useEffect(() => {
+    const el = soundInputRef.current
+    if (!el || !alertSound || soundMode !== 'builtin') return
+    const handleWheelNative = (e: WheelEvent): void => {
+      e.preventDefault()
+      const delta = e.deltaY < 0 ? 1 : -1
+      const currentId = alertSound.id ?? 1
+      onChange({ alertSound: { ...alertSound, id: Math.max(1, Math.min(16, currentId + delta)) } })
+    }
+    el.addEventListener('wheel', handleWheelNative, { passive: false })
+    return () => el.removeEventListener('wheel', handleWheelNative)
+  }, [alertSound, soundMode, onChange])
+
+  const hasAnySound = !!(alertSound || customSound)
+
+  const handleSoundCheckbox = (enabled: boolean): void => {
+    if (!enabled) {
+      onChange({ alertSound: undefined, customSound: undefined })
+    } else {
+      if (soundMode === 'builtin') {
+        onChange({
+          alertSound: previousSoundSettings[itemKey]?.builtin || { id: 1, volume: 300 },
+          customSound: undefined
+        })
+      } else {
+        const fallbackCustom = previousSoundSettings[itemKey]?.custom || {
+          soundFile: 'sound.mp3',
+          volume: 300,
+          optional: false
+        }
+        if (!fallbackCustom.soundDataUrl && customSoundFileCache[fallbackCustom.soundFile]) {
+          fallbackCustom.soundDataUrl = customSoundFileCache[fallbackCustom.soundFile]
+        }
+        onChange({ customSound: fallbackCustom, alertSound: undefined })
+      }
+    }
+  }
+
+  const handleModeSwitch = (mode: 'builtin' | 'custom'): void => {
+    setSoundMode(mode)
+    if (!hasAnySound) return
+    if (mode === 'builtin') {
+      const vol = customSound?.volume ?? 300
+      onChange({
+        alertSound: previousSoundSettings[itemKey]?.builtin || { id: 1, volume: vol },
+        customSound: undefined
+      })
+    } else {
+      const vol = alertSound?.volume ?? 300
+      const fallbackCustom = previousSoundSettings[itemKey]?.custom || {
+        soundFile: 'sound.mp3',
+        volume: vol,
+        optional: false
+      }
+      if (
+        !fallbackCustom.soundDataUrl &&
+        fallbackCustom.soundFile &&
+        customSoundFileCache[fallbackCustom.soundFile]
+      ) {
+        fallbackCustom.soundDataUrl = customSoundFileCache[fallbackCustom.soundFile]
+      }
+      onChange({ customSound: fallbackCustom, alertSound: undefined })
+    }
+  }
+
+  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>): void => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    const reader = new FileReader()
+    reader.onload = (event) => {
+      const dataUrl = event.target?.result as string
+      customSoundFileCache[file.name] = dataUrl
+      const updatedCustomSound = {
+        soundFile: file.name,
+        soundDataUrl: dataUrl,
+        volume: customSound?.volume ?? 300,
+        optional: customSound?.optional ?? false
+      }
+      previousSoundSettings[itemKey] = {
+        ...previousSoundSettings[itemKey],
+        custom: updatedCustomSound
+      }
+      onChange({ customSound: updatedCustomSound, alertSound: undefined })
+    }
+    reader.readAsDataURL(file)
+    e.target.value = ''
+  }
+
+  const blockStyle = isOverrideMode
+    ? {
+        backgroundColor: '#121215',
+        padding: '12px',
+        borderRadius: '6px',
+        border: '1px solid #262626',
+        marginBottom: '16px'
+      }
+    : { marginBottom: '16px' }
+
+  return (
+    <>
+      <div className="settings-block" style={blockStyle}>
+        <div className="settings-row-between" style={!isOverrideMode ? { marginBottom: 0 } : {}}>
+          {isOverrideMode ? (
+            <label
+              className="settings-checkbox-label"
+              style={{
+                fontSize: '14px',
+                color: hasAnySound ? '#e5a93c' : '#ccc',
+                margin: 0,
+                width: '100%',
+                cursor: 'pointer'
+              }}
+            >
+              <input
+                type="checkbox"
+                checked={hasAnySound}
+                onChange={(e) => handleSoundCheckbox(e.target.checked)}
+                className="settings-checkbox-green"
+              />
+              {t('sharedSound.changeAlertSound')}
+            </label>
+          ) : (
+            <>
+              <span className="settings-block-title" style={{ marginBottom: 0 }}>
+                {t('sharedSound.alertSoundTitle')}
+              </span>
+              <input
+                type="checkbox"
+                checked={hasAnySound}
+                onChange={(e) => handleSoundCheckbox(e.target.checked)}
+                className="settings-checkbox"
+              />
+            </>
+          )}
+        </div>
+
+        {hasAnySound && (
+          <div className="settings-sound-group" style={isOverrideMode ? { marginTop: '12px' } : {}}>
+            <div className="settings-sound-mode-toggle">
+              <button
+                type="button"
+                className={`settings-sound-mode-btn ${soundMode === 'builtin' ? 'settings-sound-mode-btn-active' : ''}`}
+                onClick={() => handleModeSwitch('builtin')}
+              >
+                {t('sharedSound.modeBuiltin')}
+              </button>
+              <button
+                type="button"
+                className={`settings-sound-mode-btn ${soundMode === 'custom' ? 'settings-sound-mode-btn-active' : ''}`}
+                onClick={() => handleModeSwitch('custom')}
+              >
+                {t('sharedSound.modeCustom')}
+              </button>
+            </div>
+
+            {soundMode === 'builtin' && alertSound && (
+              <>
+                <div className="settings-sound-row">
+                  <span className="settings-sound-label">{t('sharedSound.soundNumber')}</span>
+                  <input
+                    ref={soundInputRef}
+                    type="number"
+                    min="1"
+                    max="16"
+                    value={alertSound.id}
+                    onChange={(e) =>
+                      onChange({
+                        alertSound: {
+                          ...alertSound,
+                          id: Math.max(1, Math.min(16, Number(e.target.value)))
+                        }
+                      })
+                    }
+                    className="settings-select settings-sound-input"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => soundService.playAlertSound(alertSound.id, alertSound.volume)}
+                    className="settings-select settings-sound-btn"
+                  >
+                    рџ”Љ {t('sharedSound.testBtn')}
+                  </button>
+                </div>
+                <div className="settings-sound-row">
+                  <span className="settings-sound-label">{t('sharedSound.volume')}</span>
+                  <input
+                    type="range"
+                    min="0"
+                    max="300"
+                    value={alertSound.volume}
+                    onChange={(e) =>
+                      onChange({ alertSound: { ...alertSound, volume: Number(e.target.value) } })
+                    }
+                    className="settings-range-flex"
+                  />
+                  <span className="settings-value-display" style={{ width: '35px' }}>
+                    {alertSound.volume}
+                  </span>
+                </div>
+              </>
+            )}
+
+            {soundMode === 'custom' && customSound && (
+              <>
+                <div className="settings-sound-row">
+                  <input
+                    type="file"
+                    ref={fileInputRef}
+                    accept=".mp3,.wav,.ogg,audio/*"
+                    style={{ display: 'none' }}
+                    onChange={handleFileUpload}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="settings-select settings-sound-btn"
+                  >
+                    рџ“Ѓ {t('sharedSound.chooseFileBtn')}
+                  </button>
+                  <span className="settings-file-name" title={customSound.soundFile}>
+                    {customSound.soundFile}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const dataUrl =
+                        customSound.soundDataUrl || customSoundFileCache[customSound.soundFile]
+                      if (dataUrl) soundService.playCustomSound(dataUrl, customSound.volume)
+                      else
+                        alert(t('sharedSound.fileNotLoadedAlert', { file: customSound.soundFile }))
+                    }}
+                    className="settings-select settings-sound-btn"
+                  >
+                    рџ”Љ {t('sharedSound.testBtn')}
+                  </button>
+                </div>
+                <div className="settings-sound-row">
+                  <span className="settings-sound-label">{t('sharedSound.volume')}</span>
+                  <input
+                    type="range"
+                    min="0"
+                    max="300"
+                    value={customSound.volume}
+                    onChange={(e) =>
+                      onChange({ customSound: { ...customSound, volume: Number(e.target.value) } })
+                    }
+                    className="settings-range-flex"
+                  />
+                  <span className="settings-value-display" style={{ width: '35px' }}>
+                    {customSound.volume}
+                  </span>
+                </div>
+                <div className="settings-sub-row" style={{ borderTop: 'none', paddingTop: 0 }}>
+                  <input
+                    id={`opt-snd-${itemKey}`}
+                    type="checkbox"
+                    checked={customSound.optional ?? false}
+                    onChange={(e) =>
+                      onChange({ customSound: { ...customSound, optional: e.target.checked } })
+                    }
+                    className="settings-checkbox-sub"
+                  />
+                  <label
+                    htmlFor={`opt-snd-${itemKey}`}
+                    style={{ display: 'flex', alignItems: 'center', cursor: 'pointer' }}
+                  >
+                    <span style={{ fontSize: '13px', color: '#b0b0b0' }}>
+                      {t('sharedSound.optional')}
+                    </span>
+                  </label>
+                </div>
+              </>
+            )}
+          </div>
+        )}
+      </div>
+
+      <div
+        className="settings-block"
+        style={
+          isOverrideMode
+            ? {
+                backgroundColor: '#121215',
+                padding: '12px',
+                borderRadius: '6px',
+                border: '1px solid #262626'
+              }
+            : {}
+        }
+      >
+        <div className="settings-row-between">
+          {isOverrideMode ? (
+            <label
+              className="settings-checkbox-label"
+              style={{
+                fontSize: '14px',
+                color: enableDropSound !== undefined ? '#e5a93c' : '#ccc',
+                margin: 0,
+                width: '100%',
+                cursor: 'pointer'
+              }}
+            >
+              <input
+                type="checkbox"
+                checked={enableDropSound !== undefined}
+                onChange={(e) => onChange({ enableDropSound: e.target.checked ? true : undefined })}
+                className="settings-checkbox-green"
+              />
+              {t('sharedSound.changeDropSound')}
+            </label>
+          ) : (
+            <label
+              className="settings-checkbox-label"
+              style={{ fontSize: '13px', color: '#b0b0b0', width: '100%', cursor: 'pointer' }}
+            >
+              <input
+                type="checkbox"
+                checked={enableDropSound ?? true}
+                onChange={(e) => onChange({ enableDropSound: e.target.checked })}
+                className="settings-checkbox-sub"
+              />
+              <span style={{ marginLeft: '4px' }}>{t('sharedSound.dropSound')}</span>
+              <div className="settings-tooltip-container">
+                <span className="settings-tooltip-icon">?</span>
+                <div className="settings-tooltip-text">{t('sharedSound.dropSoundTooltip')}</div>
+              </div>
+            </label>
+          )}
+        </div>
+
+        {isOverrideMode && enableDropSound !== undefined && (
+          <div style={{ marginTop: '12px', paddingLeft: '28px' }}>
+            <label
+              className="settings-checkbox-label"
+              style={{ fontSize: '14px', margin: 0, cursor: 'pointer' }}
+            >
+              <input
+                type="checkbox"
+                checked={enableDropSound}
+                onChange={(e) => onChange({ enableDropSound: e.target.checked })}
+                className="settings-checkbox-green"
+              />
+              {t('sharedSound.enableDefaultDropSound')}
+            </label>
+          </div>
+        )}
+      </div>
+    </>
+  )
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\ItemToolTip\ItemTooltip.tsx ===
+
+import React, { useLayoutEffect, useEffect, useRef, useCallback } from 'react'
+import { createPortal } from 'react-dom'
+import './ItemTooltip.css'
+import { HIGHLIGHT_REGEX, getLabelColor } from './TooltipConfigs'
+
+export interface ItemTooltipData {
+  description?: string
+}
+
+export interface ItemTooltipProps {
+  name: string
+  group?: string
+  categoryId?: string
+  isUnique?: boolean
+  tooltip?: ItemTooltipData
+  mousePos: { x: number; y: number }
+}
+
+// ============================================================================
+// РљРћРњРџРћРќР•РќРў Р¤РћР РњРђРўРЈР’РђРќРќРЇ
+// ============================================================================
+interface FormattedTooltipProps {
+  text: string
+  isUnique: boolean
+  categoryId?: string
+}
+
+const FormattedTooltipDescriptionComponent: React.FC<FormattedTooltipProps> = ({ text }) => {
+  // 1. РЎРєР»РµСЋС”РјРѕ Requires, РўР†Р›Р¬РљР СЏРєС‰Рѕ РЅР°СЃС‚СѓРїРЅРёР№ СЂСЏРґРѕРє РїРѕС‡РёРЅР°С”С‚СЊСЃСЏ Р· С†РёС„СЂРё Р°С‚СЂРёР±СѓС‚Р° (РЅР°РїСЂРёРєР»Р°Рґ "7 Str, 7 Dex")
+  const normalizedText = text.replace(
+    /(Requires:[^\n]+)\n\s*([0-9]+\s*(?:Str|Dex|Int)\b[^\n]*)/gi,
+    '$1, $2'
+  )
+
+  // 2. Р РѕР·Р±РёРІР°С”РјРѕ С‚РµРєСЃС‚ РЅР° СЃРµРєС†С–С— Bonded
+  const splitByBonded = normalizedText.split(/(?=Bonded\s*:)/i)
+
+  const mainText = splitByBonded[0]?.trim()
+  const bondedText =
+    splitByBonded.length > 1
+      ? splitByBonded
+          .slice(1)
+          .join(' ')
+          .replace(/Bonded\s*:/i, '')
+          .trim()
+      : null
+
+  // Р¤СѓРЅРєС†С–СЏ РґР»СЏ СЂРµРЅРґРµСЂРёРЅРіСѓ РѕРґРЅРѕРіРѕ СЂСЏРґРєР° С‚РµРєСЃС‚Сѓ
+  const renderLine = (line: string, index: number, isBondedSection: boolean): React.ReactNode => {
+    const trimmedLine = line.trim()
+    if (!trimmedLine) return null
+
+    const isRequires = trimmedLine.startsWith('Requires:')
+    const isVarMarker = trimmedLine.startsWith('рџ”№')
+    const isVariation = trimmedLine.startsWith('вЂў')
+    const isBaseProperty =
+      /^(Armour|Evasion Rating|Energy Shield|Block Chance|Physical Damage|Fire Damage|Cold Damage|Lightning Damage|Chaos Damage|Critical Hit Chance|Attacks per Second|Reload Time):/i.test(
+        trimmedLine
+      )
+
+    // РЎРџР•Р¦Р†РђР›Р¬РќРР™ Р Р•РќР”Р•Р  Р”Р›РЇ Р РЇР”РљРђ REQUIRES (Р· РєРѕР»СЊРѕСЂР°РјРё Р°С‚СЂРёР±СѓС‚С–РІ)
+    if (isRequires) {
+      const parts = trimmedLine.split(/(Str|Dex|Int)/g)
+      const formattedRequires = parts.map((part, i) => {
+        if (part === 'Str')
+          return (
+            <span key={i} style={{ color: '#d15353' }}>
+              {part}
+            </span>
+          )
+        if (part === 'Dex')
+          return (
+            <span key={i} style={{ color: '#74b254' }}>
+              {part}
+            </span>
+          )
+        if (part === 'Int')
+          return (
+            <span key={i} style={{ color: '#3a62a7' }}>
+              {part}
+            </span>
+          )
+        return <React.Fragment key={i}>{part}</React.Fragment>
+      })
+      return (
+        <div
+          key={index}
+          style={{ color: 'rgba(255, 255, 255, 0.35)', fontSize: '1.0em', whiteSpace: 'pre-line' }}
+        >
+          {formattedRequires}
+        </div>
+      )
+    }
+
+    // РЎРџР•Р¦Р†РђР›Р¬РќРР™ Р Р•РќР”Р•Р  Р”Р›РЇ Р‘РђР—РћР’РРҐ Р’Р›РђРЎРўРР’РћРЎРўР•Р™ (Armour, Evasion, Shield С‚РѕС‰Рѕ)
+    const basePropertyMatch = trimmedLine.match(
+      /^(Armour|Evasion Rating|Energy Shield|Block Chance|Spirit|Physical Damage|Fire Damage|Cold Damage|Lightning Damage|Chaos Damage|Critical Hit Chance|Attacks per Second|Reload Time)\s*:\s*([+-]?(?:\(?\s*\d+(?:\.\d+)?\s*[вЂ”вЂ“-]\s*\d+(?:\.\d+)?\s*\)?|\d+(?:\.\d+)?)\s*%?)$/i
+    )
+
+    if (basePropertyMatch) {
+      const [, label, value] = basePropertyMatch
+      return (
+        <div key={index} style={{ fontSize: '1.0em', whiteSpace: 'pre-line' }}>
+          <span style={{ color: '#e5a93c', fontWeight: 600 }}>{label}: </span>
+          <span style={{ color: '#ffffff' }}>{value}</span>
+        </div>
+      )
+    }
+
+    // Р›РћР“Р†РљРђ Р”Р›РЇ Р’РЎР†РҐ Р†РќРЁРРҐ Р РЇР”РљР†Р’
+    let textColor: string | undefined = undefined
+    if (isVarMarker) textColor = '#a38d6d'
+    else if (isBaseProperty) textColor = '#8888ff'
+
+    // Р¤СѓРЅРєС†С–СЏ РїС–РґСЃРІС–С‡СѓРІР°РЅРЅСЏ РєР»СЋС‡РѕРІРёС… СЃР»С–РІ РІ РјРµР¶Р°С… СЂСЏРґРєР°
+    const renderLineWithHighlight = (str: string): React.ReactNode => {
+      if (!str) return str
+      const parts = str.split(HIGHLIGHT_REGEX)
+      if (parts.length === 1) return str
+
+      return parts.map((part, i) => {
+        if (i % 2 === 1) {
+          return (
+            <span
+              key={i}
+              style={{ color: getLabelColor(part), fontWeight: 600, marginRight: '4px' }}
+            >
+              {part}
+            </span>
+          )
+        }
+        return <React.Fragment key={i}>{part}</React.Fragment>
+      })
+    }
+
+    return (
+      <div
+        key={index}
+        style={{
+          color: textColor,
+          fontSize: isBaseProperty ? '1.0em' : undefined,
+          fontStyle: isBondedSection ? 'italic' : 'normal',
+          marginLeft: isVariation ? '12px' : '0px',
+          marginTop: isVarMarker ? '10px' : '0px',
+          fontWeight: isVarMarker ? 'bold' : 'normal',
+          opacity: isVariation ? 0.9 : 1,
+          filter: isBondedSection ? 'brightness(0.85)' : 'none',
+          whiteSpace: 'pre-line'
+        }}
+      >
+        {renderLineWithHighlight(trimmedLine)}
+      </div>
+    )
+  }
+
+  return (
+    <div className="tooltip-description-text">
+      {mainText && (
+        <div className="poe-tooltip-intro">
+          {mainText.split('\n').map((line, idx) => renderLine(line, idx, false))}
+        </div>
+      )}
+
+      {bondedText && (
+        <div
+          className="poe-tooltip-bonded-section"
+          style={{
+            marginTop: '12px',
+            paddingTop: '10px',
+            borderTop: '1px solid rgba(255, 255, 255, 0.1)',
+            opacity: 0.7
+          }}
+        >
+          <div
+            className="poe-tooltip-bonded-title"
+            style={{
+              color: '#e5a93c',
+              textAlign: 'center',
+              marginBottom: '6px',
+              fontWeight: 'bold'
+            }}
+          >
+            Bonded:
+          </div>
+
+          <div className="poe-tooltip-intro">
+            {bondedText.split('\n').map((line, idx) => renderLine(line, idx, true))}
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+export const FormattedTooltipDescription = React.memo(FormattedTooltipDescriptionComponent)
+
+// ============================================================================
+// Р“РћР›РћР’РќРР™ РљРћРњРџРћРќР•РќРў
+// ============================================================================
+export const ItemTooltip: React.FC<ItemTooltipProps> = ({
+  name,
+  group,
+  categoryId,
+  isUnique,
+  tooltip,
+  mousePos
+}) => {
+  const tooltipRef = useRef<HTMLDivElement>(null)
+  const isItemUnique = isUnique ?? (group ? group.toLowerCase().includes('unique') : false)
+
+  const updatePosition = useCallback((clientX: number, clientY: number): void => {
+    const el = tooltipRef.current
+    if (!el) return
+
+    const { offsetWidth, offsetHeight } = el
+    const padding = 12
+
+    let targetX = clientX + 16
+    let targetY = clientY + 16
+
+    if (targetX + offsetWidth > window.innerWidth - padding) {
+      targetX = clientX - offsetWidth - 12
+    }
+    if (targetY + offsetHeight > window.innerHeight - padding) {
+      targetY = window.innerHeight - offsetHeight - padding
+    }
+    if (targetY < padding) targetY = padding
+
+    el.style.left = `${targetX}px`
+    el.style.top = `${targetY}px`
+  }, [])
+
+  useLayoutEffect(() => {
+    updatePosition(mousePos.x, mousePos.y)
+  }, [mousePos, updatePosition])
+
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent): void => {
+      updatePosition(e.clientX, e.clientY)
+    }
+
+    const handleWheel = (e: WheelEvent): void => {
+      const scrollableBody = tooltipRef.current?.querySelector('.poe-item-tooltip-body')
+
+      if (scrollableBody) {
+        const canScroll = scrollableBody.scrollHeight > scrollableBody.clientHeight
+        if (canScroll) {
+          e.preventDefault()
+          scrollableBody.scrollTop += e.deltaY
+        }
+      }
+    }
+
+    window.addEventListener('mousemove', handleMouseMove, { passive: true })
+    window.addEventListener('wheel', handleWheel, { passive: false })
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove)
+      window.removeEventListener('wheel', handleWheel)
+    }
+  }, [updatePosition])
+
+  if (typeof document === 'undefined') return null
+
+  return createPortal(
+    <div
+      ref={tooltipRef}
+      className={`poe-item-tooltip ${isItemUnique ? 'poe-item-tooltip--unique' : ''}`}
+      style={{
+        left: `${mousePos.x + 16}px`,
+        top: `${mousePos.y + 16}px`
+      }}
+    >
+      <div className="poe-item-tooltip-header">
+        <span className="poe-item-tooltip-title">{name}</span>
+      </div>
+
+      {tooltip?.description && (
+        <div className="poe-item-tooltip-body">
+          <FormattedTooltipDescription
+            text={tooltip.description}
+            isUnique={isItemUnique}
+            categoryId={categoryId}
+          />
+        </div>
+      )}
+    </div>,
+    document.body
+  )
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Stash\Slot.tsx ===
+
+import React, { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { ItemTooltip, ItemTooltipData } from '../ItemToolTip/ItemTooltip'
+import './Slot.css'
+
+interface SlotProps {
+  id: string
+  group?: string
+  categoryId?: string
+  width?: number
+  height?: number
+  tier?: string
+  iconUrl?: string
+  isSelected?: boolean
+  isSameTier?: boolean
+  isHidden?: boolean
+  tooltip?: ItemTooltipData
+  onClick?: (id: string, e: React.MouseEvent<HTMLDivElement>) => void
+}
+
+const SlotComponent: React.FC<SlotProps> = ({
+  id,
+  width,
+  height,
+  tier,
+  iconUrl,
+  isSelected,
+  isSameTier,
+  isHidden,
+  tooltip,
+  group,
+  categoryId,
+  onClick
+}) => {
+  const { t } = useTranslation()
+  const [hoverPos, setHoverPos] = useState<{ x: number; y: number } | null>(null)
+
+  const classes = [
+    'item-slot',
+    isSelected ? 'selected' : '',
+    isSameTier ? 'same-tier' : '',
+    isHidden ? 'is-hidden-item' : ''
+  ]
+    .filter(Boolean)
+    .join(' ')
+
+  const handleClick = (e: React.MouseEvent<HTMLDivElement>): void => {
+    if (onClick) {
+      onClick(id, e)
+    }
+  }
+
+  const handleMouseEnter = (e: React.MouseEvent<HTMLDivElement>): void => {
+    setHoverPos({ x: e.clientX, y: e.clientY })
+  }
+
+  const handleMouseLeave = (): void => {
+    setHoverPos(null)
+  }
+
+  return (
+    <>
+      <div
+        className={classes}
+        onClick={handleClick}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+        style={{
+          gridColumn: width && width > 1 ? `span ${width}` : undefined,
+          gridRow: height && height > 1 ? `span ${height}` : undefined
+        }}
+      >
+        {iconUrl && <img src={iconUrl} alt={id} className="item-slot-icon" />}
+        {tier && <span className="item-slot-tier">{tier}</span>}
+        {isHidden && (
+          <span className="item-hidden-indicator" title={t('slot.hiddenTooltip')}>
+            рџ™€
+          </span>
+        )}
+      </div>
+
+      {hoverPos && (
+        <ItemTooltip
+          name={id}
+          group={group}
+          categoryId={categoryId}
+          tooltip={tooltip}
+          mousePos={hoverPos}
+        />
+      )}
+    </>
+  )
+}
+
+export const Slot = React.memo(SlotComponent)
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Stash\StashContainer.tsx ===
+
+import React, { useState, useRef, useEffect, useMemo } from 'react'
+import { SearchContext } from '../../context/SearchContext'
+import { useTranslation } from 'react-i18next'
+import { TabConfig, TabGroupConfig, TabGroupId, TabId } from '../../types/stash'
+import { ItemRecord } from '../../types/Item'
+import itemsData from '../../../../data/itemsDb.json'
+
+import { CurrencyTab } from '../Tabs/CurrencyTab'
+import { BreachTab } from '../Tabs/BreachTab'
+import { AbyssalTab } from '../Tabs/AbyssalTab'
+import { RitualTab } from '../Tabs/RitualTab'
+import { DeliriumTab } from '../Tabs/DeliriumTab'
+import { ExpeditionTab } from '../Tabs/ExpeditionTab'
+import { RunesTab } from '../Tabs/RunesTab'
+import { UltimatumTab } from '../Tabs/UltimatumTab'
+import { EssenceTab } from '../Tabs/EssenceTab'
+import { SekhemaTab } from '../Tabs/SekhemaTab'
+import { BaseFragmentTab } from '../Tabs/BaseFragmentTab'
+import { TempleTab } from '../Tabs/TempleTab'
+import { LineageTab } from '../Tabs/LineageTab'
+import { UniqueTab } from '../Tabs/UniqueTab'
+import { BaseTab } from '../Tabs/BaseTab'
+import { WaystonesTab } from '../Tabs/WaystonesTab'
+import { UncutGemsTab } from '../Tabs/UncutGemsTab'
+import { GeneralTab } from '../Tabs/GeneralTab'
+import { GLOBAL_RULES, getGlobalRuleLabel } from '../../utils/globalRulesConfig'
+
+import './StashContainer.css'
+
+const TAB_GROUPS: TabGroupConfig[] = [
+  {
+    id: 'currency',
+    label: 'stashContainer.groupCurrency',
+    color: '#c58b2b',
+    tabs: [
+      { id: 'Currency', label: 'stashContainer.tabCurrency', color: '#c58b2b' },
+      { id: 'Runes', label: 'stashContainer.tabRunes', color: '#0b9cdffb' }
+    ]
+  },
+  {
+    id: 'leagues',
+    label: 'stashContainer.groupLeagues',
+    color: '#6816b6',
+    tabs: [
+      { id: 'Breach', label: 'stashContainer.tabBreach', color: '#6816b6' },
+      { id: 'Abyss', label: 'stashContainer.tabAbyss', color: '#0a7c1d' },
+      { id: 'Ritual', label: 'stashContainer.tabRitual', color: '#7e3d1ffb' },
+      { id: 'Delirium', label: 'stashContainer.tabDelirium', color: '#a7babbfb' },
+      { id: 'Expedition', label: 'stashContainer.tabExpedition', color: '#6e7575fb' },
+      { id: 'Essence', label: 'stashContainer.tabEssence', color: '#3d79e7' },
+      { id: 'Temple', label: 'stashContainer.tabTemple', color: '#8b0000' }
+    ]
+  },
+  {
+    id: 'trials',
+    label: 'stashContainer.groupTrials',
+    color: '#c85a17',
+    tabs: [
+      { id: 'Sekhema', label: 'stashContainer.tabSekhemas', color: '#8b4513' },
+      { id: 'Ultimatum', label: 'stashContainer.tabUltimatum', color: '#ee4410fb' }
+    ]
+  },
+  {
+    id: 'endgame',
+    label: 'stashContainer.groupEndgame',
+    color: '#8b2626',
+    tabs: [
+      { id: 'Waystone', label: 'stashContainer.tabWaystone', color: '#8b0000' },
+      { id: 'Base Pinnacle Keys', label: 'stashContainer.tabBasePinnacleKeys', color: '#4d3f35' },
+      { id: 'Lineage', label: 'stashContainer.tabLineage', color: '#853917bd' }
+    ]
+  },
+  {
+    id: 'items',
+    label: 'stashContainer.groupItems',
+    color: '#af6025',
+    tabs: [
+      { id: 'Base', label: 'stashContainer.tabBase', color: '#a19191' },
+      { id: 'Unique', label: 'stashContainer.tabUnique', color: '#af6025' },
+      { id: 'Uncut Gems', label: 'stashContainer.tabGems', color: '#25a8d0' }
+    ]
+  },
+  {
+    id: 'general',
+    label: 'stashContainer.groupGeneral',
+    color: '#4e7a6b',
+    tabs: [{ id: 'General', label: 'stashContainer.tabGeneral', color: '#4e7a6b' }]
+  }
+]
+
+const ALL_TABS: TabConfig[] = TAB_GROUPS.flatMap((group) => group.tabs)
+
+const TAB_COMPONENTS: Record<TabId, React.ComponentType> = {
+  General: GeneralTab,
+  Currency: CurrencyTab,
+  Breach: BreachTab,
+  Abyss: AbyssalTab,
+  Ritual: RitualTab,
+  Delirium: DeliriumTab,
+  Expedition: ExpeditionTab,
+  Runes: RunesTab,
+  Ultimatum: UltimatumTab,
+  Essence: EssenceTab,
+  Sekhema: SekhemaTab,
+  'Base Pinnacle Keys': BaseFragmentTab,
+  Temple: TempleTab,
+  Lineage: LineageTab,
+  Unique: UniqueTab,
+  Base: BaseTab,
+  Waystone: WaystonesTab,
+  'Uncut Gems': UncutGemsTab
+}
+
+const getItemTabs = (item: ItemRecord): TabId[] => {
+  const category = (item.categoryId || '').toLowerCase()
+  const group = (item.group || '').toLowerCase()
+  const targetTabs: TabId[] = []
+
+  if (category === 'breach' || group.includes('breach')) {
+    targetTabs.push('Breach')
+  }
+  if (category === 'essence' || group.includes('essence')) {
+    targetTabs.push('Essence')
+  }
+  if (category === 'currency' && !group.includes('essence')) {
+    targetTabs.push('Currency')
+  }
+  if (category === 'abyss' || category === 'abyssal' || group.includes('abyss')) {
+    targetTabs.push('Abyss')
+  }
+  if (category === 'ritual' || group.includes('ritual')) {
+    targetTabs.push('Ritual')
+  }
+  if (category === 'delirium' || group.includes('delirium')) {
+    targetTabs.push('Delirium')
+  }
+  if (category === 'expedition' || group.includes('expedition')) {
+    targetTabs.push('Expedition')
+  }
+  if (category === 'runes' || category === 'rune' || group.includes('rune')) {
+    targetTabs.push('Runes')
+  }
+  if (category === 'ultimatum' || group.includes('ultimatum')) {
+    targetTabs.push('Ultimatum')
+  }
+  if (category === 'sekhema' || group.includes('sekhema')) {
+    targetTabs.push('Sekhema')
+  }
+  if (
+    category === 'pinnacle keys' ||
+    group.includes('the arbiter of ash') ||
+    group.includes('the arbiter of divinity')
+  ) {
+    targetTabs.push('Base Pinnacle Keys')
+  }
+  if (group === 'base') {
+    targetTabs.push('Base')
+  }
+  if (group === 'unique') {
+    targetTabs.push('Unique')
+  }
+  if (category === 'lineage' || group.includes('lineage')) {
+    targetTabs.push('Lineage')
+  }
+  if (category === 'temple' || group.includes('temple')) {
+    targetTabs.push('Temple')
+  }
+  if (category === 'waystone') {
+    targetTabs.push('Waystone')
+  }
+  if (category === 'uncut gem' || category === 'uncut gems') {
+    targetTabs.push('Uncut Gems')
+  }
+  for (const tab of ALL_TABS) {
+    if (tab.id.toLowerCase() === category && !targetTabs.includes(tab.id)) {
+      targetTabs.push(tab.id)
+    }
+  }
+
+  return targetTabs
+}
+
+export const StashContainer: React.FC = () => {
+  const { t } = useTranslation()
+  const [activeGroupId, setActiveGroupId] = useState<TabGroupId>('currency')
+  const [activeTab, setActiveTab] = useState<TabId>('Currency')
+  const [lastTabByGroup, setLastTabByGroup] = useState<Record<TabGroupId, TabId>>({
+    general: 'General',
+    currency: 'Currency',
+    leagues: 'Breach',
+    trials: 'Sekhema',
+    endgame: 'Waystone',
+    items: 'Base'
+  })
+  const [searchQuery, setSearchQuery] = useState('')
+
+  const subTabsRef = useRef<HTMLDivElement>(null)
+
+  const activeGroup = useMemo(
+    () => TAB_GROUPS.find((g) => g.id === activeGroupId) || TAB_GROUPS[0],
+    [activeGroupId]
+  )
+
+  // РџС–РґСЃРІС–С‡СѓРІР°РЅРЅСЏ РїС–РґРІРєР»Р°РґРѕРє, Сѓ СЏРєРёС… Р·РЅР°Р№РґРµРЅРѕ Р·Р±С–РіРё
+  const matchingTabs = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase()
+    if (!query) return new Set<TabId>()
+
+    const matches = new Set<TabId>()
+    const allItems = itemsData as ItemRecord[]
+
+    for (const item of allItems) {
+      const name = (item.name || item.id || '').toLowerCase()
+      if (name.includes(query)) {
+        const itemTabs = getItemTabs(item)
+        for (const tabId of itemTabs) {
+          matches.add(tabId)
+        }
+      }
+    }
+
+    for (const rule of GLOBAL_RULES) {
+      const label = getGlobalRuleLabel(rule, t).toLowerCase()
+      const desc = rule.descKey ? t(rule.descKey, { defaultValue: '' }).toLowerCase() : ''
+      if (
+        label.includes(query) ||
+        desc.includes(query) ||
+        rule.rulePreview.toLowerCase().includes(query)
+      ) {
+        matches.add('General')
+        break
+      }
+    }
+
+    return matches
+  }, [searchQuery, t])
+
+  // РџС–РґСЃРІС–С‡СѓРІР°РЅРЅСЏ РІРµСЂС…РЅС–С… РєР°С‚РµРіРѕСЂС–Р№, СЏРєС‰Рѕ С…РѕС‡Р° Р± РѕРґРЅР° С—С…РЅСЏ РїС–РґРІРєР»Р°РґРєР° РјР°С” Р·Р±С–Рі
+  const matchingGroups = useMemo(() => {
+    const matches = new Set<TabGroupId>()
+    if (matchingTabs.size === 0) return matches
+
+    for (const group of TAB_GROUPS) {
+      if (group.tabs.some((tab) => matchingTabs.has(tab.id))) {
+        matches.add(group.id)
+      }
+    }
+    return matches
+  }, [matchingTabs])
+
+  const handleGroupSelect = (group: TabGroupConfig): void => {
+    setActiveGroupId(group.id)
+
+    const rememberedTab = lastTabByGroup[group.id]
+    // РЇРєС‰Рѕ Р°РєС‚РёРІРЅРёР№ РїРѕС€СѓРє С– РІ Р·Р°РїР°Рј'СЏС‚РѕРІР°РЅС–Р№ РїС–РґРІРєР»Р°РґС†С– РЅРµРјР°С” Р·Р±С–РіС–РІ вЂ” РІС–РґРєСЂРёРІР°С”РјРѕ РїРµСЂС€Сѓ Р·С– Р·Р±С–РіРѕРј
+    const targetTab =
+      matchingTabs.size > 0 && !matchingTabs.has(rememberedTab)
+        ? (group.tabs.find((tab) => matchingTabs.has(tab.id))?.id ?? rememberedTab)
+        : rememberedTab
+
+    setActiveTab(targetTab)
+    setLastTabByGroup((prev) => ({ ...prev, [group.id]: targetTab }))
+  }
+
+  const handleSubTabSelect = (tabId: TabId): void => {
+    setActiveTab(tabId)
+    setLastTabByGroup((prev) => ({ ...prev, [activeGroupId]: tabId }))
+  }
+
+  // Р“РѕСЂРёР·РѕРЅС‚Р°Р»СЊРЅРёР№ СЃРєСЂРѕР» РєРѕР»С–С‰Р°С‚РєРѕРј РґР»СЏ СЂСЏРґРєР° РїС–РґРІРєР»Р°РґРѕРє (СЏРєС‰Рѕ РІС–РєРЅРѕ РІСѓР·СЊРєРµ)
+  useEffect(() => {
+    const el = subTabsRef.current
+    if (!el) return
+
+    const handleWheel = (e: WheelEvent): void => {
+      if (e.deltaY !== 0) {
+        e.preventDefault()
+        el.scrollLeft += Math.sign(e.deltaY) * 50
+      }
+    }
+
+    el.addEventListener('wheel', handleWheel, { passive: false })
+    return () => el.removeEventListener('wheel', handleWheel)
+  }, [activeGroupId])
+
+  const ActiveTabComponent = TAB_COMPONENTS[activeTab]
+
+  return (
+    <div className="stash-container">
+      {/* Р С–РІРµРЅСЊ 1: РїРѕС€СѓРє Р·Р»С–РІР°, РѕСЃРЅРѕРІРЅС– РєР°С‚РµРіРѕСЂС–С— РїСЂР°РІРѕСЂСѓС‡ */}
+      <div className="stash-nav-bar">
+        <div className="stash-search-wrapper">
+          <svg
+            className="stash-search-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 001.48-5.34c-.47-2.78-2.79-5-5.59-5.34a6.505 6.505 0 00-7.27 7.27c.34 2.8 2.56 5.12 5.34 5.59a6.5 6.5 0 005.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+              fill="#a47d43"
+            />
+          </svg>
+          <input
+            type="text"
+            className="stash-search-input"
+            placeholder="Search items..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+          {searchQuery && (
+            <button type="button" className="stash-search-clear" onClick={() => setSearchQuery('')}>
+              вњ•
+            </button>
+          )}
+        </div>
+
+        <div className="stash-header-tabs">
+          {TAB_GROUPS.map((group) => {
+            const isActive = activeGroupId === group.id
+            const hasMatches = matchingGroups.has(group.id)
+
+            return (
+              <button
+                key={group.id}
+                type="button"
+                onClick={() => handleGroupSelect(group)}
+                className={`stash-tab-btn stash-group-btn ${isActive ? 'stash-tab-btn-active' : 'stash-tab-btn-inactive'} ${hasMatches && !isActive ? 'stash-tab-btn-match' : ''}`}
+                style={
+                  isActive ? { backgroundColor: group.color, borderColor: group.color } : undefined
+                }
+              >
+                {t(group.label)}
+                {hasMatches && !isActive && <span className="tab-match-dot" />}
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
+      {/* Р С–РІРµРЅСЊ 2: РїС–РґРІРєР»Р°РґРєРё РѕР±СЂР°РЅРѕС— РєР°С‚РµРіРѕСЂС–С— */}
+      {activeGroup.tabs.length > 1 && (
+        <div className="stash-subtabs-bar" ref={subTabsRef}>
+          {activeGroup.tabs.map((tab) => {
+            const isActive = activeTab === tab.id
+            const hasMatches = matchingTabs.has(tab.id)
+
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => handleSubTabSelect(tab.id)}
+                className={`stash-subtab-btn ${isActive ? 'stash-subtab-btn-active' : 'stash-subtab-btn-inactive'} ${hasMatches && !isActive ? 'stash-tab-btn-match' : ''}`}
+                style={isActive ? { borderBottomColor: tab.color, color: '#ffffff' } : undefined}
+              >
+                {t(tab.label)}
+                {hasMatches && !isActive && <span className="tab-match-dot" />}
+              </button>
+            )
+          })}
+        </div>
+      )}
+
+      {/* РљРѕРЅС‚РµРЅС‚ Р°РєС‚РёРІРЅРѕС— РїС–РґРІРєР»Р°РґРєРё */}
+      <SearchContext.Provider value={searchQuery}>
+        <div className="stash-content-area">
+          {ActiveTabComponent ? (
+            <ActiveTabComponent />
+          ) : (
+            <div className="stash-placeholder-message">
+              {t('stashContainer.inDevelopment', { tab: activeTab })}
+            </div>
+          )}
+        </div>
+      </SearchContext.Provider>
+    </div>
+  )
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Tabs\AbyssalTab.tsx ===
+
+import React, { useMemo } from 'react'
+import { useStashSlotSelection } from '../../hooks/useStashSlotSelection'
+import itemsData from '../../../../data/itemsDb.json'
+import { ItemRecord } from '../../types/Item'
+import { StashSection } from './StashSection'
+import './TabStyle.css'
+
+const items = itemsData as ItemRecord[]
+
+export const AbyssalTab: React.FC = () => {
+  const selection = useStashSlotSelection()
+
+  const abyssCurrency = useMemo(
+    () => items.filter((i) => i.categoryId === 'Currency' && i.group === 'Abyssal'),
+    []
+  )
+  const abyssOmens = useMemo(
+    () => items.filter((i) => i.categoryId === 'Omen' && i.group === 'Abyssal'),
+    []
+  )
+  const abyssAugment = useMemo(
+    () => items.filter((i) => i.categoryId === 'Augment' && i.group === 'Abyssal'),
+    []
+  )
+  const abyssFragment = useMemo(
+    () => items.filter((i) => i.categoryId === 'Map Fragments' && i.group === 'Abyssal'),
+    []
+  )
+
+  return (
+    <div className="tab-container">
+      <StashSection title="Abyss Currency" items={abyssCurrency} selection={selection} />
+      <StashSection title="Abyss Omens" items={abyssOmens} selection={selection} />
+      <StashSection title="Abyss Augments" items={abyssAugment} selection={selection} />
+      <StashSection title="Abyss Fragments" items={abyssFragment} selection={selection} />
+    </div>
+  )
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Tabs\BaseFragmentTab.tsx ===
+
+import React, { useMemo } from 'react'
+import { useStashSlotSelection } from '../../hooks/useStashSlotSelection'
+import itemsData from '../../../../data/itemsDb.json'
+import { ItemRecord } from '../../types/Item'
+import { StashSection } from './StashSection'
+import './TabStyle.css'
+
+const ITEMS = itemsData as ItemRecord[]
+
+export const BaseFragmentTab: React.FC = () => {
+  const selection = useStashSlotSelection()
+
+  const { crisisFragments, originFragments } = useMemo(() => {
+    const crisis = ITEMS.filter(
+      (i) => i.categoryId === 'Pinnacle Keys' && i.group === 'The Arbiter of Ash'
+    )
+    const origin = ITEMS.filter(
+      (i) => i.categoryId === 'Pinnacle Keys' && i.group === 'The Arbiter of Divinity'
+    )
+
+    const originOrder = ['origin core', 'origin cradle', 'origin spark']
+
+    const sortedOrigin = [...origin].sort((a, b) => {
+      const nameA = (a.name || '').toLowerCase()
+      const nameB = (b.name || '').toLowerCase()
+      const indexA = originOrder.indexOf(nameA)
+      const indexB = originOrder.indexOf(nameB)
+      const weightA = indexA === -1 ? 999 : indexA
+      const weightB = indexB === -1 ? 999 : indexB
+
+      return weightA - weightB
+    })
+
+    return {
+      crisisFragments: crisis,
+      originFragments: sortedOrigin
+    }
+  }, [])
+
+  return (
+    <div className="tab-container">
+      <StashSection title="Crisis Fragments" items={crisisFragments} selection={selection} />
+      <StashSection title="Origin Fragments" items={originFragments} selection={selection} />
+    </div>
+  )
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Tabs\BaseTab.tsx ===
+
+import React, { useMemo, useState, useRef, useEffect } from 'react'
+import { useStashSlotSelection } from '../../hooks/useStashSlotSelection'
+import { useSearchQuery } from '../../context/SearchContext'
+import itemsData from '../../../../data/itemsDb.json'
+import { ItemRecord } from '../../types/Item'
+import { StashSection } from './StashSection'
+import './TabStyle.css'
+
+const BASE_CATEGORIES = [
+  { id: 'Ring', label: 'Rings' },
+  { id: 'Amulet', label: 'Amulets' },
+  { id: 'Belt', label: 'Belts' },
+  { id: 'Helmet', label: 'Helmets' },
+  { id: 'Glove', label: 'Gloves' },
+  { id: 'Boot', label: 'Boots' },
+  { id: 'Body Armour', label: 'Body Armours' },
+  { id: 'Shield', label: 'Shields' },
+  { id: 'Focus', label: 'Foci' },
+  { id: 'Flask', label: 'Flasks' },
+  { id: 'Wand', label: 'Wands' },
+  { id: 'One Hand Mace', label: 'One Hand Maces' },
+  { id: 'Two Hand Mace', label: 'Two Hand Maces' },
+  { id: 'Bow', label: 'Bows' },
+  { id: 'Quiver', label: 'Quivers' },
+  { id: 'Stave', label: 'Staves' },
+  { id: 'Quarterstave', label: 'Quarterstaves' },
+  { id: 'Talisman', label: 'Talismans' },
+  { id: 'Spear', label: 'Spears' },
+  { id: 'Sceptre', label: 'Sceptres' },
+  { id: 'Crossbow', label: 'Crossbows' },
+  { id: 'One Hand Sword', label: 'One Hand Swords' },
+  { id: 'Two Hand Sword', label: 'Two Hand Swords' },
+  { id: 'One Hand Axe', label: 'One Hand Axes' },
+  { id: 'Two Hand Axe', label: 'Two Hand Axes' },
+  { id: 'Claw', label: 'Claws' },
+  { id: 'Dagger', label: 'Daggers' },
+  { id: 'Flail', label: 'Flails' },
+  { id: 'Trap', label: 'Traps' },
+  { id: 'Buckler', label: 'Bucklers' },
+  { id: 'Charm', label: 'Charms' },
+  { id: 'Tablet', label: 'Tablets' }
+]
+
+export const BaseTab: React.FC = () => {
+  const selection = useStashSlotSelection()
+  const items = itemsData as ItemRecord[]
+  const searchQuery = useSearchQuery()
+
+  // 1. РћР±С‡РёСЃР»СЋС”РјРѕ РІРёРґРёРјС– РєР°С‚РµРіРѕСЂС–С— (С‚С–Р»СЊРєРё С‚С–, РґРµ С” С…РѕС‡Р° Р± РѕРґРёРЅ Р±Р°Р·РѕРІРёР№ РїСЂРµРґРјРµС‚)
+  const visibleCategories = useMemo(() => {
+    return BASE_CATEGORIES.filter((cat) =>
+      items.some(
+        (item) => item.categoryId === cat.id && item.group !== 'Unique' && item.group !== 'Breach'
+      )
+    )
+  }, [items])
+
+  // 2. Р’СЃС‚Р°РЅРѕРІР»СЋС”РјРѕ РїРµСЂС€Сѓ РґРѕСЃС‚СѓРїРЅСѓ РєР°С‚РµРіРѕСЂС–СЋ СЏРє Р°РєС‚РёРІРЅСѓ Р·Р° Р·Р°РјРѕРІС‡СѓРІР°РЅРЅСЏРј
+  const [activeCategory, setActiveCategory] = useState<string>(
+    visibleCategories.length > 0 ? visibleCategories[0].id : ''
+  )
+
+  const tabsScrollRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const el = tabsScrollRef.current
+    if (!el) return
+
+    const handleWheel = (e: WheelEvent): void => {
+      if (e.deltaY !== 0) {
+        e.preventDefault()
+        el.scrollLeft += e.deltaY
+      }
+    }
+    el.addEventListener('wheel', handleWheel, { passive: false })
+    return () => el.removeEventListener('wheel', handleWheel)
+  }, [])
+
+  const matchingCategories = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase()
+    const matches = new Set<string>()
+
+    if (!query) return matches
+
+    items.forEach((item) => {
+      if (item.group !== 'Unique' && item.group !== 'Breach') {
+        const itemName = (item.name || item.id || '').toLowerCase()
+        if (itemName.includes(query) && item.categoryId) {
+          matches.add(item.categoryId)
+        }
+      }
+    })
+
+    return matches
+  }, [searchQuery, items])
+
+  const activeItems = useMemo(() => {
+    const filtered = items.filter(
+      (i) => i.categoryId === activeCategory && i.group !== 'Unique' && i.group !== 'Breach'
+    )
+
+    return filtered.sort((a, b) => {
+      const areaA = (a.width || 1) * (a.height || 1)
+      const areaB = (b.width || 1) * (b.height || 1)
+
+      if (areaA !== areaB) return areaB - areaA
+      return (b.width || 1) - (a.width || 1)
+    })
+  }, [items, activeCategory])
+
+  return (
+    <div className="tab-container">
+      <div className="base-tabs-navigation">
+        <div className="tabs-scroll-wrapper" ref={tabsScrollRef}>
+          {/* РњР°РїРёРјРѕ С‚С–Р»СЊРєРё Р’РР”РРњР† РєР°С‚РµРіРѕСЂС–С— */}
+          {visibleCategories.map((cat) => {
+            const isActive = activeCategory === cat.id
+            const hasMatch = matchingCategories.has(cat.id)
+            const showHighlight = hasMatch && !isActive
+
+            return (
+              <button
+                key={cat.id}
+                className={`base-tab-button ${isActive ? 'active' : ''} ${showHighlight ? 'has-match' : ''}`}
+                onClick={() => setActiveCategory(cat.id)}
+              >
+                {cat.label}
+                {showHighlight && <span className="tab-match-dot" />}
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
+      <StashSection items={activeItems} selection={selection} />
+    </div>
+  )
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Tabs\BreachTab.tsx ===
+
+import React, { useMemo } from 'react'
+import { useStashSlotSelection } from '../../hooks/useStashSlotSelection'
+import itemsData from '../../../../data/itemsDb.json'
+import { ItemRecord } from '../../types/Item'
+import { StashSection } from './StashSection'
+import './TabStyle.css'
+
+const items = itemsData as ItemRecord[]
+
+export const BreachTab: React.FC = () => {
+  const selection = useStashSlotSelection()
+
+  const breachCurrency = useMemo(() => {
+    const rawCurrency = items.filter((i) => i.categoryId === 'Currency' && i.group === 'Breach')
+    const breachstone = items.find((i) => i.id === 'Breachstone')
+    const splinterIndex = rawCurrency.findIndex((i) => i.id.toLowerCase().includes('splinter'))
+
+    if (breachstone && splinterIndex !== -1) {
+      const result = [...rawCurrency]
+      result.splice(splinterIndex + 1, 0, breachstone)
+      return result
+    }
+    return breachstone ? [breachstone, ...rawCurrency] : rawCurrency
+  }, [])
+
+  const breachRings = useMemo(
+    () => items.filter((i) => i.categoryId.includes('Ring') && i.group === 'Breach'),
+    []
+  )
+  const breachAmulets = useMemo(
+    () => items.filter((i) => i.categoryId.includes('Amulet') && i.group === 'Breach'),
+    []
+  )
+  const breachBelts = useMemo(
+    () => items.filter((i) => i.categoryId.includes('Belt') && i.group === 'Breach'),
+    []
+  )
+  const breachFragment = useMemo(
+    () => items.filter((i) => i.categoryId.includes('Map Fragment') && i.group === 'Breach'),
+    []
+  )
+  const wombgifts = useMemo(
+    () => items.filter((i) => i.categoryId === 'Wombgifts' && i.group === 'Breach'),
+    []
+  )
+
+  return (
+    <div className="tab-container">
+      <StashSection title="Breach Currency" items={breachCurrency} selection={selection} />
+      <StashSection title="Breach Rings" items={breachRings} selection={selection} />
+      <StashSection title="Breach Amulets" items={breachAmulets} selection={selection} />
+      <StashSection title="Breach Belts" items={breachBelts} selection={selection} />
+      <StashSection title="Wombgifts" items={wombgifts} selection={selection} />
+      <StashSection title="Breach Fragments" items={breachFragment} selection={selection} />
+    </div>
+  )
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Tabs\CurrencyTab.tsx ===
+
+import React, { useMemo } from 'react'
+import { useStashSlotSelection } from '../../hooks/useStashSlotSelection'
+import itemsData from '../../../../data/itemsDb.json'
+import { ItemRecord } from '../../types/Item'
+import { StashSection } from './StashSection'
+import './TabStyle.css'
+
+const items = itemsData as ItemRecord[]
+
+export const CurrencyTab: React.FC = () => {
+  const selection = useStashSlotSelection()
+
+  const basicCurrencyItems = useMemo(() => {
+    const currency = items.filter((i) => i.categoryId === 'Currency')
+    const basic = currency.filter((i) => i.group === 'Basic')
+    const shards = currency.filter((i) => i.group === 'Shards')
+    return [...basic, ...shards]
+  }, [])
+
+  return (
+    <div className="tab-container">
+      <StashSection items={basicCurrencyItems} selection={selection} showTierBadges={true} />
+    </div>
+  )
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Tabs\DeliriumTab.tsx ===
+
+import React, { useMemo } from 'react'
+import { useStashSlotSelection } from '../../hooks/useStashSlotSelection'
+import itemsData from '../../../../data/itemsDb.json'
+import { ItemRecord } from '../../types/Item'
+import { StashSection } from './StashSection'
+import './TabStyle.css'
+
+const items = itemsData as ItemRecord[]
+
+export const DeliriumTab: React.FC = () => {
+  const selection = useStashSlotSelection()
+
+  const deliriumCurrency = useMemo(
+    () =>
+      items.filter(
+        (i) => (i.categoryId === 'Currency' || i.categoryId === 'Augment') && i.group === 'Delirium'
+      ),
+    []
+  )
+
+  const deliriumFragment = useMemo(
+    () => items.filter((i) => i.categoryId.includes('Map Fragment') && i.group === 'Delirium'),
+    []
+  )
+
+  return (
+    <div className="tab-container">
+      <StashSection title="Delirium Currency" items={deliriumCurrency} selection={selection} />
+      <StashSection title="Delirium Fragments" items={deliriumFragment} selection={selection} />
+    </div>
+  )
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Tabs\EssenceTab.tsx ===
+
+import React, { useMemo } from 'react'
+import { useStashSlotSelection } from '../../hooks/useStashSlotSelection'
+import itemsData from '../../../../data/itemsDb.json'
+import { ItemRecord } from '../../types/Item'
+import { StashSection } from './StashSection'
+import './TabStyle.css'
+
+// Р’РёР·РЅР°С‡Р°С”РјРѕ СЂР°РЅРі С‚С–СЂСѓ РµСЃРµРЅС†С–С—
+const getEssenceTierRank = (name: string): number => {
+  const lower = name.toLowerCase()
+  if (lower.startsWith('lesser')) return 1
+  if (lower.startsWith('greater')) return 3
+  if (lower.startsWith('perfect')) return 4
+  return 2 // Р—РІРёС‡Р°Р№РЅР° "Essence of..."
+}
+
+// Р’РёС‚СЏРіСѓС”РјРѕ Р±Р°Р·РѕРІРёР№ С‚РёРї (РЅР°РїСЂРёРєР»Р°Рґ, "the Body", С‰РѕР± Р·РіСЂСѓРїСѓРІР°С‚Рё РІСЃС– 4 С‚С–СЂРё СЂР°Р·РѕРј)
+const getEssenceFamily = (name: string): string => {
+  return name
+    .toLowerCase()
+    .replace(/^(lesser|greater|perfect)\s+/i, '')
+    .replace(/^essence of\s+/i, '')
+    .trim()
+}
+
+export const EssenceTab: React.FC = () => {
+  const selection = useStashSlotSelection()
+  const items = itemsData as ItemRecord[]
+
+  const Essence = useMemo(() => {
+    return items
+      .filter((i) => i.categoryId === 'Currency' && i.group === 'Essence')
+      .sort((a, b) => {
+        const familyA = getEssenceFamily(a.name || a.id)
+        const familyB = getEssenceFamily(b.name || b.id)
+
+        // 1. Р“СЂСѓРїСѓС”РјРѕ Р·Р° РЅР°Р·РІРѕСЋ РµСЃРµРЅС†С–С— (РІСЃС– Body СЂР°Р·РѕРј, РІСЃС– Electricity СЂР°Р·РѕРј С‚РѕС‰Рѕ)
+        const familyDiff = familyA.localeCompare(familyB)
+        if (familyDiff !== 0) {
+          return familyDiff
+        }
+
+        // 2. Р’СЃРµСЂРµРґРёРЅС– РіСЂСѓРїРё РІРёР±СѓРґРѕРІСѓС”РјРѕ РїРѕ С‡РµСЂР·С–: Lesser -> Р—РІРёС‡Р°Р№РЅР° -> Greater -> Perfect
+        return getEssenceTierRank(a.name || a.id) - getEssenceTierRank(b.name || b.id)
+      })
+  }, [items])
+
+  return (
+    <div className="tab-container">
+      <StashSection title="Essence" items={Essence} selection={selection} />
+    </div>
+  )
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Tabs\ExpeditionTab.tsx ===
+
+import React, { useMemo } from 'react'
+import { useStashSlotSelection } from '../../hooks/useStashSlotSelection'
+import itemsData from '../../../../data/itemsDb.json'
+import { ItemRecord } from '../../types/Item'
+import { StashSection } from './StashSection'
+import './TabStyle.css'
+
+const items = itemsData as ItemRecord[]
+
+export const ExpeditionTab: React.FC = () => {
+  const selection = useStashSlotSelection()
+
+  const expeditionCurrency = useMemo(
+    () =>
+      items.filter((i) => {
+        return (
+          i.categoryId === 'Currency' &&
+          i.group === 'Expedition' &&
+          !i.name.toLowerCase().includes('triskelion')
+        )
+      }),
+    []
+  )
+
+  const expeditionAugment = useMemo(
+    () => items.filter((i) => i.categoryId === 'Augment' && i.group === 'Expedition'),
+    []
+  )
+  const expeditionOmens = useMemo(
+    () => items.filter((i) => i.categoryId === 'Omen' && i.group === 'Expedition'),
+    []
+  )
+
+  const expeditionFragment = useMemo(() => {
+    const fragments = items.filter((i) => {
+      const isTriskelion = i.name.toLowerCase().includes('triskelion')
+      const isFragment =
+        i.categoryId.includes('Map Fragment') || i.categoryId === 'Expedition Logbook'
+      return i.group === 'Expedition' && (isFragment || isTriskelion)
+    })
+
+    return fragments.sort((a, b) => {
+      const customOrder: Record<string, number> = {
+        'expedition logbook': 3,
+        'shattered triskelion': 1,
+        'the triskelion reforged': 2
+      }
+      const weightA = customOrder[a.name.toLowerCase()] || 99
+      const weightB = customOrder[b.name.toLowerCase()] || 99
+      return weightA - weightB
+    })
+  }, [])
+
+  return (
+    <div className="tab-container">
+      <StashSection title="Expedition Currency" items={expeditionCurrency} selection={selection} />
+      <StashSection title="Expedition Augments" items={expeditionAugment} selection={selection} />
+      <StashSection title="Expedition Omens" items={expeditionOmens} selection={selection} />
+      <StashSection title="Expedition Fragments" items={expeditionFragment} selection={selection} />
+    </div>
+  )
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Tabs\GeneralTab.tsx ===
+
+import React from 'react'
+import { useTranslation } from 'react-i18next'
+import { useStashSlotSelection } from '../../hooks/useStashSlotSelection'
+import { useSearchQuery } from '../../context/SearchContext'
+import { GLOBAL_RULES, GLOBAL_SECTIONS, getGlobalRuleLabel } from '../../utils/globalRulesConfig'
+import './GeneralTab.css'
+
+export const GeneralTab: React.FC = () => {
+  const { t } = useTranslation()
+  const selection = useStashSlotSelection()
+  const searchQuery = useSearchQuery().trim().toLowerCase()
+
+  return (
+    <div className="general-tab-container">
+      {GLOBAL_SECTIONS.map((section) => {
+        const rules = GLOBAL_RULES.filter((rule) => rule.section === section.id)
+        if (rules.length === 0) return null
+
+        return (
+          <div key={section.id} className="section">
+            <h3 className="section-title">
+              {t(section.titleKey, { defaultValue: section.fallbackTitle })}
+            </h3>
+            <div
+              className={`general-rules-grid ${section.isCompact ? 'general-rules-grid-compact' : ''}`}
+            >
+              {rules.map((rule) => {
+                const label = getGlobalRuleLabel(rule, t)
+                const desc = rule.descKey ? t(rule.descKey, { defaultValue: '' }) : ''
+                const matchesSearch =
+                  !searchQuery ||
+                  label.toLowerCase().includes(searchQuery) ||
+                  desc.toLowerCase().includes(searchQuery) ||
+                  rule.rulePreview.toLowerCase().includes(searchQuery)
+
+                const isSelected = selection.selectedItem === rule.id
+                const isSameTag = selection.checkIsSameTag(rule.id)
+                const isHidden = selection.checkIsHidden(rule.id)
+
+                const classes = [
+                  'general-rule-btn',
+                  section.isCompact ? 'general-rule-btn-compact' : '',
+                  isSelected ? 'selected' : '',
+                  isSameTag ? 'same-tier' : '',
+                  isHidden ? 'is-hidden' : '',
+                  !matchesSearch ? 'is-dimmed' : ''
+                ]
+                  .filter(Boolean)
+                  .join(' ')
+
+                return (
+                  <div
+                    key={rule.id}
+                    role="button"
+                    tabIndex={0}
+                    className={classes}
+                    style={{ borderLeftColor: rule.accentColor }}
+                    onClick={(e) => selection.handleSlotClick(rule.id, e)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault()
+                        selection.handleSlotClick(
+                          rule.id,
+                          e as unknown as React.MouseEvent<HTMLDivElement>
+                        )
+                      }
+                    }}
+                  >
+                    <div className="general-rule-header">
+                      <span className="general-rule-title" style={{ color: rule.accentColor }}>
+                        {label}
+                      </span>
+                      {isHidden && <span className="general-rule-hidden-icon">рџ™€</span>}
+                    </div>
+                    {desc && <div className="general-rule-desc">{desc}</div>}
+                    <code className="general-rule-code">{rule.rulePreview}</code>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Tabs\LineageTab.tsx ===
+
+import React, { useMemo } from 'react'
+import { useStashSlotSelection } from '../../hooks/useStashSlotSelection'
+import itemsData from '../../../../data/itemsDb.json'
+import { ItemRecord } from '../../types/Item'
+import { StashSection } from './StashSection'
+import './TabStyle.css'
+
+const items = itemsData as ItemRecord[]
+
+export const LineageTab: React.FC = () => {
+  const selection = useStashSlotSelection()
+
+  const lineageSupport = useMemo(
+    () => items.filter((i) => i.categoryId === 'Lineage' && i.group === 'Lineage'),
+    []
+  )
+
+  return (
+    <div className="tab-container">
+      <StashSection title="Lineage Support" items={lineageSupport} selection={selection} />
+    </div>
+  )
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Tabs\RitualTab.tsx ===
+
+import React, { useMemo } from 'react'
+import { useStashSlotSelection } from '../../hooks/useStashSlotSelection'
+import itemsData from '../../../../data/itemsDb.json'
+import { ItemRecord } from '../../types/Item'
+import { StashSection } from './StashSection'
+import './TabStyle.css'
+
+const items = itemsData as ItemRecord[]
+
+export const RitualTab: React.FC = () => {
+  const selection = useStashSlotSelection()
+
+  const ritualOmens = useMemo(
+    () => items.filter((i) => i.categoryId === 'Omen' && i.group === 'Ritual'),
+    []
+  )
+
+  const ritualFragment = useMemo(
+    () =>
+      items.filter(
+        (i) =>
+          (i.categoryId === 'Currency' ||
+            i.categoryId === 'Map Fragments' ||
+            i.categoryId === 'Pinnacle Keys') &&
+          i.group === 'Ritual'
+      ),
+    []
+  )
+
+  return (
+    <div className="tab-container">
+      <StashSection title="Ritual Omens" items={ritualOmens} selection={selection} />
+      <StashSection title="Ritual Fragments" items={ritualFragment} selection={selection} />
+    </div>
+  )
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Tabs\RunesTab.tsx ===
+
+import React, { useMemo } from 'react'
+import { useStashSlotSelection } from '../../hooks/useStashSlotSelection'
+import itemsData from '../../../../data/itemsDb.json'
+import { ItemRecord } from '../../types/Item'
+import { StashSection } from './StashSection'
+import './TabStyle.css'
+
+// РљР»СЋС‡РѕРІС– СЃР»РѕРІР° РґР»СЏ СЂСѓРЅ, СЏРєС– РјР°СЋС‚СЊ Р±СѓС‚Рё РІ СЃР°РјРѕРјСѓ РєС–РЅС†С–
+const END_RUNES_KEYWORDS = [
+  'seske',
+  'mannan',
+  'craiceann',
+  'farrul',
+  'fenumus',
+  'assandra',
+  'hestra',
+  'saqawal',
+  'thane',
+  'greatwolf'
+]
+
+// Р¤СѓРЅРєС†С–СЏ РєРѕРјРїР°СЂР°С‚РѕСЂР° РґР»СЏ СЃРѕСЂС‚СѓРІР°РЅРЅСЏ СЂСѓРЅ Р·Р° СЃС–Рј'СЏРјРё С‚Р° С‚РёСЂР°РјРё
+const sortRunes = (aName: string, bName: string): number => {
+  const parseRune = (rawName: string): { family: string; tier: number } => {
+    const name = rawName.toLowerCase().trim()
+
+    // 1. Р СѓРЅРё Р·С– СЃРїРµС†С–Р°Р»СЊРЅРёРјРё С–РјРµРЅР°РјРё
+    const isEndRune = END_RUNES_KEYWORDS.some((kw) => name.includes(kw))
+    if (isEndRune) {
+      return {
+        family: `zzzz_end_${name}`,
+        tier: 20
+      }
+    }
+    // 2. Р СѓРЅРё С‚РёРїСѓ "Rune of ..." РїРѕРјС–С‰Р°С”РјРѕ РїРµСЂРµРґ РєС–РЅС†РµРІРёРјРё СЂСѓРЅР°РјРё
+    if (name.startsWith('rune of')) {
+      return {
+        family: `zzzy_rune_of_${name}`,
+        tier: 10
+      }
+    }
+    // 3. РЎРїРµС†РёС„С–С‡РЅС– С‚РёРїРё СЂСѓРЅ (Warding, Ancient)
+    if (name.includes('warding')) {
+      return { family: 'yyy_warding', tier: 5 }
+    }
+    if (name.includes('ancient')) {
+      return { family: 'yyy_ancient', tier: 6 }
+    }
+    // 4. РЎС‚Р°РЅРґР°СЂС‚РЅС– С‚РёСЂРё: Lesser (1) -> Normal (2) -> Greater (3) -> Perfect (4)
+    let tier = 2
+    let baseName = name
+
+    if (name.startsWith('lesser ')) {
+      tier = 1
+      baseName = name.replace(/^lesser\s+/, '')
+    } else if (name.startsWith('greater ')) {
+      tier = 3
+      baseName = name.replace(/^greater\s+/, '')
+    } else if (name.startsWith('perfect ')) {
+      tier = 4
+      baseName = name.replace(/^perfect\s+/, '')
+    }
+
+    // РћС‚СЂРёРјСѓС”РјРѕ СЃРїС–Р»СЊРЅСѓ РЅР°Р·РІСѓ СЂРѕРґРёРЅРё Р±РµР· СЃР»РѕРІР° "rune"
+    const family = baseName.replace(/\s*rune$/, '').trim()
+
+    return { family, tier }
+  }
+
+  const itemA = parseRune(aName)
+  const itemB = parseRune(bName)
+
+  // РЎРїРѕС‡Р°С‚РєСѓ РіСЂСѓРїСѓС”РјРѕ Р·Р° СЃС–Рј'С”СЋ
+  if (itemA.family !== itemB.family) {
+    return itemA.family.localeCompare(itemB.family)
+  }
+
+  // Р’СЃРµСЂРµРґРёРЅС– СЂРѕРґРёРЅРё РІРїРѕСЂСЏРґРєРѕРІСѓС”РјРѕ Р·Р° СЂС–РІРЅРµРј (Lesser -> Normal -> Greater -> Perfect)
+  return itemA.tier - itemB.tier
+}
+
+const items = itemsData as ItemRecord[]
+
+export const RunesTab: React.FC = () => {
+  const selection = useStashSlotSelection()
+
+  const runeItems = useMemo(() => {
+    const filtered = items.filter((i) => i.categoryId === 'Augment' && i.group === 'Rune')
+
+    return [...filtered].sort((a, b) => sortRunes(a.name, b.name))
+  }, [])
+
+  const idolItems = useMemo(
+    () => items.filter((i) => i.categoryId === 'Augment' && i.group === 'Idol'),
+    []
+  )
+
+  return (
+    <div className="tab-container">
+      <StashSection title="Runes" items={runeItems} selection={selection} showTierBadges={false} />
+      <StashSection title="Idols" items={idolItems} selection={selection} showTierBadges={false} />
+    </div>
+  )
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Tabs\SekhemaTab.tsx ===
+
+import React, { useMemo } from 'react'
+import { useStashSlotSelection } from '../../hooks/useStashSlotSelection'
+import itemsData from '../../../../data/itemsDb.json'
+import { ItemRecord } from '../../types/Item'
+import { StashSection } from './StashSection'
+import './TabStyle.css'
+
+// РџСЂС–РѕСЂРёС‚РµС‚ СЂРѕР·РјС–С‰РµРЅРЅСЏ:
+// 1-3: Р’РёСЃРѕРєС– РІРµСЂС‚РёРєР°Р»СЊРЅС– (Vase 1x4, Amphora 1x3, Urn 1x2)
+// 4: РљРІР°РґСЂР°С‚РЅР° СЃРєСЂРёРЅСЊРєР° (Coffer 2x2)
+// 5-7: Р“РѕСЂРёР·РѕРЅС‚Р°Р»СЊРЅС– (Incense 4x1, Tapestry 3x1, Seal 2x1)
+const RELIC_SORT_ORDER: Record<string, number> = {
+  vase: 1,
+  amphora: 2,
+  urn: 3,
+  coffer: 4,
+  incense: 5,
+  tapestry: 6,
+  seal: 7
+}
+
+function sortRelics(a: ItemRecord, b: ItemRecord): number {
+  const getOrder = (name: string): number => {
+    const lower = name.toLowerCase()
+    for (const [key, order] of Object.entries(RELIC_SORT_ORDER)) {
+      if (lower.includes(key)) return order
+    }
+    return 99
+  }
+
+  const orderDiff = getOrder(a.name) - getOrder(b.name)
+  if (orderDiff !== 0) return orderDiff
+  return a.name.localeCompare(b.name)
+}
+
+const GEM_ORDER: Record<string, number> = {
+  ruby: 1,
+  sapphire: 2,
+  emerald: 3,
+  diamond: 4
+}
+
+function sortJewels(a: ItemRecord, b: ItemRecord): number {
+  const nameA = (a.name || a.id).toLowerCase()
+  const nameB = (b.name || b.id).toLowerCase()
+
+  // 0 вЂ” Р·РІРёС‡Р°Р№РЅРёР№ РґР¶РµРІРµР», 1 вЂ” Time-lost
+  const isTimeLostA = nameA.includes('time-lost') ? 1 : 0
+  const isTimeLostB = nameB.includes('time-lost') ? 1 : 0
+
+  // 1. РЎРїРѕС‡Р°С‚РєСѓ Р№РґСѓС‚СЊ Р·РІРёС‡Р°Р№РЅС–, РїРѕС‚С–Рј Time-lost
+  if (isTimeLostA !== isTimeLostB) {
+    return isTimeLostA - isTimeLostB
+  }
+
+  // Р’РёР·РЅР°С‡Р°С”РјРѕ СЂР°РЅРі РєРѕР»СЊРѕСЂСѓ (Ruby -> Sapphire -> Emerald -> Diamond)
+  const getGemRank = (name: string): number => {
+    for (const [gem, rank] of Object.entries(GEM_ORDER)) {
+      if (name.includes(gem)) return rank
+    }
+    return 99
+  }
+
+  const rankA = getGemRank(nameA)
+  const rankB = getGemRank(nameB)
+
+  // 2. РЎРѕСЂС‚СѓС”РјРѕ Р·Р° РєРѕР»СЊРѕСЂРѕРј РєР°РјРµРЅСЏ
+  if (rankA !== rankB) {
+    return rankA - rankB
+  }
+
+  return nameA.localeCompare(nameB)
+}
+
+export const SekhemaTab: React.FC = () => {
+  const selection = useStashSlotSelection()
+  const items = itemsData as ItemRecord[]
+
+  const SekhemaRelic = useMemo(
+    () => items.filter((i) => i.categoryId === 'Sekhema' && i.group === 'Relic').sort(sortRelics),
+    [items]
+  )
+
+  const SekhemaJewel = useMemo(
+    () => items.filter((i) => i.categoryId === 'Sekhema' && i.group === 'Jewel').sort(sortJewels),
+    [items]
+  )
+
+  const SekhemaMap = useMemo(
+    () => items.filter((i) => i.categoryId === 'Sekhema' && i.group === 'Map'),
+    [items]
+  )
+
+  const SekhemaUniqueRelic = useMemo(
+    () =>
+      items
+        .filter((i) => i.categoryId === 'Sekhema' && i.group === 'Unique Relic')
+        .sort(sortRelics),
+    [items]
+  )
+
+  return (
+    <div className="tab-container">
+      <StashSection title="Sekhema Relics" items={SekhemaRelic} selection={selection} />
+      <StashSection title="Sekhema Jewels" items={SekhemaJewel} selection={selection} />
+      <StashSection title="Sekhema Maps" items={SekhemaMap} selection={selection} />
+      <StashSection
+        title="Sekhema Unique Relics"
+        items={SekhemaUniqueRelic}
+        selection={selection}
+      />
+    </div>
+  )
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Tabs\StashSection.tsx ===
+
+import React from 'react'
+import { Slot } from '../Stash/Slot'
+import { ItemRecord } from '../../types/Item'
+import { getItemIconUrl, getTierBadge } from './itemHelper'
+import { useSearchQuery } from '../../context/SearchContext'
+import { StashSlotSelection } from '../../hooks/useStashSlotSelection'
+
+interface StashSectionProps {
+  title?: string
+  items: ItemRecord[]
+  selection: StashSlotSelection
+  showTierBadges?: boolean
+}
+
+export const StashSection: React.FC<StashSectionProps> = ({
+  title,
+  items,
+  selection,
+  showTierBadges = false
+}) => {
+  const searchQuery = useSearchQuery()
+
+  if (!items || items.length === 0) return null
+
+  // РџРµСЂРµРІС–СЂСЏС”РјРѕ, С‡Рё С†Рµ СѓРЅС–РєР°Р»СЊРЅР° РєР°С‚РµРіРѕСЂС–СЏ (Р·Р° РЅР°Р·РІРѕСЋ Р°Р±Рѕ РіСЂСѓРїРѕСЋ РїСЂРµРґРјРµС‚С–РІ)
+  const isUniqueSection = Boolean(
+    title?.toLowerCase().includes('unique') ||
+    items.some((i) => i.group?.toLowerCase().includes('unique'))
+  )
+
+  const cleanQuery = searchQuery.trim().toLowerCase()
+
+  return (
+    <div className={title ? `section ${isUniqueSection ? 'section--unique' : ''}` : ''}>
+      {title && (
+        <h3 className={`section-title ${isUniqueSection ? 'section-title--unique' : ''}`}>
+          {title}
+        </h3>
+      )}
+      <div className="tab-grid">
+        {items.map((item) => {
+          const itemName = (item.name || item.id || '').toLowerCase()
+
+          // РџСЂРµРґРјРµС‚ РїС–РґС…РѕРґРёС‚СЊ, СЏРєС‰Рѕ СЂСЏРґРѕРє РїРѕС€СѓРєСѓ РїРѕСЂРѕР¶РЅС–Р№ Р°Р±Рѕ РЅР°Р·РІР° РјС–СЃС‚РёС‚СЊ Р·Р°РїРёС‚
+          const matchesSearch = !cleanQuery || itemName.includes(cleanQuery)
+
+          // РџСЂРёС…РѕРІСѓС”РјРѕ/Р·Р°С‚РµРјРЅСЋС”РјРѕ, СЏРєС‰Рѕ СЃР»РѕС‚ РїСЂРёС…РѕРІР°РЅРёР№ РєРѕСЂРёСЃС‚СѓРІР°С‡РµРј РђР‘Рћ РЅРµ РїСЂРѕР№С€РѕРІ С„С–Р»СЊС‚СЂ РїРѕС€СѓРєСѓ
+          const isHidden = selection.checkIsHidden(item.id) || !matchesSearch
+
+          return (
+            <Slot
+              key={item.id}
+              id={item.id}
+              group={item.group}
+              categoryId={item.categoryId}
+              width={item.width ?? 1}
+              height={item.height ?? 1}
+              tier={showTierBadges ? getTierBadge(item.name) : undefined}
+              iconUrl={getItemIconUrl(item.id, item.categoryId)}
+              tooltip={item.tooltip}
+              isSelected={selection.selectedItem === item.id}
+              isSameTier={selection.checkIsSameTag(item.id)}
+              isHidden={isHidden}
+              onClick={selection.handleSlotClick}
+            />
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Tabs\TempleTab.tsx ===
+
+import React, { useMemo } from 'react'
+import { useStashSlotSelection } from '../../hooks/useStashSlotSelection'
+import itemsData from '../../../../data/itemsDb.json'
+import { ItemRecord } from '../../types/Item'
+import { StashSection } from './StashSection'
+import './TabStyle.css'
+
+const items = itemsData as ItemRecord[]
+
+export const TempleTab: React.FC = () => {
+  const selection = useStashSlotSelection()
+
+  const TempleCurrency = useMemo(
+    () => items.filter((i) => i.categoryId === 'Currency' && i.group === 'Temple'),
+    []
+  )
+  const TempleAugment = useMemo(
+    () => items.filter((i) => i.categoryId === 'Augment' && i.group === 'Temple'),
+    []
+  )
+  const TempleIncubator = useMemo(
+    () => items.filter((i) => i.categoryId === 'Incubator' && i.group === 'Temple'),
+    []
+  )
+
+  return (
+    <div className="tab-container">
+      <StashSection title="Temple Currency" items={TempleCurrency} selection={selection} />
+      <StashSection title="Temple Augments" items={TempleAugment} selection={selection} />
+      <StashSection title="Temple Incubators" items={TempleIncubator} selection={selection} />
+    </div>
+  )
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Tabs\UltimatumTab.tsx ===
+
+import React, { useMemo } from 'react'
+import { useStashSlotSelection } from '../../hooks/useStashSlotSelection'
+import itemsData from '../../../../data/itemsDb.json'
+import { ItemRecord } from '../../types/Item'
+import { StashSection } from './StashSection'
+import './TabStyle.css'
+
+const items = itemsData as ItemRecord[]
+
+export const UltimatumTab: React.FC = () => {
+  const selection = useStashSlotSelection()
+
+  const ultimatumAugments = useMemo(
+    () => items.filter((i) => i.categoryId === 'Augment' && i.group === 'Soul Core'),
+    []
+  )
+  const ultimatumFragment = useMemo(
+    () => items.filter((i) => i.categoryId === 'Map Fragments' && i.group === 'Ultimatum'),
+    []
+  )
+  const ultimatumMap = useMemo(
+    () => items.filter((i) => i.categoryId === 'Map' && i.group === 'Ultimatum'),
+    []
+  )
+
+  return (
+    <div className="tab-container">
+      <StashSection title="Soul Core" items={ultimatumAugments} selection={selection} />
+      <StashSection title="Ultimatum Fragment" items={ultimatumFragment} selection={selection} />
+      <StashSection title="Ultimatum Map" items={ultimatumMap} selection={selection} />
+    </div>
+  )
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Tabs\UncutGemsTab.tsx ===
+
+import React, { useMemo } from 'react'
+import { useStashSlotSelection } from '../../hooks/useStashSlotSelection'
+import itemsData from '../../../../data/itemsDb.json'
+import { ItemRecord } from '../../types/Item'
+import { StashSection } from './StashSection'
+import './TabStyle.css'
+
+const items = itemsData as ItemRecord[]
+
+export const UncutGemsTab: React.FC = () => {
+  const selection = useStashSlotSelection()
+
+  const UncutSkillGems = useMemo(
+    () => items.filter((i) => i.categoryId === 'Uncut Gem' && i.group === 'Skill Gems'),
+    []
+  )
+  const UncutSpiritGems = useMemo(
+    () => items.filter((i) => i.categoryId === 'Uncut Gem' && i.group === 'Spirit Gems'),
+    []
+  )
+
+  return (
+    <div className="tab-container">
+      <StashSection title="Uncut Skill Gems" items={UncutSkillGems} selection={selection} />
+      <StashSection title="Uncut Spirit Gems" items={UncutSpiritGems} selection={selection} />
+    </div>
+  )
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Tabs\UniqueTab.tsx ===
+
+import React, { useMemo, useState, useRef, useEffect } from 'react'
+import { useStashSlotSelection } from '../../hooks/useStashSlotSelection'
+import { useSearchQuery } from '../../context/SearchContext'
+import itemsData from '../../../../data/itemsDb.json'
+import { ItemRecord } from '../../types/Item'
+import { StashSection } from './StashSection'
+import './TabStyle.css'
+
+const UNIQUE_CATEGORIES = [
+  { id: 'Ring', label: 'Rings' },
+  { id: 'Amulet', label: 'Amulets' },
+  { id: 'Belt', label: 'Belts' },
+  { id: 'Helmet', label: 'Helmets' },
+  { id: 'Glove', label: 'Gloves' },
+  { id: 'Boot', label: 'Boots' },
+  { id: 'Body Armour', label: 'Body Armours' },
+  { id: 'Shield', label: 'Shields' },
+  { id: 'Focus', label: 'Foci' },
+  { id: 'Flask', label: 'Flasks' },
+  { id: 'Wand', label: 'Wands' },
+  { id: 'One Hand Mace', label: 'One Hand Maces' },
+  { id: 'Two Hand Mace', label: 'Two Hand Maces' },
+  { id: 'Bow', label: 'Bows' },
+  { id: 'Quiver', label: 'Quivers' },
+  { id: 'Stave', label: 'Staves' },
+  { id: 'Quarterstave', label: 'Quarterstaves' },
+  { id: 'Talisman', label: 'Talismans' },
+  { id: 'Spear', label: 'Spears' },
+  { id: 'Sceptre', label: 'Sceptres' },
+  { id: 'Crossbow', label: 'Crossbows' },
+  { id: 'One Hand Sword', label: 'One Hand Swords' },
+  { id: 'Two Hand Sword', label: 'Two Hand Swords' },
+  { id: 'One Hand Axe', label: 'One Hand Axes' },
+  { id: 'Two Hand Axe', label: 'Two Hand Axes' },
+  { id: 'Claw', label: 'Claws' },
+  { id: 'Dagger', label: 'Daggers' },
+  { id: 'Flail', label: 'Flails' },
+  { id: 'Trap', label: 'Traps' },
+  { id: 'Buckler', label: 'Bucklers' },
+  { id: 'Charm', label: 'Charms' },
+  { id: 'Tablet', label: 'Tablets' }
+]
+
+export const UniqueTab: React.FC = () => {
+  const selection = useStashSlotSelection()
+  const items = itemsData as ItemRecord[]
+  const searchQuery = useSearchQuery()
+
+  // 1. РћР±С‡РёСЃР»СЋС”РјРѕ РІРёРґРёРјС– РєР°С‚РµРіРѕСЂС–С— (С‚С–Р»СЊРєРё С‚С–, РґРµ С” С…РѕС‡Р° Р± РѕРґРёРЅ РЈРќР†РљРђР›Р¬РќРР™ РїСЂРµРґРјРµС‚)
+  const visibleCategories = useMemo(() => {
+    return UNIQUE_CATEGORIES.filter((cat) =>
+      items.some((item) => item.categoryId === cat.id && item.group === 'Unique')
+    )
+  }, [items])
+
+  // 2. Р’СЃС‚Р°РЅРѕРІР»СЋС”РјРѕ РїРµСЂС€Сѓ РґРѕСЃС‚СѓРїРЅСѓ РєР°С‚РµРіРѕСЂС–СЋ СЏРє Р°РєС‚РёРІРЅСѓ Р·Р° Р·Р°РјРѕРІС‡СѓРІР°РЅРЅСЏРј
+  const [activeCategory, setActiveCategory] = useState<string>(
+    visibleCategories.length > 0 ? visibleCategories[0].id : ''
+  )
+
+  const tabsScrollRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const el = tabsScrollRef.current
+    if (!el) return
+
+    const handleWheel = (e: WheelEvent): void => {
+      if (e.deltaY !== 0) {
+        e.preventDefault()
+        el.scrollLeft += e.deltaY
+      }
+    }
+    el.addEventListener('wheel', handleWheel, { passive: false })
+    return () => el.removeEventListener('wheel', handleWheel)
+  }, [])
+
+  const matchingCategories = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase()
+    const matches = new Set<string>()
+
+    if (!query) return matches
+
+    items.forEach((item) => {
+      if (item.group === 'Unique') {
+        const itemName = (item.name || item.id || '').toLowerCase()
+        if (itemName.includes(query) && item.categoryId) {
+          matches.add(item.categoryId)
+        }
+      }
+    })
+
+    return matches
+  }, [searchQuery, items])
+
+  const activeItems = useMemo(() => {
+    const filtered = items.filter((i) => i.categoryId === activeCategory && i.group === 'Unique')
+
+    return filtered.sort((a, b) => {
+      const areaA = (a.width || 1) * (a.height || 1)
+      const areaB = (b.width || 1) * (b.height || 1)
+
+      if (areaA !== areaB) return areaB - areaA
+      return (b.width || 1) - (a.width || 1)
+    })
+  }, [items, activeCategory])
+
+  return (
+    <div className="tab-container">
+      <div className="unique-tabs-navigation">
+        <div className="tabs-scroll-wrapper" ref={tabsScrollRef}>
+          {/* РњР°РїРёРјРѕ С‚С–Р»СЊРєРё Р’РР”РРњР† РєР°С‚РµРіРѕСЂС–С— */}
+          {visibleCategories.map((cat) => {
+            const isActive = activeCategory === cat.id
+            const hasMatch = matchingCategories.has(cat.id)
+            const showHighlight = hasMatch && !isActive
+            return (
+              <button
+                key={cat.id}
+                className={`unique-tab-button ${isActive ? 'active' : ''} ${showHighlight ? 'has-match' : ''}`}
+                onClick={() => setActiveCategory(cat.id)}
+              >
+                {cat.label}
+                {showHighlight && <span className="tab-match-dot" />}
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
+      <StashSection items={activeItems} selection={selection} />
+    </div>
+  )
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Tabs\WaystonesTab.tsx ===
+
+import React, { useMemo } from 'react'
+import { useStashSlotSelection } from '../../hooks/useStashSlotSelection'
+import itemsData from '../../../../data/itemsDb.json'
+import { ItemRecord } from '../../types/Item'
+import { StashSection } from './StashSection'
+import './TabStyle.css'
+
+const items = itemsData as ItemRecord[]
+
+export const WaystonesTab: React.FC = () => {
+  const selection = useStashSlotSelection()
+
+  const Waystones = useMemo(
+    () => items.filter((i) => i.categoryId === 'Waystone' && i.group === 'Base'),
+    []
+  )
+
+  return (
+    <div className="tab-container">
+      <StashSection title="Waystones" items={Waystones} selection={selection} />
+    </div>
+  )
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\components\Welcome\WelcomeScreen.tsx ===
+
+import React, { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { useStore, ItemStyle, FilterTag } from '../../Store/useStore'
+import './WelcomeScreen.css'
+
+export interface FilterProjectData {
+  version: string
+  projectName?: string
+  updatedAt: string
+  styles: Record<string, ItemStyle>
+  tags?: Record<string, FilterTag>
+  tiers?: Record<string, FilterTag> // РґР»СЏ Р·РІРѕСЂРѕС‚РЅРѕС— СЃСѓРјС–СЃРЅРѕСЃС‚С– Р·С– СЃС‚Р°СЂРёРјРё С„Р°Р№Р»Р°РјРё РїСЂРѕС”РєС‚С–РІ
+}
+
+interface OpenProjectFileResult {
+  filePath: string
+  content: string | FilterProjectData
+}
+
+interface WelcomeWindowApi {
+  openProjectFile?: () => Promise<OpenProjectFileResult | null>
+}
+
+export const WelcomeScreen: React.FC = () => {
+  const { t } = useTranslation()
+  const {
+    createNewProject,
+    setAllStylesAndTags,
+    setProjectName,
+    setCurrentFilePath,
+    setIsProjectOpen
+  } = useStore()
+  const [newProjectNameInput, setNewProjectNameInput] = useState('')
+  const [isCreatingNew, setIsCreatingNew] = useState(false)
+
+  const handleStartNew = (e: React.FormEvent): void => {
+    e.preventDefault()
+    const name = newProjectNameInput.trim() || t('welcome.defaultProjectName')
+    createNewProject(name)
+  }
+
+  const handleOpenNative = async (): Promise<void> => {
+    try {
+      const api = (window as unknown as { api?: WelcomeWindowApi }).api
+      if (api?.openProjectFile) {
+        const result = await api.openProjectFile()
+        if (!result) return
+
+        const cleanContent =
+          typeof result.content === 'string'
+            ? result.content.replace(/^\uFEFF/, '')
+            : result.content
+
+        const parsed: FilterProjectData =
+          typeof cleanContent === 'string' ? JSON.parse(cleanContent) : cleanContent
+
+        if (parsed && typeof parsed.styles === 'object') {
+          useStore.persist.clearStorage()
+
+          const fileName =
+            result.filePath
+              .split(/[\\/]/)
+              .pop()
+              ?.replace(/\.(poe2proj|json)$/i, '') || t('welcome.defaultFallbackName')
+
+          setAllStylesAndTags(parsed.styles || {}, parsed.tags || parsed.tiers || {})
+          setProjectName(parsed.projectName || fileName)
+          setCurrentFilePath(result.filePath)
+          setIsProjectOpen(true)
+        } else {
+          throw new Error('Invalid file structure')
+        }
+      }
+    } catch (error) {
+      console.error('РџРѕРјРёР»РєР° С‡РёС‚Р°РЅРЅСЏ С„Р°Р№Р»Сѓ:', error)
+      alert(t('welcome.readErrorAlert'))
+    }
+  }
+
+  return (
+    <div className="welcome-container">
+      <div className="welcome-card">
+        <div className="welcome-icon">вљ”пёЏ</div>
+        <h1 className="welcome-title">PoE2 Item Filter Creator</h1>
+        <p className="welcome-subtitle">{t('welcome.subtitle')}</p>
+
+        {!isCreatingNew ? (
+          <div className="welcome-actions">
+            <button
+              type="button"
+              onClick={() => setIsCreatingNew(true)}
+              className="welcome-action-btn"
+            >
+              <span className="welcome-btn-icon">вњЁ</span>
+              <div className="welcome-btn-text">
+                <div className="welcome-btn-title">{t('welcome.createNewTitle')}</div>
+                <div className="welcome-btn-desc">{t('welcome.createNewDesc')}</div>
+              </div>
+            </button>
+
+            <button type="button" onClick={handleOpenNative} className="welcome-action-btn">
+              <span className="welcome-btn-icon">рџ“‚</span>
+              <div className="welcome-btn-text">
+                <div className="welcome-btn-title">{t('welcome.openFileTitle')}</div>
+                <div className="welcome-btn-desc">{t('welcome.openFileDesc')}</div>
+              </div>
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={handleStartNew} className="welcome-form">
+            <div className="welcome-input-group">
+              <label className="welcome-label">{t('welcome.projectNameLabel')}</label>
+              <input
+                type="text"
+                autoFocus
+                value={newProjectNameInput}
+                onChange={(e) => setNewProjectNameInput(e.target.value)}
+                placeholder={t('welcome.projectNamePlaceholder')}
+                className="welcome-input"
+              />
+            </div>
+
+            <div className="welcome-form-buttons">
+              <button
+                type="button"
+                onClick={() => setIsCreatingNew(false)}
+                className="welcome-cancel-btn"
+              >
+                {t('welcome.cancelBtn')}
+              </button>
+              <button type="submit" className="welcome-submit-btn">
+                {t('welcome.startBtn')} рџљЂ
+              </button>
+            </div>
+          </form>
+        )}
+      </div>
+    </div>
+  )
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\context\SearchContext.tsx ===
+
+import { createContext, useContext } from 'react'
+
+export const SearchContext = createContext<string>('')
+
+export const useSearchQuery = (): string => useContext(SearchContext)
+

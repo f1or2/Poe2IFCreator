@@ -34,7 +34,7 @@ export const RuleConditionEditor: React.FC<RuleConditionEditorProps> = ({
         onConditionChange(activeRule.id, cond.id, 'value', 'Rare')
       }
     } else if (typeof cond.value !== 'number' || Number.isNaN(cond.value)) {
-      onConditionChange(activeRule.id, cond.id, 'value', 64)
+      onConditionChange(activeRule.id, cond.id, 'value', nextType === 'ItemLevel' ? 80 : 64)
     }
   }
 
@@ -55,6 +55,9 @@ export const RuleConditionEditor: React.FC<RuleConditionEditorProps> = ({
               >
                 <option value="AreaLevel">{t('ruleConditionEditor.areaLevel')}</option>
                 <option value="StackSize">{t('ruleConditionEditor.stackSize')}</option>
+                <option value="ItemLevel">
+                  {t('ruleConditionEditor.itemLevel', { defaultValue: 'Item Level' })}
+                </option>
                 <option value="Rarity">
                   {t('ruleConditionEditor.rarity', { defaultValue: 'Rarity' })}
                 </option>
@@ -101,10 +104,18 @@ export const RuleConditionEditor: React.FC<RuleConditionEditorProps> = ({
               ) : (
                 <input
                   type="number"
-                  value={typeof cond.value === 'number' ? cond.value : 64}
-                  onChange={(e) =>
-                    onConditionChange(activeRule.id, cond.id, 'value', Number(e.target.value))
+                  value={
+                    typeof cond.value === 'number' && !Number.isNaN(cond.value) ? cond.value : 64
                   }
+                  onChange={(e) => {
+                    const parsed = e.target.value === '' ? 0 : Number(e.target.value)
+                    onConditionChange(
+                      activeRule.id,
+                      cond.id,
+                      'value',
+                      Number.isNaN(parsed) ? 0 : parsed
+                    )
+                  }}
                   className="settings-select rule-value-input"
                 />
               )}

@@ -4,8 +4,11 @@ import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import * as fs from 'fs/promises'
 import icon from '../../resources/icon.png?asset'
 
+let mainWindow: BrowserWindow | null = null
+let isExitingConfirmed = false
+
 function createWindow(): void {
-  const mainWindow = new BrowserWindow({
+  mainWindow = new BrowserWindow({
     width: 1280,
     height: 720,
     minWidth: 1280,
@@ -20,7 +23,19 @@ function createWindow(): void {
   })
 
   mainWindow.on('ready-to-show', () => {
-    mainWindow.show()
+    mainWindow?.show()
+  })
+
+  mainWindow.on('close', (e) => {
+    if (isExitingConfirmed) return
+    if (!mainWindow || mainWindow.isDestroyed()) return
+
+    e.preventDefault()
+    mainWindow.webContents.send('project:request-close')
+  })
+
+  mainWindow.on('closed', () => {
+    mainWindow = null
   })
 
   mainWindow.webContents.setWindowOpenHandler((details) => {
@@ -48,11 +63,16 @@ app.whenReady().then(() => {
   // IPC ФАЙЛОВІ ДІАЛОГИ ДЛЯ РЕДАКТОРА
   // ==========================================
 
-  // 1. Відкрити проєкт (тільки файли проєкту)
+  // 1. Відкрити проєкт або готовий .filter файл
   ipcMain.handle('project:open-file', async () => {
     const { canceled, filePaths } = await dialog.showOpenDialog({
-      title: 'Відкрити проєкт фільтра',
+      title: 'Відкрити проєкт або фільтр',
       filters: [
+        {
+          name: 'Проєкти та фільтри (*.poe2proj, *.filter, *.json)',
+          extensions: ['poe2proj', 'filter', 'json']
+        },
+        { name: 'Фільтри PoE (*.filter)', extensions: ['filter'] },
         { name: 'Файли проєктів (*.poe2proj, *.json)', extensions: ['poe2proj', 'json'] },
         { name: 'Усі файли (*.*)', extensions: ['*'] }
       ],
@@ -100,18 +120,13 @@ app.whenReady().then(() => {
     return true
   })
 
-  // 5. Системний діалог при закритті вікна (СИНХРОННИЙ)
-  ipcMain.on('project:ask-close', (event) => {
-    const choice = dialog.showMessageBoxSync({
-      type: 'warning',
-      buttons: ['Вийти без збереження', 'Скасувати'],
-      defaultId: 1,
-      cancelId: 1,
-      title: 'Незбережені зміни',
-      message: 'У вас є незбережені зміни. Якщо ви вийдете, вони будуть втрачені. Дійсно вийти?'
-    })
-
-    event.returnValue = choice === 0
+  // 5. Підтверджене закриття вікна після відповіді оверлея в renderer
+  ipcMain.on('project:force-close', () => {
+    isExitingConfirmed = true
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.destroy()
+    }
+    app.exit(0)
   })
 
   createWindow()

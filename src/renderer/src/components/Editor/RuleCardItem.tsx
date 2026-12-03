@@ -49,7 +49,7 @@ export const RuleCardItem: React.FC<RuleCardItemProps> = ({
           <div className={`rule-card-arrow ${isOpen ? 'is-open' : ''}`}>▼</div>
 
           {/* Кнопка видалення із затисканням */}
-          <HoldDeleteButton onDelete={() => onRemoveRule(rule.id)} holdDuration={5000} />
+          <HoldDeleteButton onDelete={() => onRemoveRule(rule.id)} holdDuration={1000} />
         </div>
       </div>
 

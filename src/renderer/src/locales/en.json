@@ -73,7 +73,8 @@
     "triggerCondition": "Trigger condition",
     "areaLevel": "Area Level",
     "stackSize": "Stack Size",
-    "rarity": "Rarity"
+    "rarity": "Rarity",
+    "itemLevel": "Item Level"
   },
 
   "ruleOverrides": {
@@ -267,15 +268,16 @@
     }
   },
 
-  "welcome": {
+"welcome": {
     "defaultProjectName": "My PoE2 Filter",
     "defaultFallbackName": "My Filter",
-    "readErrorAlert": "Project file reading error! Make sure the file is in .poe2proj or .json format",
+    "readErrorAlert": "File reading error! Make sure the file is in .poe2proj, .json, or .filter format",
     "subtitle": "Create and customize loot filters for Path of Exile 2",
     "createNewTitle": "Create New Project",
     "createNewDesc": "Start with a clean filter template",
-    "openFileTitle": "Open Project from File",
-    "openFileDesc": "Load a saved .poe2proj file",
+    "openFileTitle": "Open Project or Filter",
+    "openFileDesc": "Load a .poe2proj, .json, or existing .filter file",
+    "backToProjectBtn": "Return to {{project}}",
     "projectNameLabel": "Enter project name:",
     "projectNamePlaceholder": "e.g., Endgame League Filter",
     "cancelBtn": "Cancel",
@@ -331,18 +333,23 @@
     "readErrorSimple": "Failed to read project file!"
   },
 
-  "app": {
-    "confirmUnsavedOpen": "You have unsaved changes. Open another project without saving?",
+"app": {
+    "confirmUnsavedOpen": "You have unsaved changes. Open another file without saving?",
     "defaultFileName": "My Filter",
     "invalidProjectFileFormat": "Invalid project file format!",
-    "readProjectFileError": "Error reading project file!",
+    "readProjectFileError": "Error reading file!",
     "confirmUnsavedHome": "You have unsaved changes! Are you sure you want to return to the home screen?",
+    "confirmUnsavedClose": "You have unsaved changes. If you exit, they will be lost. Are you sure you want to exit?",
+    "saveAndExit": "Save and Exit",
+    "exitWithoutSaving": "Exit Without Saving",
+    "saveAndOpen": "Save and Open",
+    "openWithoutSaving": "Open Without Saving",
     "homeBtnTitle": "Return to home",
     "homeBtn": "Home",
     "editProjectNameTooltip": "Click to rename project",
     "unsavedBadge": "Unsaved",
     "fileMenu": "File",
-    "openProject": "Open project",
+    "openProject": "Open",
     "save": "Save",
     "saveAs": "Save as...",
     "exportFilterTooltip": "Generate .filter file for the game",

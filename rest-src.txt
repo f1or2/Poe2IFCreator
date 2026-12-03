@@ -1,0 +1,2294 @@
+﻿
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\env.d.ts ===
+
+/// <reference types="vite/client" />
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\i18n.ts ===
+
+import i18n from 'i18next'
+import { initReactI18next } from 'react-i18next'
+
+import enTranslation from './locales/en.json'
+import ukTranslation from './locales/uk.json'
+
+// Ресурси з перекладами
+const resources = {
+  en: { translation: enTranslation },
+  uk: { translation: ukTranslation }
+}
+
+i18n.use(initReactI18next).init({
+  resources,
+  lng: localStorage.getItem('app_language') || 'uk', // Читаємо збережену мову або ставимо uk
+  fallbackLng: 'en',
+  interpolation: {
+    escapeValue: false
+  }
+})
+
+export default i18n
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\constants\filterConstants.ts ===
+
+import i18n from '../i18n'
+import { MinimapColor, MinimapShape, EffectColor } from '../Store/useStore'
+
+export const MINIMAP_COLORS: MinimapColor[] = [
+  'Red',
+  'Green',
+  'Blue',
+  'Brown',
+  'White',
+  'Yellow',
+  'Cyan',
+  'Grey',
+  'Orange',
+  'Pink',
+  'Purple'
+]
+
+export const MINIMAP_SHAPES: MinimapShape[] = [
+  'Circle',
+  'Diamond',
+  'Hexagon',
+  'Square',
+  'Star',
+  'Triangle',
+  'Cross',
+  'Moon',
+  'Raindrop',
+  'Kite',
+  'Pentagon',
+  'UpsideDownHouse'
+]
+
+export const EFFECT_COLORS: EffectColor[] = [
+  'Red',
+  'Green',
+  'Blue',
+  'Brown',
+  'White',
+  'Yellow',
+  'Cyan',
+  'Grey',
+  'Orange',
+  'Pink',
+  'Purple'
+]
+
+export const ICON_COLOR_TRANSLATIONS: Record<MinimapColor, string> = new Proxy(
+  {} as Record<MinimapColor, string>,
+  {
+    get: (_, prop: string) => i18n.t(`constants.colors.${prop}`)
+  }
+)
+
+export const EFFECT_COLOR_TRANSLATIONS: Record<EffectColor, string> = new Proxy(
+  {} as Record<EffectColor, string>,
+  {
+    get: (_, prop: string) => i18n.t(`constants.colors.${prop}`)
+  }
+)
+
+export const SHAPE_TRANSLATIONS: Record<MinimapShape, string> = new Proxy(
+  {} as Record<MinimapShape, string>,
+  {
+    get: (_, prop: string) => i18n.t(`constants.shapes.${prop}`)
+  }
+)
+
+// Індекси колонок на спрайті (зліва направо 0..10)
+export const MINIMAP_COLOR_INDEX: Record<MinimapColor, number> = {
+  Blue: 0,
+  Green: 1,
+  Brown: 2,
+  Red: 3,
+  White: 4,
+  Yellow: 5,
+  Cyan: 6,
+  Grey: 7,
+  Orange: 8,
+  Pink: 9,
+  Purple: 10
+}
+
+// Індекси рядків на спрайті (зверху вниз 0..11)
+export const MINIMAP_SHAPE_INDEX: Record<MinimapShape, number> = {
+  Circle: 0,
+  Diamond: 1,
+  Hexagon: 2,
+  Square: 3,
+  Star: 4,
+  Triangle: 5,
+  Cross: 6,
+  Moon: 7,
+  Raindrop: 8,
+  Kite: 9,
+  Pentagon: 10,
+  UpsideDownHouse: 11
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\context\SearchContext.tsx ===
+
+import { createContext, useContext } from 'react'
+
+export const SearchContext = createContext<string>('')
+
+export const useSearchQuery = (): string => useContext(SearchContext)
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\hooks\useStashSlotSelection.ts ===
+
+import React, { useCallback, useMemo } from 'react'
+import { useStore } from '../Store/useStore'
+import { getLinkedItemIds } from '../utils/uniqueBaseHelper'
+
+export interface StashSlotSelection {
+  selectedItem: string | null
+  checkIsHidden: (id: string) => boolean
+  handleSlotClick: (id: string, e: React.MouseEvent<HTMLDivElement>) => void
+  checkIsSameTag: (id: string) => boolean
+}
+
+export const useStashSlotSelection = (): StashSlotSelection => {
+  const { selectedItem, tags, styles } = useStore()
+
+  // Хелпер: чи прихований предмет
+  const checkIsHidden = useCallback(
+    (id: string): boolean => {
+      const parent = Object.values(tags).find((t) => t.items.includes(id))
+      if (parent) {
+        return Boolean(parent.style?.hidden)
+      }
+      return Boolean(styles[id]?.hidden)
+    },
+    [tags, styles]
+  )
+
+  // Кешуємо активний тег, щоб не робити важкий .find() на кожен слот при рендері
+  const activeTag = useMemo(() => {
+    return Object.values(tags).find((t) => t.items.includes(selectedItem || ''))
+  }, [tags, selectedItem])
+
+  // Кешуємо пов'язані уніки зі спільною базою для вибраного предмета
+  const linkedSelectedIds = useMemo(() => {
+    if (!selectedItem) return new Set<string>()
+    return new Set(getLinkedItemIds(selectedItem))
+  }, [selectedItem])
+
+  // Хелпер: чи належить до того ж тегу або має спільну унікальну базу
+  const checkIsSameTag = useCallback(
+    (id: string): boolean => {
+      if (id === selectedItem) return false
+      if (activeTag && activeTag.items.includes(id)) return true
+      return linkedSelectedIds.has(id)
+    },
+    [activeTag, selectedItem, linkedSelectedIds]
+  )
+
+  const handleSlotClick = useCallback((id: string, e: React.MouseEvent<HTMLDivElement>): void => {
+    const state = useStore.getState()
+    const currentTags = state.tags
+    const currentStyles = state.styles
+
+    // Якщо затиснуто Ctrl або Cmd (Mac) — перемикаємо видимість
+    if (e.ctrlKey || e.metaKey) {
+      const parentTier = Object.values(currentTags).find((t) => t.items.includes(id))
+      const currentHidden = parentTier
+        ? Boolean(parentTier.style?.hidden)
+        : Boolean(currentStyles[id]?.hidden)
+
+      if (parentTier) {
+        state.updateTagStyle(parentTier.id, { hidden: !currentHidden })
+      } else {
+        state.updateItemStyle(id, { hidden: !currentHidden })
+      }
+      return
+    }
+
+    // Звичайний клік — вибір предмета для налаштувань
+    state.setSelectedItem(id)
+  }, [])
+
+  return {
+    selectedItem,
+    checkIsHidden,
+    handleSlotClick,
+    checkIsSameTag
+  }
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\locales\en.json ===
+
+{
+  "settings": {
+    "placeholder": "Select an item in the left panel.",
+    "fontSize": "Font size",
+    "resetConfirm": "Reset settings for \"{{item}}\" to default?",
+    "defaultRuleName": "Rule",
+    "tagPrefix": "Tag",
+    "renameTagTooltip": "Click to rename tag",
+    "showTaggedItemsTooltip": "Show all items with this tag",
+    "itemsShort": "items",
+    "itemsWithTag": "Items with tag",
+    "goToItemTooltip": "Go to {{item}}",
+    "removeItemFromTagTooltip": "Remove {{item}} from tag",
+    "removeTagTooltip": "Remove this tag from item",
+    "removeBtn": "Remove",
+    "settingsTitle": "Settings",
+    "newTagPlaceholder": "Tag name (e.g. T1)",
+    "okBtn": "OK",
+    "newTagBtn": "New tag",
+    "newTagTooltip": "Create new tag for this item",
+    "addTagSelect": "Add tag",
+    "resetTooltip": "Reset to default",
+    "resetBtn": "Reset",
+    "hiddenStatus": "Hidden",
+    "visibleStatus": "Show",
+    "tagStatusDesc": "All items with this tag will share this visibility",
+    "itemHiddenDesc": "Item will be hidden",
+    "itemVisibleDesc": "Item will be shown",
+    "showCheckbox": "Show",
+    "tabColors": "Colors",
+    "tabMinimap": "Minimap",
+    "tabBeam": "Beam",
+    "tabSound": "Sound",
+    "textColor": "Text color",
+    "bgColor": "Background color",
+    "borderColor": "Border color",
+    "minimapIcon": "Minimap icon",
+    "beamEffect": "Light beam",
+    "rulesTitle": "Additional rules",
+    "addRuleBtn": "Add rule"
+  },
+
+  "codeTab": {
+    "title": "Generated Filter Code",
+    "placeholder": "Filter has not been generated yet..."
+  },
+
+  "editorPanel": {
+    "settingsTab": "Settings",
+    "tiersTab": "Tags",
+    "codeTab": "Filter"
+  },
+
+  "common": {
+    "holdToDeleteTooltip": "Hold for {{seconds}} seconds to delete"
+  },
+
+  "beamIcon": {
+    "notFound": "Image not found",
+    "alt": "{{color}} Beam"
+  },
+
+  "minimapIcon": {
+    "tooltip": "Shape: {{shape}}, Color: {{color}} | PosX: {{posX}}, PosY: {{posY}}"
+  },
+
+  "ruleCard": {
+    "ruleNamePlaceholder": "Rule name",
+    "showOnCondition": "Show item under this condition"
+  },
+
+  "ruleConditionEditor": {
+    "triggerCondition": "Trigger condition",
+    "areaLevel": "Area Level",
+    "stackSize": "Stack Size",
+    "rarity": "Rarity"
+  },
+
+  "ruleOverrides": {
+    "title": "Style Overrides",
+    "description": "Enable settings below if you want the item to appear differently under this condition.",
+    "changeFontSize": "Change font size",
+    "tabColors": "Colors",
+    "tabMinimap": "Minimap",
+    "tabBeam": "Beam",
+    "tabSound": "Sound",
+    "textColor": "Text color",
+    "bgColor": "Background color",
+    "borderColor": "Border color",
+    "overrideMinimap": "Override minimap icon",
+    "overrideBeam": "Override light beam"
+  },
+
+  "tiersTab": {
+    "categoryAll": "All",
+    "searchPlaceholder": "Search tag or item...",
+    "emptyCategory": "No tags in this category",
+    "pcsShort": "pcs.",
+    "hiddenTooltip": "Hidden",
+    "renameTagTooltip": "Click to rename",
+    "statusHidden": "Hidden",
+    "statusVisible": "Shown",
+    "itemsSectionHeader": "Items under this tag ({{count}})",
+    "selectItemTooltip": "Select for editing in settings panel",
+    "removeItemFromTagTooltip": "Remove \"{{item}}\" from this tag",
+    "emptySelectionHint": "Select a tag from the list on the left",
+    "createTagBtn": "Create Tag",
+    "newTagPlaceholder": "New tag name...",
+    "deleteTagTooltip": "Delete tag",
+    "addItemPlaceholder": "+ Add item (type item name)...",
+    "noItemsFound": "No items found",
+    "emptyItemsHint": "No items in this tag yet — add them using the search above."
+  },
+
+  "sharedBeam": {
+    "color": "Color",
+    "style": "Style",
+    "temp": "Temporary"
+  },
+
+  "sharedColorPicker": {
+    "pickColorTooltip": "Pick color",
+    "alphaTooltip": "Opacity (0-255)"
+  },
+
+  "sharedMinimap": {
+    "size": "Size",
+    "sizeLarge": "Large",
+    "sizeMedium": "Medium",
+    "sizeSmall": "Small",
+    "color": "Color",
+    "shape": "Shape"
+  },
+
+  "sharedSound": {
+    "changeAlertSound": "Change alert sound",
+    "alertSoundTitle": "Alert sound",
+    "modeBuiltin": "Built-in (1-16)",
+    "modeCustom": "Custom (.mp3)",
+    "soundNumber": "Sound #:",
+    "testBtn": "Test",
+    "volume": "Volume:",
+    "chooseFileBtn": "Choose file",
+    "fileNotLoadedAlert": "File \"{{file}}\" is not loaded...",
+    "optional": "Optional",
+    "changeDropSound": "Change drop sound settings",
+    "dropSound": "Drop sound",
+    "dropSoundTooltip": "When enabled, the item keeps its default drop sound.",
+    "enableDefaultDropSound": "Enable default drop sound"
+  },
+
+  "slot": {
+    "hiddenTooltip": "Hidden"
+  },
+
+  "stashContainer": {
+    "tabCurrency": "Currency",
+    "tabBreach": "Breach",
+    "tabAbyss": "Abyssal",
+    "tabRitual": "Ritual",
+    "tabDelirium": "Delirium",
+    "tabExpedition": "Expedition",
+    "tabRunes": "Runes",
+    "tabUltimatum": "Ultimatum",
+    "tabEssence": "Essence",
+    "tabSekhemas": "Sekhema",
+    "tabBasePinnacleKeys": "Base Pinnacle Keys",
+    "tabTemple": "Temple",
+    "tabLineage": "Lineage",
+    "tabUnique": "Unique",
+    "tabBase": "Base",
+    "tabWaystone": "Waystones",
+    "tabGems": "Uncut Gems",
+    "groupCurrency": "Currency",
+    "groupLeagues": "Leagues",
+    "groupTrials": "Trials",
+    "groupEndgame": "Endgame",
+    "groupItems": "Items",
+    "groupGeneral": "General",
+    "tabGeneral": "General",
+    "inDevelopment": "Tab {{tab}} is under development..."
+  },
+
+  "generalTab": {
+    "sectionBasic": "Basic",
+    "sectionRarity": "By Rarity",
+    "sectionClass": "By Item Class",
+    "gold": "Gold",
+    "goldDesc": "All gold piles",
+    "questItems": "Quest Items",
+    "questItemsDesc": "Campaign and quest items",
+    "allCurrency": "All Other Currency",
+    "allCurrencyDesc": "Currency without an individual rule",
+    "allWaystones": "All Waystones",
+    "allWaystonesDesc": "Waystones without specific rules",
+    "allJewels": "All Jewels",
+    "allJewelsDesc": "All Jewels",
+    "allUnique": "All Uniques",
+    "allUniqueDesc": "Remaining unique items",
+    "allRare": "All Rares",
+    "allRareDesc": "Rare gear",
+    "allMagic": "All Magic",
+    "allMagicDesc": "Magic gear",
+    "allNormal": "All Normal",
+    "allNormalDesc": "Normal white items",
+    "classSections": {
+      "One Handed Weapons": "One Handed Weapons",
+      "Two Handed Weapons": "Two Handed Weapons",
+      "Off-hand": "Off-hand",
+      "Armour": "Armour",
+      "Jewellery": "Jewellery",
+      "Flasks": "Flasks",
+      "Jewels": "Jewels",
+      "Gems": "Gems",
+      "Currency": "Currency",
+      "Endgame & Maps": "Endgame & Maps"
+    },
+    "classes": {
+      "Claws": "Claws",
+      "Daggers": "Daggers",
+      "Wands": "Wands",
+      "One Hand Swords": "One Hand Swords",
+      "One Hand Axes": "One Hand Axes",
+      "One Hand Maces": "One Hand Maces",
+      "Sceptres": "Sceptres",
+      "Spears": "Spears",
+      "Flails": "Flails",
+      "Bows": "Bows",
+      "Staves": "Staves",
+      "Two Hand Swords": "Two Hand Swords",
+      "Two Hand Axes": "Two Hand Axes",
+      "Two Hand Maces": "Two Hand Maces",
+      "Quarterstaves": "Quarterstaves",
+      "Crossbows": "Crossbows",
+      "Traps": "Traps",
+      "Talismans": "Talismans",
+      "Quivers": "Quivers",
+      "Shields": "Shields",
+      "Bucklers": "Bucklers",
+      "Targes": "Targes",
+      "Tower Shields": "Tower Shields",
+      "Foci": "Foci",
+      "Gloves": "Gloves",
+      "Boots": "Boots",
+      "Body Armours": "Body Armours",
+      "Helmets": "Helmets",
+      "Amulets": "Amulets",
+      "Rings": "Rings",
+      "Belts": "Belts",
+      "Life Flasks": "Life Flasks",
+      "Mana Flasks": "Mana Flasks",
+      "Charms": "Charms",
+      "Jewels": "Jewels",
+      "Skill Gems": "Skill Gems",
+      "Support Gems": "Support Gems",
+      "Spirit Gems": "Spirit Gems",
+      "Stackable Currency": "Stackable Currency",
+      "Augments": "Augments",
+      "Omens": "Omens",
+      "Waystones": "Waystones",
+      "Map Fragments": "Map Fragments",
+      "Tablets": "Tablets",
+      "Trial Coins": "Trial Coins",
+      "Pinnacle Keys": "Pinnacle Keys",
+      "Expedition Logbooks": "Expedition Logbooks",
+      "Relics": "Relics"
+    }
+  },
+
+  "welcome": {
+    "defaultProjectName": "My PoE2 Filter",
+    "defaultFallbackName": "My Filter",
+    "readErrorAlert": "Project file reading error! Make sure the file is in .poe2proj or .json format",
+    "subtitle": "Create and customize loot filters for Path of Exile 2",
+    "createNewTitle": "Create New Project",
+    "createNewDesc": "Start with a clean filter template",
+    "openFileTitle": "Open Project from File",
+    "openFileDesc": "Load a saved .poe2proj file",
+    "projectNameLabel": "Enter project name:",
+    "projectNamePlaceholder": "e.g., Endgame League Filter",
+    "cancelBtn": "Cancel",
+    "startBtn": "Start"
+  },
+
+  "constants": {
+    "colors": {
+      "Red": "Red",
+      "Green": "Green",
+      "Blue": "Blue",
+      "Brown": "Brown",
+      "White": "White",
+      "Yellow": "Yellow",
+      "Cyan": "Cyan",
+      "Grey": "Grey",
+      "Orange": "Orange",
+      "Pink": "Pink",
+      "Purple": "Purple"
+    },
+    "shapes": {
+      "Circle": "Circle",
+      "Diamond": "Diamond",
+      "Hexagon": "Hexagon",
+      "Square": "Square",
+      "Star": "Star",
+      "Triangle": "Triangle",
+      "Cross": "Cross",
+      "Moon": "Moon",
+      "Raindrop": "Raindrop",
+      "Kite": "Kite",
+      "Pentagon": "Pentagon",
+      "UpsideDownHouse": "Upside-down House"
+    }
+  },
+
+  "store": {
+    "defaultProjectName": "New Filter",
+    "defaultTierName": "New Tier"
+  },
+
+  "soundService": {
+    "notFoundWarn": "[SoundService] Audio file for sound #{{id}} was not found in assets/audio/alert-sounds/",
+    "availableFilesLog": "Available files in Vite:",
+    "playAlertError": "[SoundService] Error playing sound #{{id}}:",
+    "playCustomError": "[SoundService] Error playing custom sound:",
+    "createAudioError": "[SoundService] Failed to create audio element:"
+  },
+
+  "projectFileManager": {
+    "invalidFileStructure": "Invalid file structure",
+    "readErrorDetail": "Failed to read project file. Make sure it is a valid .poe2proj file",
+    "readErrorSimple": "Failed to read project file!"
+  },
+
+  "app": {
+    "confirmUnsavedOpen": "You have unsaved changes. Open another project without saving?",
+    "defaultFileName": "My Filter",
+    "invalidProjectFileFormat": "Invalid project file format!",
+    "readProjectFileError": "Error reading project file!",
+    "confirmUnsavedHome": "You have unsaved changes! Are you sure you want to return to the home screen?",
+    "homeBtnTitle": "Return to home",
+    "homeBtn": "Home",
+    "editProjectNameTooltip": "Click to rename project",
+    "unsavedBadge": "Unsaved",
+    "fileMenu": "File",
+    "openProject": "Open project",
+    "save": "Save",
+    "saveAs": "Save as...",
+    "exportFilterTooltip": "Generate .filter file for the game",
+    "exportFilter": "Export .filter",
+    "toggleLanguageTooltip": "Switch language"
+  }
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\locales\uk.json ===
+
+{
+  "settings": {
+    "placeholder": "Оберіть предмет у лівій панелі.",
+    "fontSize": "Розмір шрифту",
+    "resetConfirm": "Скинути налаштування для \"{{item}}\" до стандартних?",
+    "defaultRuleName": "Правило",
+    "tagPrefix": "Тег",
+    "renameTagTooltip": "Натисніть, щоб змінити назву тегу",
+    "showTaggedItemsTooltip": "Показати всі предмети під цим тегом",
+    "itemsShort": "предм.",
+    "itemsWithTag": "Предмети з тегом",
+    "goToItemTooltip": "Перейти до {{item}}",
+    "removeItemFromTagTooltip": "Вилучити {{item}} з тегу",
+    "removeTagTooltip": "Прибрати цей тег з предмета",
+    "removeBtn": "Вилучити",
+    "settingsTitle": "Налаштування",
+    "newTagPlaceholder": "Назва тегу (напр. T1)",
+    "okBtn": "OK",
+    "newTagBtn": "Новий тег",
+    "newTagTooltip": "Створити новий тег для цього предмета",
+    "addTagSelect": "Додати тег",
+    "resetTooltip": "Скинути до початкових",
+    "resetBtn": "Скинути",
+    "hiddenStatus": "Сховано",
+    "visibleStatus": "Показувати",
+    "tagStatusDesc": "Всі предмети з цим тегом матимуть такий статус",
+    "itemHiddenDesc": "Предмет буде невидимим",
+    "itemVisibleDesc": "Предмет відображатиметься",
+    "showCheckbox": "Показувати",
+    "tabColors": "Кольори",
+    "tabMinimap": "Міні-карта",
+    "tabBeam": "Промінь",
+    "tabSound": "Звук",
+    "textColor": "Колір тексту",
+    "bgColor": "Колір фону",
+    "borderColor": "Колір рамки",
+    "minimapIcon": "Іконка на міні-карті",
+    "beamEffect": "Промінь світла",
+    "rulesTitle": "Додаткові правила",
+    "addRuleBtn": "Додати правило"
+  },
+
+  "codeTab": {
+    "title": "Згенерований код фільтра",
+    "placeholder": "Фільтр ще не створено..."
+  },
+
+  "editorPanel": {
+    "settingsTab": "Налаштування",
+    "tiersTab": "Теги",
+    "codeTab": "Фільтр"
+  },
+
+  "common": {
+    "holdToDeleteTooltip": "Затисніть на {{seconds}} секунд для видалення"
+  },
+
+  "beamIcon": {
+    "notFound": "Зображення не знайдено",
+    "alt": "Промінь {{color}}"
+  },
+
+  "minimapIcon": {
+    "tooltip": "Форма: {{shape}}, Колір: {{color}} | PosX: {{posX}}, PosY: {{posY}}"
+  },
+
+  "ruleCard": {
+    "ruleNamePlaceholder": "Назва правила",
+    "showOnCondition": "Показувати предмет за цієї умови"
+  },
+
+  "ruleConditionEditor": {
+    "triggerCondition": "Умова спрацьовування",
+    "areaLevel": "Рівень зони",
+    "stackSize": "Розмір стаку",
+    "rarity": "Рідкість"
+  },
+
+  "ruleOverrides": {
+    "title": "Перевизначення стилю",
+    "description": "Увімкніть параметри нижче, якщо хочете, щоб за цієї умови предмет виглядав інакше.",
+    "changeFontSize": "Змінити розмір шрифту",
+    "tabColors": "Кольори",
+    "tabMinimap": "Міні-карта",
+    "tabBeam": "Промінь",
+    "tabSound": "Звук",
+    "textColor": "Колір тексту",
+    "bgColor": "Колір фону",
+    "borderColor": "Колір рамки",
+    "overrideMinimap": "Змінити іконку на міні-карті",
+    "overrideBeam": "Змінити промінь світла"
+  },
+
+  "tiersTab": {
+    "categoryAll": "Всі",
+    "searchPlaceholder": "Пошук тегу чи предмета...",
+    "emptyCategory": "Немає тегів у цій категорії",
+    "pcsShort": "шт.",
+    "hiddenTooltip": "Сховано",
+    "renameTagTooltip": "Натисніть, щоб перейменувати",
+    "statusHidden": "Сховано",
+    "statusVisible": "Показується",
+    "itemsSectionHeader": "Предмети під цим тегом ({{count}})",
+    "selectItemTooltip": "Вибрати для редагування в панелі налаштувань",
+    "removeItemFromTagTooltip": "Видалити \"{{item}}\" з цього тегу",
+    "emptySelectionHint": "Оберіть тег зі списку ліворуч",
+    "createTagBtn": "Створити тег",
+    "newTagPlaceholder": "Назва нового тегу...",
+    "deleteTagTooltip": "Видалити тег",
+    "addItemPlaceholder": "+ Додати предмет (почніть вводити назву)...",
+    "noItemsFound": "Предметів не знайдено",
+    "emptyItemsHint": "У тезі ще немає предметів — додайте їх через пошук вище."
+  },
+
+  "sharedBeam": {
+    "color": "Колір",
+    "style": "Стиль",
+    "temp": "Зникаючий"
+  },
+
+  "sharedColorPicker": {
+    "pickColorTooltip": "Обрати колір",
+    "alphaTooltip": "Прозорість (0-255)"
+  },
+
+  "sharedMinimap": {
+    "size": "Розмір",
+    "sizeLarge": "Великий",
+    "sizeMedium": "Середній",
+    "sizeSmall": "Малий",
+    "color": "Колір",
+    "shape": "Форма"
+  },
+
+  "sharedSound": {
+    "changeAlertSound": "Змінити звук сповіщення",
+    "alertSoundTitle": "Звук сповіщення",
+    "modeBuiltin": "Вбудований (1-16)",
+    "modeCustom": "Кастомний (.mp3)",
+    "soundNumber": "Звук №:",
+    "testBtn": "Тест",
+    "volume": "Гучність:",
+    "chooseFileBtn": "Обрати файл",
+    "fileNotLoadedAlert": "Файл \"{{file}}\" не завантажено...",
+    "optional": "Опціональний",
+    "changeDropSound": "Змінити налаштування звуку падіння",
+    "dropSound": "Звук падіння",
+    "dropSoundTooltip": "Коли увімкнено, предмет зберігає свій стандартний звук падіння.",
+    "enableDefaultDropSound": "Увімкнути стандартний звук падіння"
+  },
+
+  "slot": {
+    "hiddenTooltip": "Приховано"
+  },
+
+  "stashContainer": {
+    "tabCurrency": "Валюта",
+    "tabBreach": "Розлом",
+    "tabAbyss": "Безодня",
+    "tabRitual": "Ритуал",
+    "tabDelirium": "Деліріум",
+    "tabExpedition": "Експедиція",
+    "tabRunes": "Руни",
+    "tabUltimatum": "Ультиматум",
+    "tabEssence": "Есенції",
+    "tabSekhemas": "Сехема",
+    "tabBasePinnacleKeys": "Базові фрагменти",
+    "tabTemple": "Храм",
+    "tabLineage": "Спадщина",
+    "tabUnique": "Унікальні предмети",
+    "tabBase": "Бази",
+    "tabWaystone": "Шляхові камені",
+    "tabGems": "Неограновані камені",
+    "groupCurrency": "Валюта",
+    "groupLeagues": "Ліги",
+    "groupTrials": "Випробування",
+    "groupEndgame": "Ендгейм",
+    "groupItems": "Предмети",
+    "groupGeneral": "Загальні",
+    "tabGeneral": "Загальні",
+    "inDevelopment": "Вкладка {{tab}} в розробці..."
+  },
+
+  "generalTab": {
+    "sectionBasic": "Базове",
+    "sectionRarity": "За рідкістю",
+    "sectionClass": "За класом предмета",
+    "gold": "Золото",
+    "goldDesc": "Усі купки золота",
+    "questItems": "Квестові предмети",
+    "questItemsDesc": "Сюжетні та квестові предмети",
+    "allCurrency": "Уся інша валюта",
+    "allCurrencyDesc": "Валюта, для якої немає окремого правила",
+    "allWaystones": "Усі камені шляху",
+    "allWaystonesDesc": "Камені шляху без індивідуальних налаштувань",
+    "allJewels": "Усі самоцвіти",
+    "allJewelsDesc": "Усі самоцвіти (Jewels)",
+    "allUnique": "Усі унікальні",
+    "allUniqueDesc": "Решта уніків без індивідуального стилю",
+    "allRare": "Усі рідкісні",
+    "allRareDesc": "Рідкісна екіпіровка (Rare)",
+    "allMagic": "Усі магічні",
+    "allMagicDesc": "Магічна екіпіровка (Magic)",
+    "allNormal": "Усі звичайні",
+    "allNormalDesc": "Звичайні білі предмети (Normal)",
+    "classSections": {
+      "One Handed Weapons": "Одноручна зброя",
+      "Two Handed Weapons": "Дворучна зброя",
+      "Off-hand": "Друга рука",
+      "Armour": "Броня",
+      "Jewellery": "Прикраси",
+      "Flasks": "Флакони",
+      "Jewels": "Самоцвіти",
+      "Gems": "Камені умінь",
+      "Currency": "Валюта",
+      "Endgame & Maps": "Ендгейм та карти"
+    },
+    "classes": {
+      "Claws": "Кігті",
+      "Daggers": "Кинджали",
+      "Wands": "Жезли",
+      "One Hand Swords": "Одноручні мечі",
+      "One Hand Axes": "Одноручні сокири",
+      "One Hand Maces": "Одноручні булави",
+      "Sceptres": "Скіпетри",
+      "Spears": "Списи",
+      "Flails": "Ціпи",
+      "Bows": "Луки",
+      "Staves": "Посохи",
+      "Two Hand Swords": "Дворучні мечі",
+      "Two Hand Axes": "Дворучні сокири",
+      "Two Hand Maces": "Дворучні булави",
+      "Quarterstaves": "Бойові посохи",
+      "Crossbows": "Арбалети",
+      "Traps": "Пастки",
+      "Talismans": "Талісмани",
+      "Quivers": "Сагайдаки",
+      "Shields": "Щити",
+      "Bucklers": "Баклери",
+      "Targes": "Тарчі",
+      "Tower Shields": "Вежові щити",
+      "Foci": "Фокуси",
+      "Gloves": "Рукавички",
+      "Boots": "Чоботи",
+      "Body Armours": "Нагрудні обладунки",
+      "Helmets": "Шоломи",
+      "Amulets": "Амулети",
+      "Rings": "Кільця",
+      "Belts": "Пояси",
+      "Life Flasks": "Флакони здоров'я",
+      "Mana Flasks": "Флакони мани",
+      "Charms": "Обереги",
+      "Jewels": "Самоцвіти",
+      "Skill Gems": "Камені умінь",
+      "Support Gems": "Камені підтримки",
+      "Spirit Gems": "Камені духу",
+      "Stackable Currency": "Валюта",
+      "Augments": "Аугментації",
+      "Omens": "Омени",
+      "Waystones": "Камені шляхів",
+      "Map Fragments": "Фрагменти карт",
+      "Tablets": "Планшети",
+      "Trial Coins": "Монети випробувань",
+      "Pinnacle Keys": "Ключі вершин",
+      "Expedition Logbooks": "Щоденники експедицій",
+      "Relics": "Реліквії"
+    }
+  },
+
+  "welcome": {
+    "defaultProjectName": "Мій фільтр PoE2",
+    "defaultFallbackName": "Мій фільтр",
+    "readErrorAlert": "Помилка читання файлу проєкту! Переконайтеся, що файл має формат .poe2proj або .json",
+    "subtitle": "Створюйте та налаштовуйте фільтри луту для Path of Exile 2",
+    "createNewTitle": "Створити новий проєкт",
+    "createNewDesc": "Почати з чистого шаблону фільтра",
+    "openFileTitle": "Відкрити проєкт з файлу",
+    "openFileDesc": "Завантажити збережений .poe2proj",
+    "projectNameLabel": "Введіть назву проєкту:",
+    "projectNamePlaceholder": "Наприклад: Endgame League Filter",
+    "cancelBtn": "Скасувати",
+    "startBtn": "Почати"
+  },
+
+  "constants": {
+    "colors": {
+      "Red": "Червоний",
+      "Green": "Зелений",
+      "Blue": "Синій",
+      "Brown": "Коричневий",
+      "White": "Білий",
+      "Yellow": "Жовтий",
+      "Cyan": "Блакитний",
+      "Grey": "Сірий",
+      "Orange": "Помаранчевий",
+      "Pink": "Рожевий",
+      "Purple": "Фіолетовий"
+    },
+    "shapes": {
+      "Circle": "Коло",
+      "Diamond": "Ромб",
+      "Hexagon": "Шестикутник",
+      "Square": "Квадрат",
+      "Star": "Зірка",
+      "Triangle": "Трикутник",
+      "Cross": "Хрест",
+      "Moon": "Місяць",
+      "Raindrop": "Крапля",
+      "Kite": "Повітряний змій",
+      "Pentagon": "П’ятикутник",
+      "UpsideDownHouse": "Перевернутий будинок"
+    }
+  },
+
+  "store": {
+    "defaultProjectName": "Новий фільтр",
+    "defaultTierName": "Новий Тір"
+  },
+
+  "soundService": {
+    "notFoundWarn": "[SoundService] Аудіофайл для звуку №{{id}} не знайдено в папці assets/audio/alert-sounds/",
+    "availableFilesLog": "Доступні файли в Vite:",
+    "playAlertError": "[SoundService] Помилка відтворення звуку №{{id}}:",
+    "playCustomError": "[SoundService] Помилка відтворення кастомного звуку:",
+    "createAudioError": "[SoundService] Не вдалося створити аудіо елемент:"
+  },
+
+  "projectFileManager": {
+    "invalidFileStructure": "Неправильна структура файлу",
+    "readErrorDetail": "Не вдалося зчитати файл проєкту. Переконайтеся, що це коректний .poe2proj",
+    "readErrorSimple": "Не вдалося зчитати файл проєкту!"
+  },
+
+  "app": {
+    "confirmUnsavedOpen": "У вас є незбережені зміни. Відкрити інший проєкт без збереження?",
+    "defaultFileName": "Мій фільтр",
+    "invalidProjectFileFormat": "Невірний формат файлу проєкту!",
+    "readProjectFileError": "Помилка читання файлу проєкту!",
+    "confirmUnsavedHome": "У вас є незбережені зміни! Ви впевнені, що хочете вийти на головну?",
+    "homeBtnTitle": "Вийти на головну",
+    "homeBtn": "Головна",
+    "editProjectNameTooltip": "Натисніть, щоб змінити назву проєкту",
+    "unsavedBadge": "Не збережено",
+    "fileMenu": "Файл",
+    "openProject": "Відкрити проєкт",
+    "save": "Зберегти",
+    "saveAs": "Зберегти як...",
+    "exportFilterTooltip": "Згенерувати файл .filter для гри",
+    "exportFilter": "Експорт .filter",
+    "toggleLanguageTooltip": "Перемкнути мову (UA / EN)"
+  }
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\Store\useStore.ts ===
+
+import { create } from 'zustand'
+import { persist, createJSONStorage } from 'zustand/middleware'
+import i18n from '../i18n'
+import { getItemMeta, getLinkedItemIds } from '../utils/uniqueBaseHelper'
+
+export interface Color {
+  r: number
+  g: number
+  b: number
+  a?: number
+}
+export type MinimapColor =
+  | 'Red'
+  | 'Green'
+  | 'Blue'
+  | 'Brown'
+  | 'White'
+  | 'Yellow'
+  | 'Cyan'
+  | 'Grey'
+  | 'Orange'
+  | 'Pink'
+  | 'Purple'
+export type MinimapShape =
+  | 'Circle'
+  | 'Diamond'
+  | 'Hexagon'
+  | 'Square'
+  | 'Star'
+  | 'Triangle'
+  | 'Cross'
+  | 'Moon'
+  | 'Raindrop'
+  | 'Kite'
+  | 'Pentagon'
+  | 'UpsideDownHouse'
+export type EffectColor = MinimapColor
+export type ConditionType = 'AreaLevel' | 'StackSize' | 'Rarity'
+export type ComparisonOp = '<=' | '>=' | '==' | '<' | '>'
+export type RarityValue = 'Normal' | 'Magic' | 'Rare' | 'Unique'
+
+export interface FilterCondition {
+  id: string
+  type: ConditionType
+  operator: ComparisonOp
+  value: number | RarityValue
+}
+
+export interface RuleOverride {
+  id: string
+  name?: string
+  conditions: FilterCondition[]
+  style: Partial<ItemStyle>
+}
+
+export interface ItemStyle {
+  hidden?: boolean
+  fontSize?: number
+  textColor?: Color
+  backgroundColor?: Color
+  borderColor?: Color
+  minimapIcon?: { size: 0 | 1 | 2; color: MinimapColor; shape: MinimapShape }
+  playEffect?: { color: EffectColor; temp?: boolean }
+  alertSound?: { id: number; volume: number }
+  customSound?: { soundFile: string; soundDataUrl?: string; volume: number; optional?: boolean }
+  enableDropSound?: boolean
+  rules?: RuleOverride[]
+}
+
+export interface FilterTag {
+  id: string
+  name: string
+  category?: string
+  items: string[]
+  style: ItemStyle
+}
+
+interface AppState {
+  projectName: string
+  setProjectName: (name: string) => void
+
+  currentFilePath: string | null
+  setCurrentFilePath: (path: string | null) => void
+
+  isProjectOpen: boolean
+  setIsProjectOpen: (open: boolean) => void
+
+  selectedItem: string | null
+  setSelectedItem: (id: string | null) => void
+
+  styles: Record<string, ItemStyle>
+  tags: Record<string, FilterTag>
+
+  updateItemStyle: (id: string, newStyle: Partial<ItemStyle>) => void
+  updateTagStyle: (tagId: string, newStyle: Partial<ItemStyle>) => void
+  resetItemStyle: (id: string) => void
+  resetTagStyle: (tagId: string) => void
+  setAllStylesAndTags: (
+    newStyles: Record<string, ItemStyle>,
+    newTags: Record<string, FilterTag>
+  ) => void
+
+  createTag: (tagName: string) => string
+  createTagWithItem: (tagName: string, initialItem: string, category?: string) => void
+  addItemToTag: (tagId: string, item: string) => void
+  removeItemFromTag: (tagId: string, item: string) => void
+  renameTag: (tagId: string, newName: string) => void
+  deleteTag: (tagId: string) => void
+
+  isAdvancedOpen: boolean
+  setIsAdvancedOpen: (val: boolean) => void
+
+  isDirty: boolean
+  markAsSaved: () => void
+
+  createNewProject: (name: string) => void
+}
+
+// Хелпер для визначення загальної категорії тегу
+const calculateTagCategory = (itemIds: string[]): string => {
+  if (itemIds.length === 0) return 'Custom'
+
+  const categories = new Set<string>()
+  const groups = new Set<string>()
+
+  itemIds.forEach((id) => {
+    const item = getItemMeta(id)
+    if (item) {
+      categories.add(item.categoryId || 'Custom')
+      groups.add(item.group || 'Custom')
+    } else {
+      categories.add('Custom')
+      groups.add('Custom')
+    }
+  })
+
+  // 1. Спочатку перевірка за categoryId
+  if (categories.size === 1) {
+    return Array.from(categories)[0]
+  }
+
+  // 2. Якщо categoryId різні, перевірка за group
+  if (groups.size === 1) {
+    return Array.from(groups)[0]
+  }
+
+  // 3. Якщо і categoryId, і group різні, повертаємо Mixed
+  return 'Mixed'
+}
+
+// Видаляє base64-дані аудіофайлів перед записом у localStorage, щоб не перевищити ліміт 5 МБ
+const stripCustomSoundData = (
+  customSound: NonNullable<ItemStyle['customSound']>
+): NonNullable<ItemStyle['customSound']> => ({
+  soundFile: customSound.soundFile,
+  volume: customSound.volume,
+  ...(customSound.optional !== undefined ? { optional: customSound.optional } : {})
+})
+
+const stripSoundDataFromStyle = (style: ItemStyle): ItemStyle => {
+  let changed = false
+  let cleanedCustomSound = style.customSound
+
+  if (style.customSound?.soundDataUrl) {
+    cleanedCustomSound = stripCustomSoundData(style.customSound)
+    changed = true
+  }
+
+  let cleanedRules = style.rules
+  if (style.rules && style.rules.length > 0) {
+    cleanedRules = style.rules.map((rule) => {
+      if (rule.style.customSound?.soundDataUrl) {
+        changed = true
+        return {
+          ...rule,
+          style: {
+            ...rule.style,
+            customSound: stripCustomSoundData(rule.style.customSound)
+          }
+        }
+      }
+      return rule
+    })
+  }
+
+  if (!changed) return style
+
+  return {
+    ...style,
+    customSound: cleanedCustomSound,
+    rules: cleanedRules
+  }
+}
+
+const stripSoundDataFromStylesMap = (
+  styles: Record<string, ItemStyle>
+): Record<string, ItemStyle> => {
+  const result: Record<string, ItemStyle> = {}
+  Object.entries(styles).forEach(([key, style]) => {
+    result[key] = stripSoundDataFromStyle(style)
+  })
+  return result
+}
+
+const stripSoundDataFromTagsMap = (tags: Record<string, FilterTag>): Record<string, FilterTag> => {
+  const result: Record<string, FilterTag> = {}
+  Object.entries(tags).forEach(([key, tag]) => {
+    const cleanedStyle = stripSoundDataFromStyle(tag.style)
+    result[key] = cleanedStyle === tag.style ? tag : { ...tag, style: cleanedStyle }
+  })
+  return result
+}
+
+export const useStore = create<AppState>()(
+  persist(
+    (set) => ({
+      projectName: i18n.t('store.defaultProjectName'),
+      setProjectName: (name) => set({ projectName: name, isDirty: true }),
+
+      currentFilePath: null,
+      setCurrentFilePath: (path) => set({ currentFilePath: path }),
+
+      isProjectOpen: false,
+      setIsProjectOpen: (open) => set({ isProjectOpen: open }),
+
+      selectedItem: 'Chaos Orb',
+      setSelectedItem: (id) => set({ selectedItem: id }),
+
+      styles: {},
+      tags: {},
+      isDirty: false,
+
+      updateItemStyle: (id, newStyle) =>
+        set((state) => {
+          const linkedIds = getLinkedItemIds(id)
+          const updatedStyles = { ...state.styles }
+
+          linkedIds.forEach((linkedId) => {
+            updatedStyles[linkedId] = {
+              ...(updatedStyles[linkedId] || {}),
+              ...newStyle
+            }
+          })
+
+          return {
+            isDirty: true,
+            styles: updatedStyles
+          }
+        }),
+
+      updateTagStyle: (tagId, newStyle) =>
+        set((state) => ({
+          isDirty: true,
+          tags: {
+            ...state.tags,
+            [tagId]: {
+              ...state.tags[tagId],
+              style: {
+                ...(state.tags[tagId]?.style || {}),
+                ...newStyle
+              }
+            }
+          }
+        })),
+
+      resetItemStyle: (id) =>
+        set((state) => {
+          const linkedIds = getLinkedItemIds(id)
+          const linkedSet = new Set(linkedIds)
+
+          const updatedStyles = { ...state.styles }
+          linkedIds.forEach((linkedId) => {
+            delete updatedStyles[linkedId]
+          })
+
+          const updatedTags = { ...state.tags }
+          Object.keys(updatedTags).forEach((tagId) => {
+            const tag = updatedTags[tagId]
+            if (tag.items.some((item) => linkedSet.has(item))) {
+              const newItems = tag.items.filter((item) => !linkedSet.has(item))
+              if (newItems.length === 0) {
+                delete updatedTags[tagId]
+              } else {
+                updatedTags[tagId] = {
+                  ...tag,
+                  items: newItems,
+                  category: calculateTagCategory(newItems)
+                }
+              }
+            }
+          })
+
+          return {
+            isDirty: true,
+            styles: updatedStyles,
+            tags: updatedTags
+          }
+        }),
+
+      resetTagStyle: (tagId) =>
+        set((state) => {
+          const tag = state.tags[tagId]
+          if (!tag) return state
+
+          return {
+            isDirty: true,
+            tags: {
+              ...state.tags,
+              [tagId]: { ...tag, style: {} }
+            }
+          }
+        }),
+
+      createTag: (tagName) => {
+        const tagId = `tag_${Date.now()}`
+        set((state) => ({
+          isDirty: true,
+          tags: {
+            ...state.tags,
+            [tagId]: {
+              id: tagId,
+              name: tagName.trim() || i18n.t('store.defaultTagName'),
+              category: 'Custom',
+              items: [],
+              style: { hidden: false }
+            }
+          }
+        }))
+        return tagId
+      },
+
+      createTagWithItem: (tagName, initialItem) =>
+        set((state) => {
+          const tagId = `tag_${Date.now()}`
+          const linkedIds = getLinkedItemIds(initialItem)
+          const linkedSet = new Set(linkedIds)
+          const baseStyle = state.styles[initialItem] || { hidden: false }
+
+          const updatedStyles = { ...state.styles }
+          linkedIds.forEach((linkedId) => {
+            delete updatedStyles[linkedId]
+          })
+
+          const updatedTags = { ...state.tags }
+          Object.keys(updatedTags).forEach((tKey) => {
+            const filteredItems = updatedTags[tKey].items.filter((i) => !linkedSet.has(i))
+            if (filteredItems.length === 0) {
+              delete updatedTags[tKey]
+            } else {
+              updatedTags[tKey] = {
+                ...updatedTags[tKey],
+                items: filteredItems,
+                category: calculateTagCategory(filteredItems)
+              }
+            }
+          })
+
+          const newCategory = calculateTagCategory(linkedIds)
+
+          return {
+            isDirty: true,
+            styles: updatedStyles,
+            tags: {
+              ...updatedTags,
+              [tagId]: {
+                id: tagId,
+                name: tagName.trim() || i18n.t('store.defaultTagName'),
+                category: newCategory,
+                items: linkedIds,
+                style: baseStyle
+              }
+            }
+          }
+        }),
+
+      addItemToTag: (tagId, item) =>
+        set((state) => {
+          const tag = state.tags[tagId]
+          if (!tag) return state
+
+          const linkedIds = getLinkedItemIds(item)
+          const linkedSet = new Set(linkedIds)
+
+          const updatedTags = { ...state.tags }
+          Object.keys(updatedTags).forEach((tKey) => {
+            if (tKey === tagId) return
+            const filteredItems = updatedTags[tKey].items.filter((i) => !linkedSet.has(i))
+            if (filteredItems.length === 0) {
+              delete updatedTags[tKey]
+            } else {
+              updatedTags[tKey] = {
+                ...updatedTags[tKey],
+                items: filteredItems,
+                category: calculateTagCategory(filteredItems)
+              }
+            }
+          })
+
+          const existingSet = new Set(tag.items)
+          const itemsToAdd = linkedIds.filter((linkedId) => !existingSet.has(linkedId))
+          if (itemsToAdd.length === 0) return state
+
+          const newItems = [...tag.items, ...itemsToAdd]
+          updatedTags[tagId] = {
+            ...tag,
+            items: newItems,
+            category: calculateTagCategory(newItems)
+          }
+
+          const updatedStyles = { ...state.styles }
+          linkedIds.forEach((linkedId) => {
+            delete updatedStyles[linkedId]
+          })
+
+          return {
+            isDirty: true,
+            styles: updatedStyles,
+            tags: updatedTags
+          }
+        }),
+
+      removeItemFromTag: (tagId, item) =>
+        set((state) => {
+          const tag = state.tags[tagId]
+          if (!tag) return state
+
+          const linkedIds = getLinkedItemIds(item)
+          const linkedSet = new Set(linkedIds)
+
+          const newItems = tag.items.filter((i) => !linkedSet.has(i))
+          const updatedTags = { ...state.tags }
+
+          if (newItems.length === 0) {
+            delete updatedTags[tagId]
+          } else {
+            updatedTags[tagId] = {
+              ...tag,
+              items: newItems,
+              category: calculateTagCategory(newItems)
+            }
+          }
+
+          const updatedStyles = { ...state.styles }
+          linkedIds.forEach((linkedId) => {
+            updatedStyles[linkedId] = { ...tag.style }
+          })
+
+          return {
+            isDirty: true,
+            tags: updatedTags,
+            styles: updatedStyles
+          }
+        }),
+
+      renameTag: (tagId, newName) =>
+        set((state) => {
+          const tag = state.tags[tagId]
+          if (!tag) return state
+
+          return {
+            isDirty: true,
+            tags: {
+              ...state.tags,
+              [tagId]: { ...tag, name: newName.trim() || tag.name }
+            }
+          }
+        }),
+
+      deleteTag: (tagId) =>
+        set((state) => {
+          const updatedTags = { ...state.tags }
+          delete updatedTags[tagId]
+          return { isDirty: true, tags: updatedTags }
+        }),
+
+      setAllStylesAndTags: (newStyles, newTags) =>
+        set({ styles: newStyles, tags: newTags, isDirty: false }),
+
+      isAdvancedOpen: false,
+      setIsAdvancedOpen: (val) => set({ isAdvancedOpen: val }),
+
+      markAsSaved: () => set({ isDirty: false }),
+
+      createNewProject: (name) => {
+        useStore.persist.clearStorage()
+        set({
+          projectName: name.trim() || i18n.t('store.defaultProjectName'),
+          currentFilePath: null,
+          styles: {},
+          tags: {},
+          selectedItem: 'Chaos Orb',
+          isAdvancedOpen: false,
+          isDirty: false,
+          isProjectOpen: true
+        })
+      }
+    }),
+    {
+      name: 'poe2-filter-project-autosave',
+      storage: createJSONStorage(() => localStorage),
+      partialize: (state) => ({
+        projectName: state.projectName,
+        currentFilePath: state.currentFilePath,
+        styles: stripSoundDataFromStylesMap(state.styles),
+        tags: stripSoundDataFromTagsMap(state.tags),
+        isAdvancedOpen: state.isAdvancedOpen,
+        isProjectOpen: state.isProjectOpen
+      })
+    }
+  )
+)
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\types\Item.ts ===
+
+export interface ItemTooltipData {
+  description?: string
+  instructions?: string
+}
+
+export interface ItemRecord {
+  id: string
+  name: string
+  categoryId: string
+  group: string
+  iconUrl: string
+  width?: number
+  height?: number
+  tooltip?: ItemTooltipData
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\types\stash.ts ===
+
+export type TabGroupId = 'general' | 'currency' | 'leagues' | 'trials' | 'endgame' | 'items'
+
+export type TabId =
+  | 'General'
+  | 'Currency'
+  | 'Breach'
+  | 'Abyss'
+  | 'Ritual'
+  | 'Delirium'
+  | 'Expedition'
+  | 'Runes'
+  | 'Ultimatum'
+  | 'Essence'
+  | 'Sekhema'
+  | 'Base Pinnacle Keys'
+  | 'Temple'
+  | 'Lineage'
+  | 'Unique'
+  | 'Base'
+  | 'Waystone'
+  | 'Uncut Gems'
+
+export interface TabConfig {
+  id: TabId
+  label: string
+  color: string
+}
+
+export interface TabGroupConfig {
+  id: TabGroupId
+  label: string
+  color: string
+  tabs: TabConfig[]
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\utils\audioService.ts ===
+
+import i18n from '../i18n'
+
+// Скануємо всі аудіофайли в папці alert-sounds (піднімаємося на 1 рівень з utils до src)
+const audioFiles = import.meta.glob('../assets/audio/alert-sounds/*.{mp3,wav,ogg}', {
+  eager: true,
+  import: 'default'
+}) as Record<string, string>
+
+class SoundService {
+  // Конвертує PoE volume (0-300) у стандартну гучність HTMLAudioElement (0.0 - 1.0)
+  private normalizeVolume(volume = 300): number {
+    const clamped = Math.max(0, Math.min(300, volume))
+    return clamped / 300
+  }
+
+  // Отримує URL аудіофайлу за його ID (1-16)
+  private getSoundUrl(soundId: number): string | undefined {
+    const extensions = ['mp3', 'wav', 'ogg']
+    for (const ext of extensions) {
+      const key = `../assets/audio/alert-sounds/${soundId}.${ext}`
+      if (audioFiles[key]) {
+        return audioFiles[key]
+      }
+    }
+    return undefined
+  }
+
+  /**
+   * Програє оригінальний звук із гри
+   * @param soundId Номер звуку (1-16)
+   * @param volume Гучність (0-300)
+   */
+  playAlertSound(soundId: number, volume = 300): void {
+    const soundUrl = this.getSoundUrl(soundId)
+
+    if (!soundUrl) {
+      console.warn(i18n.t('soundService.notFoundWarn', { id: soundId }))
+      console.log(i18n.t('soundService.availableFilesLog'), Object.keys(audioFiles))
+      return
+    }
+
+    try {
+      const audio = new Audio(soundUrl)
+      audio.volume = this.normalizeVolume(volume)
+      audio.play().catch((err) => {
+        console.error(i18n.t('soundService.playAlertError', { id: soundId }), err)
+      })
+    } catch (err) {
+      console.error(i18n.t('soundService.createAudioError'), err)
+    }
+  }
+
+  playCustomSound(soundUrlOrDataUrl: string, volume = 300): void {
+    if (!soundUrlOrDataUrl) return
+
+    try {
+      const audio = new Audio(soundUrlOrDataUrl)
+      audio.volume = this.normalizeVolume(volume)
+      audio.play().catch((err) => {
+        console.error(i18n.t('soundService.playCustomError'), err)
+      })
+    } catch (err) {
+      console.error(i18n.t('soundService.createAudioError'), err)
+    }
+  }
+}
+
+export const soundService = new SoundService()
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\utils\filterGenerator.ts ===
+
+import { ItemStyle, FilterTag, Color, FilterCondition } from '../Store/useStore'
+import { getItemMeta, getUniqueBaseInfo } from './uniqueBaseHelper'
+import { getGlobalRuleById } from './globalRulesConfig'
+
+// ============================================================================
+// Хелпери кольорів
+// ============================================================================
+export const rgbToHex = (r: number, g: number, b: number): string => {
+  return '#' + ((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1)
+}
+
+export const hexToRgb = (hex: string): { r: number; g: number; b: number } => {
+  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex)
+  return result
+    ? {
+        r: parseInt(result[1], 16),
+        g: parseInt(result[2], 16),
+        b: parseInt(result[3], 16)
+      }
+    : { r: 255, g: 255, b: 255 }
+}
+
+export const toRgbaString = (
+  color?: Color,
+  defaultColor = { r: 255, g: 255, b: 255, a: 255 }
+): string => {
+  const c = color || defaultColor
+  const alpha = (c.a ?? 255) / 255
+  return `rgba(${c.r}, ${c.g}, ${c.b}, ${alpha})`
+}
+
+// ============================================================================
+// 1. Типи проміжного представлення (AST фільтра)
+// ============================================================================
+interface ItemMatcher {
+  baseType?: string
+  rarityCondition?: string // напр. 'Unique' або '<= Rare'
+  itemClass?: string // напр. 'Waystones'
+  priority: number // менше число = вище у файлі .filter
+  isUnique: boolean
+  commentNote?: string
+}
+
+interface FilterBlock {
+  action: 'Show' | 'Hide'
+  priority: number
+  headerComment?: string
+  matchLines: string[]
+  style: ItemStyle
+}
+
+// ============================================================================
+// 2. Резолвер метаданих предмета з itemsDb.json та глобальних правил
+// ============================================================================
+const resolveItemMatcher = (itemId: string): ItemMatcher => {
+  const globalRule = getGlobalRuleById(itemId)
+  if (globalRule) {
+    return {
+      baseType: globalRule.matcher.baseType,
+      rarityCondition: globalRule.matcher.rarityCondition,
+      itemClass: globalRule.matcher.itemClass,
+      priority: globalRule.matcher.priority,
+      isUnique: false,
+      commentNote: `Global: ${globalRule.rulePreview}`
+    }
+  }
+
+  const meta = getItemMeta(itemId)
+  const uniqueInfo = getUniqueBaseInfo(itemId)
+  const group = (meta?.group || '').toLowerCase()
+  const category = (meta?.categoryId || '').toLowerCase()
+
+  // Унікальні предмети: обов'язково Rarity Unique і найвищий пріоритет
+  if (uniqueInfo) {
+    const namesList = uniqueInfo.siblings.join(', ')
+    return {
+      baseType: uniqueInfo.baseType,
+      rarityCondition: 'Unique',
+      itemClass: meta?.itemClass,
+      priority: 10,
+      isUnique: true,
+      commentNote: uniqueInfo.resolved
+        ? `${namesList} -> BaseType "${uniqueInfo.baseType}"`
+        : `WARNING: BaseType не знайдено для "${itemId}"`
+    }
+  }
+
+  // Базові предмети (екіпіровка): ставимо нижче й обмежуємо Rarity <= Rare,
+  // щоб не перехоплювати уніки на тій самій базі
+  if (group === 'base') {
+    return {
+      baseType: meta?.baseType || itemId,
+      rarityCondition: '<= Rare',
+      itemClass: meta?.itemClass,
+      priority: 30,
+      isUnique: false
+    }
+  }
+
+  // Камені шляху (Waystones)
+  if (category === 'waystone') {
+    return {
+      baseType: meta?.baseType || itemId,
+      itemClass: meta?.itemClass || 'Waystones',
+      priority: 20,
+      isUnique: false
+    }
+  }
+
+  // Усі інші (валюта, фрагменти, руни, ліг-предмети, необроблені камені)
+  return {
+    baseType: meta?.baseType || itemId,
+    itemClass: meta?.itemClass,
+    priority: 20,
+    isUnique: false
+  }
+}
+
+// Ключ групування, щоб змішані теги автоматично ділилися на валідні блоки
+const getMatcherGroupKey = (m: ItemMatcher): string =>
+  `${m.priority}|${m.rarityCondition ?? ''}|${m.itemClass ?? ''}`
+
+// ============================================================================
+// 3. Реєстр форматування умов (легко розширювати новими типами)
+// ============================================================================
+type ConditionFormatter = (cond: FilterCondition) => string
+
+const formatNumericCondition: ConditionFormatter = (cond) =>
+  `${cond.type} ${cond.operator} ${cond.value}`
+
+const CONDITION_FORMATTERS: Record<string, ConditionFormatter> = {
+  AreaLevel: formatNumericCondition,
+  StackSize: formatNumericCondition,
+  ItemLevel: formatNumericCondition,
+  WaystoneTier: formatNumericCondition,
+  Quality: formatNumericCondition,
+  GemLevel: formatNumericCondition,
+  Sockets: formatNumericCondition,
+  Rarity: (cond) => {
+    const rarityVal = String(cond.value)
+    return cond.operator === '==' ? `Rarity ${rarityVal}` : `Rarity ${cond.operator} ${rarityVal}`
+  },
+  Corrupted: (cond) => `Corrupted ${cond.value ? 'True' : 'False'}`,
+  Identified: (cond) => `Identified ${cond.value ? 'True' : 'False'}`,
+  Mirrored: (cond) => `Mirrored ${cond.value ? 'True' : 'False'}`
+}
+
+const formatCondition = (cond: FilterCondition): string => {
+  const formatter = CONDITION_FORMATTERS[cond.type]
+  return formatter ? formatter(cond) : `${cond.type} ${cond.operator} ${cond.value}`
+}
+
+// ============================================================================
+// 4. Генерація команд стилю (виводимо тільки явно задані властивості)
+// ============================================================================
+const formatColor = (c: Color): string => `${c.r} ${c.g} ${c.b} ${c.a ?? 255}`
+
+const generateStyleCommands = (style: ItemStyle): string => {
+  let text = ''
+
+  if (style.textColor) {
+    text += `    SetTextColor ${formatColor(style.textColor)}\n`
+  }
+  if (style.backgroundColor) {
+    text += `    SetBackgroundColor ${formatColor(style.backgroundColor)}\n`
+  }
+  if (style.borderColor) {
+    text += `    SetBorderColor ${formatColor(style.borderColor)}\n`
+  }
+  if (style.fontSize !== undefined) {
+    text += `    SetFontSize ${style.fontSize}\n`
+  }
+  if (style.minimapIcon) {
+    text += `    MinimapIcon ${style.minimapIcon.size} ${style.minimapIcon.color} ${style.minimapIcon.shape}\n`
+  }
+  if (style.playEffect) {
+    text += `    PlayEffect ${style.playEffect.color}${style.playEffect.temp ? ' Temp' : ''}\n`
+  }
+  if (style.alertSound) {
+    text += `    PlayAlertSound ${style.alertSound.id} ${style.alertSound.volume}\n`
+  }
+  if (style.customSound) {
+    const directive = style.customSound.optional ? 'CustomAlertSoundOptional' : 'CustomAlertSound'
+    text += `    ${directive} "${style.customSound.soundFile}" ${style.customSound.volume}\n`
+  }
+  if (style.enableDropSound === false) {
+    text += `    DisableDropSound\n`
+  } else if (style.enableDropSound === true) {
+    text += `    EnableDropSound\n`
+  }
+
+  return text
+}
+
+// ============================================================================
+// 5. Побудова блоків із урахуванням правил і перевизначень
+// ============================================================================
+const buildMatchLines = (
+  matchers: ItemMatcher[],
+  extraConditions: FilterCondition[] = []
+): string[] => {
+  const lines: string[] = []
+  const sample = matchers[0]
+
+  const hasCustomRarity = extraConditions.some((c) => c.type === 'Rarity')
+  const hasCustomClass = extraConditions.some((c) => (c.type as string) === 'Class')
+
+  if (sample.itemClass && !hasCustomClass) {
+    lines.push(`Class == "${sample.itemClass}"`)
+  }
+  if (sample.rarityCondition && !hasCustomRarity) {
+    lines.push(`Rarity ${sample.rarityCondition}`)
+  }
+
+  const uniqueBaseTypes = Array.from(
+    new Set(matchers.map((m) => m.baseType).filter((bt): bt is string => Boolean(bt)))
+  )
+  if (uniqueBaseTypes.length > 0) {
+    const baseTypesStr = uniqueBaseTypes.map((bt) => `"${bt}"`).join(' ')
+    lines.push(`BaseType == ${baseTypesStr}`)
+  }
+
+  extraConditions.forEach((cond) => {
+    lines.push(formatCondition(cond))
+  })
+
+  return lines
+}
+
+const buildBlocksForGroup = (
+  matchers: ItemMatcher[],
+  baseStyle: ItemStyle,
+  headerComment?: string
+): FilterBlock[] => {
+  const blocks: FilterBlock[] = []
+  const priority = matchers[0].priority
+
+  // Спершу йдуть правила з умовами (вони мають вищий пріоритет за базовий стиль)
+  if (baseStyle.rules && baseStyle.rules.length > 0) {
+    baseStyle.rules.forEach((rule, idx) => {
+      const mergedStyle: ItemStyle = { ...baseStyle, ...rule.style }
+      blocks.push({
+        action: mergedStyle.hidden ? 'Hide' : 'Show',
+        priority,
+        headerComment: idx === 0 ? headerComment : undefined,
+        matchLines: buildMatchLines(matchers, rule.conditions),
+        style: mergedStyle
+      })
+    })
+  }
+
+  // Базове правило (fallback)
+  blocks.push({
+    action: baseStyle.hidden ? 'Hide' : 'Show',
+    priority,
+    headerComment: blocks.length === 0 ? headerComment : undefined,
+    matchLines: buildMatchLines(matchers),
+    style: baseStyle
+  })
+
+  return blocks
+}
+
+const serializeBlock = (block: FilterBlock): string => {
+  let out = ''
+  if (block.headerComment) {
+    out += `${block.headerComment}\n`
+  }
+  out += `${block.action}\n`
+  block.matchLines.forEach((line) => {
+    out += `    ${line}\n`
+  })
+  out += generateStyleCommands(block.style)
+  out += '\n'
+  return out
+}
+
+// ============================================================================
+// 6. Головна точка входу
+// ============================================================================
+export const generateFilterText = (
+  styles: Record<string, ItemStyle>,
+  tags: Record<string, FilterTag> = {}
+): string => {
+  const allBlocks: FilterBlock[] = []
+
+  // 1. Обробка тегів (з автоматичним розбиттям змішаних тегів на сумісні підгрупи)
+  Object.values(tags).forEach((tag) => {
+    if (!tag.items || tag.items.length === 0) return
+
+    const groupedBySignature = new Map<string, ItemMatcher[]>()
+    tag.items.forEach((itemId) => {
+      const matcher = resolveItemMatcher(itemId)
+      const key = getMatcherGroupKey(matcher)
+      const list = groupedBySignature.get(key) || []
+      list.push(matcher)
+      groupedBySignature.set(key, list)
+    })
+
+    const header =
+      `# =========================================\n` +
+      `# [[${tag.name}]]\n` +
+      `# =========================================`
+
+    let isFirstSubgroup = true
+    groupedBySignature.forEach((matchers) => {
+      allBlocks.push(
+        ...buildBlocksForGroup(matchers, tag.style, isFirstSubgroup ? header : undefined)
+      )
+      isFirstSubgroup = false
+    })
+  })
+
+  // 2. Обробка індивідуальних предметів (з дедуплікацією уніків зі спільною базою)
+  const seenUniqueBases = new Set<string>()
+
+  Object.entries(styles).forEach(([itemId, baseStyle]) => {
+    const matcher = resolveItemMatcher(itemId)
+
+    if (matcher.isUnique && matcher.baseType) {
+      const baseKey = matcher.baseType.toLowerCase()
+      if (seenUniqueBases.has(baseKey)) return
+      seenUniqueBases.add(baseKey)
+    }
+
+    const comment = matcher.commentNote ? `# ${matcher.commentNote}` : `# ${itemId}`
+    allBlocks.push(...buildBlocksForGroup([matcher], baseStyle, comment))
+  })
+
+  // 3. Сортування: Уніки (10) -> Валюта/Спец (20) -> Бази (30) -> Глобальні (80–93).
+  // У межах уніків Show завжди вище за Hide, щоб не ховати дорогі уніки на спільній базі.
+  allBlocks.sort((a, b) => {
+    if (a.priority !== b.priority) return a.priority - b.priority
+    if (a.priority === 10 && a.action !== b.action) {
+      return a.action === 'Show' ? -1 : 1
+    }
+    return 0
+  })
+
+  return allBlocks.map(serializeBlock).join('')
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\utils\globalRulesConfig.ts ===
+
+import type { TFunction } from 'i18next'
+import itemClassesRaw from '../../../data/itemClasses.json'
+
+export interface ItemClassEntry {
+  itemClass: string
+}
+
+export interface ItemClassGroup {
+  section: string
+  classes: ItemClassEntry[]
+}
+
+export interface GlobalRuleSectionConfig {
+  id: string
+  titleKey: string
+  fallbackTitle: string
+  isCompact?: boolean
+}
+
+export interface GlobalRuleConfig {
+  id: string
+  section: string
+  labelKey: string
+  fallbackLabel: string
+  descKey?: string
+  rulePreview: string
+  accentColor: string
+  matcher: {
+    baseType?: string
+    rarityCondition?: string
+    itemClass?: string
+    priority: number
+  }
+}
+
+const SECTION_ACCENT_COLORS: Record<string, string> = {
+  'One Handed Weapons': '#c77d4b',
+  'Two Handed Weapons': '#d96b43',
+  'Off-hand': '#7c8fa6',
+  Armour: '#8a99ad',
+  Jewellery: '#d4af37',
+  Flasks: '#52b788',
+  Jewels: '#25a8d0',
+  Gems: '#38bdf8',
+  Currency: '#aa9e82',
+  'Endgame & Maps': '#c94a4a'
+}
+
+const toRuleId = (itemClass: string): string =>
+  `__global_class_${itemClass.toLowerCase().replace(/[^a-z0-9]+/g, '_')}__`
+
+const STATIC_SECTIONS: GlobalRuleSectionConfig[] = [
+  { id: 'basic', titleKey: 'generalTab.sectionBasic', fallbackTitle: 'Basic' },
+  { id: 'rarity', titleKey: 'generalTab.sectionRarity', fallbackTitle: 'By Rarity (Fallback)' }
+]
+
+const STATIC_RULES: GlobalRuleConfig[] = [
+  {
+    id: '__global_gold__',
+    section: 'basic',
+    labelKey: 'generalTab.gold',
+    fallbackLabel: 'Gold',
+    descKey: 'generalTab.goldDesc',
+    rulePreview: 'BaseType == "Gold"',
+    accentColor: '#e5a93c',
+    matcher: {
+      baseType: 'Gold',
+      priority: 80
+    }
+  },
+  {
+    id: '__global_quest__',
+    section: 'basic',
+    labelKey: 'generalTab.questItems',
+    fallbackLabel: 'Quest Items',
+    descKey: 'generalTab.questItemsDesc',
+    rulePreview: 'Class == "Quest Items"',
+    accentColor: '#4ae63a',
+    matcher: {
+      itemClass: 'Quest Items',
+      priority: 80
+    }
+  },
+  {
+    id: '__global_unique__',
+    section: 'rarity',
+    labelKey: 'generalTab.allUnique',
+    fallbackLabel: 'All Uniques',
+    descKey: 'generalTab.allUniqueDesc',
+    rulePreview: 'Rarity Unique',
+    accentColor: '#af6025',
+    matcher: {
+      rarityCondition: 'Unique',
+      priority: 90
+    }
+  },
+  {
+    id: '__global_rare__',
+    section: 'rarity',
+    labelKey: 'generalTab.allRare',
+    fallbackLabel: 'All Rares',
+    descKey: 'generalTab.allRareDesc',
+    rulePreview: 'Rarity Rare',
+    accentColor: '#ffff77',
+    matcher: {
+      rarityCondition: 'Rare',
+      priority: 91
+    }
+  },
+  {
+    id: '__global_magic__',
+    section: 'rarity',
+    labelKey: 'generalTab.allMagic',
+    fallbackLabel: 'All Magic',
+    descKey: 'generalTab.allMagicDesc',
+    rulePreview: 'Rarity Magic',
+    accentColor: '#8888ff',
+    matcher: {
+      rarityCondition: 'Magic',
+      priority: 92
+    }
+  },
+  {
+    id: '__global_normal__',
+    section: 'rarity',
+    labelKey: 'generalTab.allNormal',
+    fallbackLabel: 'All Normal',
+    descKey: 'generalTab.allNormalDesc',
+    rulePreview: 'Rarity Normal',
+    accentColor: '#c8c8c8',
+    matcher: {
+      rarityCondition: 'Normal',
+      priority: 93
+    }
+  }
+]
+
+const itemClassGroups = itemClassesRaw as ItemClassGroup[]
+const DYNAMIC_SECTIONS: GlobalRuleSectionConfig[] = []
+const DYNAMIC_CLASS_RULES: GlobalRuleConfig[] = []
+
+for (const group of itemClassGroups) {
+  if (!group.classes || group.classes.length === 0) continue
+
+  const sectionId = `class_${group.section.toLowerCase().replace(/[^a-z0-9]+/g, '_')}`
+  const accentColor = SECTION_ACCENT_COLORS[group.section] || '#a8a29e'
+
+  DYNAMIC_SECTIONS.push({
+    id: sectionId,
+    titleKey: `generalTab.classSections.${group.section}`,
+    fallbackTitle: group.section,
+    isCompact: true
+  })
+
+  for (const entry of group.classes) {
+    DYNAMIC_CLASS_RULES.push({
+      id: toRuleId(entry.itemClass),
+      section: sectionId,
+      labelKey: `generalTab.classes.${entry.itemClass}`,
+      fallbackLabel: entry.itemClass,
+      rulePreview: `Class == "${entry.itemClass}"`,
+      accentColor,
+      matcher: {
+        itemClass: entry.itemClass,
+        priority: 85
+      }
+    })
+  }
+}
+
+export const GLOBAL_SECTIONS: GlobalRuleSectionConfig[] = [...STATIC_SECTIONS, ...DYNAMIC_SECTIONS]
+export const GLOBAL_RULES: GlobalRuleConfig[] = [...STATIC_RULES, ...DYNAMIC_CLASS_RULES]
+
+const globalRulesById = new Map<string, GlobalRuleConfig>(
+  GLOBAL_RULES.map((rule) => [rule.id, rule])
+)
+
+export const getGlobalRuleById = (id: string): GlobalRuleConfig | undefined => {
+  return globalRulesById.get(id)
+}
+
+export const getGlobalRuleLabel = (rule: GlobalRuleConfig, t: TFunction): string => {
+  return t(rule.labelKey, { defaultValue: rule.fallbackLabel })
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\utils\projectUtils.ts ===
+
+import i18n from '../i18n'
+import { ItemStyle } from '../Store/useStore'
+import { generateFilterText } from './filterGenerator'
+
+export interface FilterProjectData {
+  version: string
+  updatedAt: string
+  styles: Record<string, ItemStyle>
+}
+
+// 1. Збереження проекту в файл .poe2proj (JSON)
+export const saveProjectFile = (
+  styles: Record<string, ItemStyle>,
+  projectName = 'my_filter_project'
+): void => {
+  const data: FilterProjectData = {
+    version: '1.0.0',
+    updatedAt: new Date().toISOString(),
+    styles
+  }
+
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = `${projectName}.poe2proj`
+  a.click()
+  URL.revokeObjectURL(url)
+}
+
+// 2. Завантаження проекту з файлу
+export const loadProjectFile = (
+  file: File,
+  onSuccess: (styles: Record<string, ItemStyle>) => void,
+  onError?: (err: string) => void
+): void => {
+  const reader = new FileReader()
+  reader.onload = (e) => {
+    try {
+      const parsed: FilterProjectData = JSON.parse(e.target?.result as string)
+      if (parsed && typeof parsed.styles === 'object') {
+        onSuccess(parsed.styles)
+      } else {
+        throw new Error(i18n.t('projectFileManager.invalidFileStructure'))
+      }
+    } catch {
+      const errorMsg = i18n.t('projectFileManager.readErrorDetail')
+      if (onError) onError(errorMsg)
+      else alert(i18n.t('projectFileManager.readErrorSimple'))
+    }
+  }
+  reader.readAsText(file)
+}
+
+// 3. Експорт скомпільованого .filter файлу для самої гри
+export const exportGameFilter = (
+  styles: Record<string, ItemStyle>,
+  filterName = 'CustomFilter'
+): void => {
+  const content = generateFilterText(styles)
+  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = `${filterName}.filter`
+  a.click()
+  URL.revokeObjectURL(url)
+}
+
+
+=== F:\VsProj\Poe2IFCreator\src\renderer\src\utils\uniqueBaseHelper.ts ===
+
+import itemsDataRaw from '../../../data/itemsDb.json'
+import { ItemRecord } from '../types/Item'
+
+export type ItemRecordWithMeta = ItemRecord & {
+  baseType?: string
+  itemClass?: string
+}
+
+export interface UniqueBaseInfo {
+  baseType: string
+  resolved: boolean
+  siblings: string[]
+}
+
+const allItems = itemsDataRaw as ItemRecordWithMeta[]
+
+const itemsById = new Map<string, ItemRecordWithMeta>(allItems.map((item) => [item.id, item]))
+
+// Індекс усіх баз по categoryId, відсортований від найдовших назв до найкоротших
+const baseNamesByCategory = new Map<string, string[]>()
+const allBaseNames: string[] = []
+
+allItems.forEach((item) => {
+  if ((item.group || '').toLowerCase() !== 'base') return
+  const cat = (item.categoryId || '').toLowerCase()
+  const list = baseNamesByCategory.get(cat) || []
+  list.push(item.id)
+  baseNamesByCategory.set(cat, list)
+  allBaseNames.push(item.id)
+})
+
+baseNamesByCategory.forEach((list) => list.sort((a, b) => b.length - a.length))
+allBaseNames.sort((a, b) => b.length - a.length)
+
+const matchBaseSuffix = (uniqueName: string, candidates: string[]): string | undefined => {
+  const lowerName = uniqueName.toLowerCase()
+  return candidates.find((baseName) => {
+    const lowerBase = baseName.toLowerCase()
+    return lowerName === lowerBase || lowerName.endsWith(` ${lowerBase}`)
+  })
+}
+
+const resolveUniqueBaseType = (
+  item: ItemRecordWithMeta
+): { baseType: string; resolved: boolean } => {
+  if (item.baseType) {
+    return { baseType: item.baseType, resolved: true }
+  }
+
+  const cat = (item.categoryId || '').toLowerCase()
+  const categoryBases = baseNamesByCategory.get(cat)
+
+  if (categoryBases) {
+    const matched = matchBaseSuffix(item.id, categoryBases)
+    if (matched) return { baseType: matched, resolved: true }
+  }
+
+  const globalMatched = matchBaseSuffix(item.id, allBaseNames)
+  if (globalMatched) return { baseType: globalMatched, resolved: true }
+
+  return { baseType: item.id, resolved: false }
+}
+
+// Групуємо всі унікальні предмети за їхнім базовим типом
+const uniqueSiblingsByBaseKey = new Map<string, string[]>()
+const uniqueResolvedMap = new Map<string, { baseType: string; resolved: boolean }>()
+
+allItems.forEach((item) => {
+  const group = (item.group || '').toLowerCase()
+  if (group !== 'unique' && !group.includes('unique')) return
+
+  const info = resolveUniqueBaseType(item)
+  uniqueResolvedMap.set(item.id, info)
+
+  if (info.resolved) {
+    const key = info.baseType.toLowerCase()
+    const list = uniqueSiblingsByBaseKey.get(key) || []
+    list.push(item.id)
+    uniqueSiblingsByBaseKey.set(key, list)
+  }
+})
+
+export const getItemMeta = (itemId: string): ItemRecordWithMeta | undefined => {
+  return itemsById.get(itemId)
+}
+
+export const getUniqueBaseInfo = (itemId: string): UniqueBaseInfo | null => {
+  const info = uniqueResolvedMap.get(itemId)
+  if (!info) return null
+
+  const siblings = info.resolved
+    ? uniqueSiblingsByBaseKey.get(info.baseType.toLowerCase()) || [itemId]
+    : [itemId]
+
+  return {
+    baseType: info.baseType,
+    resolved: info.resolved,
+    siblings
+  }
+}
+
+export const getLinkedItemIds = (itemId: string): string[] => {
+  const info = getUniqueBaseInfo(itemId)
+  if (!info || !info.resolved) return [itemId]
+  return info.siblings
+}
+

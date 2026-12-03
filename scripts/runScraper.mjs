@@ -85,9 +85,9 @@ const SCRAPE_TARGETS = [
   sekhemasTarget,
   templeTarget,
   lineageTarget,
-  amuletsTarget, 
+  amuletsTarget, */
   ringsTarget,
-  beltsTarget,
+  /*beltsTarget,
   helmetsTarget,
   glovesTarget,
   bootsTarget,
@@ -95,9 +95,9 @@ const SCRAPE_TARGETS = [
   shieldTarget,
   focusTarget,
   flasksTarget,
-  wandsTarget
+  wandsTarget,
   oneHMacesTarget,
-  twoHMacesTarget
+  twoHMacesTarget,
   bowsTarget,
   quiversTarget,
   stavesTarget,
@@ -113,13 +113,13 @@ const SCRAPE_TARGETS = [
   clawsTarget,
   daggersTarget,
   flailsTarget,
-  trapsTarget
+  trapsTarget,
   bucklersTarget,
   charmsTarget,
   tabletsTarget,
-  waystonesTarget,*/
+  waystonesTarget,
   uncutSkillGemsTarget,
-  uncutSpiritGemsTarget
+  uncutSpiritGemsTarget*/
 ]
 
 async function fetchItemTooltip(hoverUrl, targetConfig) {

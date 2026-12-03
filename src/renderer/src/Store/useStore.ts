@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
 import i18n from '../i18n'
 import { getItemMeta, getLinkedItemIds } from '../utils/uniqueBaseHelper'
+import type { AppDialogState } from '../components/common/DialogOverlay'
 
 export interface Color {
   r: number
@@ -35,7 +36,7 @@ export type MinimapShape =
   | 'Pentagon'
   | 'UpsideDownHouse'
 export type EffectColor = MinimapColor
-export type ConditionType = 'AreaLevel' | 'StackSize' | 'Rarity'
+export type ConditionType = 'AreaLevel' | 'StackSize' | 'Rarity' | 'ItemLevel'
 export type ComparisonOp = '<=' | '>=' | '==' | '<' | '>'
 export type RarityValue = 'Normal' | 'Magic' | 'Rare' | 'Unique'
 
@@ -75,6 +76,17 @@ export interface FilterTag {
   style: ItemStyle
 }
 
+export interface ConfirmDialogOptions {
+  title?: string
+  message: string
+  confirmLabel?: string
+  saveAndExitLabel?: string
+  cancelLabel?: string
+  isDanger?: boolean
+  onConfirm: () => void
+  onSaveAndExit?: () => void | Promise<void>
+  onCancel?: () => void
+}
 interface AppState {
   projectName: string
   setProjectName: (name: string) => void
@@ -84,6 +96,9 @@ interface AppState {
 
   isProjectOpen: boolean
   setIsProjectOpen: (open: boolean) => void
+
+  hasActiveSession: boolean
+  setHasActiveSession: (hasSession: boolean) => void
 
   selectedItem: string | null
   setSelectedItem: (id: string | null) => void
@@ -114,9 +129,13 @@ interface AppState {
   markAsSaved: () => void
 
   createNewProject: (name: string) => void
+
+  dialog: AppDialogState | null
+  closeDialog: () => void
+  showAlert: (message: string, title?: string) => void
+  showConfirm: (options: ConfirmDialogOptions) => void
 }
 
-// Хелпер для визначення загальної категорії тегу
 const calculateTagCategory = (itemIds: string[]): string => {
   if (itemIds.length === 0) return 'Custom'
 
@@ -134,21 +153,11 @@ const calculateTagCategory = (itemIds: string[]): string => {
     }
   })
 
-  // 1. Спочатку перевірка за categoryId
-  if (categories.size === 1) {
-    return Array.from(categories)[0]
-  }
-
-  // 2. Якщо categoryId різні, перевірка за group
-  if (groups.size === 1) {
-    return Array.from(groups)[0]
-  }
-
-  // 3. Якщо і categoryId, і group різні, повертаємо Mixed
+  if (categories.size === 1) return Array.from(categories)[0]
+  if (groups.size === 1) return Array.from(groups)[0]
   return 'Mixed'
 }
 
-// Видаляє base64-дані аудіофайлів перед записом у localStorage, щоб не перевищити ліміт 5 МБ
 const stripCustomSoundData = (
   customSound: NonNullable<ItemStyle['customSound']>
 ): NonNullable<ItemStyle['customSound']> => ({
@@ -221,7 +230,14 @@ export const useStore = create<AppState>()(
       setCurrentFilePath: (path) => set({ currentFilePath: path }),
 
       isProjectOpen: false,
-      setIsProjectOpen: (open) => set({ isProjectOpen: open }),
+      setIsProjectOpen: (open) =>
+        set((state) => ({
+          isProjectOpen: open,
+          hasActiveSession: open ? true : state.hasActiveSession
+        })),
+
+      hasActiveSession: false,
+      setHasActiveSession: (hasSession) => set({ hasActiveSession: hasSession }),
 
       selectedItem: 'Chaos Orb',
       setSelectedItem: (id) => set({ selectedItem: id }),
@@ -229,6 +245,24 @@ export const useStore = create<AppState>()(
       styles: {},
       tags: {},
       isDirty: false,
+
+      dialog: null,
+      closeDialog: () => set({ dialog: null }),
+      showAlert: (message, title) =>
+        set({
+          dialog: {
+            type: 'alert',
+            title,
+            message
+          }
+        }),
+      showConfirm: (options) =>
+        set({
+          dialog: {
+            type: 'confirm',
+            ...options
+          }
+        }),
 
       updateItemStyle: (id, newStyle) =>
         set((state) => {
@@ -312,14 +346,14 @@ export const useStore = create<AppState>()(
         }),
 
       createTag: (tagName) => {
-        const tagId = `tag_${Date.now()}`
+        const tagId = `tag_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`
         set((state) => ({
           isDirty: true,
           tags: {
             ...state.tags,
             [tagId]: {
               id: tagId,
-              name: tagName.trim() || i18n.t('store.defaultTagName'),
+              name: tagName.trim() || i18n.t('store.defaultTierName'),
               category: 'Custom',
               items: [],
               style: { hidden: false }
@@ -331,7 +365,7 @@ export const useStore = create<AppState>()(
 
       createTagWithItem: (tagName, initialItem) =>
         set((state) => {
-          const tagId = `tag_${Date.now()}`
+          const tagId = `tag_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`
           const linkedIds = getLinkedItemIds(initialItem)
           const linkedSet = new Set(linkedIds)
           const baseStyle = state.styles[initialItem] || { hidden: false }
@@ -364,7 +398,7 @@ export const useStore = create<AppState>()(
               ...updatedTags,
               [tagId]: {
                 id: tagId,
-                name: tagName.trim() || i18n.t('store.defaultTagName'),
+                name: tagName.trim() || i18n.t('store.defaultTierName'),
                 category: newCategory,
                 items: linkedIds,
                 style: baseStyle
@@ -474,7 +508,12 @@ export const useStore = create<AppState>()(
         }),
 
       setAllStylesAndTags: (newStyles, newTags) =>
-        set({ styles: newStyles, tags: newTags, isDirty: false }),
+        set({
+          styles: newStyles,
+          tags: newTags,
+          isDirty: false,
+          hasActiveSession: true
+        }),
 
       isAdvancedOpen: false,
       setIsAdvancedOpen: (val) => set({ isAdvancedOpen: val }),
@@ -491,7 +530,8 @@ export const useStore = create<AppState>()(
           selectedItem: 'Chaos Orb',
           isAdvancedOpen: false,
           isDirty: false,
-          isProjectOpen: true
+          isProjectOpen: true,
+          hasActiveSession: true
         })
       }
     }),
@@ -504,7 +544,8 @@ export const useStore = create<AppState>()(
         styles: stripSoundDataFromStylesMap(state.styles),
         tags: stripSoundDataFromTagsMap(state.tags),
         isAdvancedOpen: state.isAdvancedOpen,
-        isProjectOpen: state.isProjectOpen
+        isProjectOpen: state.isProjectOpen,
+        hasActiveSession: state.hasActiveSession
       })
     }
   )

@@ -73,7 +73,8 @@
     "triggerCondition": "Умова спрацьовування",
     "areaLevel": "Рівень зони",
     "stackSize": "Розмір стаку",
-    "rarity": "Рідкість"
+    "rarity": "Рідкість",
+    "itemLevel": "Рівень предмета"
   },
 
   "ruleOverrides": {
@@ -267,15 +268,16 @@
     }
   },
 
-  "welcome": {
+"welcome": {
     "defaultProjectName": "Мій фільтр PoE2",
     "defaultFallbackName": "Мій фільтр",
-    "readErrorAlert": "Помилка читання файлу проєкту! Переконайтеся, що файл має формат .poe2proj або .json",
+    "readErrorAlert": "Помилка читання файлу проєкту! Переконайтеся, що файл має формат .poe2proj, .json або .filter",
     "subtitle": "Створюйте та налаштовуйте фільтри луту для Path of Exile 2",
     "createNewTitle": "Створити новий проєкт",
     "createNewDesc": "Почати з чистого шаблону фільтра",
-    "openFileTitle": "Відкрити проєкт з файлу",
-    "openFileDesc": "Завантажити збережений .poe2proj",
+    "openFileTitle": "Відкрити проєкт або фільтр",
+    "openFileDesc": "Завантажити .poe2proj, .json або готовий .filter",
+    "backToProjectBtn": "Повернутися до {{project}}",
     "projectNameLabel": "Введіть назву проєкту:",
     "projectNamePlaceholder": "Наприклад: Endgame League Filter",
     "cancelBtn": "Скасувати",
@@ -331,18 +333,23 @@
     "readErrorSimple": "Не вдалося зчитати файл проєкту!"
   },
 
-  "app": {
-    "confirmUnsavedOpen": "У вас є незбережені зміни. Відкрити інший проєкт без збереження?",
+"app": {
+    "confirmUnsavedOpen": "У вас є незбережені зміни. Відкрити інший файл без збереження?",
     "defaultFileName": "Мій фільтр",
     "invalidProjectFileFormat": "Невірний формат файлу проєкту!",
-    "readProjectFileError": "Помилка читання файлу проєкту!",
+    "readProjectFileError": "Помилка читання файлу!",
     "confirmUnsavedHome": "У вас є незбережені зміни! Ви впевнені, що хочете вийти на головну?",
+    "confirmUnsavedClose": "У вас є незбережені зміни. Якщо ви вийдете, вони будуть втрачені. Дійсно вийти?",
+    "saveAndExit": "Зберегти та вийти",
+    "exitWithoutSaving": "Вийти без збереження",
+    "saveAndOpen": "Зберегти та відкрити",
+    "openWithoutSaving": "Відкрити без збереження",
     "homeBtnTitle": "Вийти на головну",
     "homeBtn": "Головна",
     "editProjectNameTooltip": "Натисніть, щоб змінити назву проєкту",
     "unsavedBadge": "Не збережено",
     "fileMenu": "Файл",
-    "openProject": "Відкрити проєкт",
+    "openProject": "Відкрити",
     "save": "Зберегти",
     "saveAs": "Зберегти як...",
     "exportFilterTooltip": "Згенерувати файл .filter для гри",

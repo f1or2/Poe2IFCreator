@@ -1,257 +1,359 @@
 import {
   ItemStyle,
   FilterTag,
-  FilterCondition,
+  Color,
   MinimapColor,
   MinimapShape,
   EffectColor,
-  ComparisonOp
+  FilterCondition,
+  ConditionType,
+  ComparisonOp,
+  RarityValue
 } from '../Store/useStore'
+import { GLOBAL_RULES } from './globalRulesConfig'
+import { getLinkedItemIds } from './uniqueBaseHelper'
+import itemsDataRaw from '../../../data/itemsDb.json'
+import { ItemRecord } from '../types/Item'
 
-const detectCategory = (section: string, blockText: string, items: string[]): string => {
-  const lowerSec = section.toLowerCase()
-  const lowerBlock = blockText.toLowerCase()
+const allItems = itemsDataRaw as ItemRecord[]
 
-  if (lowerSec.includes('currency')) return 'Currency'
-  if (lowerSec.includes('fragment') || lowerSec.includes('splinter') || lowerSec.includes('scarab'))
-    return 'Fragment'
-  if (lowerSec.includes('divination')) return 'Divination'
-  if (lowerSec.includes('map') || lowerSec.includes('waystone')) return 'Maps'
-  if (lowerSec.includes('gem')) return 'Gem'
-  if (lowerSec.includes('unique')) return 'Unique'
-  if (
-    lowerSec.includes('delirium') ||
-    lowerSec.includes('distillation') ||
-    lowerSec.includes('essence') ||
-    lowerSec.includes('omen') ||
-    lowerSec.includes('ritual') ||
-    lowerSec.includes('expedition')
-  )
-    return 'Mechanics'
-
-  const classMatch = blockText.match(/Class\s+(?:==\s*)?"?([^"\n]+)"?/i)
-  if (classMatch) {
-    const cls = classMatch[1].toLowerCase()
-    if (cls.includes('currency')) return 'Currency'
-    if (cls.includes('map') || cls.includes('waystone')) return 'Maps'
-    if (cls.includes('gem')) return 'Gem'
-    if (cls.includes('divination')) return 'Divination'
-    if (cls.includes('flask')) return 'Flasks'
-    if (cls.includes('jewel')) return 'Jewels'
-  }
-
-  const joinedItems = items.join(' ').toLowerCase()
-  if (/orb|scroll|bauble|chisel|prism|mirror|shard|scrap|whetstone/.test(joinedItems))
-    return 'Currency'
-  if (/splinter|fragment|scarab|breachstone|offering/.test(joinedItems)) return 'Fragment'
-  if (/catalyst|essence|oil|distillation|omen|tattoo/.test(joinedItems)) return 'Mechanics'
-  if (/waystone|map/.test(joinedItems)) return 'Maps'
-  if (/socket|leveling|gear|armour|weapon/.test(lowerBlock)) return 'Equipment'
-
-  return section && section !== 'General' ? section : 'Other'
+const parseColor = (tokens: string[]): Color | undefined => {
+  if (tokens.length < 3) return undefined
+  const r = Number(tokens[0])
+  const g = Number(tokens[1])
+  const b = Number(tokens[2])
+  const a = tokens[3] !== undefined ? Number(tokens[3]) : 255
+  if ([r, g, b, a].some(Number.isNaN)) return undefined
+  return { r, g, b, a }
 }
 
-export const parseFilterText = (
-  text: string
-): { styles: Record<string, ItemStyle>; tags: Record<string, FilterTag> } => {
-  const newStyles: Record<string, ItemStyle> = {}
-  const newTags: Record<string, FilterTag> = {}
+const extractQuotedValues = (raw: string): string[] => {
+  const matches = Array.from(raw.matchAll(/"([^"]+)"/g)).map((m) => m[1])
+  if (matches.length > 0) return matches
+  return raw
+    .replace(/^==\s*/, '')
+    .split(/\s+/)
+    .map((s) => s.trim())
+    .filter(Boolean)
+}
 
-  const normalizedText = text.replace(/\r\n/g, '\n')
-  const lines = normalizedText.split('\n')
+interface ParsedBlock {
+  action: 'Show' | 'Hide'
+  tagName?: string
+  baseTypes: string[]
+  itemClasses: string[]
+  rarityOp?: ComparisonOp
+  rarityVal?: RarityValue
+  conditions: FilterCondition[]
+  style: ItemStyle
+}
 
-  let currentBlockLines: string[] = []
-  let pendingComments: string[] = []
-  let blockCounter = 1
-  let currentSection = 'General'
+export interface ParsedFilterProject {
+  styles: Record<string, ItemStyle>
+  tags: Record<string, FilterTag>
+}
 
-  const processBlock = (blockLines: string[], comments: string[], section: string): void => {
-    if (blockLines.length === 0) return
+export const parseFilterText = (filterText: string): ParsedFilterProject => {
+  const lines = filterText.replace(/^\uFEFF/, '').split(/\r?\n/)
+  const blocks: ParsedBlock[] = []
 
-    const blockText = blockLines.join('\n')
-    const firstLine = blockLines[0].trim()
-    const isHide = /^Hide\b/i.test(firstLine)
+  let currentTagName: string | undefined
+  let currentBlock: ParsedBlock | null = null
+  let condCounter = 0
 
-    const parsedStyle: ItemStyle = { hidden: isHide }
-
-    const tc = blockText.match(/SetTextColor\s+(\d+)\s+(\d+)\s+(\d+)(?:\s+(\d+))?/i)
-    if (tc) parsedStyle.textColor = { r: +tc[1], g: +tc[2], b: +tc[3], a: tc[4] ? +tc[4] : 255 }
-
-    const bg = blockText.match(/SetBackgroundColor\s+(\d+)\s+(\d+)\s+(\d+)(?:\s+(\d+))?/i)
-    if (bg)
-      parsedStyle.backgroundColor = { r: +bg[1], g: +bg[2], b: +bg[3], a: bg[4] ? +bg[4] : 255 }
-
-    const bc = blockText.match(/SetBorderColor\s+(\d+)\s+(\d+)\s+(\d+)(?:\s+(\d+))?/i)
-    if (bc) parsedStyle.borderColor = { r: +bc[1], g: +bc[2], b: +bc[3], a: bc[4] ? +bc[4] : 255 }
-
-    const fs = blockText.match(/SetFontSize\s+(\d+)/i)
-    if (fs) parsedStyle.fontSize = +fs[1]
-
-    const mi = blockText.match(/MinimapIcon\s+(\d+)\s+([a-zA-Z]+)\s+([a-zA-Z]+)/i)
-    if (mi)
-      parsedStyle.minimapIcon = {
-        size: +mi[1] as 0 | 1 | 2,
-        color: mi[2] as MinimapColor,
-        shape: mi[3] as MinimapShape
-      }
-
-    const pe = blockText.match(/PlayEffect\s+([a-zA-Z]+)(?:\s+(Temp))?/i)
-    if (pe) parsedStyle.playEffect = { color: pe[1] as EffectColor, temp: !!pe[2] }
-
-    const pas = blockText.match(/PlayAlertSound\s+(\d+)(?:\s+(\d+))?/i)
-    if (pas) parsedStyle.alertSound = { id: +pas[1], volume: pas[2] ? +pas[2] : 300 }
-
-    const cas = blockText.match(
-      /(CustomAlertSoundOptional|CustomAlertSound)\s+"([^"]+)"(?:\s+(\d+))?/i
-    )
-    if (cas) {
-      parsedStyle.customSound = {
-        optional: cas[1].toLowerCase() === 'customalertsoundoptional',
-        soundFile: cas[2],
-        volume: cas[3] ? +cas[3] : 300
-      }
-    }
-
-    if (/DisableDropSound/i.test(blockText)) {
-      parsedStyle.enableDropSound = false
-    } else if (/EnableDropSound/i.test(blockText)) {
-      parsedStyle.enableDropSound = true
-    }
-
-    const conditions: FilterCondition[] = []
-    const areaRegex = /AreaLevel\s*(<=|>=|==|<|>)\s*(\d+)/gi
-    let areaMatch
-    while ((areaMatch = areaRegex.exec(blockText)) !== null) {
-      conditions.push({
-        id: `cond_area_${Date.now()}_${Math.random()}`,
-        type: 'AreaLevel',
-        operator: areaMatch[1] as ComparisonOp,
-        value: +areaMatch[2]
-      })
-    }
-
-    const stackRegex = /StackSize\s*(<=|>=|==|<|>)\s*(\d+)/gi
-    let stackMatch
-    while ((stackMatch = stackRegex.exec(blockText)) !== null) {
-      conditions.push({
-        id: `cond_stack_${Date.now()}_${Math.random()}`,
-        type: 'StackSize',
-        operator: stackMatch[1] as ComparisonOp,
-        value: +stackMatch[2]
-      })
-    }
-
-    const baseTypeLine = blockLines.find((l) => /^\s*BaseType\b/i.test(l))
-    let items: string[] = []
-    if (baseTypeLine) {
-      const cleaned = baseTypeLine.replace(/^\s*BaseType\s*(?:==)?\s*/i, '')
-      const quoted = cleaned.match(/"([^"]+)"/g)
-      if (quoted) {
-        items = quoted.map((q) => q.replace(/"/g, ''))
-      } else if (cleaned.trim()) {
-        items = [cleaned.trim().replace(/"/g, '')]
-      }
-    }
-
-    if (items.length === 0) return
-
-    let tierTag = ''
-    let typeTag = ''
-
-    const allMetaSources = [firstLine, ...comments]
-    for (const line of allMetaSources) {
-      const tMatch = line.match(/\$tier->([a-zA-Z0-9_-]+)/i)
-      if (tMatch && !tierTag) tierTag = tMatch[1]
-
-      const typeMatch = line.match(/\$type->([a-zA-Z0-9_-]+)/i)
-      if (typeMatch && !typeTag) typeTag = typeMatch[1]
-    }
-
-    const category = detectCategory(section, blockText, items)
-
-    let tagName = ''
-    if (tierTag) {
-      tagName = `[${category}] Tag: ${tierTag}`
-    } else {
-      for (let i = comments.length - 1; i >= 0; i--) {
-        const c = comments[i]
-        const waypointMatch = c.match(/"([^"]+)"/)
-        if (waypointMatch && waypointMatch[1]) {
-          tagName = `[${category}] ${waypointMatch[1].trim()}`
-          break
-        }
-        const bracketsMatch = c.match(/\[\[\d+\]\]\s*(.*)/)
-        if (bracketsMatch && bracketsMatch[1]) {
-          tagName = `[${category}] ${bracketsMatch[1].replace(/={3,}/g, '').trim()}`
-          break
-        }
-      }
-    }
-
-    if (!tagName) {
-      tagName = items.length > 1 ? `[${category}] Група ${blockCounter++}` : items[0]
-    }
-
-    if (items.length > 1 || (items.length === 1 && (tierTag || tagName.includes(':')))) {
-      const tagId = `tag_${Date.now()}_${blockCounter++}`
-      newTags[tagId] = {
-        id: tagId,
-        name: tagName,
-        category,
-        items,
-        style: parsedStyle
-      }
-    } else {
-      const itemName = items[0]
-      if (!newStyles[itemName]) newStyles[itemName] = { rules: [] }
-
-      if (conditions.length > 0) {
-        if (!newStyles[itemName].rules) newStyles[itemName].rules = []
-        newStyles[itemName].rules!.push({
-          id: `rule_${Date.now()}_${Math.random()}`,
-          name: 'Умова',
-          conditions,
-          style: parsedStyle
-        })
-      } else {
-        newStyles[itemName] = { ...newStyles[itemName], ...parsedStyle }
-      }
+  const flushBlock = (): void => {
+    if (currentBlock) {
+      blocks.push(currentBlock)
+      currentBlock = null
     }
   }
 
-  for (let i = 0; i < lines.length; i++) {
-    const rawLine = lines[i]
+  for (const rawLine of lines) {
     const trimmed = rawLine.trim()
-
     if (!trimmed) continue
 
+    // Розпізнаємо заголовок тегу виду: # [[Tag Name]]
     if (trimmed.startsWith('#')) {
-      const sectionMatch =
-        trimmed.match(/\[\[\d+\]\]\s*([^=#]+)/) || trimmed.match(/={3,}\s*([^=#]+?)\s*={3,}/)
-      if (sectionMatch && sectionMatch[1]) {
-        currentSection = sectionMatch[1].trim()
-      }
-
-      if (currentBlockLines.length === 0) {
-        pendingComments.push(trimmed)
+      const tagMatch = trimmed.match(/^#\s*\[\[(.+?)\]\]\s*$/)
+      if (tagMatch) {
+        currentTagName = tagMatch[1].trim()
+      } else if (/^#\s*=+\s*$/.test(trimmed)) {
+        // Розділювач секції — не скидаємо currentTagName, якщо він щойно відкрився
+      } else {
+        // Звичайний коментар перед окремим блоком скидає попередній тег
+        currentTagName = undefined
       }
       continue
     }
 
-    if (/^(?:Show|Hide)\b/i.test(trimmed)) {
-      if (currentBlockLines.length > 0) {
-        processBlock(currentBlockLines, pendingComments, currentSection)
-        currentBlockLines = []
-        pendingComments = []
+    if (trimmed === 'Show' || trimmed === 'Hide') {
+      flushBlock()
+      currentBlock = {
+        action: trimmed,
+        tagName: currentTagName,
+        baseTypes: [],
+        itemClasses: [],
+        conditions: [],
+        style: { hidden: trimmed === 'Hide' }
+      }
+      continue
+    }
+
+    if (!currentBlock) continue
+
+    const spaceIdx = trimmed.search(/\s/)
+    const keyword = spaceIdx === -1 ? trimmed : trimmed.slice(0, spaceIdx)
+    const rest = spaceIdx === -1 ? '' : trimmed.slice(spaceIdx + 1).trim()
+
+    switch (keyword) {
+      case 'BaseType':
+        currentBlock.baseTypes.push(...extractQuotedValues(rest))
+        break
+
+      case 'Class':
+        currentBlock.itemClasses.push(...extractQuotedValues(rest))
+        break
+
+      case 'Rarity': {
+        const match = rest.match(/^(<=|>=|==|<|>)?\s*(Normal|Magic|Rare|Unique)$/i)
+        if (match) {
+          const op = (match[1] || '==') as ComparisonOp
+          const val = (match[2][0].toUpperCase() + match[2].slice(1).toLowerCase()) as RarityValue
+          currentBlock.rarityOp = op
+          currentBlock.rarityVal = val
+        }
+        break
+      }
+
+      case 'AreaLevel':
+      case 'StackSize':
+      case 'ItemLevel': {
+        const match = rest.match(/^(<=|>=|==|<|>)?\s*(\d+)$/)
+        if (match) {
+          condCounter += 1
+          currentBlock.conditions.push({
+            id: `cond_imp_${condCounter}`,
+            type: keyword as ConditionType,
+            operator: (match[1] || '==') as ComparisonOp,
+            value: Number(match[2])
+          })
+        }
+        break
+      }
+
+      case 'SetTextColor': {
+        const c = parseColor(rest.split(/\s+/))
+        if (c) currentBlock.style.textColor = c
+        break
+      }
+
+      case 'SetBackgroundColor': {
+        const c = parseColor(rest.split(/\s+/))
+        if (c) currentBlock.style.backgroundColor = c
+        break
+      }
+
+      case 'SetBorderColor': {
+        const c = parseColor(rest.split(/\s+/))
+        if (c) currentBlock.style.borderColor = c
+        break
+      }
+
+      case 'SetFontSize': {
+        const size = Number(rest)
+        if (!Number.isNaN(size)) currentBlock.style.fontSize = size
+        break
+      }
+
+      case 'MinimapIcon': {
+        const parts = rest.split(/\s+/)
+        const size = Number(parts[0])
+        if ((size === 0 || size === 1 || size === 2) && parts[1] && parts[2]) {
+          currentBlock.style.minimapIcon = {
+            size,
+            color: parts[1] as MinimapColor,
+            shape: parts[2] as MinimapShape
+          }
+        }
+        break
+      }
+
+      case 'PlayEffect': {
+        const parts = rest.split(/\s+/)
+        if (parts[0]) {
+          currentBlock.style.playEffect = {
+            color: parts[0] as EffectColor,
+            temp: parts[1]?.toLowerCase() === 'temp'
+          }
+        }
+        break
+      }
+
+      case 'PlayAlertSound': {
+        const parts = rest.split(/\s+/)
+        const id = Number(parts[0])
+        const volume = parts[1] !== undefined ? Number(parts[1]) : 300
+        if (!Number.isNaN(id)) {
+          currentBlock.style.alertSound = {
+            id: Math.max(1, Math.min(16, id)),
+            volume: Number.isNaN(volume) ? 300 : volume
+          }
+        }
+        break
+      }
+
+      case 'CustomAlertSound':
+      case 'CustomAlertSoundOptional': {
+        const match = rest.match(/^"([^"]+)"(?:\s+(\d+))?/)
+        if (match) {
+          currentBlock.style.customSound = {
+            soundFile: match[1],
+            volume: match[2] ? Number(match[2]) : 300,
+            optional: keyword === 'CustomAlertSoundOptional'
+          }
+        }
+        break
+      }
+
+      case 'DisableDropSound':
+        currentBlock.style.enableDropSound = false
+        break
+
+      case 'EnableDropSound':
+        currentBlock.style.enableDropSound = true
+        break
+
+      default:
+        break
+    }
+  }
+
+  flushBlock()
+
+  const styles: Record<string, ItemStyle> = {}
+  const tagsByName = new Map<string, FilterTag>()
+  let tagCounter = 0
+
+  const resolveBlockTargetIds = (block: ParsedBlock): string[] => {
+    // 1. Збіг із глобальними правилами (Rarity / Class / Gold / Quest)
+    if (block.baseTypes.length === 0) {
+      const globalMatch = GLOBAL_RULES.find((r) => {
+        if (block.itemClasses.length === 1 && r.matcher.itemClass === block.itemClasses[0]) {
+          return true
+        }
+        if (
+          block.itemClasses.length === 0 &&
+          block.rarityVal &&
+          r.matcher.rarityCondition === block.rarityVal
+        ) {
+          return true
+        }
+        return false
+      })
+      if (globalMatch) return [globalMatch.id]
+    }
+
+    if (block.baseTypes.length === 1 && block.baseTypes[0] === 'Gold') {
+      return ['__global_gold__']
+    }
+
+    // 2. Збіг по BaseType з itemsDb.json
+    const resolvedIds = new Set<string>()
+    for (const bt of block.baseTypes) {
+      const btLower = bt.toLowerCase()
+      const matchedItems = allItems.filter((item) => {
+        const itemBt = (item.id || item.name || '').toLowerCase()
+        if (itemBt !== btLower) return false
+        const isUniqueItem = (item.group || '').toLowerCase().includes('unique')
+        if (block.rarityVal === 'Unique' && block.rarityOp === '==') return isUniqueItem
+        if (block.rarityOp === '<=') return !isUniqueItem
+        return true
+      })
+
+      if (matchedItems.length > 0) {
+        matchedItems.forEach((m) => resolvedIds.add(m.id))
+      } else {
+        getLinkedItemIds(bt).forEach((id) => resolvedIds.add(id))
       }
     }
 
-    currentBlockLines.push(rawLine)
+    return Array.from(resolvedIds)
   }
 
-  if (currentBlockLines.length > 0) {
-    processBlock(currentBlockLines, pendingComments, currentSection)
-  }
+  blocks.forEach((block, idx) => {
+    const targetIds = resolveBlockTargetIds(block)
+    if (targetIds.length === 0) return
 
-  return { styles: newStyles, tags: newTags }
+    // Якщо блок належить тегу [[TagName]]
+    if (block.tagName) {
+      let tag = tagsByName.get(block.tagName)
+      if (!tag) {
+        tagCounter += 1
+        tag = {
+          id: `tag_imp_${tagCounter}`,
+          name: block.tagName,
+          category: 'Custom',
+          items: [],
+          style: { ...block.style }
+        }
+        tagsByName.set(block.tagName, tag)
+      }
+
+      if (block.conditions.length > 0) {
+        const existingRules = tag.style.rules || []
+        tag.style.rules = [
+          ...existingRules,
+          {
+            id: `rule_imp_${idx}`,
+            name: `Rule ${existingRules.length + 1}`,
+            conditions: block.conditions,
+            style: { ...block.style }
+          }
+        ]
+      } else {
+        tag.style = { ...tag.style, ...block.style }
+      }
+
+      const existingSet = new Set(tag.items)
+      targetIds.forEach((id) => {
+        if (!existingSet.has(id)) {
+          tag!.items.push(id)
+          existingSet.add(id)
+        }
+      })
+      return
+    }
+
+    // Індивідуальні предмети / глобальні правила
+    targetIds.forEach((id) => {
+      const prevStyle = styles[id] || {}
+      if (block.conditions.length > 0) {
+        const prevRules = prevStyle.rules || []
+        styles[id] = {
+          ...prevStyle,
+          rules: [
+            ...prevRules,
+            {
+              id: `rule_imp_${idx}_${id}`,
+              name: `Rule ${prevRules.length + 1}`,
+              conditions: block.conditions,
+              style: { ...block.style }
+            }
+          ]
+        }
+      } else {
+        styles[id] = {
+          ...prevStyle,
+          ...block.style
+        }
+      }
+    })
+  })
+
+  const tags: Record<string, FilterTag> = {}
+  tagsByName.forEach((tag) => {
+    tags[tag.id] = tag
+  })
+
+  return { styles, tags }
 }
