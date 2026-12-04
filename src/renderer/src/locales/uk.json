@@ -37,7 +37,8 @@
     "minimapIcon": "Іконка на міні-карті",
     "beamEffect": "Промінь світла",
     "rulesTitle": "Додаткові правила",
-    "addRuleBtn": "Додати правило"
+    "addRuleBtn": "Додати правило",
+    "sharedUniqueBase": "Спільна база уників"
   },
 
   "codeTab": {
@@ -179,6 +180,7 @@
     "groupItems": "Предмети",
     "groupGeneral": "Загальні",
     "tabGeneral": "Загальні",
+    "tabConquerors": "Завойовники",
     "inDevelopment": "Вкладка {{tab}} в розробці..."
   },
 
@@ -354,6 +356,10 @@
     "saveAs": "Зберегти як...",
     "exportFilterTooltip": "Згенерувати файл .filter для гри",
     "exportFilter": "Експорт .filter",
-    "toggleLanguageTooltip": "Перемкнути мову (UA / EN)"
+    "toggleLanguageTooltip": "Перемкнути мову (UA / EN)",
+    "updateDb": "Оновити БД",
+    "updateDbTooltip": "Завантажити або оновити базу предметів із PoE2DB",
+    "parsingDb": "Парсинг бази предметів...",
+    "cancel": "Скасувати"
   }
 }

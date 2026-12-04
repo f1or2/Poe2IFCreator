@@ -56,7 +56,7 @@ export const StashSection: React.FC<StashSectionProps> = ({
               width={item.width ?? 1}
               height={item.height ?? 1}
               tier={showTierBadges ? getTierBadge(item.name) : undefined}
-              iconUrl={getItemIconUrl(item.id, item.categoryId)}
+              iconUrl={getItemIconUrl(item.id, item.categoryId, item.group, item.iconUrl)}
               tooltip={item.tooltip}
               isSelected={selection.selectedItem === item.id}
               isSameTier={selection.checkIsSameTag(item.id)}

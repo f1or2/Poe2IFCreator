@@ -1,8 +1,7 @@
 import React, { useMemo, useState, useRef, useEffect } from 'react'
 import { useStashSlotSelection } from '../../hooks/useStashSlotSelection'
 import { useSearchQuery } from '../../context/SearchContext'
-import itemsData from '../../../../data/itemsDb.json'
-import { ItemRecord } from '../../types/Item'
+import { useItemsDbStore } from '../../Store/useItemsDbStore'
 import { StashSection } from './StashSection'
 import './TabStyle.css'
 
@@ -43,7 +42,7 @@ const UNIQUE_CATEGORIES = [
 
 export const UniqueTab: React.FC = () => {
   const selection = useStashSlotSelection()
-  const items = itemsData as ItemRecord[]
+  const items = useItemsDbStore((s) => s.items)
   const searchQuery = useSearchQuery()
 
   // 1. Обчислюємо видимі категорії (тільки ті, де є хоча б один УНІКАЛЬНИЙ предмет)
@@ -54,10 +53,13 @@ export const UniqueTab: React.FC = () => {
   }, [items])
 
   // 2. Встановлюємо першу доступну категорію як активну за замовчуванням
-  const [activeCategory, setActiveCategory] = useState<string>(
-    visibleCategories.length > 0 ? visibleCategories[0].id : ''
-  )
+  const [selectedCategory, setSelectedCategory] = useState<string>('')
 
+  const activeCategory = useMemo(() => {
+    if (visibleCategories.length === 0) return ''
+    const stillExists = visibleCategories.some((cat) => cat.id === selectedCategory)
+    return stillExists ? selectedCategory : visibleCategories[0].id
+  }, [visibleCategories, selectedCategory])
   const tabsScrollRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -93,6 +95,8 @@ export const UniqueTab: React.FC = () => {
   }, [searchQuery, items])
 
   const activeItems = useMemo(() => {
+    if (!activeCategory) return []
+
     const filtered = items.filter((i) => i.categoryId === activeCategory && i.group === 'Unique')
 
     return filtered.sort((a, b) => {
@@ -117,7 +121,7 @@ export const UniqueTab: React.FC = () => {
               <button
                 key={cat.id}
                 className={`unique-tab-button ${isActive ? 'active' : ''} ${showHighlight ? 'has-match' : ''}`}
-                onClick={() => setActiveCategory(cat.id)}
+                onClick={() => setSelectedCategory(cat.id)}
               >
                 {cat.label}
                 {showHighlight && <span className="tab-match-dot" />}

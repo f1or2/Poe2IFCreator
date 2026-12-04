@@ -14,8 +14,11 @@ interface FolderRule {
 const FOLDER_RULES: FolderRule[] = [
   // 1. Специфічні збіги за двома параметрами (найвищий пріоритет)
   { cat: 'augment', group: 'temple', folder: 'temple' },
+  { cat: 'currency', group: 'essence', folder: 'essence' },
+  { cat: 'currency', group: 'conquerors', folder: 'conquerors' },
 
   // 2. Збіги лише за категорією
+  { cat: 'conquerors', folder: 'conquerors' },
   { cat: 'incubator', folder: 'temple' },
   { cat: 'fragment', folder: 'mapFragments' },
   { cat: 'ring', folder: 'rings' },
@@ -65,7 +68,29 @@ const FOLDER_RULES: FolderRule[] = [
   { cat: 'uncut gem', folder: 'uncut_gems' }
 ]
 
-export const getItemIconUrl = (id: string, categoryId: string, group?: string): string => {
+const buildAssetUrl = (folder: string, fileName: string): string => {
+  if (typeof window !== 'undefined' && window.api) {
+    return `poe2-asset://img/${encodeURIComponent(folder)}/${encodeURIComponent(fileName)}.webp`
+  }
+  return new URL(`../../assets/img/${folder}/${fileName}.webp`, import.meta.url).href
+}
+
+export const getItemIconUrl = (
+  id: string,
+  categoryId: string,
+  group?: string,
+  iconUrl?: string
+): string => {
+  if (iconUrl && /^poe2-asset:\/\//i.test(iconUrl)) {
+    return iconUrl
+  }
+
+  const dbMatch = iconUrl?.match(/assets\/img\/([^/]+)\/(.+)\.webp$/i)
+  if (dbMatch) {
+    const [, folder, fileName] = dbMatch
+    return buildAssetUrl(folder, fileName)
+  }
+
   const fileName = id.replace(/[^a-zA-Z0-9]/g, '_').toLowerCase()
   const cat = categoryId.toLowerCase()
   const grp = (group || '').toLowerCase()
@@ -77,6 +102,5 @@ export const getItemIconUrl = (id: string, categoryId: string, group?: string): 
   })
 
   const folder = matched ? matched.folder : 'currency'
-
-  return new URL(`../../assets/img/${folder}/${fileName}.webp`, import.meta.url).href
+  return buildAssetUrl(folder, fileName)
 }

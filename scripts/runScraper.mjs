@@ -13,6 +13,21 @@ import {
 } from './utils.mjs'
 import { mergeVariations } from './textUtils.mjs'
 
+if (process.env.POE2_DB_FILE) {
+  CONFIG.outputPath = process.env.POE2_DB_FILE
+}
+if (process.env.POE2_ASSETS_DIR) {
+  CONFIG.assetsBaseDir = process.env.POE2_ASSETS_DIR
+}
+
+function sendProgress(payload) {
+  if (process.parentPort?.postMessage) {
+    process.parentPort.postMessage(payload)
+  } else if (typeof process.send === 'function') {
+    process.send(payload)
+  }
+}
+
 // ==========================================
 // 1. ІМПОРТ ОКРЕМИХ ЦІЛЕЙ
 // ==========================================
@@ -68,12 +83,13 @@ import { tabletsTarget } from './targets/tablets.mjs'
 import { waystonesTarget } from './targets/waystones.mjs'
 import { uncutSkillGemsTarget } from './targets/uncutSkillGems.mjs'
 import { uncutSpiritGemsTarget } from './targets/uncutSpiritGems.mjs'
+import { conquerorsTarget } from './targets/conquerors.mjs'
 
 // ==========================================
 // 3. ЗБИРАННЯ В ОДИН МАСИВ ДЛЯ ЦИКЛУ
 // ==========================================
 const SCRAPE_TARGETS = [
-  /*currencyTarget,
+  currencyTarget,
   expeditionLogbookTarget,
   mapFragmentsTarget,
   pinnacleKeysTarget,
@@ -81,9 +97,9 @@ const SCRAPE_TARGETS = [
   wombgiftsTarget,
   omensTarget,
   augmentsTarget,
-  ultimatumTarget,*/
+  ultimatumTarget,
   essenceTarget,
- /* sekhemasTarget,
+  sekhemasTarget,
   templeTarget,
   lineageTarget,
   amuletsTarget,
@@ -120,7 +136,8 @@ const SCRAPE_TARGETS = [
   tabletsTarget,
   waystonesTarget,
   uncutSkillGemsTarget,
-  uncutSpiritGemsTarget*/
+  uncutSpiritGemsTarget,
+  conquerorsTarget
 ]
 
 function isGemTargetConfig(targetConfig) {
@@ -233,11 +250,20 @@ async function fetchItemTooltip(hoverUrl, targetConfig) {
   }
 }
 
-async function scrapeItemClass(targetConfig) {
+async function scrapeItemClass(targetConfig, targetIndex, totalTargets) {
   const { url, categoryId, folder, getGroup } = targetConfig
   const items = []
   const targetDir = path.resolve(path.join(CONFIG.assetsBaseDir, folder))
   fs.mkdirSync(targetDir, { recursive: true })
+
+  const targetLabel = categoryId || folder || url
+  sendProgress({
+    type: 'progress',
+    category: targetLabel,
+    categoryIndex: targetIndex + 1,
+    totalCategories: totalTargets,
+    percent: (targetIndex / Math.max(totalTargets, 1)) * 100
+  })
 
   const $ = await fetchPage(url)
   const allowGems = isGemTargetConfig(targetConfig)
@@ -253,8 +279,8 @@ async function scrapeItemClass(targetConfig) {
     }
   }
 
-const rawLinks = $scope
-    .find('a[data-hover]')
+  const rawLinks = $scope
+    .find(targetConfig.linkSelector || 'a[data-hover]')
     .not('.KeywordPopups')
     .filter((_, el) => {
       const $el = $(el)
@@ -263,6 +289,8 @@ const rawLinks = $scope
       const text = $el.text().trim()
       const aClass = ($el.attr('class') || '').toLowerCase()
       if (!text) return false
+
+      if (targetConfig.linkSelector) return true
 
       // Ігноруємо вкладки-референси та посилання всередині описів/модів/вимог
       if ($el.closest('.tab-pane[id$="Ref"]').length > 0) return false
@@ -288,9 +316,7 @@ const rawLinks = $scope
 
       if (hover.startsWith('?')) {
         if (!aClass) return true
-        return (
-          /item|unique|currency|omen/i.test(aClass) || (allowGems && /\bgem/i.test(aClass))
-        )
+        return /item|unique|currency|omen/i.test(aClass) || (allowGems && /\bgem/i.test(aClass))
       }
 
       return (
@@ -330,6 +356,22 @@ const rawLinks = $scope
         ? targetConfig.getCategoryId(name)
         : categoryId
     processedCount++
+
+    const percent =
+      ((targetIndex + processedCount / Math.max(itemLinks.length, 1)) /
+        Math.max(totalTargets, 1)) *
+      100
+    sendProgress({
+      type: 'progress',
+      category: resolvedCategoryId || targetLabel,
+      categoryIndex: targetIndex + 1,
+      totalCategories: totalTargets,
+      itemName: name,
+      itemIndex: processedCount,
+      totalItems: itemLinks.length,
+      percent
+    })
+
     process.stdout.write(
       `\r[${resolvedCategoryId}] Обробка (${processedCount}/${itemLinks.length}): ${name}...      `
     )
@@ -386,7 +428,9 @@ const rawLinks = $scope
       }
     }
 
-    let imgSrc = resolveImageSource($el, tooltipData)
+    let imgSrc = targetConfig.skipCardImage
+      ? tooltipData?.fallbackIcon || ''
+      : resolveImageSource($el, tooltipData)
     if (imgSrc && /SkillIcons|SpellIcons/i.test(imgSrc)) imgSrc = null
     if (!imgSrc || /site|logo/i.test(imgSrc)) {
       imgSrc = await fetchItemPageImage($el.attr('href'), name)
@@ -500,12 +544,14 @@ async function run() {
 
     const freshlyScraped = []
     const scrapedScopes = []
+    const totalTargets = SCRAPE_TARGETS.length
 
-    for (const target of SCRAPE_TARGETS) {
-      const targetItems = await scrapeItemClass(target)
+    for (let i = 0; i < totalTargets; i++) {
+      const target = SCRAPE_TARGETS[i]
+      const targetItems = await scrapeItemClass(target, i, totalTargets)
       if (targetItems.length > 0) {
         const categories = new Set(
-          [target.categoryId, ...targetItems.map((i) => i.categoryId)].filter(Boolean)
+          [target.categoryId, ...targetItems.map((item) => item.categoryId)].filter(Boolean)
         )
         const folderPrefix = target.folder ? `assets/img/${target.folder}/` : null
         scrapedScopes.push({ categories, folderPrefix })
@@ -534,11 +580,15 @@ async function run() {
 
     const allItems = Array.from(itemsMap.values())
     fs.mkdirSync(path.dirname(CONFIG.outputPath), { recursive: true })
-    fs.writeFileSync(CONFIG.outputPath, JSON.stringify(allItems, null, 2), 'utf-8')
+    const tmpPath = `${CONFIG.outputPath}.tmp`
+    fs.writeFileSync(tmpPath, JSON.stringify(allItems, null, 2), 'utf-8')
+    fs.renameSync(tmpPath, CONFIG.outputPath)
 
+    sendProgress({ type: 'progress', message: 'Готово', percent: 100 })
     console.log(`\nВсього збережено: ${allItems.length} предметів у ${CONFIG.outputPath}`)
   } catch (error) {
     console.error('Помилка парсингу:', error)
+    process.exitCode = 1
   }
 }
 

@@ -1,10 +1,11 @@
-import { useEffect, useState, useRef, useCallback, type JSX } from 'react'
+import React, { useEffect, useState, useRef, useCallback, type JSX } from 'react'
 import { useTranslation } from 'react-i18next'
 import { StashContainer } from './components/Stash/StashContainer'
 import { EditorPanel } from './components/Editor/EditorPanel'
 import { WelcomeScreen } from './components/Welcome/WelcomeScreen'
 import { DialogOverlay } from './components/common/DialogOverlay'
 import { useStore, ItemStyle, FilterTag } from './Store/useStore'
+import { useItemsDbStore } from './Store/useItemsDbStore'
 import { generateFilterText } from './utils/filterGenerator'
 import { parseFilterText } from './utils/filterParser'
 import './App.css'
@@ -17,6 +18,92 @@ export interface FilterProjectData {
   tags?: Record<string, FilterTag>
   tiers?: Record<string, FilterTag> // Для зворотної сумісності зі старими збереженнями
 }
+
+interface ScraperUpdateButtonProps {
+  onError: (msg: string) => void
+}
+
+function ScraperUpdateButtonComponent({ onError }: ScraperUpdateButtonProps): JSX.Element {
+  const { t } = useTranslation()
+  const itemsCount = useItemsDbStore((s) => s.items.length)
+  const isScraping = useItemsDbStore((s) => s.isScraping)
+  const percent = useItemsDbStore((s) =>
+    typeof s.scraperProgress?.percent === 'number'
+      ? Math.min(100, Math.max(0, Math.round(s.scraperProgress.percent)))
+      : 0
+  )
+  const startScraper = useItemsDbStore((s) => s.startScraper)
+
+  const handleClick = async (): Promise<void> => {
+    const res = await startScraper()
+    if (!res.ok && res.error) {
+      onError(res.error)
+    }
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={() => void handleClick()}
+      disabled={isScraping}
+      className="app-btn"
+      title={t('app.updateDbTooltip', {
+        defaultValue: 'Завантажити або оновити базу предметів із PoE2DB'
+      })}
+    >
+      {isScraping
+        ? `⏳ ${percent}%`
+        : `🔄 ${t('app.updateDb', { defaultValue: 'Оновити БД' })} (${itemsCount})`}
+    </button>
+  )
+}
+
+ScraperUpdateButtonComponent.displayName = 'ScraperUpdateButton'
+const ScraperUpdateButton = React.memo(ScraperUpdateButtonComponent)
+
+function ScraperProgressBannerComponent(): JSX.Element | null {
+  const { t } = useTranslation()
+  const isScraping = useItemsDbStore((s) => s.isScraping)
+  const scraperProgress = useItemsDbStore((s) => s.scraperProgress)
+  const cancelScraper = useItemsDbStore((s) => s.cancelScraper)
+
+  if (!isScraping) return null
+
+  const progressPercent =
+    typeof scraperProgress?.percent === 'number'
+      ? Math.min(100, Math.max(0, Math.round(scraperProgress.percent)))
+      : 0
+
+  return (
+    <div className="scraper-progress-banner">
+      <div className="scraper-progress-top">
+        <span className="scraper-progress-text">
+          {scraperProgress?.category
+            ? `[${scraperProgress.categoryIndex ?? 0}/${scraperProgress.totalCategories ?? 0}] ${scraperProgress.category}${
+                scraperProgress.itemName
+                  ? ` (${scraperProgress.itemIndex ?? 0}/${scraperProgress.totalItems ?? 0}): ${scraperProgress.itemName}`
+                  : ''
+              }`
+            : scraperProgress?.message || 'Парсинг бази предметів...'}
+        </span>
+        <span className="scraper-progress-percent">{progressPercent}%</span>
+        <button
+          type="button"
+          onClick={() => void cancelScraper()}
+          className="app-btn scraper-cancel-btn"
+        >
+          {t('app.cancel', { defaultValue: 'Скасувати' })}
+        </button>
+      </div>
+      <div className="scraper-progress-track">
+        <div className="scraper-progress-fill" style={{ width: `${progressPercent}%` }} />
+      </div>
+    </div>
+  )
+}
+
+ScraperProgressBannerComponent.displayName = 'ScraperProgressBanner'
+const ScraperProgressBanner = React.memo(ScraperProgressBannerComponent)
 
 function App(): JSX.Element {
   const { t, i18n } = useTranslation()
@@ -39,10 +126,24 @@ function App(): JSX.Element {
     showConfirm
   } = useStore()
 
+  const loadDb = useItemsDbStore((s) => s.loadDb)
+  const handleScraperEvent = useItemsDbStore((s) => s.handleScraperEvent)
+
   const [isEditingName, setIsEditingName] = useState(false)
   const [tempName, setTempName] = useState(projectName)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const dropdownRef = useRef<HTMLDivElement | null>(null)
+
+  useEffect(() => {
+    void loadDb()
+  }, [loadDb])
+
+  useEffect(() => {
+    if (!window.api?.onScraperProgress) return
+    return window.api.onScraperProgress((ev) => {
+      handleScraperEvent(ev)
+    })
+  }, [handleScraperEvent])
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent): void => {
@@ -317,6 +418,8 @@ function App(): JSX.Element {
             </div>
 
             <div className="app-header-right">
+              <ScraperUpdateButton onError={showAlert} />
+
               <button
                 type="button"
                 onClick={handleToggleLanguage}
@@ -383,6 +486,7 @@ function App(): JSX.Element {
         </div>
       )}
 
+      <ScraperProgressBanner />
       <DialogOverlay dialog={dialog} onClose={closeDialog} />
     </>
   )

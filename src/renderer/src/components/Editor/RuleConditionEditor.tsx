@@ -19,6 +19,7 @@ interface RuleConditionEditorProps {
 }
 
 const RARITY_OPTIONS: RarityValue[] = ['Normal', 'Magic', 'Rare', 'Unique']
+const ITEM_TIER_OPTIONS = [1, 2, 3, 4, 5] as const
 
 export const RuleConditionEditor: React.FC<RuleConditionEditorProps> = ({
   activeRule,
@@ -33,6 +34,11 @@ export const RuleConditionEditor: React.FC<RuleConditionEditorProps> = ({
       if (!RARITY_OPTIONS.includes(cond.value as RarityValue)) {
         onConditionChange(activeRule.id, cond.id, 'value', 'Rare')
       }
+    } else if (nextType === 'UnidentifiedItemTier') {
+      const numVal = Number(cond.value)
+      if (!ITEM_TIER_OPTIONS.includes(numVal as (typeof ITEM_TIER_OPTIONS)[number])) {
+        onConditionChange(activeRule.id, cond.id, 'value', 4)
+      }
     } else if (typeof cond.value !== 'number' || Number.isNaN(cond.value)) {
       onConditionChange(activeRule.id, cond.id, 'value', nextType === 'ItemLevel' ? 80 : 64)
     }
@@ -43,6 +49,7 @@ export const RuleConditionEditor: React.FC<RuleConditionEditorProps> = ({
       <div className="settings-block-title">{t('ruleConditionEditor.triggerCondition')}</div>
       {activeRule.conditions.map((cond) => {
         const isRarity = cond.type === 'Rarity'
+        const isItemTier = cond.type === 'UnidentifiedItemTier'
 
         return (
           <div key={cond.id} className="rule-condition-wrapper" style={{ marginBottom: '8px' }}>
@@ -60,6 +67,9 @@ export const RuleConditionEditor: React.FC<RuleConditionEditorProps> = ({
                 </option>
                 <option value="Rarity">
                   {t('ruleConditionEditor.rarity', { defaultValue: 'Rarity' })}
+                </option>
+                <option value="UnidentifiedItemTier">
+                  {t('ruleConditionEditor.unidentifiedItemTier', { defaultValue: 'Item Tier' })}
                 </option>
               </select>
 
@@ -98,6 +108,26 @@ export const RuleConditionEditor: React.FC<RuleConditionEditorProps> = ({
                   {RARITY_OPTIONS.map((rarity) => (
                     <option key={rarity} value={rarity}>
                       {rarity}
+                    </option>
+                  ))}
+                </select>
+              ) : isItemTier ? (
+                <select
+                  value={
+                    ITEM_TIER_OPTIONS.includes(
+                      Number(cond.value) as (typeof ITEM_TIER_OPTIONS)[number]
+                    )
+                      ? Number(cond.value)
+                      : 4
+                  }
+                  onChange={(e) =>
+                    onConditionChange(activeRule.id, cond.id, 'value', Number(e.target.value))
+                  }
+                  className="settings-select rule-value-input"
+                >
+                  {ITEM_TIER_OPTIONS.map((tier) => (
+                    <option key={tier} value={tier}>
+                      Tier {tier}
                     </option>
                   ))}
                 </select>

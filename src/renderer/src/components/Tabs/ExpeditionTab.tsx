@@ -1,14 +1,12 @@
 import React, { useMemo } from 'react'
 import { useStashSlotSelection } from '../../hooks/useStashSlotSelection'
-import itemsData from '../../../../data/itemsDb.json'
-import { ItemRecord } from '../../types/Item'
+import { useItemsDbStore } from '../../Store/useItemsDbStore'
 import { StashSection } from './StashSection'
 import './TabStyle.css'
 
-const items = itemsData as ItemRecord[]
-
 export const ExpeditionTab: React.FC = () => {
   const selection = useStashSlotSelection()
+  const items = useItemsDbStore((s) => s.items)
 
   const expeditionCurrency = useMemo(
     () =>
@@ -19,16 +17,16 @@ export const ExpeditionTab: React.FC = () => {
           !i.name.toLowerCase().includes('triskelion')
         )
       }),
-    []
+    [items]
   )
 
   const expeditionAugment = useMemo(
     () => items.filter((i) => i.categoryId === 'Augment' && i.group === 'Expedition'),
-    []
+    [items]
   )
   const expeditionOmens = useMemo(
     () => items.filter((i) => i.categoryId === 'Omen' && i.group === 'Expedition'),
-    []
+    [items]
   )
 
   const expeditionFragment = useMemo(() => {
@@ -49,7 +47,7 @@ export const ExpeditionTab: React.FC = () => {
       const weightB = customOrder[b.name.toLowerCase()] || 99
       return weightA - weightB
     })
-  }, [])
+  }, [items])
 
   return (
     <div className="tab-container">

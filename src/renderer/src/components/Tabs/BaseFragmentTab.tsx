@@ -1,20 +1,18 @@
 import React, { useMemo } from 'react'
 import { useStashSlotSelection } from '../../hooks/useStashSlotSelection'
-import itemsData from '../../../../data/itemsDb.json'
-import { ItemRecord } from '../../types/Item'
+import { useItemsDbStore } from '../../Store/useItemsDbStore'
 import { StashSection } from './StashSection'
 import './TabStyle.css'
 
-const ITEMS = itemsData as ItemRecord[]
-
 export const BaseFragmentTab: React.FC = () => {
   const selection = useStashSlotSelection()
+  const items = useItemsDbStore((s) => s.items)
 
   const { crisisFragments, originFragments } = useMemo(() => {
-    const crisis = ITEMS.filter(
+    const crisis = items.filter(
       (i) => i.categoryId === 'Pinnacle Keys' && i.group === 'The Arbiter of Ash'
     )
-    const origin = ITEMS.filter(
+    const origin = items.filter(
       (i) => i.categoryId === 'Pinnacle Keys' && i.group === 'The Arbiter of Divinity'
     )
 
@@ -35,7 +33,7 @@ export const BaseFragmentTab: React.FC = () => {
       crisisFragments: crisis,
       originFragments: sortedOrigin
     }
-  }, [])
+  }, [items])
 
   return (
     <div className="tab-container">

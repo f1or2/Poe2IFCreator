@@ -37,7 +37,8 @@
     "minimapIcon": "Minimap icon",
     "beamEffect": "Light beam",
     "rulesTitle": "Additional rules",
-    "addRuleBtn": "Add rule"
+    "addRuleBtn": "Add rule",
+    "sharedUniqueBase": "Shared Unique Base"
   },
 
   "codeTab": {
@@ -179,6 +180,7 @@
     "groupItems": "Items",
     "groupGeneral": "General",
     "tabGeneral": "General",
+    "tabConquerors": "Conquerors",
     "inDevelopment": "Tab {{tab}} is under development..."
   },
 
@@ -354,6 +356,10 @@
     "saveAs": "Save as...",
     "exportFilterTooltip": "Generate .filter file for the game",
     "exportFilter": "Export .filter",
-    "toggleLanguageTooltip": "Switch language"
+    "toggleLanguageTooltip": "Switch language",
+    "updateDb": "Update DB",
+    "updateDbTooltip": "Download or update the items database from PoE2DB",
+    "parsingDb": "Parsing items database...",
+    "cancel": "Cancel"
   }
 }

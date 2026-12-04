@@ -1,7 +1,6 @@
 import React, { useMemo } from 'react'
 import { useStashSlotSelection } from '../../hooks/useStashSlotSelection'
-import itemsData from '../../../../data/itemsDb.json'
-import { ItemRecord } from '../../types/Item'
+import { useItemsDbStore } from '../../Store/useItemsDbStore'
 import { StashSection } from './StashSection'
 import './TabStyle.css'
 
@@ -79,20 +78,19 @@ const sortRunes = (aName: string, bName: string): number => {
   return itemA.tier - itemB.tier
 }
 
-const items = itemsData as ItemRecord[]
-
 export const RunesTab: React.FC = () => {
   const selection = useStashSlotSelection()
+  const items = useItemsDbStore((s) => s.items)
 
   const runeItems = useMemo(() => {
     const filtered = items.filter((i) => i.categoryId === 'Augment' && i.group === 'Rune')
 
     return [...filtered].sort((a, b) => sortRunes(a.name, b.name))
-  }, [])
+  }, [items])
 
   const idolItems = useMemo(
     () => items.filter((i) => i.categoryId === 'Augment' && i.group === 'Idol'),
-    []
+    [items]
   )
 
   return (

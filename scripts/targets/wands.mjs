@@ -2,7 +2,7 @@ import { removeClassPrefixes } from '../textUtils.mjs'
 
 const SELECTORS = ['.explicitMod', '.implicitMod', '.requirements', '.property'].join(', ')
 
-const BAN_KEYWORDS = ['dnt-unused']
+const BAN_KEYWORDS = ['dnt-unused', 'runeforged', 'runemastered']
 
 export const wandsTarget = {
   url: '/us/Wands',

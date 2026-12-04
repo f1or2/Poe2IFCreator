@@ -1,4 +1,3 @@
-import itemsDataRaw from '../../../data/itemsDb.json'
 import { ItemRecord } from '../types/Item'
 
 export type ItemRecordWithMeta = ItemRecord & {
@@ -12,25 +11,11 @@ export interface UniqueBaseInfo {
   siblings: string[]
 }
 
-const allItems = itemsDataRaw as ItemRecordWithMeta[]
-
-const itemsById = new Map<string, ItemRecordWithMeta>(allItems.map((item) => [item.id, item]))
-
-// Індекс усіх баз по categoryId, відсортований від найдовших назв до найкоротших
-const baseNamesByCategory = new Map<string, string[]>()
-const allBaseNames: string[] = []
-
-allItems.forEach((item) => {
-  if ((item.group || '').toLowerCase() !== 'base') return
-  const cat = (item.categoryId || '').toLowerCase()
-  const list = baseNamesByCategory.get(cat) || []
-  list.push(item.id)
-  baseNamesByCategory.set(cat, list)
-  allBaseNames.push(item.id)
-})
-
-baseNamesByCategory.forEach((list) => list.sort((a, b) => b.length - a.length))
-allBaseNames.sort((a, b) => b.length - a.length)
+let itemsById = new Map<string, ItemRecordWithMeta>()
+let baseNamesByCategory = new Map<string, string[]>()
+let allBaseNames: string[] = []
+let uniqueSiblingsByBaseKey = new Map<string, string[]>()
+let uniqueResolvedMap = new Map<string, { baseType: string; resolved: boolean }>()
 
 const matchBaseSuffix = (uniqueName: string, candidates: string[]): string | undefined => {
   const lowerName = uniqueName.toLowerCase()
@@ -61,24 +46,50 @@ const resolveUniqueBaseType = (
   return { baseType: item.id, resolved: false }
 }
 
-// Групуємо всі унікальні предмети за їхнім базовим типом
-const uniqueSiblingsByBaseKey = new Map<string, string[]>()
-const uniqueResolvedMap = new Map<string, { baseType: string; resolved: boolean }>()
+export const rebuildItemIndexes = (allItems: ItemRecordWithMeta[]): void => {
+  const nextItemsById = new Map<string, ItemRecordWithMeta>()
+  const nextBaseNamesByCategory = new Map<string, string[]>()
+  const nextAllBaseNames: string[] = []
+  const nextUniqueSiblingsByBaseKey = new Map<string, string[]>()
+  const nextUniqueResolvedMap = new Map<string, { baseType: string; resolved: boolean }>()
 
-allItems.forEach((item) => {
-  const group = (item.group || '').toLowerCase()
-  if (group !== 'unique' && !group.includes('unique')) return
+  allItems.forEach((item) => {
+    nextItemsById.set(item.id, item)
 
-  const info = resolveUniqueBaseType(item)
-  uniqueResolvedMap.set(item.id, info)
+    if ((item.group || '').toLowerCase() === 'base') {
+      const cat = (item.categoryId || '').toLowerCase()
+      const list = nextBaseNamesByCategory.get(cat) || []
+      list.push(item.id)
+      nextBaseNamesByCategory.set(cat, list)
+      nextAllBaseNames.push(item.id)
+    }
+  })
 
-  if (info.resolved) {
-    const key = info.baseType.toLowerCase()
-    const list = uniqueSiblingsByBaseKey.get(key) || []
-    list.push(item.id)
-    uniqueSiblingsByBaseKey.set(key, list)
-  }
-})
+  nextBaseNamesByCategory.forEach((list) => list.sort((a, b) => b.length - a.length))
+  nextAllBaseNames.sort((a, b) => b.length - a.length)
+
+  baseNamesByCategory = nextBaseNamesByCategory
+  allBaseNames = nextAllBaseNames
+
+  allItems.forEach((item) => {
+    const group = (item.group || '').toLowerCase()
+    if (group !== 'unique' && !group.includes('unique')) return
+
+    const info = resolveUniqueBaseType(item)
+    nextUniqueResolvedMap.set(item.id, info)
+
+    if (info.resolved) {
+      const key = info.baseType.toLowerCase()
+      const list = nextUniqueSiblingsByBaseKey.get(key) || []
+      list.push(item.id)
+      nextUniqueSiblingsByBaseKey.set(key, list)
+    }
+  })
+
+  itemsById = nextItemsById
+  uniqueSiblingsByBaseKey = nextUniqueSiblingsByBaseKey
+  uniqueResolvedMap = nextUniqueResolvedMap
+}
 
 export const getItemMeta = (itemId: string): ItemRecordWithMeta | undefined => {
   return itemsById.get(itemId)

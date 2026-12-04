@@ -1,7 +1,6 @@
 import React, { useMemo } from 'react'
 import { useStashSlotSelection } from '../../hooks/useStashSlotSelection'
-import itemsData from '../../../../data/itemsDb.json'
-import { ItemRecord } from '../../types/Item'
+import { useItemsDbStore } from '../../Store/useItemsDbStore'
 import { StashSection } from './StashSection'
 import './TabStyle.css'
 
@@ -25,7 +24,7 @@ const getEssenceFamily = (name: string): string => {
 
 export const EssenceTab: React.FC = () => {
   const selection = useStashSlotSelection()
-  const items = itemsData as ItemRecord[]
+  const items = useItemsDbStore((s) => s.items)
 
   const Essence = useMemo(() => {
     return items

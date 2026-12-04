@@ -36,7 +36,8 @@ export type MinimapShape =
   | 'Pentagon'
   | 'UpsideDownHouse'
 export type EffectColor = MinimapColor
-export type ConditionType = 'AreaLevel' | 'StackSize' | 'Rarity' | 'ItemLevel'
+export type ConditionType =
+  'AreaLevel' | 'StackSize' | 'Rarity' | 'ItemLevel' | 'UnidentifiedItemTier'
 export type ComparisonOp = '<=' | '>=' | '==' | '<' | '>'
 export type RarityValue = 'Normal' | 'Magic' | 'Rare' | 'Unique'
 

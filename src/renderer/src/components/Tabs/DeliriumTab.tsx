@@ -1,26 +1,24 @@
 import React, { useMemo } from 'react'
 import { useStashSlotSelection } from '../../hooks/useStashSlotSelection'
-import itemsData from '../../../../data/itemsDb.json'
-import { ItemRecord } from '../../types/Item'
+import { useItemsDbStore } from '../../Store/useItemsDbStore'
 import { StashSection } from './StashSection'
 import './TabStyle.css'
 
-const items = itemsData as ItemRecord[]
-
 export const DeliriumTab: React.FC = () => {
   const selection = useStashSlotSelection()
+  const items = useItemsDbStore((s) => s.items)
 
   const deliriumCurrency = useMemo(
     () =>
       items.filter(
         (i) => (i.categoryId === 'Currency' || i.categoryId === 'Augment') && i.group === 'Delirium'
       ),
-    []
+    [items]
   )
 
   const deliriumFragment = useMemo(
     () => items.filter((i) => i.categoryId.includes('Map Fragment') && i.group === 'Delirium'),
-    []
+    [items]
   )
 
   return (

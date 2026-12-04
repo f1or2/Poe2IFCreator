@@ -3,7 +3,7 @@ import { SearchContext } from '../../context/SearchContext'
 import { useTranslation } from 'react-i18next'
 import { TabConfig, TabGroupConfig, TabGroupId, TabId } from '../../types/stash'
 import { ItemRecord } from '../../types/Item'
-import itemsData from '../../../../data/itemsDb.json'
+import { useItemsDbStore } from '../../Store/useItemsDbStore'
 
 import { CurrencyTab } from '../Tabs/CurrencyTab'
 import { BreachTab } from '../Tabs/BreachTab'
@@ -17,6 +17,7 @@ import { EssenceTab } from '../Tabs/EssenceTab'
 import { SekhemaTab } from '../Tabs/SekhemaTab'
 import { BaseFragmentTab } from '../Tabs/BaseFragmentTab'
 import { TempleTab } from '../Tabs/TempleTab'
+import { ConquerorsTab } from '../Tabs/ConquerorsTab'
 import { LineageTab } from '../Tabs/LineageTab'
 import { UniqueTab } from '../Tabs/UniqueTab'
 import { BaseTab } from '../Tabs/BaseTab'
@@ -48,7 +49,8 @@ const TAB_GROUPS: TabGroupConfig[] = [
       { id: 'Delirium', label: 'stashContainer.tabDelirium', color: '#a7babbfb' },
       { id: 'Expedition', label: 'stashContainer.tabExpedition', color: '#6e7575fb' },
       { id: 'Essence', label: 'stashContainer.tabEssence', color: '#3d79e7' },
-      { id: 'Temple', label: 'stashContainer.tabTemple', color: '#8b0000' }
+      { id: 'Temple', label: 'stashContainer.tabTemple', color: '#8b0000' },
+      { id: 'Conquerors', label: 'stashContainer.tabConquerors', color: '#b91c1c' }
     ]
   },
   {
@@ -104,6 +106,7 @@ const TAB_COMPONENTS: Record<TabId, React.ComponentType> = {
   Sekhema: SekhemaTab,
   'Base Pinnacle Keys': BaseFragmentTab,
   Temple: TempleTab,
+  Conquerors: ConquerorsTab,
   Lineage: LineageTab,
   Unique: UniqueTab,
   Base: BaseTab,
@@ -122,7 +125,10 @@ const getItemTabs = (item: ItemRecord): TabId[] => {
   if (category === 'essence' || group.includes('essence')) {
     targetTabs.push('Essence')
   }
-  if (category === 'currency' && !group.includes('essence')) {
+  if (category === 'conquerors' || group.includes('conquerors')) {
+    targetTabs.push('Conquerors')
+  }
+  if (category === 'currency' && !group.includes('essence') && !group.includes('conquerors')) {
     targetTabs.push('Currency')
   }
   if (category === 'abyss' || category === 'abyssal' || group.includes('abyss')) {
@@ -182,6 +188,11 @@ const getItemTabs = (item: ItemRecord): TabId[] => {
 
 export const StashContainer: React.FC = () => {
   const { t } = useTranslation()
+  const allItems = useItemsDbStore((s) => s.items)
+  const isLoadingDb = useItemsDbStore((s) => s.isLoading)
+  const isScraping = useItemsDbStore((s) => s.isScraping)
+  const startScraper = useItemsDbStore((s) => s.startScraper)
+
   const [activeGroupId, setActiveGroupId] = useState<TabGroupId>('currency')
   const [activeTab, setActiveTab] = useState<TabId>('Currency')
   const [lastTabByGroup, setLastTabByGroup] = useState<Record<TabGroupId, TabId>>({
@@ -201,13 +212,11 @@ export const StashContainer: React.FC = () => {
     [activeGroupId]
   )
 
-  // Підсвічування підвкладок, у яких знайдено збіги
   const matchingTabs = useMemo(() => {
     const query = searchQuery.trim().toLowerCase()
     if (!query) return new Set<TabId>()
 
     const matches = new Set<TabId>()
-    const allItems = itemsData as ItemRecord[]
 
     for (const item of allItems) {
       const name = (item.name || item.id || '').toLowerCase()
@@ -233,9 +242,8 @@ export const StashContainer: React.FC = () => {
     }
 
     return matches
-  }, [searchQuery, t])
+  }, [searchQuery, allItems, t])
 
-  // Підсвічування верхніх категорій, якщо хоча б одна їхня підвкладка має збіг
   const matchingGroups = useMemo(() => {
     const matches = new Set<TabGroupId>()
     if (matchingTabs.size === 0) return matches
@@ -252,7 +260,6 @@ export const StashContainer: React.FC = () => {
     setActiveGroupId(group.id)
 
     const rememberedTab = lastTabByGroup[group.id]
-    // Якщо активний пошук і в запам'ятованій підвкладці немає збігів — відкриваємо першу зі збігом
     const targetTab =
       matchingTabs.size > 0 && !matchingTabs.has(rememberedTab)
         ? (group.tabs.find((tab) => matchingTabs.has(tab.id))?.id ?? rememberedTab)
@@ -267,7 +274,6 @@ export const StashContainer: React.FC = () => {
     setLastTabByGroup((prev) => ({ ...prev, [activeGroupId]: tabId }))
   }
 
-  // Горизонтальний скрол коліщатком для рядка підвкладок (якщо вікно вузьке)
   useEffect(() => {
     const el = subTabsRef.current
     if (!el) return
@@ -287,7 +293,6 @@ export const StashContainer: React.FC = () => {
 
   return (
     <div className="stash-container">
-      {/* Рівень 1: пошук зліва, основні категорії праворуч */}
       <div className="stash-nav-bar">
         <div className="stash-search-wrapper">
           <svg
@@ -338,7 +343,6 @@ export const StashContainer: React.FC = () => {
         </div>
       </div>
 
-      {/* Рівень 2: підвкладки обраної категорії */}
       {activeGroup.tabs.length > 1 && (
         <div className="stash-subtabs-bar" ref={subTabsRef}>
           {activeGroup.tabs.map((tab) => {
@@ -361,9 +365,26 @@ export const StashContainer: React.FC = () => {
         </div>
       )}
 
-      {/* Контент активної підвкладки */}
       <SearchContext.Provider value={searchQuery}>
         <div className="stash-content-area">
+          {!isLoadingDb && allItems.length === 0 && activeTab !== 'General' && (
+            <div className="empty-db-banner">
+              <span>
+                {t('stashContainer.emptyDb', {
+                  defaultValue: 'База предметів порожня. Завантажте дані з PoE2DB.'
+                })}
+              </span>
+              <button
+                type="button"
+                className="app-btn app-btn-primary"
+                disabled={isScraping}
+                onClick={() => void startScraper()}
+              >
+                {isScraping ? '⏳ Парсинг...' : '🔄 Завантажити БД'}
+              </button>
+            </div>
+          )}
+
           {ActiveTabComponent ? (
             <ActiveTabComponent />
           ) : (

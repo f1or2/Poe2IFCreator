@@ -132,17 +132,11 @@ const CONDITION_FORMATTERS: Record<string, ConditionFormatter> = {
   AreaLevel: formatNumericCondition,
   StackSize: formatNumericCondition,
   ItemLevel: formatNumericCondition,
-  WaystoneTier: formatNumericCondition,
-  Quality: formatNumericCondition,
-  GemLevel: formatNumericCondition,
-  Sockets: formatNumericCondition,
+  UnidentifiedItemTier: formatNumericCondition,
   Rarity: (cond) => {
     const rarityVal = String(cond.value)
     return cond.operator === '==' ? `Rarity ${rarityVal}` : `Rarity ${cond.operator} ${rarityVal}`
-  },
-  Corrupted: (cond) => `Corrupted ${cond.value ? 'True' : 'False'}`,
-  Identified: (cond) => `Identified ${cond.value ? 'True' : 'False'}`,
-  Mirrored: (cond) => `Mirrored ${cond.value ? 'True' : 'False'}`
+  }
 }
 
 const formatCondition = (cond: FilterCondition): string => {

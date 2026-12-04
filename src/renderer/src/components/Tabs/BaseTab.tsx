@@ -1,8 +1,7 @@
 import React, { useMemo, useState, useRef, useEffect } from 'react'
 import { useStashSlotSelection } from '../../hooks/useStashSlotSelection'
 import { useSearchQuery } from '../../context/SearchContext'
-import itemsData from '../../../../data/itemsDb.json'
-import { ItemRecord } from '../../types/Item'
+import { useItemsDbStore } from '../../Store/useItemsDbStore'
 import { StashSection } from './StashSection'
 import './TabStyle.css'
 
@@ -43,8 +42,8 @@ const BASE_CATEGORIES = [
 
 export const BaseTab: React.FC = () => {
   const selection = useStashSlotSelection()
-  const items = itemsData as ItemRecord[]
   const searchQuery = useSearchQuery()
+  const items = useItemsDbStore((s) => s.items)
 
   // 1. Обчислюємо видимі категорії (тільки ті, де є хоча б один базовий предмет)
   const visibleCategories = useMemo(() => {

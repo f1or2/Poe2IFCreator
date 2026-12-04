@@ -1,8 +1,8 @@
 import React, { useMemo } from 'react'
 import { useStashSlotSelection } from '../../hooks/useStashSlotSelection'
-import itemsData from '../../../../data/itemsDb.json'
-import { ItemRecord } from '../../types/Item'
+import { useItemsDbStore } from '../../Store/useItemsDbStore'
 import { StashSection } from './StashSection'
+import { ItemRecord } from '../../types/Item'
 import './TabStyle.css'
 
 // Пріоритет розміщення:
@@ -74,7 +74,7 @@ function sortJewels(a: ItemRecord, b: ItemRecord): number {
 
 export const SekhemaTab: React.FC = () => {
   const selection = useStashSlotSelection()
-  const items = itemsData as ItemRecord[]
+  const items = useItemsDbStore((s) => s.items)
 
   const SekhemaRelic = useMemo(
     () => items.filter((i) => i.categoryId === 'Sekhema' && i.group === 'Relic').sort(sortRelics),

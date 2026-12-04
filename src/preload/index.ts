@@ -1,6 +1,20 @@
 import { contextBridge, ipcRenderer } from 'electron'
 import { electronAPI, ElectronAPI } from '@electron-toolkit/preload'
 
+export interface ScraperProgressEvent {
+  type: 'progress' | 'log' | 'error' | 'done'
+  category?: string
+  categoryIndex?: number
+  totalCategories?: number
+  itemName?: string
+  itemIndex?: number
+  totalItems?: number
+  percent?: number
+  message?: string
+  code?: number | null
+  count?: number
+}
+
 export interface AppAPI {
   onRequestCloseConfirmation?: (callback: () => void) => () => void
   forceCloseWindow?: () => void
@@ -8,6 +22,15 @@ export interface AppAPI {
   saveProjectFile?: (filePath: string, content: string) => Promise<void>
   openProjectFile?: () => Promise<{ filePath: string; content: string } | null>
   exportGameFilter?: (projectName: string, content: string) => Promise<void>
+  loadItemsDb?: () => Promise<unknown[]>
+  startScraper?: () => Promise<{
+    ok: boolean
+    error?: string
+    code?: number | null
+    count?: number
+  }>
+  cancelScraper?: () => Promise<boolean>
+  onScraperProgress?: (callback: (event: ScraperProgressEvent) => void) => () => void
 }
 
 declare global {
@@ -34,7 +57,18 @@ const api: AppAPI = {
     ipcRenderer.invoke('project:save-file', filePath, content),
   openProjectFile: () => ipcRenderer.invoke('project:open-file'),
   exportGameFilter: (projectName, content) =>
-    ipcRenderer.invoke('project:export-filter', projectName, content)
+    ipcRenderer.invoke('project:export-filter', projectName, content),
+  loadItemsDb: () => ipcRenderer.invoke('db:load'),
+  startScraper: () => ipcRenderer.invoke('scraper:start'),
+  cancelScraper: () => ipcRenderer.invoke('scraper:cancel'),
+  onScraperProgress: (callback) => {
+    const listener = (_event: Electron.IpcRendererEvent, data: ScraperProgressEvent): void =>
+      callback(data)
+    ipcRenderer.on('scraper:progress', listener)
+    return () => {
+      ipcRenderer.removeListener('scraper:progress', listener)
+    }
+  }
 }
 
 if (process.contextIsolated) {

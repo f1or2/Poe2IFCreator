@@ -1,26 +1,24 @@
 import React, { useMemo } from 'react'
 import { useStashSlotSelection } from '../../hooks/useStashSlotSelection'
-import itemsData from '../../../../data/itemsDb.json'
-import { ItemRecord } from '../../types/Item'
+import { useItemsDbStore } from '../../Store/useItemsDbStore'
 import { StashSection } from './StashSection'
 import './TabStyle.css'
 
-const items = itemsData as ItemRecord[]
-
 export const TempleTab: React.FC = () => {
   const selection = useStashSlotSelection()
+  const items = useItemsDbStore((s) => s.items)
 
   const TempleCurrency = useMemo(
     () => items.filter((i) => i.categoryId === 'Currency' && i.group === 'Temple'),
-    []
+    [items]
   )
   const TempleAugment = useMemo(
     () => items.filter((i) => i.categoryId === 'Augment' && i.group === 'Temple'),
-    []
+    [items]
   )
   const TempleIncubator = useMemo(
     () => items.filter((i) => i.categoryId === 'Incubator' && i.group === 'Temple'),
-    []
+    [items]
   )
 
   return (

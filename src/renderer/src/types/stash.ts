@@ -3,6 +3,7 @@ export type TabGroupId = 'general' | 'currency' | 'leagues' | 'trials' | 'endgam
 export type TabId =
   | 'General'
   | 'Currency'
+  | 'Conquerors'
   | 'Breach'
   | 'Abyss'
   | 'Ritual'
