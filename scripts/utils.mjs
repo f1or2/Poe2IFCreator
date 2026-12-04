@@ -17,6 +17,42 @@ export const CONFIG = {
 
 export const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
+export function normalizeAssetUrl(rawUrl, defaultPathPrefix = '') {
+  if (!rawUrl) return ''
+  const trimmed = rawUrl.trim()
+  if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) return trimmed
+  if (trimmed.startsWith('//')) return `https:${trimmed}`
+  if (trimmed.startsWith('/')) return `${CONFIG.baseUrl}${trimmed}`
+  const prefix = defaultPathPrefix ? `/${defaultPathPrefix.replace(/^\/|\/$/g, '')}` : ''
+  return `${CONFIG.baseUrl}${prefix}/${trimmed}`
+}
+
+function extractImgSrc($img) {
+  if (!$img || !$img.length) return ''
+  const rawSrc = $img.attr('src') || ''
+  const lazySrc = $img.attr('data-src') || $img.attr('data-lazy-src') || ''
+  return !rawSrc || rawSrc.startsWith('data:image') ? lazySrc : rawSrc
+}
+
+function isValidLocalImage(filePath) {
+  if (!fs.existsSync(filePath)) return false
+  try {
+    const stat = fs.statSync(filePath)
+    if (stat.size < 100) return false
+    const fd = fs.openSync(filePath, 'r')
+    const header = Buffer.alloc(16)
+    fs.readSync(fd, header, 0, 16, 0)
+    fs.closeSync(fd)
+    const headText = header.toString('utf-8').trimStart().toLowerCase()
+    if (headText.startsWith('<!doc') || headText.startsWith('<html') || headText.startsWith('<')) {
+      return false
+    }
+    return true
+  } catch {
+    return false
+  }
+}
+
 export function extractFallbackDescription($h) {
   return $h('span[style*="color"], span.magic, span.text-magic')
     .not(':contains("Stack Size")')
@@ -34,16 +70,28 @@ export async function downloadImage(url, itemName, subFolder) {
   const filePath = path.join(dirPath, fileName)
   const localDbPath = `assets/img/${subFolder}/${fileName}`
 
-  if (fs.existsSync(filePath)) return localDbPath
+  if (isValidLocalImage(filePath)) return localDbPath
+  if (fs.existsSync(filePath)) fs.unlinkSync(filePath)
+
+  const finalUrl = normalizeAssetUrl(url)
+  if (!finalUrl) return ''
 
   try {
-    const response = await fetch(url, { headers: CONFIG.headers })
-    if (!response.ok) return ''
+    const response = await fetch(finalUrl, { headers: CONFIG.headers })
+    const contentType = response.headers.get('content-type') || ''
+    if (!response.ok || contentType.includes('text/html')) {
+      console.warn(
+        `\n⚠️ BAD IMAGE [${response.status}] (${contentType}) for ${itemName}: ${finalUrl}`
+      )
+      return ''
+    }
     const arrayBuffer = await response.arrayBuffer()
+    if (arrayBuffer.byteLength < 100) return ''
     fs.writeFileSync(filePath, Buffer.from(arrayBuffer))
     await sleep(CONFIG.delays.downloadImage)
     return localDbPath
-  } catch {
+  } catch (err) {
+    console.warn(`\n⚠️ IMAGE FETCH ERROR for ${itemName}: ${err.message}`)
     return ''
   }
 }
@@ -65,24 +113,33 @@ export async function fetchPage(urlPath, retries = 3) {
 }
 
 export function resolveImageSource($el, tooltipData) {
-  let $img = $el.find('img').first()
-  if (!$img.length) $img = $el.prev('a').find('img').first()
-  if (!$img.length) $img = $el.closest('td').find('img').first()
-  if (!$img.length) $img = $el.closest('tr').find('img').first()
-  if (!$img.length) $img = $el.closest('.col, .d-flex').find('img').first()
+  const candidates = [
+    $el.find('img').first(),
+    $el.prev('a').find('img').first(),
+    $el.closest('td').find('img').first(),
+    $el.closest('tr').find('img').first(),
+    $el.closest('.col, .d-flex').find('img').first()
+  ]
 
-  let imgSrc = $img.attr('src') || $img.attr('data-src') || $img.attr('data-lazy-src') || ''
-  if ((!imgSrc || /site|logo/i.test(imgSrc)) && tooltipData?.fallbackIcon)
+  let imgSrc = ''
+  for (const $candidate of candidates) {
+    const src = extractImgSrc($candidate)
+    if (src && !/site|logo/i.test(src)) {
+      imgSrc = src
+      break
+    }
+  }
+
+  if ((!imgSrc || /site|logo/i.test(imgSrc)) && tooltipData?.fallbackIcon) {
     imgSrc = tooltipData.fallbackIcon
+  }
   return imgSrc
 }
 
 export async function fetchItemPageImage(itemHref, itemName) {
   try {
     const urlPath = itemHref || `/us/${encodeURIComponent(itemName.replace(/\s+/g, '_'))}`
-    const fullUrl = urlPath.startsWith('http')
-      ? urlPath
-      : `${CONFIG.baseUrl}${urlPath.startsWith('/') ? '' : '/'}${urlPath}`
+    const fullUrl = normalizeAssetUrl(urlPath, 'us')
     const response = await fetch(fullUrl, {
       headers: CONFIG.headers,
       signal: AbortSignal.timeout(5000)
@@ -90,12 +147,17 @@ export async function fetchItemPageImage(itemHref, itemName) {
     if (!response.ok) return ''
     const html = await response.text()
     const $p = cheerio.load(html)
-    return (
-      $p('.itemboximage img').first().attr('src') ||
-      $p('.newItemPopup img').first().attr('src') ||
-      $p('img[src*="2DItems"]').first().attr('src') ||
-      ''
-    )
+    const candidates = [
+      $p('.itemboximage img').first(),
+      $p('.newItemPopup img').first(),
+      $p('img[src*="2DItems"], img[data-src*="2DItems"]').first(),
+      $p('.item_format img, .icon img').first()
+    ]
+    for (const $img of candidates) {
+      const src = extractImgSrc($img)
+      if (src && !/site|logo/i.test(src)) return src
+    }
+    return ''
   } catch {
     return ''
   }

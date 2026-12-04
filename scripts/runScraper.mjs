@@ -4,6 +4,7 @@ import * as cheerio from 'cheerio'
 import {
   CONFIG,
   sleep,
+  normalizeAssetUrl,
   extractFallbackDescription,
   resolveImageSource,
   downloadImage,
@@ -72,7 +73,7 @@ import { uncutSpiritGemsTarget } from './targets/uncutSpiritGems.mjs'
 // 3. ЗБИРАННЯ В ОДИН МАСИВ ДЛЯ ЦИКЛУ
 // ==========================================
 const SCRAPE_TARGETS = [
-  /*currencyTarget, 
+  /*currencyTarget,
   expeditionLogbookTarget,
   mapFragmentsTarget,
   pinnacleKeysTarget,
@@ -80,14 +81,14 @@ const SCRAPE_TARGETS = [
   wombgiftsTarget,
   omensTarget,
   augmentsTarget,
-  ultimatumTarget,
+  ultimatumTarget,*/
   essenceTarget,
-  sekhemasTarget,
+ /* sekhemasTarget,
   templeTarget,
   lineageTarget,
-  amuletsTarget, */
+  amuletsTarget,
   ringsTarget,
-  /*beltsTarget,
+  beltsTarget,
   helmetsTarget,
   glovesTarget,
   bootsTarget,
@@ -122,12 +123,25 @@ const SCRAPE_TARGETS = [
   uncutSpiritGemsTarget*/
 ]
 
+function isGemTargetConfig(targetConfig) {
+  return (
+    Boolean(targetConfig.allowGems) ||
+    /gem|lineage/i.test(
+      `${targetConfig.folder || ''} ${targetConfig.url || ''} ${targetConfig.categoryId || ''}`
+    )
+  )
+}
+
 async function fetchItemTooltip(hoverUrl, targetConfig) {
   if (!hoverUrl) return null
   try {
     const fullUrl = hoverUrl.startsWith('http')
       ? hoverUrl
-      : `${CONFIG.baseUrl}${hoverUrl.startsWith('/') ? '' : '/'}${hoverUrl}`
+      : hoverUrl.startsWith('//')
+        ? `https:${hoverUrl}`
+        : hoverUrl.startsWith('?')
+          ? `${CONFIG.baseUrl}/us/hover${hoverUrl}`
+          : `${CONFIG.baseUrl}${hoverUrl.startsWith('/') ? '' : '/'}${hoverUrl}`
     const response = await fetch(fullUrl, {
       headers: CONFIG.headers,
       signal: AbortSignal.timeout(7000)
@@ -137,12 +151,30 @@ async function fetchItemTooltip(hoverUrl, targetConfig) {
     const html = await response.text()
     const $h = cheerio.load(html)
 
+    const allowGems = isGemTargetConfig(targetConfig)
+    const rawPopupText = $h.text()
+    if (/\bAscendancy:\s/i.test(rawPopupText)) {
+      return { skip: true }
+    }
+    if (!allowGems && $h('.GemPopup, .gemPopup').length > 0) {
+      return { skip: true }
+    }
+
+    const $tooltipImgEl = $h(
+      '.itemboximage img, .newItemPopup img, .item_format img, .icon img'
+    ).first().length
+      ? $h('.itemboximage img, .newItemPopup img, .item_format img, .icon img').first()
+      : $h('img[src*="2DItems"], img[data-src*="2DItems"], img[src*="item/"]').first()
+    const rawTooltipSrc = $tooltipImgEl.attr('src') || ''
+    const lazyTooltipSrc =
+      $tooltipImgEl.attr('data-src') || $tooltipImgEl.attr('data-lazy-src') || ''
     const tooltipImg =
-      $h('.itemboximage img, .item_format img, .icon img').first().attr('src') ||
-      $h('img[src*="item/"]').first().attr('src') ||
-      ''
+      !rawTooltipSrc || rawTooltipSrc.startsWith('data:image') ? lazyTooltipSrc : rawTooltipSrc
+
     $h('.d-none, [style*="display:none"]').remove()
-    const isUniqueItem = $h('.unique, .text-unique, [style*="#af6025"]').length > 0
+    const isUniqueItem =
+      $h('.unique, .text-unique, .UniquePopup, .uniqueName, .uniqueItem, [style*="#af6025"]')
+        .length > 0
 
     const descList = []
     const defaultSelectors = '.explicitMod, .implicitMod, .property, .flex-grow-1, .descrText'
@@ -208,15 +240,44 @@ async function scrapeItemClass(targetConfig) {
   fs.mkdirSync(targetDir, { recursive: true })
 
   const $ = await fetchPage(url)
+  const allowGems = isGemTargetConfig(targetConfig)
 
-  const containerSelector = targetConfig.containerSelector || 'body'
-  const rawLinks = $(containerSelector)
+  let $scope = $(targetConfig.containerSelector || 'body')
+  if (!targetConfig.containerSelector) {
+    const $itemTabs = $('.tab-pane').filter((_, el) => {
+      const id = $(el).attr('id') || ''
+      return /(?:Item|Unique)$/i.test(id)
+    })
+    if ($itemTabs.length > 0) {
+      $scope = $itemTabs
+    }
+  }
+
+const rawLinks = $scope
     .find('a[data-hover]')
     .not('.KeywordPopups')
     .filter((_, el) => {
-      const hover = $(el).attr('data-hover') || ''
-      const href = $(el).attr('href') || ''
-      const text = $(el).text().trim()
+      const $el = $(el)
+      const hover = $el.attr('data-hover') || ''
+      const href = $el.attr('href') || ''
+      const text = $el.text().trim()
+      const aClass = ($el.attr('class') || '').toLowerCase()
+      if (!text) return false
+
+      // Ігноруємо вкладки-референси та посилання всередині описів/модів/вимог
+      if ($el.closest('.tab-pane[id$="Ref"]').length > 0) return false
+      if (
+        $el.closest('.explicitMod, .implicitMod, .descrText, .requirements, .property, .flavourText')
+          .length > 0
+      ) {
+        return false
+      }
+
+      // Відсіюємо скіли та камені для не-гем категорій
+      if (!allowGems && /\bgem(?:item|_red|_green|_blue|_white)\b/.test(aClass)) {
+        return false
+      }
+
       if (
         /passivetree|passiveskill|subtree|keystone|notable|MonsterTooltip|NpcTooltip|SkillTooltip|GemTooltip|BuffTooltip|SpellTooltip|ascendancy/i.test(
           hover + href
@@ -224,16 +285,17 @@ async function scrapeItemClass(targetConfig) {
       ) {
         return false
       }
+
+      if (hover.startsWith('?')) {
+        if (!aClass) return true
+        return (
+          /item|unique|currency|omen/i.test(aClass) || (allowGems && /\bgem/i.test(aClass))
+        )
+      }
+
       return (
-        text.length > 0 &&
-        (hover.includes('BaseItemTypes') ||
-          hover.includes('UniqueArmours') ||
-          hover.includes('UniqueWeapons') ||
-          hover.includes('UniqueItems') ||
-          hover.includes('UniqueFlasks') ||
-          hover.includes('Omen') ||
-          href.includes('Omen_') ||
-          href.includes('/us/'))
+        /baseitemtypes|uniquearmours|uniqueweapons|uniqueitems|uniqueflasks|omen/i.test(hover) ||
+        /omen_|\/us\//i.test(href)
       )
     })
     .toArray()
@@ -274,6 +336,8 @@ async function scrapeItemClass(targetConfig) {
 
     let tooltipData = await fetchItemTooltip($el.attr('data-hover'), targetConfig)
     await sleep(CONFIG.delays.betweenItems)
+
+    if (tooltipData?.skip) continue
 
     if (!tooltipData?.description) {
       const $card = $el.closest('.col, tr, .d-flex')
@@ -329,23 +393,28 @@ async function scrapeItemClass(targetConfig) {
       await sleep(CONFIG.delays.betweenItems)
     }
     if (imgSrc && /SkillIcons|SpellIcons/i.test(imgSrc)) {
-      const fallbackImg = $el
+      const $fallbackImg = $el
         .closest('tr, .col, .d-flex, td')
         .find('img:not([src*="SkillIcons"]):not([src*="SpellIcons"])')
         .first()
-        .attr('src')
+      const rawFallback = $fallbackImg.attr('src') || ''
+      const lazyFallback = $fallbackImg.attr('data-src') || $fallbackImg.attr('data-lazy-src') || ''
+      const fallbackImg =
+        !rawFallback || rawFallback.startsWith('data:image') ? lazyFallback : rawFallback
       if (fallbackImg) imgSrc = fallbackImg
     }
 
     let localPath = ''
     if (imgSrc && !/site|logo/i.test(imgSrc)) {
-      localPath = await downloadImage(
-        imgSrc.startsWith('http')
-          ? imgSrc
-          : `${CONFIG.baseUrl}${imgSrc.startsWith('/') ? '' : '/'}${imgSrc}`,
-        name,
-        folder
-      )
+      localPath = await downloadImage(normalizeAssetUrl(imgSrc), name, folder)
+    }
+
+    if (!localPath) {
+      console.warn('\n⚠️ NO ICON:', name, {
+        href: $el.attr('href'),
+        hover: $el.attr('data-hover')?.slice(0, 60),
+        resolvedImgSrc: imgSrc
+      })
     }
 
     let itemWidth = targetConfig.width || 1
@@ -424,12 +493,43 @@ async function run() {
         return item
       })
 
+    const prevIconsById = new Map(
+      filteredExisting.filter((item) => item.iconUrl).map((item) => [item.id, item.iconUrl])
+    )
     const itemsMap = new Map(filteredExisting.map((item) => [item.id, item]))
+
+    const freshlyScraped = []
+    const scrapedScopes = []
 
     for (const target of SCRAPE_TARGETS) {
       const targetItems = await scrapeItemClass(target)
-      for (const item of targetItems) itemsMap.set(item.id, item)
+      if (targetItems.length > 0) {
+        const categories = new Set(
+          [target.categoryId, ...targetItems.map((i) => i.categoryId)].filter(Boolean)
+        )
+        const folderPrefix = target.folder ? `assets/img/${target.folder}/` : null
+        scrapedScopes.push({ categories, folderPrefix })
+        freshlyScraped.push(...targetItems)
+      }
       await sleep(CONFIG.delays.betweenTargets)
+    }
+
+    for (const [id, item] of itemsMap.entries()) {
+      const shouldReplace = scrapedScopes.some(
+        ({ categories, folderPrefix }) =>
+          categories.has(item.categoryId) &&
+          (!folderPrefix || !item.iconUrl || item.iconUrl.startsWith(folderPrefix))
+      )
+      if (shouldReplace) {
+        itemsMap.delete(id)
+      }
+    }
+
+    for (const item of freshlyScraped) {
+      if (!item.iconUrl && prevIconsById.has(item.id)) {
+        item.iconUrl = prevIconsById.get(item.id)
+      }
+      itemsMap.set(item.id, item)
     }
 
     const allItems = Array.from(itemsMap.values())
