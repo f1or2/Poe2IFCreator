@@ -14,6 +14,28 @@ export interface ScraperProgressEvent {
   count?: number
 }
 
+export interface PriceDbEntry {
+  name: string
+  baseType?: string
+  slug: string
+  economyCategory: string
+  economyLabel: string
+  divinePrice: number | null
+  exaltedPrice: number | null
+  rawPrice: number
+  rawCurrency: string
+}
+
+export interface PricesDbPayload {
+  updatedAt: string | null
+  rates: {
+    divineToExalted: number | null
+    divineToChaos: number | null
+  }
+  count: number
+  items: PriceDbEntry[]
+}
+
 export interface AppAPI {
   onRequestCloseConfirmation?: (callback: () => void) => () => void
   forceCloseWindow?: () => void
@@ -30,6 +52,14 @@ export interface AppAPI {
   }>
   cancelScraper?: () => Promise<boolean>
   onScraperProgress?: (callback: (event: ScraperProgressEvent) => void) => () => void
+  loadPricesDb?: () => Promise<PricesDbPayload>
+  startPriceScraper?: () => Promise<{
+    ok: boolean
+    error?: string
+    code?: number | null
+    count?: number
+  }>
+  cancelPriceScraper?: () => Promise<boolean>
 }
 
 declare global {

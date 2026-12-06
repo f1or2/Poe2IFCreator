@@ -23,12 +23,27 @@
   background: #141418;
   border-bottom: 1px solid #28241f;
   overflow-x: auto;
+  overflow-y: hidden;
   white-space: nowrap;
-  scrollbar-width: none;
+  scrollbar-width: thin;
+  scrollbar-color: #3a3428 transparent;
 }
 
 .tiers-categories-bar::-webkit-scrollbar {
-  display: none;
+  height: 4px;
+}
+
+.tiers-categories-bar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.tiers-categories-bar::-webkit-scrollbar-thumb {
+  background: #3a3428;
+  border-radius: 4px;
+}
+
+.tiers-categories-bar::-webkit-scrollbar-thumb:hover {
+  background: #e5a93c;
 }
 
 .tier-cat-pill {

@@ -2,7 +2,7 @@ import { removeClassPrefixes } from '../textUtils.mjs'
 
 const SELECTORS = ['.explicitMod', '.implicitMod', '.requirements', '.property'].join(', ')
 
-const BAN_KEYWORDS = ['dnt-unused', "wildwood's gifts", 'runeforged', 'runemastered']
+const BAN_KEYWORDS = ['dnt-unused', 'runeforged', 'runemastered']
 
 const CUSTOM_SIZES = {}
 

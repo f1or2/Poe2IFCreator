@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useCallback } from 'react'
+import React, { useState, useMemo, useCallback, useRef, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useStore, FilterTag } from '../../Store/useStore'
 import { toRgbaString } from '../../utils/filterGenerator'
@@ -38,6 +38,23 @@ export const TagsTab: React.FC = () => {
   const [isCreatingTag, setIsCreatingTag] = useState(false)
   const [newTagName, setNewTagName] = useState('')
   const [itemSearch, setItemSearch] = useState('')
+
+  const categoriesBarRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const el = categoriesBarRef.current
+    if (!el) return
+
+    const handleWheel = (e: WheelEvent): void => {
+      if (e.deltaY !== 0) {
+        e.preventDefault()
+        el.scrollLeft += e.deltaY
+      }
+    }
+
+    el.addEventListener('wheel', handleWheel, { passive: false })
+    return () => el.removeEventListener('wheel', handleWheel)
+  }, [])
 
   const getDisplayItemName = useCallback(
     (id: string): string => {
@@ -173,7 +190,7 @@ export const TagsTab: React.FC = () => {
     <div className="tiers-tab-container">
       {/* Ліва колонка: Фільтр категорій, створення, пошук і список тегів */}
       <div className="tiers-list-column">
-        <div className="tiers-categories-bar">
+        <div className="tiers-categories-bar" ref={categoriesBarRef}>
           {categories.map((cat) => (
             <button
               key={cat}

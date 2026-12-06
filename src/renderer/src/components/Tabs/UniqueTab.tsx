@@ -37,7 +37,8 @@ const UNIQUE_CATEGORIES = [
   { id: 'Trap', label: 'Traps' },
   { id: 'Buckler', label: 'Bucklers' },
   { id: 'Charm', label: 'Charms' },
-  { id: 'Tablet', label: 'Tablets' }
+  { id: 'Tablet', label: 'Tablets' },
+  { id: 'Jewel', label: 'Jewels' }
 ]
 
 export const UniqueTab: React.FC = () => {

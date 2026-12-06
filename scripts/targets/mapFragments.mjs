@@ -42,6 +42,7 @@ export const mapFragmentsTarget = {
   url: '/us/Map_Fragments',
   categoryId: 'Map Fragments',
   folder: 'mapFragments',
+  containerSelector: '#MapFragmentsItem, #MapFragmentsItem_Item2',
 
   getDimensions: (name = '') => {
     const lowerName = name.toLowerCase()
@@ -72,7 +73,7 @@ export const mapFragmentsTarget = {
   getGroup: (name = '') => {
     const lower = name.toLowerCase()
     if (lower.includes('breachlord')) return 'Breach'
-    if (lower.includes('king')) return 'Ritual'
+    if (lower.includes('king') || lower.includes('sacred bloom')) return 'Ritual'
     if (lower.includes('kulemak')) return 'Abyssal'
     if (lower.includes('simulacrum') || lower.includes('raven')) return 'Delirium'
     if (lower.includes('triskelion')) return 'Expedition'

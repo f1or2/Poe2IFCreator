@@ -11,10 +11,6 @@ const BAN_KEYWORDS = [
   'essence',
   "kolr's hunt",
   "katla's gloom",
-  'herald of the royal queen',
-  'crackling palm',
-  'crushing fear',
-  'untether',
   'fists of stone',
   'smash to smithereens',
   'gelid palm'
@@ -40,6 +36,7 @@ export const glovesTarget = {
   categoryId: 'Glove',
   folder: 'gloves',
   useMergeVariations: false,
+  containerSelector: '#GlovesItem, #GlovesUnique',
   formatDescriptionFn: formatDescription,
   selectors: SELECTORS,
 

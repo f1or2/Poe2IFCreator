@@ -36,6 +36,7 @@ export const amuletsTarget = {
   categoryId: 'Amulet',
   folder: 'amulets',
   useMergeVariations: true,
+  containerSelector: '#AmuletsUnique, #AmuletsItem',
   formatDescriptionFn: formatDescription,
   selectors: SELECTORS,
 
@@ -52,7 +53,6 @@ export const amuletsTarget = {
     const lowerDesc = (description || '').toLowerCase()
 
     if (BAN_KEYWORDS.some((kw) => lowerName.includes(kw) || lowerDesc.includes(kw))) return false
-    if (!lowerName.includes('amulet') && !lowerName.includes('chain')) return false
 
     return true
   },

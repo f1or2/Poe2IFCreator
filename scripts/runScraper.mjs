@@ -85,6 +85,8 @@ import { uncutSkillGemsTarget } from './targets/uncutSkillGems.mjs'
 import { uncutSpiritGemsTarget } from './targets/uncutSpiritGems.mjs'
 import { conquerorsTarget } from './targets/conquerors.mjs'
 import { vaultKeysTarget } from './targets/vaultKeys.mjs'
+import { uncutSupportGemsTarget } from './targets/uncutSupportGems.mjs'
+import { jewelsTarget } from './targets/jewels.mjs'
 
 // ==========================================
 // 3. ЗБИРАННЯ В ОДИН МАСИВ ДЛЯ ЦИКЛУ
@@ -138,8 +140,10 @@ const SCRAPE_TARGETS = [
   waystonesTarget,
   uncutSkillGemsTarget,
   uncutSpiritGemsTarget,
-  conquerorsTarget,*/
-  vaultKeysTarget,
+  uncutSupportGemsTarget,
+  conquerorsTarget,
+  vaultKeysTarget,*/
+  jewelsTarget
 ]
 
 function isGemTargetConfig(targetConfig) {
@@ -588,9 +592,12 @@ async function run() {
 
     sendProgress({ type: 'progress', message: 'Готово', percent: 100 })
     console.log(`\nВсього збережено: ${allItems.length} предметів у ${CONFIG.outputPath}`)
+    await sleep(100)
+    process.exit(0)
   } catch (error) {
     console.error('Помилка парсингу:', error)
-    process.exitCode = 1
+    await sleep(100)
+    process.exit(1)
   }
 }
 

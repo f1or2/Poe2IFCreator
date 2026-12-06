@@ -1,1 +1,2462 @@
-[]
+[
+  {
+    "id": "Facebreaker Stocky Mitts",
+    "name": "Facebreaker Stocky Mitts",
+    "categoryId": "Glove",
+    "group": "Unique",
+    "iconUrl": "assets/img/gloves/facebreaker_stocky_mitts.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Quality : +20%\nArmour: 15\nRequires: Level 1\nHas 8 to 12 Physical damage, +3 to +4 per Boss's Face Broken\n(30—50)% increased Stun Buildup\n1% more Unarmed Damage per 5 Strength\n+0.3 metres to Melee Strike Range while Unarmed\n+1 to Armour per Strength\nCan Attack as though using a One Handed Mace while both of your hand slots are empty\nUnarmed Attacks that would use an Equipped One Hand Mace's damage use this Item's damage\nlocal display facebreaker damage imitation weapon [1]"
+    }
+  },
+  {
+    "id": "Treefingers Riveted Mitts",
+    "name": "Treefingers Riveted Mitts",
+    "categoryId": "Glove",
+    "group": "Unique",
+    "iconUrl": "assets/img/gloves/treefingers_riveted_mitts.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Quality : +20%\nArmour: (59-72)\nRequires: Level 11, 16 Str\n(30—60)% increased Armour\nAdds (6—10) to (12—16) Physical Damage to Attacks\n5% reduced Attack Speed\n+(15—20) to Strength\n(20—30)% increased Stun Buildup\nGiant's Blood"
+    }
+  },
+  {
+    "id": "Lochtonial Caress Tempered Mitts",
+    "name": "Lochtonial Caress Tempered Mitts",
+    "categoryId": "Glove",
+    "group": "Unique",
+    "iconUrl": "assets/img/gloves/lochtonial_caress_tempered_mitts.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Quality : +20%\nArmour: (76-88)\nRequires: Level 16, 22 Str\n(10—15)% increased Skill Speed\n+(15—25) to Armour\n+(40—60) to maximum Life\n(10—15)% reduced maximum Mana\nShare Charges with Allies in your Presence"
+    }
+  },
+  {
+    "id": "Dreadfist Bolstered Mitts",
+    "name": "Dreadfist Bolstered Mitts",
+    "categoryId": "Glove",
+    "group": "Unique",
+    "iconUrl": "assets/img/gloves/dreadfist_bolstered_mitts.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Quality : +20%\nArmour: (144-180)\nRequires: Level 27, 35 Str\n(60—100)% increased Armour\n(20—30)% increased Critical Damage Bonus\nCritical Hits inflict Impale\nCritical Hits cannot Extract Impale\n(20—31) to (32—49) Physical Thorns damage"
+    }
+  },
+  {
+    "id": "Hateforge Moulded Mitts",
+    "name": "Hateforge Moulded Mitts",
+    "categoryId": "Glove",
+    "group": "Unique",
+    "iconUrl": "assets/img/gloves/hateforge_moulded_mitts.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Quality : +20%\nArmour: (427-534)\nRequires: Level 60, 42 Str\n(300—400)% increased Armour\nGain (3—6) Rage on Hit\nGain a random Charge on reaching Maximum Rage, no more than once every (3—6) seconds\nLose all Rage on reaching Maximum Rage\n(-10—10) to Maximum Rage"
+    }
+  },
+  {
+    "id": "Empire's Grasp Titan Mitts",
+    "name": "Empire's Grasp Titan Mitts",
+    "categoryId": "Glove",
+    "group": "Unique",
+    "iconUrl": "assets/img/gloves/empire_s_grasp_titan_mitts.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Quality : +20%\nArmour: (396-475)\nRequires: Level 52, 64 Str\n(150—200)% increased Armour\n+(20—30) to Strength\nGain (30—50) Life per enemy killed\n(10—20)% increased Global Physical Damage\nKnockback direction is reversed"
+    }
+  },
+  {
+    "id": "Northpaw Suede Bracers",
+    "name": "Northpaw Suede Bracers",
+    "categoryId": "Glove",
+    "group": "Unique",
+    "iconUrl": "assets/img/gloves/northpaw_suede_bracers.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Quality : +20%\nEvasion Rating: (30-42)\nRequires: Level 1\n+(15—25) to Evasion Rating\nAdds (3—5) to (8—10) Physical Damage to Attacks\n(10—15)% increased Critical Damage Bonus\nBase Critical Hit Chance for Attacks with Weapons is 7%"
+    }
+  },
+  {
+    "id": "Grip of Winter Firm Bracers",
+    "name": "Grip of Winter Firm Bracers",
+    "categoryId": "Glove",
+    "group": "Unique",
+    "iconUrl": "assets/img/gloves/grip_of_winter_firm_bracers.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Quality : +20%\nEvasion Rating: (48-55)\nRequires: Level 11, 16 Dex\n(30—50)% increased Evasion Rating\nAdds (3—5) to (6—8) Cold damage to Attacks\n+(20—30)% to Cold Resistance\n(40—50)% increased Freeze Buildup\n(20—30)% increased Magnitude of Chill you inflict"
+    }
+  },
+  {
+    "id": "Idle Hands Sectioned Bracers",
+    "name": "Idle Hands Sectioned Bracers",
+    "categoryId": "Glove",
+    "group": "Unique",
+    "iconUrl": "assets/img/gloves/idle_hands_sectioned_bracers.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Quality : +20%\nEvasion Rating: (114-130)\nRequires: Level 28, 36 Dex\n(40—60)% increased Evasion Rating\n+(60—100) to Accuracy Rating\n+(5—10) to Intelligence\n25% increased Attack Speed while on Full Mana\nYou count as on Full Mana while at 90% of maximum Mana or above"
+    }
+  },
+  {
+    "id": "Snakebite Spined Bracers",
+    "name": "Snakebite Spined Bracers",
+    "categoryId": "Glove",
+    "group": "Unique",
+    "iconUrl": "assets/img/gloves/snakebite_spined_bracers.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Quality : +20%\nEvasion Rating: (132-151)\nRequires: Level 33, 42 Dex\n(40—60)% increased Evasion Rating\n+(7—17)% to Chaos Resistance\n(6—10) Life Regeneration per second\n(20—30)% chance to Poison on Hit\nTargets can be affected by +1 of your Poisons at the same time"
+    }
+  },
+  {
+    "id": "Maligaro's Virtuosity Fine Bracers",
+    "name": "Maligaro's Virtuosity Fine Bracers",
+    "categoryId": "Glove",
+    "group": "Unique",
+    "iconUrl": "assets/img/gloves/maligaro_s_virtuosity_fine_bracers.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Quality : +20%\nEvasion Rating: (201-226)\nRequires: Level 45, 56 Dex\n(60—80)% increased Evasion Rating\n(20—30)% increased Critical Hit Chance\n5% increased Attack Speed\n+(10—20) to Dexterity\nYour Critical Hit Chance cannot be Rerolled\nYour Critical Damage Bonus is 250%"
+    }
+  },
+  {
+    "id": "Painter's Servant Torn Gloves",
+    "name": "Painter's Servant Torn Gloves",
+    "categoryId": "Glove",
+    "group": "Unique",
+    "iconUrl": "assets/img/gloves/painter_s_servant_torn_gloves.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Quality : +20%\nEnergy Shield: 9\nRequires: Level 1\nGain (5—10)% of Elemental Damage as Extra Cold Damage\nGain (5—10)% of Elemental Damage as Extra Fire Damage\nGain (5—10)% of Elemental Damage as Extra Lightning Damage\n33% of Elemental Damage Converted to Cold Damage\n33% of Elemental Damage Converted to Fire Damage\n33% of Elemental Damage Converted to Lightning Damage"
+    }
+  },
+  {
+    "id": "Candlemaker Sombre Gloves",
+    "name": "Candlemaker Sombre Gloves",
+    "categoryId": "Glove",
+    "group": "Unique",
+    "iconUrl": "assets/img/gloves/candlemaker_sombre_gloves.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Quality : +20%\nEnergy Shield: (27-32)\nRequires: Level 12, 17 Int\n(50—80)% increased Energy Shield\n(20—40)% increased Fire Damage\n(10—20)% reduced Cold Damage\n+(20—40)% to Fire Resistance\n(-20—-10)% to Cold Resistance\nFlammability Magnitude is doubled"
+    }
+  },
+  {
+    "id": "Doedre's Tenure Stitched Gloves",
+    "name": "Doedre's Tenure Stitched Gloves",
+    "categoryId": "Glove",
+    "group": "Unique",
+    "iconUrl": "assets/img/gloves/doedre_s_tenure_stitched_gloves.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Quality : +20%\nEnergy Shield: (45-57)\nRequires: Level 16, 22 Int\n+(20—30) to maximum Energy Shield\n100% increased Spell Damage\n(15—25)% reduced Cast Speed\n+(10—15) to Intelligence"
+    }
+  },
+  {
+    "id": "Kitoko's Current Jewelled Gloves",
+    "name": "Kitoko's Current Jewelled Gloves",
+    "categoryId": "Glove",
+    "group": "Unique",
+    "iconUrl": "assets/img/gloves/kitoko_s_current_jewelled_gloves.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Quality : +20%\nEnergy Shield: (35-41)\nRequires: Level 26, 34 Int\n(30—50)% increased Energy Shield\n+(10—20) to Dexterity\n(10—15)% reduced Attack and Cast Speed\nLightning damage from Hits Contributes to Electrocution Buildup"
+    }
+  },
+  {
+    "id": "Demon Stitcher Intricate Gloves",
+    "name": "Demon Stitcher Intricate Gloves",
+    "categoryId": "Glove",
+    "group": "Unique",
+    "iconUrl": "assets/img/gloves/demon_stitcher_intricate_gloves.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Quality : +20%\nEnergy Shield: (80-104)\nRequires: Level 33, 42 Int\n+(40—60) to maximum Energy Shield\n+(80—120) to maximum Life\n(6—12)% increased Cast Speed\nSacrifice (5—15)% of maximum Life to gain that much Energy Shield when you Cast a Spell"
+    }
+  },
+  {
+    "id": "Nightscale Pauascale Gloves",
+    "name": "Nightscale Pauascale Gloves",
+    "categoryId": "Glove",
+    "group": "Unique",
+    "iconUrl": "assets/img/gloves/nightscale_pauascale_gloves.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Quality : +20%\nEnergy Shield: (65-81)\nRequires: Level 45, 56 Int\n(60—100)% increased Energy Shield\n(30—50)% increased Critical Hit Chance\n+(10—20) to Intelligence\n+(20—30)% to Cold Resistance\n150% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently\nCannot Regenerate Mana if you haven't dealt a Critical Hit Recently"
+    }
+  },
+  {
+    "id": "Leopold's Applause Embroidered Gloves",
+    "name": "Leopold's Applause Embroidered Gloves",
+    "categoryId": "Glove",
+    "group": "Unique",
+    "iconUrl": "assets/img/gloves/leopold_s_applause_embroidered_gloves.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Quality : +20%\nEnergy Shield: (72-91)\nRequires: Level 52, 64 Int\n(60—100)% increased Energy Shield\n+(60—100) to maximum Mana\n(10—15)% increased Rarity of Items found\nDamage Penetrates 10% Elemental Resistances\nYour Hits can Penetrate Elemental Resistances down to a minimum of -50%"
+    }
+  },
+  {
+    "id": "Jarngreipr Ringmail Gauntlets",
+    "name": "Jarngreipr Ringmail Gauntlets",
+    "categoryId": "Glove",
+    "group": "Unique",
+    "iconUrl": "assets/img/gloves/jarngreipr_ringmail_gauntlets.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Quality : +20%\nArmour: 25.2\nEvasion Rating: 19.8\nRequires: Level 6, 6 Str, 6 Dex\n50% increased Armour and Evasion\nAdds (2—3) to (5—6) Physical Damage to Attacks\n+(30—50) to maximum Life\n(4—8)% increased Attack Speed\nStrength can satisfy other Attribute Requirements of Melee Weapons and Melee Skills"
+    }
+  },
+  {
+    "id": "Aurseize Layered Gauntlets",
+    "name": "Aurseize Layered Gauntlets",
+    "categoryId": "Glove",
+    "group": "Unique",
+    "iconUrl": "assets/img/gloves/aurseize_layered_gauntlets.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Quality : +20%\nArmour: (45-51)\nEvasion Rating: (38-44)\nRequires: Level 16, 13 Str, 13 Dex\n(40—60)% increased Armour and Evasion\n(40—50)% increased Rarity of Items found\nLose 2% of maximum Life on Kill"
+    }
+  },
+  {
+    "id": "Deathblow",
+    "name": "Deathblow",
+    "categoryId": "Glove",
+    "group": "Unique",
+    "iconUrl": "assets/img/gloves/deathblow.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 120\nEvasion Rating: 105\nRequires: Level 33, 24 Str, 24 Dex\n(100-150)% increased Armour and Evasion\n(5-10)% increased Attack Speed\nGain (20-30) Life per enemy killed\nGain (20-30) Mana per enemy killed\nGain 1 Reaper's Touch per Power of Slain Rare or Unique Enemies\nCulling Strike"
+    }
+  },
+  {
+    "id": "Valako's Vice Plate Gauntlets",
+    "name": "Valako's Vice Plate Gauntlets",
+    "categoryId": "Glove",
+    "group": "Unique",
+    "iconUrl": "assets/img/gloves/valako_s_vice_plate_gauntlets.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Quality : +20%\nArmour: (115-153)\nEvasion Rating: (104-139)\nRequires: Level 45, 32 Str, 32 Dex\n(50—100)% increased Armour and Evasion\n(5—10)% increased Attack Speed\n+(20—30) to Strength\n+(20—30) to Dexterity\n+(30—50)% to Lightning Resistance\n100% of Fire damage Converted to Lightning damage"
+    }
+  },
+  {
+    "id": "Aerisvane's Wings Burnished Gauntlets",
+    "name": "Aerisvane's Wings Burnished Gauntlets",
+    "categoryId": "Glove",
+    "group": "Unique",
+    "iconUrl": "assets/img/gloves/aerisvane_s_wings_burnished_gauntlets.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Quality : +20%\nArmour: (131-148)\nEvasion Rating: (118-134)\nRequires: Level 52, 36 Str, 36 Dex\n(50—70)% increased Armour and Evasion\n(5—10)% increased Attack Speed\n+(20—30) to Intelligence\nDecimating Strike"
+    }
+  },
+  {
+    "id": "Death Articulated Ornate Gauntlets",
+    "name": "Death Articulated Ornate Gauntlets",
+    "categoryId": "Glove",
+    "group": "Unique",
+    "iconUrl": "assets/img/gloves/death_articulated_ornate_gauntlets.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Quality : +20%\nArmour: (213-267)\nEvasion Rating: (194-243)\nRequires: Level 65, 44 Str, 44 Dex\n(100—150)% increased Armour and Evasion\n(5—10)% increased Attack Speed\n+(17—23)% to Chaos Resistance\nLose 5% of maximum Life per second\nRegenerate 5 Rage per second\nNo Inherent loss of Rage"
+    }
+  },
+  {
+    "id": "Gravebind Rope Cuffs",
+    "name": "Gravebind Rope Cuffs",
+    "categoryId": "Glove",
+    "group": "Unique",
+    "iconUrl": "assets/img/gloves/gravebind_rope_cuffs.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Quality : +20%\nArmour: (21-24)\nEnergy Shield: (10-11)\nRequires: Level 5, 6 Str, 6 Int\n(40—60)% increased Armour and Energy Shield\n20% increased Rarity of Items found\nYour other Modifiers to Rarity of Items found do not apply\n+(10—15)% to Cold Resistance\nGain (7—10) Life per enemy killed\nGain (4—6) Mana per enemy killed\nEnemies in your Presence killed by anyone count as being killed by you instead"
+    }
+  },
+  {
+    "id": "Shackles of the Wretched Aged Cuffs",
+    "name": "Shackles of the Wretched Aged Cuffs",
+    "categoryId": "Glove",
+    "group": "Unique",
+    "iconUrl": "assets/img/gloves/shackles_of_the_wretched_aged_cuffs.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Quality : +20%\nArmour: (42-48)\nEnergy Shield: (15-18)\nRequires: Level 16, 13 Str, 13 Int\n(30—50)% increased Armour and Energy Shield\nYou cannot be Chilled for 6 seconds after being Chilled\nYou cannot be Frozen for 6 seconds after being Frozen\nYou cannot be Ignited for 6 seconds after being Ignited\nYou cannot be Shocked for 6 seconds after being Shocked\nCurses you inflict are reflected back to you"
+    }
+  },
+  {
+    "id": "Blueflame Bracers",
+    "name": "Blueflame Bracers",
+    "categoryId": "Glove",
+    "group": "Unique",
+    "iconUrl": "assets/img/gloves/blueflame_bracers.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 115\nEnergy Shield: 35\nRequires: Level 33, 24 Str, 24 Int\nGrants Skill: Level 19 Frostflame\n134% increased Armour and Energy Shield\n100% of Fire Damage Converted to Cold Damage\n+23% to Fire Resistance\n+21% to Cold Resistance\nCold Damage from Hits also Contributes to Flammability and Ignite Magnitudes"
+    }
+  },
+  {
+    "id": "The Prisoner's Manacles Kalguuran Cuffs",
+    "name": "The Prisoner's Manacles Kalguuran Cuffs",
+    "categoryId": "Glove",
+    "group": "Unique",
+    "iconUrl": "assets/img/gloves/the_prisoner_s_manacles_kalguuran_cuffs.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Quality : +20%\nArmour: (230-307)\nEnergy Shield: (68-91)\nRequires: Level 45, 64 Str, 64 Int\n(200—300)% increased Armour and Energy Shield\n+100 to maximum Life\n100% increased Attribute Requirements\n+(20—40)% to Lightning Resistance\n(15—30) Life Regeneration per second\nDebuffs you inflict have (20—30)% increased Slow Magnitude\nCannot Immobilise enemies"
+    }
+  },
+  {
+    "id": "Plaguefinger Gauze Wraps",
+    "name": "Plaguefinger Gauze Wraps",
+    "categoryId": "Glove",
+    "group": "Unique",
+    "iconUrl": "assets/img/gloves/plaguefinger_gauze_wraps.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Quality : +20%\nEvasion Rating: (14-16)\nEnergy Shield: (9-10)\nRequires: Level 4, 6 Dex, 6 Int\n(30—50)% increased Evasion and Energy Shield\n(4—6)% increased Attack Speed\nCannot inflict Elemental Ailments\n(20—30)% chance to Poison on Hit\nAll Damage from Hits Contributes to Poison Magnitude"
+    }
+  },
+  {
+    "id": "Killjoy Linen Wraps",
+    "name": "Killjoy Linen Wraps",
+    "categoryId": "Glove",
+    "group": "Unique",
+    "iconUrl": "assets/img/gloves/killjoy_linen_wraps.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Quality : +20%\nEvasion Rating: (35-44)\nEnergy Shield: (15-19)\nRequires: Level 16, 13 Dex, 13 Int\n(30—60)% increased Evasion and Energy Shield\n+(30—50) to maximum Life\n(20—30)% increased Critical Damage Bonus\nFlasks do not recover Life\nOn-Kill Effects happen twice"
+    }
+  },
+  {
+    "id": "Hand of Wisdom and Action Spiral Wraps",
+    "name": "Hand of Wisdom and Action Spiral Wraps",
+    "categoryId": "Glove",
+    "group": "Unique",
+    "iconUrl": "assets/img/gloves/hand_of_wisdom_and_action_spiral_wraps.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Quality : +20%\nEvasion Rating: 43\nEnergy Shield: 15\nRequires: Level 33, 24 Dex, 24 Int\n+(15—25) to Dexterity\n+(15—25) to Intelligence\n1% increased Attack Speed per 20 Dexterity\nAdds 1 to 10 Lightning Damage to Attacks per 20 Intelligence"
+    }
+  },
+  {
+    "id": "Essentia Sanguis Furtive Wraps",
+    "name": "Essentia Sanguis Furtive Wraps",
+    "categoryId": "Glove",
+    "group": "Unique",
+    "iconUrl": "assets/img/gloves/essentia_sanguis_furtive_wraps.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Quality : +20%\nEvasion Rating: (118-134)\nEnergy Shield: (37-42)\nRequires: Level 52, 36 Dex, 36 Int\n(50—70)% increased Evasion and Energy Shield\nAdds 1 to (30—50) Lightning damage to Attacks\n+(15—25) to Intelligence\n+(25—35)% to Lightning Resistance\nLife Leech is Converted to Energy Shield Leech"
+    }
+  },
+  {
+    "id": "Sine Aequo Grand Manchettes",
+    "name": "Sine Aequo Grand Manchettes",
+    "categoryId": "Glove",
+    "group": "Unique",
+    "iconUrl": "assets/img/gloves/sine_aequo_grand_manchettes.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Quality : +20%\nArmour: 60\nEvasion Rating: 54\nEnergy Shield: 17\nRequires: Level 65, 32 Str, 32 Dex, 32 Int\n(10—15)% increased Skill Speed\n(150—200)% increased Armour, Evasion and Energy Shield\nImmobilise enemies at 50% buildup instead of 100%\n(30—50)% increased Damage against Immobilised Enemies"
+    }
+  },
+  {
+    "id": "Golden Bracers",
+    "name": "Golden Bracers",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/golden_bracers.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Requires: Level 12\n+(20—30) to maximum Life"
+    }
+  },
+  {
+    "id": "Stocky Mitts",
+    "name": "Stocky Mitts",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/stocky_mitts.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 15"
+    }
+  },
+  {
+    "id": "Riveted Mitts",
+    "name": "Riveted Mitts",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/riveted_mitts.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 38\nRequires: Level 11, 16 Str"
+    }
+  },
+  {
+    "id": "Tempered Mitts",
+    "name": "Tempered Mitts",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/tempered_mitts.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 49\nRequires: Level 16, 22 Str"
+    }
+  },
+  {
+    "id": "Bolstered Mitts",
+    "name": "Bolstered Mitts",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/bolstered_mitts.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 75\nRequires: Level 27, 35 Str"
+    }
+  },
+  {
+    "id": "Moulded Mitts",
+    "name": "Moulded Mitts",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/moulded_mitts.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 89\nRequires: Level 33, 42 Str"
+    }
+  },
+  {
+    "id": "Detailed Mitts",
+    "name": "Detailed Mitts",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/detailed_mitts.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 116\nRequires: Level 45, 56 Str"
+    }
+  },
+  {
+    "id": "Titan Mitts",
+    "name": "Titan Mitts",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/titan_mitts.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 132\nRequires: Level 52, 64 Str"
+    }
+  },
+  {
+    "id": "Grand Mitts",
+    "name": "Grand Mitts",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/grand_mitts.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 162\nRequires: Level 65, 80 Str"
+    }
+  },
+  {
+    "id": "Suede Bracers",
+    "name": "Suede Bracers",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/suede_bracers.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Evasion Rating: 10"
+    }
+  },
+  {
+    "id": "Firm Bracers",
+    "name": "Firm Bracers",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/firm_bracers.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Evasion Rating: 31\nRequires: Level 11, 16 Dex"
+    }
+  },
+  {
+    "id": "Bound Bracers",
+    "name": "Bound Bracers",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/bound_bracers.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Evasion Rating: 42\nRequires: Level 16, 22 Dex"
+    }
+  },
+  {
+    "id": "Sectioned Bracers",
+    "name": "Sectioned Bracers",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/sectioned_bracers.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Evasion Rating: 68\nRequires: Level 28, 36 Dex"
+    }
+  },
+  {
+    "id": "Spined Bracers",
+    "name": "Spined Bracers",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/spined_bracers.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Evasion Rating: 79\nRequires: Level 33, 42 Dex"
+    }
+  },
+  {
+    "id": "Fine Bracers",
+    "name": "Fine Bracers",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/fine_bracers.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Evasion Rating: 105\nRequires: Level 45, 56 Dex"
+    }
+  },
+  {
+    "id": "Hardened Bracers",
+    "name": "Hardened Bracers",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/hardened_bracers.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Evasion Rating: 120\nRequires: Level 52, 64 Dex"
+    }
+  },
+  {
+    "id": "Engraved Bracers",
+    "name": "Engraved Bracers",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/engraved_bracers.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Evasion Rating: 148\nRequires: Level 65, 80 Dex"
+    }
+  },
+  {
+    "id": "Torn Gloves",
+    "name": "Torn Gloves",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/torn_gloves.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Energy Shield: 9"
+    }
+  },
+  {
+    "id": "Sombre Gloves",
+    "name": "Sombre Gloves",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/sombre_gloves.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Energy Shield: 15\nRequires: Level 12, 17 Int"
+    }
+  },
+  {
+    "id": "Stitched Gloves",
+    "name": "Stitched Gloves",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/stitched_gloves.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Energy Shield: 18\nRequires: Level 16, 22 Int"
+    }
+  },
+  {
+    "id": "Jewelled Gloves",
+    "name": "Jewelled Gloves",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/jewelled_gloves.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Energy Shield: 23\nRequires: Level 26, 34 Int"
+    }
+  },
+  {
+    "id": "Intricate Gloves",
+    "name": "Intricate Gloves",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/intricate_gloves.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Energy Shield: 27\nRequires: Level 33, 42 Int"
+    }
+  },
+  {
+    "id": "Pauascale Gloves",
+    "name": "Pauascale Gloves",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/pauascale_gloves.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Energy Shield: 34\nRequires: Level 45, 56 Int"
+    }
+  },
+  {
+    "id": "Embroidered Gloves",
+    "name": "Embroidered Gloves",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/embroidered_gloves.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Energy Shield: 38\nRequires: Level 52, 64 Int"
+    }
+  },
+  {
+    "id": "Adorned Gloves",
+    "name": "Adorned Gloves",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/adorned_gloves.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Energy Shield: 45\nRequires: Level 65, 80 Int"
+    }
+  },
+  {
+    "id": "Ringmail Gauntlets",
+    "name": "Ringmail Gauntlets",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/ringmail_gauntlets.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 14\nEvasion Rating: 11\nRequires: Level 6, 6 Str, 6 Dex"
+    }
+  },
+  {
+    "id": "Layered Gauntlets",
+    "name": "Layered Gauntlets",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/layered_gauntlets.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 27\nEvasion Rating: 23\nRequires: Level 16, 13 Str, 13 Dex"
+    }
+  },
+  {
+    "id": "Doubled Gauntlets",
+    "name": "Doubled Gauntlets",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/doubled_gauntlets.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 49\nEvasion Rating: 43\nRequires: Level 33, 24 Str, 24 Dex"
+    }
+  },
+  {
+    "id": "Plate Gauntlets",
+    "name": "Plate Gauntlets",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/plate_gauntlets.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 64\nEvasion Rating: 58\nRequires: Level 45, 32 Str, 32 Dex"
+    }
+  },
+  {
+    "id": "Burnished Gauntlets",
+    "name": "Burnished Gauntlets",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/burnished_gauntlets.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 73\nEvasion Rating: 66\nRequires: Level 52, 36 Str, 36 Dex"
+    }
+  },
+  {
+    "id": "Ornate Gauntlets",
+    "name": "Ornate Gauntlets",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/ornate_gauntlets.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 89\nEvasion Rating: 81\nRequires: Level 65, 44 Str, 44 Dex"
+    }
+  },
+  {
+    "id": "Ancient Gauntlets",
+    "name": "Ancient Gauntlets",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/ancient_gauntlets.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 89\nEvasion Rating: 81\nRequires: Level 70, 52 Str, 52 Dex"
+    }
+  },
+  {
+    "id": "Rope Cuffs",
+    "name": "Rope Cuffs",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/rope_cuffs.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 13\nEnergy Shield: 6\nRequires: Level 5, 6 Str, 6 Int"
+    }
+  },
+  {
+    "id": "Aged Cuffs",
+    "name": "Aged Cuffs",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/aged_cuffs.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 27\nEnergy Shield: 10\nRequires: Level 16, 13 Str, 13 Int"
+    }
+  },
+  {
+    "id": "Goldcast Cuffs",
+    "name": "Goldcast Cuffs",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/goldcast_cuffs.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 49\nEnergy Shield: 15\nRequires: Level 33, 24 Str, 24 Int"
+    }
+  },
+  {
+    "id": "Kalguuran Cuffs",
+    "name": "Kalguuran Cuffs",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/kalguuran_cuffs.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 64\nEnergy Shield: 19\nRequires: Level 45, 32 Str, 32 Int"
+    }
+  },
+  {
+    "id": "Righteous Cuffs",
+    "name": "Righteous Cuffs",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/righteous_cuffs.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 73\nEnergy Shield: 21\nRequires: Level 52, 36 Str, 36 Int"
+    }
+  },
+  {
+    "id": "Signet Cuffs",
+    "name": "Signet Cuffs",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/signet_cuffs.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 89\nEnergy Shield: 25\nRequires: Level 65, 44 Str, 44 Int"
+    }
+  },
+  {
+    "id": "Gauze Wraps",
+    "name": "Gauze Wraps",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/gauze_wraps.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Evasion Rating: 9\nEnergy Shield: 6\nRequires: Level 4, 6 Dex, 6 Int"
+    }
+  },
+  {
+    "id": "Linen Wraps",
+    "name": "Linen Wraps",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/linen_wraps.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Evasion Rating: 23\nEnergy Shield: 10\nRequires: Level 16, 13 Dex, 13 Int"
+    }
+  },
+  {
+    "id": "Spiral Wraps",
+    "name": "Spiral Wraps",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/spiral_wraps.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Evasion Rating: 43\nEnergy Shield: 15\nRequires: Level 33, 24 Dex, 24 Int"
+    }
+  },
+  {
+    "id": "Buckled Wraps",
+    "name": "Buckled Wraps",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/buckled_wraps.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Evasion Rating: 58\nEnergy Shield: 19\nRequires: Level 45, 32 Dex, 32 Int"
+    }
+  },
+  {
+    "id": "Furtive Wraps",
+    "name": "Furtive Wraps",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/furtive_wraps.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Evasion Rating: 66\nEnergy Shield: 21\nRequires: Level 52, 36 Dex, 36 Int"
+    }
+  },
+  {
+    "id": "Utility Wraps",
+    "name": "Utility Wraps",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/utility_wraps.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Evasion Rating: 81\nEnergy Shield: 25\nRequires: Level 65, 44 Dex, 44 Int"
+    }
+  },
+  {
+    "id": "Grand Manchettes",
+    "name": "Grand Manchettes",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/grand_manchettes.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 60\nEvasion Rating: 54\nEnergy Shield: 17\nRequires: Level 65, 32 Str, 32 Dex, 32 Int"
+    }
+  },
+  {
+    "id": "Plated Mitts",
+    "name": "Plated Mitts",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/plated_mitts.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 116\nRequires: Level 45, 56 Str"
+    }
+  },
+  {
+    "id": "Elegant Mitts",
+    "name": "Elegant Mitts",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/elegant_mitts.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 130\nRequires: Level 51, 64 Str"
+    }
+  },
+  {
+    "id": "Ancient Mitts",
+    "name": "Ancient Mitts",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/ancient_mitts.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 137\nRequires: Level 54, 67 Str"
+    }
+  },
+  {
+    "id": "Feathered Mitts",
+    "name": "Feathered Mitts",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/feathered_mitts.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 149\nRequires: Level 59, 73 Str"
+    }
+  },
+  {
+    "id": "Hunting Bracers",
+    "name": "Hunting Bracers",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/hunting_bracers.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Evasion Rating: 105\nRequires: Level 45, 56 Dex"
+    }
+  },
+  {
+    "id": "Swift Bracers",
+    "name": "Swift Bracers",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/swift_bracers.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Evasion Rating: 118\nRequires: Level 51, 64 Dex"
+    }
+  },
+  {
+    "id": "Refined Bracers",
+    "name": "Refined Bracers",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/refined_bracers.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Evasion Rating: 124\nRequires: Level 54, 67 Dex"
+    }
+  },
+  {
+    "id": "Spiked Bracers",
+    "name": "Spiked Bracers",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/spiked_bracers.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Evasion Rating: 135\nRequires: Level 59, 73 Dex"
+    }
+  },
+  {
+    "id": "Ominous Gloves",
+    "name": "Ominous Gloves",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/ominous_gloves.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Energy Shield: 34\nRequires: Level 45, 56 Int"
+    }
+  },
+  {
+    "id": "Embellished Gloves",
+    "name": "Embellished Gloves",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/embellished_gloves.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Energy Shield: 37\nRequires: Level 51, 64 Int"
+    }
+  },
+  {
+    "id": "Baroque Gloves",
+    "name": "Baroque Gloves",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/baroque_gloves.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Energy Shield: 39\nRequires: Level 54, 67 Int"
+    }
+  },
+  {
+    "id": "Gold Gloves",
+    "name": "Gold Gloves",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/gold_gloves.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Energy Shield: 42\nRequires: Level 59, 73 Int"
+    }
+  },
+  {
+    "id": "Ironmail Gauntlets",
+    "name": "Ironmail Gauntlets",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/ironmail_gauntlets.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 64\nEvasion Rating: 58\nRequires: Level 45, 32 Str, 32 Dex"
+    }
+  },
+  {
+    "id": "Captain Gauntlets",
+    "name": "Captain Gauntlets",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/captain_gauntlets.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 72\nEvasion Rating: 65\nRequires: Level 51, 35 Str, 35 Dex"
+    }
+  },
+  {
+    "id": "Zealot Gauntlets",
+    "name": "Zealot Gauntlets",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/zealot_gauntlets.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 82\nEvasion Rating: 74\nRequires: Level 59, 41 Str, 41 Dex"
+    }
+  },
+  {
+    "id": "Braided Cuffs",
+    "name": "Braided Cuffs",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/braided_cuffs.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 64\nEnergy Shield: 19\nRequires: Level 45, 32 Str, 32 Int"
+    }
+  },
+  {
+    "id": "Heirloom Cuffs",
+    "name": "Heirloom Cuffs",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/heirloom_cuffs.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 72\nEnergy Shield: 21\nRequires: Level 51, 35 Str, 35 Int"
+    }
+  },
+  {
+    "id": "Ornate Cuffs",
+    "name": "Ornate Cuffs",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/ornate_cuffs.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 82\nEnergy Shield: 23\nRequires: Level 59, 41 Str, 41 Int"
+    }
+  },
+  {
+    "id": "Bandage Wraps",
+    "name": "Bandage Wraps",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/bandage_wraps.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Evasion Rating: 58\nEnergy Shield: 19\nRequires: Level 45, 32 Dex, 32 Int"
+    }
+  },
+  {
+    "id": "Cambric Wraps",
+    "name": "Cambric Wraps",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/cambric_wraps.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Evasion Rating: 65\nEnergy Shield: 21\nRequires: Level 51, 35 Dex, 35 Int"
+    }
+  },
+  {
+    "id": "Adorned Wraps",
+    "name": "Adorned Wraps",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/adorned_wraps.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Evasion Rating: 74\nEnergy Shield: 23\nRequires: Level 59, 41 Dex, 41 Int"
+    }
+  },
+  {
+    "id": "Knightly Mitts",
+    "name": "Knightly Mitts",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/knightly_mitts.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 162\nRequires: Level 65, 80 Str"
+    }
+  },
+  {
+    "id": "Ornate Mitts",
+    "name": "Ornate Mitts",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/ornate_mitts.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 171\nRequires: Level 70, 87 Str"
+    }
+  },
+  {
+    "id": "Vaal Mitts",
+    "name": "Vaal Mitts",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/vaal_mitts.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 179\nRequires: Level 75, 94 Str"
+    }
+  },
+  {
+    "id": "Massive Mitts",
+    "name": "Massive Mitts",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/massive_mitts.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 187\nRequires: Level 80, 101 Str"
+    }
+  },
+  {
+    "id": "Stalking Bracers",
+    "name": "Stalking Bracers",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/stalking_bracers.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Evasion Rating: 148\nRequires: Level 65, 80 Dex"
+    }
+  },
+  {
+    "id": "Grand Bracers",
+    "name": "Grand Bracers",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/grand_bracers.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Evasion Rating: 155\nRequires: Level 70, 87 Dex"
+    }
+  },
+  {
+    "id": "Barbed Bracers",
+    "name": "Barbed Bracers",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/barbed_bracers.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Evasion Rating: 163\nRequires: Level 75, 94 Dex"
+    }
+  },
+  {
+    "id": "Polished Bracers",
+    "name": "Polished Bracers",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/polished_bracers.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Evasion Rating: 170\nRequires: Level 80, 101 Dex"
+    }
+  },
+  {
+    "id": "Grim Gloves",
+    "name": "Grim Gloves",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/grim_gloves.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Energy Shield: 45\nRequires: Level 65, 80 Int"
+    }
+  },
+  {
+    "id": "Opulent Gloves",
+    "name": "Opulent Gloves",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/opulent_gloves.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Energy Shield: 48\nRequires: Level 70, 87 Int"
+    }
+  },
+  {
+    "id": "Vaal Gloves",
+    "name": "Vaal Gloves",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/vaal_gloves.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Energy Shield: 51\nRequires: Level 75, 94 Int"
+    }
+  },
+  {
+    "id": "Sirenscale Gloves",
+    "name": "Sirenscale Gloves",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/sirenscale_gloves.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Energy Shield: 54\nRequires: Level 80, 101 Int"
+    }
+  },
+  {
+    "id": "Steelmail Gauntlets",
+    "name": "Steelmail Gauntlets",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/steelmail_gauntlets.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 89\nEvasion Rating: 81\nRequires: Level 65, 44 Str, 44 Dex"
+    }
+  },
+  {
+    "id": "Commander Gauntlets",
+    "name": "Commander Gauntlets",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/commander_gauntlets.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 94\nEvasion Rating: 85\nRequires: Level 70, 48 Str, 48 Dex"
+    }
+  },
+  {
+    "id": "Cultist Gauntlets",
+    "name": "Cultist Gauntlets",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/cultist_gauntlets.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 98\nEvasion Rating: 90\nRequires: Level 75, 52 Str, 52 Dex"
+    }
+  },
+  {
+    "id": "Blacksteel Gauntlets",
+    "name": "Blacksteel Gauntlets",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/blacksteel_gauntlets.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 103\nEvasion Rating: 94\nRequires: Level 80, 55 Str, 55 Dex"
+    }
+  },
+  {
+    "id": "Bound Cuffs",
+    "name": "Bound Cuffs",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/bound_cuffs.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 89\nEnergy Shield: 25\nRequires: Level 65, 44 Str, 44 Int"
+    }
+  },
+  {
+    "id": "Ancient Cuffs",
+    "name": "Ancient Cuffs",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/ancient_cuffs.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 89\nEnergy Shield: 25\nRequires: Level 70, 48 Str, 48 Int"
+    }
+  },
+  {
+    "id": "Gleaming Cuffs",
+    "name": "Gleaming Cuffs",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/gleaming_cuffs.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 94\nEnergy Shield: 26\nRequires: Level 75, 52 Str, 52 Int"
+    }
+  },
+  {
+    "id": "Adherent Cuffs",
+    "name": "Adherent Cuffs",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/adherent_cuffs.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 98\nEnergy Shield: 27\nRequires: Level 80, 55 Str, 55 Int"
+    }
+  },
+  {
+    "id": "Tethering Bands",
+    "name": "Tethering Bands",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/tethering_bands.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Armour: 98\nEnergy Shield: 27\nRequires: Level 65, 55 Str, 55 Int"
+    }
+  },
+  {
+    "id": "War Wraps",
+    "name": "War Wraps",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/war_wraps.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Evasion Rating: 94\nEnergy Shield: 29\nRequires: Level 65, 44 Dex, 44 Int"
+    }
+  },
+  {
+    "id": "Elegant Wraps",
+    "name": "Elegant Wraps",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/elegant_wraps.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Evasion Rating: 85\nEnergy Shield: 26\nRequires: Level 70, 48 Dex, 48 Int"
+    }
+  },
+  {
+    "id": "Vaal Wraps",
+    "name": "Vaal Wraps",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/vaal_wraps.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Evasion Rating: 90\nEnergy Shield: 27\nRequires: Level 75, 52 Dex, 52 Int"
+    }
+  },
+  {
+    "id": "Secured Wraps",
+    "name": "Secured Wraps",
+    "categoryId": "Glove",
+    "group": "Base",
+    "iconUrl": "assets/img/gloves/secured_wraps.webp",
+    "width": 2,
+    "height": 2,
+    "tooltip": {
+      "description": "Evasion Rating: 94\nEnergy Shield: 29\nRequires: Level 80, 55 Dex, 55 Int"
+    }
+  },
+  {
+    "id": "Igniferis Crimson Amulet",
+    "name": "Igniferis Crimson Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/igniferis_crimson_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 65\nLife Regeneration per second\n+(10—20)% to Fire Resistance\n(20—30)% increased Mana Regeneration Rate\n25% increased Light Radius\nLife Recovery from Regeneration is not applied\nEvery 4 seconds, Recover 1 Life for every 0.2 Life Recovery per second from Regeneration"
+    }
+  },
+  {
+    "id": "Idol of Uldurn Crimson Amulet",
+    "name": "Idol of Uldurn Crimson Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/idol_of_uldurn_crimson_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 24\nLife Regeneration per second\n+(60—80) to maximum Life\n+(10—20) to Dexterity\n(20—40)% reduced Presence Area of Effect\n(10—15)% increased Spirit\nSkills have +1 to Limit"
+    }
+  },
+  {
+    "id": "Ungil's Harmony Azure Amulet",
+    "name": "Ungil's Harmony Azure Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/ungil_s_harmony_azure_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 25\n(20—30)% increased Mana Regeneration Rate\n+(30—50) to maximum Life\n+(30—50) to maximum Mana\n(100—200)% increased Critical Hit Chance\n+(60—100) to Stun Threshold\nYou have no Critical Damage Bonus"
+    }
+  },
+  {
+    "id": "Revered Resin Amber Amulet",
+    "name": "Revered Resin Amber Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/revered_resin_amber_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 8\n+(10—15) to Strength\n+(40—60) to maximum Life\n(20—30)% increased Flask Life Recovery rate\nLife Flasks gain (0.17—0.25) charges per Second"
+    }
+  },
+  {
+    "id": "Carnage Heart Amber Amulet",
+    "name": "Carnage Heart Amber Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/carnage_heart_amber_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 8\n+(10—15) to Strength\n20% reduced maximum Life\n+(10—20) to all Attributes\n+(10—20)% to all Elemental Resistances\n(100—200)% increased amount of Life Leeched\n(25—50)% increased Damage while Leeching"
+    }
+  },
+  {
+    "id": "Surefooted Sigil Jade Amulet",
+    "name": "Surefooted Sigil Jade Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/surefooted_sigil_jade_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 8\n+(10—15) to Dexterity\n+(40—60) to maximum Life\n+(5—15) to Dexterity\n+1 metre to Dodge Roll distance\n50% increased Evasion Rating if you've Dodge Rolled Recently"
+    }
+  },
+  {
+    "id": "Choir of the Storm Jade Amulet",
+    "name": "Choir of the Storm Jade Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/choir_of_the_storm_jade_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 55\nGrants Skill: Level 13 Lightning Bolt\n+(10—15) to Dexterity\n+(50—100)% to Lightning Resistance\nCritical Hits Ignore Enemy Monster Lightning Resistance\nTrigger Lightning Bolt Skill on Critical Hit"
+    }
+  },
+  {
+    "id": "Defiance of Destiny Jade Amulet",
+    "name": "Defiance of Destiny Jade Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/defiance_of_destiny_jade_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 56\n+(10—15) to Dexterity\n(6—10)% increased maximum Life\n+(10—20) to Strength\n(25—40)% increased Mana Regeneration Rate\nRecover (20—30)% of Missing Life before being Hit by an Enemy"
+    }
+  },
+  {
+    "id": "Ligurium Talisman Lapis Amulet",
+    "name": "Ligurium Talisman Lapis Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/ligurium_talisman_lapis_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 35\n+(10—15) to Intelligence\n+(30—40) to maximum Energy Shield\n+(25—35) to Spirit\n+(20—30) to Intelligence\nLife Regeneration is applied to Energy Shield instead"
+    }
+  },
+  {
+    "id": "The Pandemonius Lapis Amulet",
+    "name": "The Pandemonius Lapis Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/the_pandemonius_lapis_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 52\n+(10—15) to Intelligence\n+(50—100)% to Cold Resistance\nDamage Penetrates 75% Cold Resistance\nBlind Chilled enemies on Hit"
+    }
+  },
+  {
+    "id": "Stone of Lazhwar Lapis Amulet",
+    "name": "Stone of Lazhwar Lapis Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/stone_of_lazhwar_lapis_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 8\n+(10—15) to Intelligence\n+(50—100) to maximum Mana\n(15—25)% increased Cast Speed\n+(15—25)% to Block Chance while holding a Focus"
+    }
+  },
+  {
+    "id": "Rondel of Fragility Lunar Amulet",
+    "name": "Rondel of Fragility Lunar Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/rondel_of_fragility_lunar_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 14\n+(20—30) to maximum Energy Shield\n(15—30)% increased Skill Speed\n(20—30)% increased Critical Hit Chance\n-30% to all Elemental Resistances\n(30—50)% increased Damage"
+    }
+  },
+  {
+    "id": "The Anvil Bloodstone Amulet",
+    "name": "The Anvil Bloodstone Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/the_anvil_bloodstone_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 18\n+(30—40) to maximum Life\n10% reduced Movement Speed\n10% reduced Skill Speed\n(25—50)% increased Armour\n25% increased Block chance\n+(5—10)% to maximum Block chance"
+    }
+  },
+  {
+    "id": "Yoke of Suffering Bloodstone Amulet",
+    "name": "Yoke of Suffering Bloodstone Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/yoke_of_suffering_bloodstone_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 18\n+(30—40) to maximum Life\n+(10—15)% to all Elemental Resistances\n(15—30)% increased Elemental Damage\nEnemies take (15—20)% increased Damage for each Elemental Ailment type among\nyour Ailments on them\n(30—40)% reduced Duration of Ignite, Shock and Chill on Enemies"
+    }
+  },
+  {
+    "id": "Astramentis Stellar Amulet",
+    "name": "Astramentis Stellar Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/astramentis_stellar_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 24\n+(5—7) to all Attributes\n+(50—100) to all Attributes\n-4 Physical Damage taken from Attack Hits"
+    }
+  },
+  {
+    "id": "Fixation of Yix Stellar Amulet",
+    "name": "Fixation of Yix Stellar Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/fixation_of_yix_stellar_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 24\n+(5—7) to all Attributes\n+100 to maximum Life\nAllies in your Presence have (30—50)% increased Critical Hit Chance\nAllies in your Presence have (30—50)% increased Critical Damage Bonus\nAllies in your Presence have (10—20)% increased Attack Speed\nAllies in your Presence have (10—20)% increased Cast Speed\n50% reduced Presence Area of Effect"
+    }
+  },
+  {
+    "id": "Strugglescream Stellar Amulet",
+    "name": "Strugglescream Stellar Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/strugglescream_stellar_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 52\n+(5—7) to all Attributes\nCan have 3 additional Instilled Modifiers"
+    }
+  },
+  {
+    "id": "Hinekora's Sight Stellar Amulet",
+    "name": "Hinekora's Sight Stellar Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/hinekora_s_sight_stellar_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 44\nGrants Skill: Level 11 Future-Past\n+(5—7) to all Attributes\n+(300—600) to Accuracy Rating\n+(300—600) to Evasion Rating\nCannot be Blinded"
+    }
+  },
+  {
+    "id": "Beacon of Azis Solar Amulet",
+    "name": "Beacon of Azis Solar Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/beacon_of_azis_solar_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 30\n+(10—15) to Spirit\n+(60—100) to maximum Mana\n+30 to Spirit\n30% increased Light Radius\nCritical Hits ignore Enemy Monster Elemental Resistances"
+    }
+  },
+  {
+    "id": "Fireflower Solar Amulet",
+    "name": "Fireflower Solar Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/fireflower_solar_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 52\n+(10—15) to Spirit\n(10—15)% increased Rarity of Items found\n+(1—4) to Level of all Fire Skills\n(30—40)% increased Mana Regeneration Rate\nTake 100 Fire Damage when you Ignite an Enemy"
+    }
+  },
+  {
+    "id": "Immaculate Adherence Solar Amulet",
+    "name": "Immaculate Adherence Solar Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/immaculate_adherence_solar_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 30\n+(10—15) to Spirit\n100% of Damage is taken from Mana before Life\nCannot have Energy Shield\nConvert 100% of maximum Energy Shield to maximum Divinity\n(0—100)% increased maximum Divinity\n20% reduced maximum Divinity per Corrupted Item Equipped\nSkills Cost Divinity instead of Mana or Life"
+    }
+  },
+  {
+    "id": "Eye of Chayula Gold Amulet",
+    "name": "Eye of Chayula Gold Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/eye_of_chayula_gold_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 35\n(12—20)% increased Rarity of Items found\n(20—30)% reduced maximum Life\n+(10—15) to all Attributes\nCannot be Light Stunned"
+    }
+  },
+  {
+    "id": "Serpent's Egg Gold Amulet",
+    "name": "Serpent's Egg Gold Amulet",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/serpent_s_egg_gold_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 35\n(12—20)% increased Rarity of Items found\n+(10—20) to all Attributes\n+(17—23)% to Chaos Resistance\n(20—30)% increased Mana Regeneration Rate\nGain an additional Charge when you gain a Charge"
+    }
+  },
+  {
+    "id": "Eventide Petals Veridical Chain",
+    "name": "Eventide Petals Veridical Chain",
+    "categoryId": "Amulet",
+    "group": "Unique",
+    "iconUrl": "assets/img/amulets/eventide_petals_veridical_chain.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 55\nGrants Skill: Level 13 Midnight Zenith\n+(30—40) to maximum Runic Ward\n(30—50)% increased Critical Hit Chance\n+(25—35) to Intelligence\n(30—50)% increased Light Radius\nIce Crystals have (-3—3)% reduced maximum Life per 5% Cold Resistance you have"
+    }
+  },
+  {
+    "id": "Crimson Amulet",
+    "name": "Crimson Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/crimson_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "(2—4) Life Regeneration per second"
+    }
+  },
+  {
+    "id": "Azure Amulet",
+    "name": "Azure Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/azure_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "(20—30)% increased Mana Regeneration Rate"
+    }
+  },
+  {
+    "id": "Amber Amulet",
+    "name": "Amber Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/amber_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 8\n+(10—15) to Strength"
+    }
+  },
+  {
+    "id": "Jade Amulet",
+    "name": "Jade Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/jade_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 8\n+(10—15) to Dexterity"
+    }
+  },
+  {
+    "id": "Lapis Amulet",
+    "name": "Lapis Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/lapis_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 8\n+(10—15) to Intelligence"
+    }
+  },
+  {
+    "id": "Lunar Amulet",
+    "name": "Lunar Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/lunar_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 14\n+(20—30) to maximum Energy Shield"
+    }
+  },
+  {
+    "id": "Bloodstone Amulet",
+    "name": "Bloodstone Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/bloodstone_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 18\n+(30—40) to maximum Life"
+    }
+  },
+  {
+    "id": "Stellar Amulet",
+    "name": "Stellar Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/stellar_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 25\n+(5—7) to all Attributes"
+    }
+  },
+  {
+    "id": "Solar Amulet",
+    "name": "Solar Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/solar_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 30\n+(10—15) to Spirit"
+    }
+  },
+  {
+    "id": "Gold Amulet",
+    "name": "Gold Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/gold_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 35\n(12—20)% increased Rarity of Items found"
+    }
+  },
+  {
+    "id": "Pearlescent Amulet",
+    "name": "Pearlescent Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/pearlescent_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 8\n+(7—10)% to all Elemental Resistances"
+    }
+  },
+  {
+    "id": "Veridical Chain",
+    "name": "Veridical Chain",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/veridical_chain.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 52\n+(30—40) to maximum Runic Ward"
+    }
+  },
+  {
+    "id": "Lament Amulet",
+    "name": "Lament Amulet",
+    "categoryId": "Amulet",
+    "group": "Breach",
+    "iconUrl": "assets/img/amulets/lament_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 42\nGrants Skill: Level 11 Arctic Armour\nGrants Skill: Level 11 Herald of Ash\nGrants Skill: Level 11 Herald of Ice\nGrants Skill: Level 11 Herald of Thunder\nGrants Skill: Level 11 Plague Bearer\nGrants Skill: Level 11 Barrier Invocation\nGrants Skill: Level 11 Lingering Illusion\nGrants Skill: Level 11 Ghost Dance\nGrants Skill: Level 11 Mana Remnants\nGrants Skill: Level 11 Magma Barrier\nGrants Skill: Level 11 Raging Spirits\nGrants Skill: Level 11 Wind Dancer\nGrants Skill: Level 11 Cast on Minion Death\nGrants Skill: Level 11 Scavenged Plating\nGrants Skill: Level 11 War Banner\nGrants Skill: Level 11 Defiance Banner\nGrants Skill: Level 11 Dread Banner\nGrants Skill: Level 11 Time of Need\nGrants Skill: Level 11 Attrition\nGrants Skill: Level 11 Charge Regulation\nGrants Skill: Level 11 Shard Scavenger\nGrants Skill: Level 11 Overwhelming Presence\nGrants Skill: Level 11 Alchemist's Boon\nGrants Skill: Level 11 Reaper's Invocation\nGrants Skill: Level 11 Berserk\nGrants Skill: Level 11 Herald of Plague\nGrants Skill: Level 11 Herald of Blood\nGrants Skill: Level 11 Withering Presence\nGrants Skill: Level 11 Ravenous Swarm\nGrants Skill: Level 11 Combat Frenzy\nGrants Skill: Level 11 Trail of Caltrops\nGrants Skill: Level 11 Convalescence\nGrants Skill: Level 11 Iron Ward\nGrants Skill: Level 11 Siphon Elements\nGrants Skill: Level 11 Briarpatch\nGrants Skill: Level 11 Savage Fury\nGrants Skill: Level 11 Barkskin\n-1 Prefix Modifier allowed"
+    }
+  },
+  {
+    "id": "Portent Amulet",
+    "name": "Portent Amulet",
+    "categoryId": "Amulet",
+    "group": "Breach",
+    "iconUrl": "assets/img/amulets/portent_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 42\nGrants Skill: Level 11 Wolf Pack\nGrants Skill: Level 11 Blink\nGrants Skill: Level 11 Elemental Invocation\nGrants Skill: Level 11 Elemental Conflux\nGrants Skill: Level 11 Sacrifice\nGrants Skill: Level 11 Mirage Archer\nGrants Skill: Level 11 Feral Invocation\n-1 Suffix Modifier allowed"
+    }
+  },
+  {
+    "id": "Absent Amulet",
+    "name": "Absent Amulet",
+    "categoryId": "Amulet",
+    "group": "Breach",
+    "iconUrl": "assets/img/amulets/absent_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 50\nGrants Skill: Level 12 Cast on Elemental Ailment\nGrants Skill: Level 12 Cast on Critical\nGrants Skill: Level 12 Cast on Dodge\nGrants Skill: Level 12 Rhoa Mount\nGrants Skill: Level 12 Archmage\nGrants Skill: Level 12 Trinity\nGrants Skill: Level 12 Eternal Rage\n-1 Prefix Modifier allowed\n-1 Suffix Modifier allowed"
+    }
+  },
+  {
+    "id": "Corona Amulet",
+    "name": "Corona Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/corona_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 40\nThis item gains bonuses from Socketed Items as though it was a Helmet"
+    }
+  },
+  {
+    "id": "Dusk Amulet",
+    "name": "Dusk Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/dusk_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+1 Prefix Modifier allowed\n-1 Suffix Modifier allowed"
+    }
+  },
+  {
+    "id": "Gloam Amulet",
+    "name": "Gloam Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/gloam_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "-1 Prefix Modifier allowed\n+1 Suffix Modifier allowed"
+    }
+  },
+  {
+    "id": "Penumbra Amulet",
+    "name": "Penumbra Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/penumbra_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "+2 Prefix Modifiers allowed\n-2 Suffix Modifiers allowed"
+    }
+  },
+  {
+    "id": "Tenebrous Amulet",
+    "name": "Tenebrous Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/tenebrous_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "-2 Prefix Modifiers allowed\n+2 Suffix Modifiers allowed"
+    }
+  },
+  {
+    "id": "Twisted Amulet",
+    "name": "Twisted Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/twisted_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "-1 Prefix Modifier allowed"
+    }
+  },
+  {
+    "id": "Distorted Amulet",
+    "name": "Distorted Amulet",
+    "categoryId": "Amulet",
+    "group": "Base",
+    "iconUrl": "assets/img/amulets/distorted_amulet.webp",
+    "width": 1,
+    "height": 1,
+    "tooltip": {
+      "description": "-1 Suffix Modifier allowed"
+    }
+  },
+  {
+    "id": "Meginord's Girdle Rawhide Belt",
+    "name": "Meginord's Girdle Rawhide Belt",
+    "categoryId": "Belt",
+    "group": "Unique",
+    "iconUrl": "assets/img/belts/meginord_s_girdle_rawhide_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 1\nHas Charm Slots\n(20—30)% increased Life Recovery from Flasks\n+(40—50) to Strength\n+(10—15)% to Cold Resistance\n50% increased Flask Charges used\n100% increased Flask Charges gained"
+    }
+  },
+  {
+    "id": "Midnight Braid Rawhide Belt",
+    "name": "Midnight Braid Rawhide Belt",
+    "categoryId": "Belt",
+    "group": "Unique",
+    "iconUrl": "assets/img/belts/midnight_braid_rawhide_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 1\nHas Charm Slots\n(20—30)% increased Life Recovery from Flasks\n+(30—50) to maximum Mana\n+(5—10)% to all Elemental Resistances\n50% of Damage taken Recouped as Mana"
+    }
+  },
+  {
+    "id": "Umbilicus Immortalis Linen Belt",
+    "name": "Umbilicus Immortalis Linen Belt",
+    "categoryId": "Belt",
+    "group": "Unique",
+    "iconUrl": "assets/img/belts/umbilicus_immortalis_linen_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 24\nHas Charm Slots\n(20—30)% increased Mana Recovery from Flasks\n(30—40)% reduced Flask Effect Duration\n+(20—30) to Intelligence\nMinions have (20—30)% increased maximum Life\nYour Life Flask also applies to your Minions\nMinions cannot Die while affected by a Life Flask\n(20—30)% increased Flask Charges gained"
+    }
+  },
+  {
+    "id": "Birthright Buckle Wide Belt",
+    "name": "Birthright Buckle Wide Belt",
+    "categoryId": "Belt",
+    "group": "Unique",
+    "iconUrl": "assets/img/belts/birthright_buckle_wide_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 14\nHas Charm Slots\n(20—30)% increased Flask Charges gained\n+(100—150) to Armour\n(10—15)% reduced Flask Charges used\nLife Flasks used while on Low Life apply Recovery Instantly\nMana Flasks used while on Low Mana apply Recovery Instantly"
+    }
+  },
+  {
+    "id": "Byrnabas Wide Belt",
+    "name": "Byrnabas Wide Belt",
+    "categoryId": "Belt",
+    "group": "Unique",
+    "iconUrl": "assets/img/belts/byrnabas_wide_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 14\nHas Charm Slots\n(20—30)% increased Flask Charges gained\n+(40—60) to maximum Mana\n+(30—40)% to Lightning Resistance Life Regeneration per second\nCannot be Shocked"
+    }
+  },
+  {
+    "id": "The Gnashing Sash Wide Belt",
+    "name": "The Gnashing Sash Wide Belt",
+    "categoryId": "Belt",
+    "group": "Unique",
+    "iconUrl": "assets/img/belts/the_gnashing_sash_wide_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 60\nHas Charm Slots\n(20—30)% increased Flask Charges gained\n(15—35)% increased Flask Life Recovery rate\n+(17—23)% to Chaos Resistance\nLose 5% of maximum Life per second\nLife Recovery from Flasks can Overflow Maximum Life"
+    }
+  },
+  {
+    "id": "Soul Tether Long Belt",
+    "name": "Soul Tether Long Belt",
+    "categoryId": "Belt",
+    "group": "Unique",
+    "iconUrl": "assets/img/belts/soul_tether_long_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 20\nHas Charm Slots\n(15—20)% increased Charm Effect Duration\n+(40—60) to maximum Energy Shield\n+(20—30) to Intelligence\nYou lose 5% of maximum Energy Shield per second\nExcess Life Recovery from Leech is applied to Energy Shield"
+    }
+  },
+  {
+    "id": "Goregirdle Plate Belt",
+    "name": "Goregirdle Plate Belt",
+    "categoryId": "Belt",
+    "group": "Unique",
+    "iconUrl": "assets/img/belts/goregirdle_plate_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 24\nHas Charm Slots\n+(140—180) to Armour\n+(20—30) to Strength Life Regeneration per second\nDefend with 200% of Armour\nMaximum Physical Damage Reduction is 50%"
+    }
+  },
+  {
+    "id": "Ryslatha's Coil Ornate Belt",
+    "name": "Ryslatha's Coil Ornate Belt",
+    "categoryId": "Belt",
+    "group": "Unique",
+    "iconUrl": "assets/img/belts/ryslatha_s_coil_ornate_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 31\nHas Charm Slots\n(10—15)% reduced Charm Charges used\n+(80—100) to maximum Life\n(30—50)% increased Flask Life Recovery rate\n(30—40)% more maximum Physical Attack Damage\n(30—40)% less minimum Physical Attack Damage"
+    }
+  },
+  {
+    "id": "Coward's Legacy Mail Belt",
+    "name": "Coward's Legacy Mail Belt",
+    "categoryId": "Belt",
+    "group": "Unique",
+    "iconUrl": "assets/img/belts/coward_s_legacy_mail_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 40\nHas Charm Slots\n(10—15)% reduced Flask Charges used\n(-20—-10) to Strength\n+(20—30) to Dexterity\n(30—40)% increased Life and Mana Recovery from Flasks\nYou are considered on Low Life while at 75% of maximum Life or below instead"
+    }
+  },
+  {
+    "id": "Bijouborne Double Belt",
+    "name": "Bijouborne Double Belt",
+    "categoryId": "Belt",
+    "group": "Unique",
+    "iconUrl": "assets/img/belts/bijouborne_double_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 44\nGrants Skill: Level 11 Cast on Charm Use\nHas Charm Slots\n(20—30)% increased Charm Charges gained\n+(50—100) to maximum Mana\n(10—50)% reduced Charm Effect Duration\n+2 Charm Slots\n+(15—25) to Dexterity"
+    }
+  },
+  {
+    "id": "Waistgate Heavy Belt",
+    "name": "Waistgate Heavy Belt",
+    "categoryId": "Belt",
+    "group": "Unique",
+    "iconUrl": "assets/img/belts/waistgate_heavy_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 50\nHas Charm Slots\n(20—30)% increased Stun Threshold\n+(50—80) to maximum Life\n+(50—80) to maximum Mana\n(20—30)% increased Flask Life Recovery rate\n(20—30)% increased Flask Mana Recovery rate\nLife and Mana Flasks can be equipped in either slot"
+    }
+  },
+  {
+    "id": "Headhunter Heavy Belt",
+    "name": "Headhunter Heavy Belt",
+    "categoryId": "Belt",
+    "group": "Unique",
+    "iconUrl": "assets/img/belts/headhunter_heavy_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 50\nHas Charm Slots\n(20—30)% increased Stun Threshold\n+(40—60) to maximum Life\n+(20—40) to Strength\n+(20—40) to Dexterity\nWhen you kill a Rare monster, you gain its Modifiers for 60 seconds"
+    }
+  },
+  {
+    "id": "Zerphi's Genesis Heavy Belt",
+    "name": "Zerphi's Genesis Heavy Belt",
+    "categoryId": "Belt",
+    "group": "Unique",
+    "iconUrl": "assets/img/belts/zerphi_s_genesis_heavy_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 56\nHas Charm Slots\n(20—30)% increased Stun Threshold\n(25—50)% increased Corrupted Charms effect duration\n50% of Charges consumed by used Charms are granted to your Life Flasks\n50% of Charges consumed by used Life Flasks are granted to your Charms\n+(10—30) to Strength\nSkills from Corrupted Gems have (15—25)% increased Cost Efficiency during any Flask Effect\nCorrupted Blood cannot be inflicted on you"
+    }
+  },
+  {
+    "id": "Cat O' Nine Tails Utility Belt",
+    "name": "Cat O' Nine Tails Utility Belt",
+    "categoryId": "Belt",
+    "group": "Unique",
+    "iconUrl": "assets/img/belts/cat_o__nine_tails_utility_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 55\nHas Charm Slots\n20% of Flask Recovery applied Instantly\n+(120—200) to maximum Life\nRegenerate 5% of maximum Life per second if you have been Hit Recently\n(25—50)% increased Life Recovery rate\nLife Recovery other than Flasks cannot Recover Life to above Low Life\nGain Physical Thorns damage equal to 8% - 12% of maximum Life"
+    }
+  },
+  {
+    "id": "Ingenuity Utility Belt",
+    "name": "Ingenuity Utility Belt",
+    "categoryId": "Belt",
+    "group": "Unique",
+    "iconUrl": "assets/img/belts/ingenuity_utility_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 55\nHas Charm Slots\n20% of Flask Recovery applied Instantly\n(-20—20)% reduced Charm Charges gained\n(-10—10)% reduced Charm Charges used\n(20—30)% increased bonuses gained from left Equipped Ring\n(20—30)% increased bonuses gained from right Equipped Ring"
+    }
+  },
+  {
+    "id": "Mageblood Utility Belt",
+    "name": "Mageblood Utility Belt",
+    "categoryId": "Belt",
+    "group": "Unique",
+    "iconUrl": "assets/img/belts/mageblood_utility_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 55\nHas Charm Slots\n20% of Flask Recovery applied Instantly\nLegacy of Mage's Legacy\nAll Mage's Legacies have (25—50)% increased effect per duplicate Mage's Legacy you have"
+    }
+  },
+  {
+    "id": "Shavronne's Satchel Fine Belt",
+    "name": "Shavronne's Satchel Fine Belt",
+    "categoryId": "Belt",
+    "group": "Unique",
+    "iconUrl": "assets/img/belts/shavronne_s_satchel_fine_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 62\nHas Charm Slots\nFlasks gain 0.17 charges per Second\n(20—30)% reduced Flask Life Recovery rate\n+(20—30) to Intelligence\n(20—30)% increased Flask Charges gained\nLife Recovery from Flasks also applies to Energy Shield"
+    }
+  },
+  {
+    "id": "Darkness Enthroned Fine Belt",
+    "name": "Darkness Enthroned Fine Belt",
+    "categoryId": "Belt",
+    "group": "Unique",
+    "iconUrl": "assets/img/belts/darkness_enthroned_fine_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 62\nHas Charm Slots\nFlasks gain 0.17 charges per Second\n(50—100)% increased effect of Socketed Augment Items\nHas 2 Augment Sockets (Hidden)\n🔹Variations:\n• This item gains bonuses from Socketed Items as though it was (Body Armour / Helmet / Gloves / Boots / Shield)"
+    }
+  },
+  {
+    "id": "Golden Obi",
+    "name": "Golden Obi",
+    "categoryId": "Belt",
+    "group": "Base",
+    "iconUrl": "assets/img/belts/golden_obi.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 12\nHas Charm Slots\n(20—30)% increased Rarity of Items found"
+    }
+  },
+  {
+    "id": "Rawhide Belt",
+    "name": "Rawhide Belt",
+    "categoryId": "Belt",
+    "group": "Base",
+    "iconUrl": "assets/img/belts/rawhide_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Has Charm Slots\n(20—30)% increased Life Recovery from Flasks"
+    }
+  },
+  {
+    "id": "Linen Belt",
+    "name": "Linen Belt",
+    "categoryId": "Belt",
+    "group": "Base",
+    "iconUrl": "assets/img/belts/linen_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Has Charm Slots\n(20—30)% increased Mana Recovery from Flasks"
+    }
+  },
+  {
+    "id": "Wide Belt",
+    "name": "Wide Belt",
+    "categoryId": "Belt",
+    "group": "Base",
+    "iconUrl": "assets/img/belts/wide_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 14\nHas Charm Slots\n(20—30)% increased Flask Charges gained"
+    }
+  },
+  {
+    "id": "Long Belt",
+    "name": "Long Belt",
+    "categoryId": "Belt",
+    "group": "Base",
+    "iconUrl": "assets/img/belts/long_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 20\nHas Charm Slots\n(15—20)% increased Charm Effect Duration"
+    }
+  },
+  {
+    "id": "Plate Belt",
+    "name": "Plate Belt",
+    "categoryId": "Belt",
+    "group": "Base",
+    "iconUrl": "assets/img/belts/plate_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 25\nHas Charm Slots\n+(140—180) to Armour"
+    }
+  },
+  {
+    "id": "Ornate Belt",
+    "name": "Ornate Belt",
+    "categoryId": "Belt",
+    "group": "Base",
+    "iconUrl": "assets/img/belts/ornate_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 31\nHas Charm Slots\n(10—15)% reduced Charm Charges used"
+    }
+  },
+  {
+    "id": "Mail Belt",
+    "name": "Mail Belt",
+    "categoryId": "Belt",
+    "group": "Base",
+    "iconUrl": "assets/img/belts/mail_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 40\nHas Charm Slots\n(10—15)% reduced Flask Charges used"
+    }
+  },
+  {
+    "id": "Double Belt",
+    "name": "Double Belt",
+    "categoryId": "Belt",
+    "group": "Base",
+    "iconUrl": "assets/img/belts/double_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 44\nHas Charm Slots\n(20—30)% increased Charm Charges gained"
+    }
+  },
+  {
+    "id": "Heavy Belt",
+    "name": "Heavy Belt",
+    "categoryId": "Belt",
+    "group": "Base",
+    "iconUrl": "assets/img/belts/heavy_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 50\nHas Charm Slots\n(20—30)% increased Stun Threshold"
+    }
+  },
+  {
+    "id": "Utility Belt",
+    "name": "Utility Belt",
+    "categoryId": "Belt",
+    "group": "Base",
+    "iconUrl": "assets/img/belts/utility_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 55\nHas Charm Slots\n20% of Flask Recovery applied Instantly"
+    }
+  },
+  {
+    "id": "Fine Belt",
+    "name": "Fine Belt",
+    "categoryId": "Belt",
+    "group": "Base",
+    "iconUrl": "assets/img/belts/fine_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 62\nHas Charm Slots\nFlasks gain 0.17 charges per Second"
+    }
+  },
+  {
+    "id": "Stalking Belt",
+    "name": "Stalking Belt",
+    "categoryId": "Belt",
+    "group": "Breach",
+    "iconUrl": "assets/img/belts/stalking_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 50\nHas 1 Charm Slots\nThis item gains bonuses from Socketed Items as though it was Boots"
+    }
+  },
+  {
+    "id": "Invoking Belt",
+    "name": "Invoking Belt",
+    "categoryId": "Belt",
+    "group": "Breach",
+    "iconUrl": "assets/img/belts/invoking_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 32\nHas 1 Charm Slots\n(8—12)% increased Cast Speed"
+    }
+  },
+  {
+    "id": "Sinew Belt",
+    "name": "Sinew Belt",
+    "categoryId": "Belt",
+    "group": "Breach",
+    "iconUrl": "assets/img/belts/sinew_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 32\nHas 1 Charm Slots\n+(15—20) to Strength"
+    }
+  },
+  {
+    "id": "Forking Belt",
+    "name": "Forking Belt",
+    "categoryId": "Belt",
+    "group": "Breach",
+    "iconUrl": "assets/img/belts/forking_belt.webp",
+    "width": 2,
+    "height": 1,
+    "tooltip": {
+      "description": "Requires: Level 32\nHas 1 Charm Slots\nAdds 1 to Lightning damage to Attacks"
+    }
+  }
+]

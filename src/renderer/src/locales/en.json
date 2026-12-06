@@ -334,7 +334,6 @@
     "readErrorDetail": "Failed to read project file. Make sure it is a valid .poe2proj file",
     "readErrorSimple": "Failed to read project file!"
   },
-
 "app": {
     "confirmUnsavedOpen": "You have unsaved changes. Open another file without saving?",
     "defaultFileName": "My Filter",
@@ -360,6 +359,46 @@
     "updateDb": "Update DB",
     "updateDbTooltip": "Download or update the items database from PoE2DB",
     "parsingDb": "Parsing items database...",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "autoGenerateFilter": "Auto-generate Filter",
+    "autoGenerateFilterTooltip": "Automatically generate a filter using poeninja prices"
+  },
+
+  "autoWizard": {
+    "title": "Auto-generate Filter",
+    "stepLabel": "Step {{step}} of 3",
+    "pricesInDb": "Prices in DB:",
+    "parsingPrices": "Parsing prices...",
+    "startingPriceScraper": "Starting price scraper...",
+    "updatePricesBtn": "Update prices",
+    "ipcUnavailable": "Price scraper IPC is unavailable",
+    "scrapingError": "Scraping error (code {{code}})",
+    "unknownCode": "unknown",
+    "step1Label": "Choose how to distribute items into tags:",
+    "modeGlobalTitle": "1. Globally by price (T0, T1, T2...)",
+    "modeGlobalDesc": "All priced items are evaluated on a single value scale and placed into shared tier tags.",
+    "modeByGroupTitle": "2. Tiers by groups / mechanics",
+    "modeByGroupDesc": "Separate tags for each selected group (e.g., Breach T0/T1, Delirium T0/T1, Currency T0/T1, etc.).",
+    "groupsTitle": "Groups to generate ({{selected}} / {{total}} selected):",
+    "selectAll": "Select all",
+    "clearSelection": "Clear selection",
+    "step2Label": "Minimum price thresholds for each tier:",
+    "fromPrefix": "from",
+    "removeTierTooltip": "Remove tier",
+    "addTierBtn": "+ Add tier",
+    "unpricedTitle": "Items without a price in the price DB:",
+    "unpricedLowest": "Put into the lowest tier",
+    "unpricedSeparate": "Put into a separate Unpriced tag",
+    "unpricedSkip": "Do not add to tags",
+    "preserveManual": "Preserve manual settings (custom styles and manual tags)",
+    "previewTagsCount": "Tags to create/update:",
+    "previewItemsCount": "Items in tags:",
+    "previewSkippedManual": "Skipped (manual):",
+    "previewEmpty": "No items to create tags for. Check the price database or selected groups.",
+    "itemsCount": "{{count}} items",
+    "cancelBtn": "Cancel",
+    "backBtn": "← Back",
+    "nextBtn": "Next →",
+    "applyBtn": "✓ Apply tags"
   }
 }

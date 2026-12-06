@@ -77,6 +77,13 @@ export interface FilterTag {
   style: ItemStyle
 }
 
+export interface GeneratedTagSpec {
+  name: string
+  category?: string
+  items: string[]
+  style: ItemStyle
+}
+
 export interface ConfirmDialogOptions {
   title?: string
   message: string
@@ -88,6 +95,14 @@ export interface ConfirmDialogOptions {
   onSaveAndExit?: () => void | Promise<void>
   onCancel?: () => void
 }
+
+interface SavedProjectSnapshot {
+  projectName: string
+  currentFilePath: string | null
+  styles: Record<string, ItemStyle>
+  tags: Record<string, FilterTag>
+}
+
 interface AppState {
   projectName: string
   setProjectName: (name: string) => void
@@ -106,6 +121,7 @@ interface AppState {
 
   styles: Record<string, ItemStyle>
   tags: Record<string, FilterTag>
+  savedSnapshot: SavedProjectSnapshot | null
 
   updateItemStyle: (id: string, newStyle: Partial<ItemStyle>) => void
   updateTagStyle: (tagId: string, newStyle: Partial<ItemStyle>) => void
@@ -114,6 +130,10 @@ interface AppState {
   setAllStylesAndTags: (
     newStyles: Record<string, ItemStyle>,
     newTags: Record<string, FilterTag>
+  ) => void
+  applyGeneratedTags: (
+    generatedTags: GeneratedTagSpec[],
+    options?: { preserveManualChanges?: boolean }
   ) => void
 
   createTag: (tagName: string) => string
@@ -128,6 +148,7 @@ interface AppState {
 
   isDirty: boolean
   markAsSaved: () => void
+  revertToSavedSnapshot: () => void
 
   createNewProject: (name: string) => void
 
@@ -136,6 +157,8 @@ interface AppState {
   showAlert: (message: string, title?: string) => void
   showConfirm: (options: ConfirmDialogOptions) => void
 }
+
+const normalizeName = (name: string): string => name.trim().toLowerCase().replace(/\s+/g, ' ')
 
 const calculateTagCategory = (itemIds: string[]): string => {
   if (itemIds.length === 0) return 'Custom'
@@ -221,6 +244,18 @@ const stripSoundDataFromTagsMap = (tags: Record<string, FilterTag>): Record<stri
   return result
 }
 
+const cloneSnapshot = (
+  projectName: string,
+  currentFilePath: string | null,
+  styles: Record<string, ItemStyle>,
+  tags: Record<string, FilterTag>
+): SavedProjectSnapshot => ({
+  projectName,
+  currentFilePath,
+  styles: JSON.parse(JSON.stringify(stripSoundDataFromStylesMap(styles))),
+  tags: JSON.parse(JSON.stringify(stripSoundDataFromTagsMap(tags)))
+})
+
 export const useStore = create<AppState>()(
   persist(
     (set) => ({
@@ -245,6 +280,7 @@ export const useStore = create<AppState>()(
 
       styles: {},
       tags: {},
+      savedSnapshot: null,
       isDirty: false,
 
       dialog: null,
@@ -508,26 +544,146 @@ export const useStore = create<AppState>()(
           return { isDirty: true, tags: updatedTags }
         }),
 
+      applyGeneratedTags: (generatedTags, options) =>
+        set((state) => {
+          const preserveManual = options?.preserveManualChanges ?? true
+          const existingAutoStyleByName: Record<string, ItemStyle> = {}
+          const nextTags: Record<string, FilterTag> = {}
+
+          Object.entries(state.tags).forEach(([tagId, tag]) => {
+            if (tagId.startsWith('auto_tag_')) {
+              existingAutoStyleByName[normalizeName(tag.name)] = tag.style
+            } else {
+              nextTags[tagId] = { ...tag, items: [...tag.items] }
+            }
+          })
+
+          const manualItemSet = new Set<string>()
+          Object.entries(state.styles).forEach(([itemId, style]) => {
+            if (style && Object.keys(style).length > 0) {
+              getLinkedItemIds(itemId).forEach((id) => manualItemSet.add(normalizeName(id)))
+            }
+          })
+          Object.values(nextTags).forEach((tag) => {
+            tag.items.forEach((itemId) => {
+              getLinkedItemIds(itemId).forEach((id) => manualItemSet.add(normalizeName(id)))
+            })
+          })
+
+          const nextStyles: Record<string, ItemStyle> = { ...state.styles }
+          const assignedNormalized = new Set<string>()
+
+          generatedTags.forEach((spec, idx) => {
+            const expandedItems = Array.from(
+              new Set(spec.items.flatMap((itemId) => getLinkedItemIds(itemId)))
+            ).filter((id) => {
+              const key = normalizeName(id)
+              if (assignedNormalized.has(key)) return false
+              if (preserveManual && manualItemSet.has(key)) return false
+              return true
+            })
+
+            if (expandedItems.length === 0) return
+
+            expandedItems.forEach((id) => assignedNormalized.add(normalizeName(id)))
+
+            const tagName = spec.name.trim()
+            const savedStyle = existingAutoStyleByName[normalizeName(tagName)]
+            const tagId = `auto_tag_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 6)}`
+
+            nextTags[tagId] = {
+              id: tagId,
+              name: tagName,
+              category: spec.category || calculateTagCategory(expandedItems),
+              items: expandedItems,
+              style: savedStyle ? { ...savedStyle } : { ...spec.style }
+            }
+          })
+
+          if (!preserveManual && assignedNormalized.size > 0) {
+            Object.keys(nextStyles).forEach((itemId) => {
+              if (assignedNormalized.has(normalizeName(itemId))) {
+                delete nextStyles[itemId]
+              }
+            })
+
+            Object.keys(nextTags).forEach((tagId) => {
+              if (tagId.startsWith('auto_tag_')) return
+              const tag = nextTags[tagId]
+              const filtered = tag.items.filter((id) => !assignedNormalized.has(normalizeName(id)))
+              if (filtered.length === 0) {
+                delete nextTags[tagId]
+              } else if (filtered.length !== tag.items.length) {
+                nextTags[tagId] = {
+                  ...tag,
+                  items: filtered,
+                  category: calculateTagCategory(filtered)
+                }
+              }
+            })
+          }
+
+          return {
+            isDirty: true,
+            tags: nextTags,
+            styles: nextStyles
+          }
+        }),
+
       setAllStylesAndTags: (newStyles, newTags) =>
-        set({
+        set((state) => ({
           styles: newStyles,
           tags: newTags,
+          savedSnapshot: cloneSnapshot(
+            state.projectName,
+            state.currentFilePath,
+            newStyles,
+            newTags
+          ),
           isDirty: false,
           hasActiveSession: true
-        }),
+        })),
 
       isAdvancedOpen: false,
       setIsAdvancedOpen: (val) => set({ isAdvancedOpen: val }),
 
-      markAsSaved: () => set({ isDirty: false }),
+      markAsSaved: () =>
+        set((state) => ({
+          isDirty: false,
+          savedSnapshot: cloneSnapshot(
+            state.projectName,
+            state.currentFilePath,
+            state.styles,
+            state.tags
+          )
+        })),
+
+      revertToSavedSnapshot: () =>
+        set((state) => {
+          const snap = state.savedSnapshot
+          if (!snap) {
+            return {
+              isDirty: false
+            }
+          }
+          return {
+            projectName: snap.projectName,
+            currentFilePath: snap.currentFilePath,
+            styles: JSON.parse(JSON.stringify(snap.styles)),
+            tags: JSON.parse(JSON.stringify(snap.tags)),
+            isDirty: false
+          }
+        }),
 
       createNewProject: (name) => {
+        const cleanName = name.trim() || i18n.t('store.defaultProjectName')
         useStore.persist.clearStorage()
         set({
-          projectName: name.trim() || i18n.t('store.defaultProjectName'),
+          projectName: cleanName,
           currentFilePath: null,
           styles: {},
           tags: {},
+          savedSnapshot: cloneSnapshot(cleanName, null, {}, {}),
           selectedItem: 'Chaos Orb',
           isAdvancedOpen: false,
           isDirty: false,
@@ -544,6 +700,8 @@ export const useStore = create<AppState>()(
         currentFilePath: state.currentFilePath,
         styles: stripSoundDataFromStylesMap(state.styles),
         tags: stripSoundDataFromTagsMap(state.tags),
+        savedSnapshot: state.savedSnapshot,
+        isDirty: state.isDirty,
         isAdvancedOpen: state.isAdvancedOpen,
         isProjectOpen: state.isProjectOpen,
         hasActiveSession: state.hasActiveSession

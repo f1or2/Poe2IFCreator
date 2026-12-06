@@ -16,11 +16,16 @@ export const UncutGemsTab: React.FC = () => {
     () => items.filter((i) => i.categoryId === 'Uncut Gem' && i.group === 'Spirit Gems'),
     [items]
   )
+  const UncutSupportGems = useMemo(
+    () => items.filter((i) => i.categoryId === 'Uncut Gem' && i.group === 'Support Gems'),
+    [items]
+  )
 
   return (
     <div className="tab-container">
       <StashSection title="Uncut Skill Gems" items={UncutSkillGems} selection={selection} />
       <StashSection title="Uncut Spirit Gems" items={UncutSpiritGems} selection={selection} />
+      <StashSection title="Uncut Support Gems" items={UncutSupportGems} selection={selection} />
     </div>
   )
 }

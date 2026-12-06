@@ -1,6 +1,8 @@
 import { create } from 'zustand'
+import i18n from '../i18n'
 import { ItemRecord } from '../types/Item'
 import { rebuildItemIndexes } from '../utils/uniqueBaseHelper'
+import { usePricesDbStore } from './usePricesDbStore'
 
 export interface ScraperProgressState {
   type: 'progress' | 'log' | 'error' | 'done'
@@ -27,6 +29,11 @@ interface ItemsDbState {
   handleScraperEvent: (event: ScraperProgressState) => void
 }
 
+const syncPricesAfterScraper = (): void => {
+  usePricesDbStore.setState({ isScrapingPrices: false })
+  void usePricesDbStore.getState().loadPrices()
+}
+
 export const useItemsDbStore = create<ItemsDbState>((set, get) => ({
   items: [],
   isLoading: true,
@@ -47,35 +54,79 @@ export const useItemsDbStore = create<ItemsDbState>((set, get) => ({
   },
 
   startScraper: async () => {
-    if (get().isScraping) return { ok: false, error: 'Парсинг уже виконується' }
+    if (get().isScraping) {
+      return { ok: false }
+    }
+
     if (!window.api?.startScraper) {
-      return { ok: false, error: 'API скрапера недоступне' }
+      return {
+        ok: false,
+        error: i18n.t('scraper.apiUnavailable', {
+          defaultValue: 'Scraper API is unavailable'
+        })
+      }
     }
 
     set({
       isScraping: true,
-      scraperProgress: { type: 'progress', message: 'Запуск парсингу...', percent: 0 }
+      scraperProgress: {
+        type: 'progress',
+        message: i18n.t('scraper.starting', { defaultValue: 'Starting scraper...' }),
+        percent: 0
+      }
     })
 
-    const res = await window.api.startScraper()
-    if (!res?.ok) {
-      set({ isScraping: false, scraperProgress: null })
-      return { ok: false, error: res?.error || 'Не вдалося запустити парсинг' }
-    }
+    try {
+      const res = (await window.api.startScraper()) as
+        { ok?: boolean; error?: string; alreadyRunning?: boolean } | undefined
 
-    return { ok: true }
+      if (!res?.ok) {
+        set({ isScraping: false, scraperProgress: null })
+        if (res?.alreadyRunning) {
+          return { ok: false }
+        }
+        return {
+          ok: false,
+          error:
+            res?.error ||
+            i18n.t('scraper.startFailed', {
+              defaultValue: 'Failed to start scraper'
+            })
+        }
+      }
+
+      return { ok: true }
+    } catch {
+      set({ isScraping: false, scraperProgress: null })
+      return {
+        ok: false,
+        error: i18n.t('scraper.startFailed', {
+          defaultValue: 'Failed to start scraper'
+        })
+      }
+    }
   },
 
   cancelScraper: async () => {
     await window.api?.cancelScraper?.()
+    usePricesDbStore.setState({ isScrapingPrices: false })
     set({ isScraping: false, scraperProgress: null })
     await get().loadDb()
+    await usePricesDbStore.getState().loadPrices()
   },
 
   handleScraperEvent: (event) => {
     if (event.type === 'done') {
       set({ isScraping: false, scraperProgress: null })
       void get().loadDb()
+      syncPricesAfterScraper()
+      return
+    }
+
+    if (event.type === 'error' && typeof event.code === 'number') {
+      set({ isScraping: false, scraperProgress: null })
+      void get().loadDb()
+      syncPricesAfterScraper()
       return
     }
 
@@ -83,11 +134,12 @@ export const useItemsDbStore = create<ItemsDbState>((set, get) => ({
 
     if (typeof event.percent === 'number' && event.percent >= 100) {
       setTimeout(() => {
-        if (get().scraperProgress?.percent === 100) {
+        if (get().isScraping && (get().scraperProgress?.percent ?? 0) >= 100) {
           set({ isScraping: false, scraperProgress: null })
           void get().loadDb()
+          syncPricesAfterScraper()
         }
-      }, 500)
+      }, 400)
     }
   }
 }))

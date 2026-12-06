@@ -20,9 +20,11 @@ protocol.registerSchemesAsPrivileged([
 let mainWindow: BrowserWindow | null = null
 let isExitingConfirmed = false
 let activeScraperProcess: ReturnType<typeof utilityProcess.fork> | null = null
+let activePriceScraperProcess: ReturnType<typeof utilityProcess.fork> | null = null
 
 const getDbDir = (): string => join(app.getPath('userData'), 'db')
 const getDbFilePath = (): string => join(getDbDir(), 'itemsDb.json')
+const getPricesFilePath = (): string => join(getDbDir(), 'pricesDb.json')
 const getAssetsImgDir = (): string => join(getDbDir(), 'assets', 'img')
 
 const getScraperScriptPath = (): string | null => {
@@ -41,6 +43,22 @@ const getScraperScriptPath = (): string | null => {
   return candidates.find((p) => existsSync(p)) || null
 }
 
+const getPriceScraperScriptPath = (): string | null => {
+  const candidates = is.dev
+    ? [join(app.getAppPath(), 'scripts', 'runPriceScraper.mjs')]
+    : [
+        join(process.resourcesPath, 'scripts', 'runPriceScraper.mjs'),
+        join(
+          app.getAppPath().replace('app.asar', 'app.asar.unpacked'),
+          'scripts',
+          'runPriceScraper.mjs'
+        ),
+        join(app.getAppPath(), 'scripts', 'runPriceScraper.mjs')
+      ]
+
+  return candidates.find((p) => existsSync(p)) || null
+}
+
 const MIME_TYPES: Record<string, string> = {
   '.webp': 'image/webp',
   '.png': 'image/png',
@@ -48,6 +66,40 @@ const MIME_TYPES: Record<string, string> = {
   '.jpeg': 'image/jpeg',
   '.gif': 'image/gif',
   '.svg': 'image/svg+xml'
+}
+
+interface PricesPayload {
+  updatedAt: string | null
+  rates: {
+    divineToExalted: number | null
+    divineToChaos: number | null
+  }
+  count: number
+  items: unknown[]
+}
+
+const EMPTY_PRICES_PAYLOAD: PricesPayload = {
+  updatedAt: null,
+  rates: { divineToExalted: null, divineToChaos: null },
+  count: 0,
+  items: []
+}
+
+function getCleanScraperEnv(extra: Record<string, string>): NodeJS.ProcessEnv {
+  const env: NodeJS.ProcessEnv = { ...process.env, ...extra }
+  delete env.NODE_OPTIONS
+  delete env.ELECTRON_RUN_AS_NODE
+  return env
+}
+
+function filterDebuggerStderrNoise(raw: string): string {
+  const noiseRe =
+    /^(debugger attached\.?|waiting for the debugger to disconnect\.\.\.|debugger listening on\b|for help, see: https:\/\/nodejs\.org\/en\/docs\/inspector)/i
+  return raw
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0 && !noiseRe.test(line))
+    .join('\n')
 }
 
 async function tryReadJsonArray(filePath: string): Promise<unknown[] | null> {
@@ -73,6 +125,55 @@ async function readItemsDbSafe(): Promise<unknown[]> {
   }
 
   return []
+}
+
+async function tryReadPricesPayload(filePath: string): Promise<PricesPayload | null> {
+  try {
+    if (!existsSync(filePath)) return null
+    const raw = await fs.readFile(filePath, 'utf-8')
+    const trimmed = raw.replace(/^\uFEFF/, '').trim()
+    if (!trimmed) return EMPTY_PRICES_PAYLOAD
+    const parsed = JSON.parse(trimmed)
+    if (parsed && Array.isArray(parsed.items)) {
+      return {
+        updatedAt: parsed.updatedAt ?? null,
+        rates: {
+          divineToExalted: parsed.rates?.divineToExalted ?? null,
+          divineToChaos: parsed.rates?.divineToChaos ?? null
+        },
+        count: parsed.items.length,
+        items: parsed.items
+      }
+    }
+    return EMPTY_PRICES_PAYLOAD
+  } catch {
+    return EMPTY_PRICES_PAYLOAD
+  }
+}
+
+async function readPricesDbSafe(): Promise<PricesPayload> {
+  const userPrices = await tryReadPricesPayload(getPricesFilePath())
+  if (userPrices !== null) return userPrices
+
+  if (is.dev) {
+    const devPrices = await tryReadPricesPayload(
+      join(app.getAppPath(), 'src', 'data', 'pricesDb.json')
+    )
+    if (devPrices !== null) return devPrices
+  }
+
+  return EMPTY_PRICES_PAYLOAD
+}
+
+function stopChildScrapers(): void {
+  if (activeScraperProcess) {
+    activeScraperProcess.kill()
+    activeScraperProcess = null
+  }
+  if (activePriceScraperProcess) {
+    activePriceScraperProcess.kill()
+    activePriceScraperProcess = null
+  }
 }
 
 function resolveSafeAssetPath(baseDir: string, relPath: string): string | null {
@@ -173,12 +274,12 @@ app.whenReady().then(() => {
 
   ipcMain.handle('scraper:start', async () => {
     if (activeScraperProcess) {
-      return { ok: false, error: 'Парсинг уже виконується' }
+      return { ok: false, alreadyRunning: true }
     }
 
     const scriptPath = getScraperScriptPath()
     if (!scriptPath) {
-      return { ok: false, error: 'Не знайдено скрипт scripts/runScraper.mjs' }
+      return { ok: false, error: 'SCRAPER_SCRIPT_NOT_FOUND' }
     }
 
     const dbDir = getDbDir()
@@ -191,11 +292,10 @@ app.whenReady().then(() => {
       let settled = false
 
       const child = utilityProcess.fork(scriptPath, [], {
-        env: {
-          ...process.env,
+        env: getCleanScraperEnv({
           POE2_DB_FILE: dbFile,
           POE2_ASSETS_DIR: assetsDir
-        },
+        }),
         stdio: 'pipe'
       })
 
@@ -212,14 +312,33 @@ app.whenReady().then(() => {
       })
 
       child.stderr?.on('data', (chunk) => {
-        const text = chunk.toString().trim()
+        const text = filterDebuggerStderrNoise(chunk.toString())
         if (text && mainWindow && !mainWindow.isDestroyed()) {
           mainWindow.webContents.send('scraper:progress', { type: 'error', message: text })
         }
       })
 
+      child.on('error', (errType) => {
+        if (activeScraperProcess === child) {
+          activeScraperProcess = null
+        }
+        const errMessage = String(errType || 'Scraper process error')
+        if (mainWindow && !mainWindow.isDestroyed()) {
+          mainWindow.webContents.send('scraper:progress', {
+            type: 'error',
+            message: errMessage
+          })
+        }
+        if (!settled) {
+          settled = true
+          resolve({ ok: false, error: errMessage })
+        }
+      })
+
       child.on('exit', async (code) => {
-        activeScraperProcess = null
+        if (activeScraperProcess === child) {
+          activeScraperProcess = null
+        }
         const items = await readItemsDbSafe()
         if (mainWindow && !mainWindow.isDestroyed()) {
           mainWindow.webContents.send('scraper:progress', {
@@ -247,6 +366,108 @@ app.whenReady().then(() => {
     if (!activeScraperProcess) return false
     const killed = activeScraperProcess.kill()
     activeScraperProcess = null
+    return killed
+  })
+
+  // ==========================================
+  // IPC БАЗИ ЦІН ТА СКРАПЕРА ЦІН
+  // ==========================================
+
+  ipcMain.handle('prices:load', async () => {
+    return readPricesDbSafe()
+  })
+
+  ipcMain.handle('prices:scraper-start', async () => {
+    if (activePriceScraperProcess) {
+      return { ok: false, alreadyRunning: true }
+    }
+
+    const scriptPath = getPriceScraperScriptPath()
+    if (!scriptPath) {
+      return { ok: false, error: 'PRICE_SCRAPER_SCRIPT_NOT_FOUND' }
+    }
+
+    const dbDir = getDbDir()
+    const pricesFile = getPricesFilePath()
+    await fs.mkdir(dbDir, { recursive: true })
+
+    return new Promise((resolve) => {
+      let settled = false
+
+      const child = utilityProcess.fork(scriptPath, [], {
+        env: getCleanScraperEnv({
+          POE2_PRICES_FILE: pricesFile
+        }),
+        stdio: 'pipe'
+      })
+
+      activePriceScraperProcess = child
+
+      child.on('message', (msg) => {
+        if (mainWindow && !mainWindow.isDestroyed()) {
+          mainWindow.webContents.send('scraper:progress', msg)
+        }
+      })
+
+      child.stdout?.on('data', () => {
+        // Дренуємо stdout, щоб пайп не блокував дочірній процес
+      })
+
+      child.stderr?.on('data', (chunk) => {
+        const text = filterDebuggerStderrNoise(chunk.toString())
+        if (text && mainWindow && !mainWindow.isDestroyed()) {
+          mainWindow.webContents.send('scraper:progress', { type: 'error', message: text })
+        }
+      })
+
+      child.on('error', (errType) => {
+        if (activePriceScraperProcess === child) {
+          activePriceScraperProcess = null
+        }
+        const errMessage = String(errType || 'Price scraper process error')
+        if (mainWindow && !mainWindow.isDestroyed()) {
+          mainWindow.webContents.send('scraper:progress', {
+            type: 'error',
+            message: errMessage
+          })
+        }
+        if (!settled) {
+          settled = true
+          resolve({ ok: false, error: errMessage })
+        }
+      })
+
+      child.on('exit', async (code) => {
+        if (activePriceScraperProcess === child) {
+          activePriceScraperProcess = null
+        }
+        const payload = await readPricesDbSafe()
+        if (mainWindow && !mainWindow.isDestroyed()) {
+          mainWindow.webContents.send('scraper:progress', {
+            type: 'done',
+            code,
+            count: payload.count
+          })
+        }
+        if (!settled) {
+          settled = true
+          resolve({ ok: code === 0, code, count: payload.count })
+        }
+      })
+
+      child.on('spawn', () => {
+        if (!settled) {
+          settled = true
+          resolve({ ok: true })
+        }
+      })
+    })
+  })
+
+  ipcMain.handle('prices:scraper-cancel', async () => {
+    if (!activePriceScraperProcess) return false
+    const killed = activePriceScraperProcess.kill()
+    activePriceScraperProcess = null
     return killed
   })
 
@@ -308,10 +529,7 @@ app.whenReady().then(() => {
   })
 
   ipcMain.on('project:force-close', () => {
-    if (activeScraperProcess) {
-      activeScraperProcess.kill()
-      activeScraperProcess = null
-    }
+    stopChildScrapers()
     isExitingConfirmed = true
     if (mainWindow && !mainWindow.isDestroyed()) {
       mainWindow.destroy()
@@ -327,10 +545,7 @@ app.whenReady().then(() => {
 })
 
 app.on('window-all-closed', () => {
-  if (activeScraperProcess) {
-    activeScraperProcess.kill()
-    activeScraperProcess = null
-  }
+  stopChildScrapers()
   if (process.platform !== 'darwin') {
     app.quit()
   }

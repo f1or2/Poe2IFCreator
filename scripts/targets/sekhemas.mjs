@@ -2,7 +2,18 @@ import { removeClassPrefixes } from '../textUtils.mjs'
 
 const SELECTORS = ['.explicitMod', '.implicitMod'].join(', ')
 
-const BAN_KEYWORDS = ['dnt-unused', 'grand', 'against the darkness', 'sandstorm', 'temporalis']
+const BAN_KEYWORDS = [
+  'dnt-unused',
+  'grand',
+  'against the darkness',
+  'sandstorm',
+  'temporalis',
+  'sapphire',
+  'ruby',
+  'emerald',
+  'diamond',
+  'jewel'
+]
 
 // Ключі переведені в нижній регістр для коректної роботи getDimensions
 const CUSTOM_SIZES = {
@@ -44,33 +55,17 @@ export const sekhemasTarget = {
     return null
   },
 
-  // Повернуто до оригінальної логіки
   filterItem: (name = '') => {
     const lowerName = name.trim().toLowerCase()
 
     if (BAN_KEYWORDS.some((kw) => lowerName.includes(kw))) return false
 
-    return (
-      lowerName.includes('sapphire') ||
-      lowerName.includes('ruby') ||
-      lowerName.includes('emerald') ||
-      lowerName.includes('diamond') ||
-      lowerName.includes('barya') ||
-      lowerName.includes('relic')
-    )
+    return lowerName.includes('barya') || lowerName.includes('relic')
   },
 
   getGroup: (name = '') => {
     const lowerName = name.toLowerCase()
 
-    if (
-      lowerName.includes('sapphire') ||
-      lowerName.includes('ruby') ||
-      lowerName.includes('emerald') ||
-      lowerName.includes('diamond')
-    ) {
-      return 'Jewel'
-    }
     if (lowerName.includes('barya')) return 'Map'
     if (lowerName.includes('relic') && !lowerName.includes('the')) return 'Relic'
     if (lowerName.includes('the')) return 'Unique Relic'

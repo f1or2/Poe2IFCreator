@@ -41,6 +41,7 @@ export const beltsTarget = {
   categoryId: 'Belt',
   folder: 'belts',
   useMergeVariations: true,
+  containerSelector: '#BeltsUnique, #BeltsItem',
   formatDescriptionFn: formatDescription,
   selectors: SELECTORS,
 
@@ -57,11 +58,6 @@ export const beltsTarget = {
     const lowerDesc = (description || '').toLowerCase()
 
     if (BAN_KEYWORDS.some((kw) => lowerName.includes(kw) || lowerDesc.includes(kw))) return false
-
-    // 2. Специфічна перевірка для поясів
-    if (!lowerName.includes('belt') && !lowerName.includes('obi')) {
-      return false
-    }
 
     return true
   },

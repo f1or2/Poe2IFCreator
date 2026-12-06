@@ -3,9 +3,11 @@ import { useTranslation } from 'react-i18next'
 import { StashContainer } from './components/Stash/StashContainer'
 import { EditorPanel } from './components/Editor/EditorPanel'
 import { WelcomeScreen } from './components/Welcome/WelcomeScreen'
+import { AutoFilterWizardModal } from './components/AutoFilterWizardModal'
 import { DialogOverlay } from './components/common/DialogOverlay'
 import { useStore, ItemStyle, FilterTag } from './Store/useStore'
 import { useItemsDbStore } from './Store/useItemsDbStore'
+import { usePricesDbStore } from './Store/usePricesDbStore'
 import { generateFilterText } from './utils/filterGenerator'
 import { parseFilterText } from './utils/filterParser'
 import './App.css'
@@ -35,6 +37,7 @@ function ScraperUpdateButtonComponent({ onError }: ScraperUpdateButtonProps): JS
   const startScraper = useItemsDbStore((s) => s.startScraper)
 
   const handleClick = async (): Promise<void> => {
+    if (isScraping) return
     const res = await startScraper()
     if (!res.ok && res.error) {
       onError(res.error)
@@ -84,7 +87,7 @@ function ScraperProgressBannerComponent(): JSX.Element | null {
                   ? ` (${scraperProgress.itemIndex ?? 0}/${scraperProgress.totalItems ?? 0}): ${scraperProgress.itemName}`
                   : ''
               }`
-            : scraperProgress?.message || 'Парсинг бази предметів...'}
+            : scraperProgress?.message || t('app.parsingDb')}
         </span>
         <span className="scraper-progress-percent">{progressPercent}%</span>
         <button
@@ -120,6 +123,7 @@ function App(): JSX.Element {
     tags,
     setAllStylesAndTags,
     markAsSaved,
+    revertToSavedSnapshot,
     dialog,
     closeDialog,
     showAlert,
@@ -128,10 +132,12 @@ function App(): JSX.Element {
 
   const loadDb = useItemsDbStore((s) => s.loadDb)
   const handleScraperEvent = useItemsDbStore((s) => s.handleScraperEvent)
+  const handlePriceScraperEvent = usePricesDbStore((s) => s.handlePriceScraperEvent)
 
   const [isEditingName, setIsEditingName] = useState(false)
   const [tempName, setTempName] = useState(projectName)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [isAutoWizardOpen, setIsAutoWizardOpen] = useState(false)
   const dropdownRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
@@ -142,8 +148,9 @@ function App(): JSX.Element {
     if (!window.api?.onScraperProgress) return
     return window.api.onScraperProgress((ev) => {
       handleScraperEvent(ev)
+      handlePriceScraperEvent(ev)
     })
-  }, [handleScraperEvent])
+  }, [handleScraperEvent, handlePriceScraperEvent])
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent): void => {
@@ -314,7 +321,10 @@ function App(): JSX.Element {
         message: t('app.confirmUnsavedHome'),
         confirmLabel: t('app.exitWithoutSaving', { defaultValue: 'Вийти без збереження' }),
         saveAndExitLabel: t('app.saveAndExit', { defaultValue: 'Зберегти та вийти' }),
-        onConfirm: () => setIsProjectOpen(false),
+        onConfirm: () => {
+          revertToSavedSnapshot()
+          setIsProjectOpen(false)
+        },
         onSaveAndExit: async () => {
           const saved = await saveProjectInternal()
           if (saved) {
@@ -345,6 +355,7 @@ function App(): JSX.Element {
         saveAndExitLabel: t('app.saveAndExit', { defaultValue: 'Зберегти та вийти' }),
         isDanger: true,
         onConfirm: () => {
+          revertToSavedSnapshot()
           window.api?.forceCloseWindow?.()
         },
         onSaveAndExit: async () => {
@@ -357,7 +368,7 @@ function App(): JSX.Element {
     })
 
     return unsubscribe
-  }, [isDirty, showConfirm, t, saveProjectInternal])
+  }, [isDirty, showConfirm, t, saveProjectInternal, revertToSavedSnapshot])
 
   const handleNameSubmit = (): void => {
     if (tempName.trim()) {
@@ -418,6 +429,17 @@ function App(): JSX.Element {
             </div>
 
             <div className="app-header-right">
+              <button
+                type="button"
+                onClick={() => setIsAutoWizardOpen(true)}
+                className="app-btn"
+                title={t('app.autoGenerateFilterTooltip', {
+                  defaultValue: 'Автоматично згенерувати фільтр за цінами з PoE2DB'
+                })}
+              >
+                ⚡ {t('app.autoGenerateFilter', { defaultValue: 'Автогенерація фільтра' })}
+              </button>
+
               <ScraperUpdateButton onError={showAlert} />
 
               <button
@@ -426,7 +448,7 @@ function App(): JSX.Element {
                 className="app-btn app-lang-btn"
                 title={t('app.toggleLanguageTooltip')}
               >
-                {isUkrainian ? '🇺🇦 UA' : '🇬🇧 EN'}
+                {isUkrainian ? 'UA' : 'EN'}
               </button>
 
               <div className="app-dropdown-container" ref={dropdownRef}>
@@ -486,6 +508,7 @@ function App(): JSX.Element {
         </div>
       )}
 
+      <AutoFilterWizardModal isOpen={isAutoWizardOpen} onClose={() => setIsAutoWizardOpen(false)} />
       <ScraperProgressBanner />
       <DialogOverlay dialog={dialog} onClose={closeDialog} />
     </>
