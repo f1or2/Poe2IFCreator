@@ -84,12 +84,13 @@ import { waystonesTarget } from './targets/waystones.mjs'
 import { uncutSkillGemsTarget } from './targets/uncutSkillGems.mjs'
 import { uncutSpiritGemsTarget } from './targets/uncutSpiritGems.mjs'
 import { conquerorsTarget } from './targets/conquerors.mjs'
+import { vaultKeysTarget } from './targets/vaultKeys.mjs'
 
 // ==========================================
 // 3. ЗБИРАННЯ В ОДИН МАСИВ ДЛЯ ЦИКЛУ
 // ==========================================
 const SCRAPE_TARGETS = [
-  currencyTarget,
+  /*currencyTarget,
   expeditionLogbookTarget,
   mapFragmentsTarget,
   pinnacleKeysTarget,
@@ -137,7 +138,8 @@ const SCRAPE_TARGETS = [
   waystonesTarget,
   uncutSkillGemsTarget,
   uncutSpiritGemsTarget,
-  conquerorsTarget
+  conquerorsTarget,*/
+  vaultKeysTarget,
 ]
 
 function isGemTargetConfig(targetConfig) {

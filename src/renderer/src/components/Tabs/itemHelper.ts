@@ -65,7 +65,8 @@ const FOLDER_RULES: FolderRule[] = [
   { cat: 'charm', folder: 'charms' },
   { cat: 'tablet', folder: 'tablets' },
   { cat: 'waystone', folder: 'waystones' },
-  { cat: 'uncut gem', folder: 'uncut_gems' }
+  { cat: 'uncut gem', folder: 'uncut_gems' },
+  { cat: 'vault keys', group: 'vault keys', folder: 'vaultKeys' }
 ]
 
 const buildAssetUrl = (folder: string, fileName: string): string => {

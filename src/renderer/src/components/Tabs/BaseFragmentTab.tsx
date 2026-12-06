@@ -8,13 +8,14 @@ export const BaseFragmentTab: React.FC = () => {
   const selection = useStashSlotSelection()
   const items = useItemsDbStore((s) => s.items)
 
-  const { crisisFragments, originFragments } = useMemo(() => {
+  const { crisisFragments, originFragments, vaultKeys } = useMemo(() => {
     const crisis = items.filter(
       (i) => i.categoryId === 'Pinnacle Keys' && i.group === 'The Arbiter of Ash'
     )
     const origin = items.filter(
       (i) => i.categoryId === 'Pinnacle Keys' && i.group === 'The Arbiter of Divinity'
     )
+    const keys = items.filter((i) => i.categoryId === 'Vault Keys' && i.group === 'Vault Keys')
 
     const originOrder = ['origin core', 'origin cradle', 'origin spark']
 
@@ -31,7 +32,8 @@ export const BaseFragmentTab: React.FC = () => {
 
     return {
       crisisFragments: crisis,
-      originFragments: sortedOrigin
+      originFragments: sortedOrigin,
+      vaultKeys: keys
     }
   }, [items])
 
@@ -39,6 +41,7 @@ export const BaseFragmentTab: React.FC = () => {
     <div className="tab-container">
       <StashSection title="Crisis Fragments" items={crisisFragments} selection={selection} />
       <StashSection title="Origin Fragments" items={originFragments} selection={selection} />
+      <StashSection title="Vault Keys" items={vaultKeys} selection={selection} />
     </div>
   )
 }

@@ -1,0 +1,5570 @@
+{
+  "updatedAt": "2026-12-06T08:21:19.646Z",
+  "rates": {
+    "divineToExalted": 546,
+    "divineToChaos": 7.26
+  },
+  "count": 556,
+  "items": [
+    {
+      "name": "Mirror of Kalandra",
+      "slug": "Mirror_of_Kalandra",
+      "economyCategory": "currency",
+      "economyLabel": "Currency",
+      "divinePrice": 7423,
+      "exaltedPrice": 4052958,
+      "rawPrice": 7423,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Hinekora's Lock",
+      "slug": "Hinekoras_Lock",
+      "economyCategory": "currency",
+      "economyLabel": "Currency",
+      "divinePrice": 2509,
+      "exaltedPrice": 1369914,
+      "rawPrice": 2509,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Fracturing Orb",
+      "slug": "Fracturing_Orb",
+      "economyCategory": "currency",
+      "economyLabel": "Currency",
+      "divinePrice": 7.34,
+      "exaltedPrice": 4007.64,
+      "rawPrice": 7.34,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Perfect Chaos Orb",
+      "slug": "Perfect_Chaos_Orb",
+      "economyCategory": "currency",
+      "economyLabel": "Currency",
+      "divinePrice": 4.97,
+      "exaltedPrice": 2713.62,
+      "rawPrice": 4.97,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Perfect Exalted Orb",
+      "slug": "Perfect_Exalted_Orb",
+      "economyCategory": "currency",
+      "economyLabel": "Currency",
+      "divinePrice": 2.07,
+      "exaltedPrice": 1130.22,
+      "rawPrice": 2.07,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Perfect Jeweller's Orb",
+      "slug": "Perfect_Jewellers_Orb",
+      "economyCategory": "currency",
+      "economyLabel": "Currency",
+      "divinePrice": 1.35,
+      "exaltedPrice": 737.1,
+      "rawPrice": 1.35,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Greater Chaos Orb",
+      "slug": "Greater_Chaos_Orb",
+      "economyCategory": "currency",
+      "economyLabel": "Currency",
+      "divinePrice": 0.892857,
+      "exaltedPrice": 487.5,
+      "rawPrice": 0.892857,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Divine Orb",
+      "slug": "Divine_Orb",
+      "economyCategory": "currency",
+      "economyLabel": "Currency",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 7.26,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Orb of Annulment",
+      "slug": "Orb_of_Annulment",
+      "economyCategory": "currency",
+      "economyLabel": "Currency",
+      "divinePrice": 0.421941,
+      "exaltedPrice": 230.38,
+      "rawPrice": 0.421941,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Perfect Regal Orb",
+      "slug": "Perfect_Regal_Orb",
+      "economyCategory": "currency",
+      "economyLabel": "Currency",
+      "divinePrice": 0.326797,
+      "exaltedPrice": 178.43,
+      "rawPrice": 0.326797,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Cryptic Key",
+      "slug": "Cryptic_Key",
+      "economyCategory": "currency",
+      "economyLabel": "Currency",
+      "divinePrice": 0.27933,
+      "exaltedPrice": 152.51,
+      "rawPrice": 0.27933,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Chaos Orb",
+      "slug": "Chaos_Orb",
+      "economyCategory": "currency",
+      "economyLabel": "Currency",
+      "divinePrice": 0.137741,
+      "exaltedPrice": 75.21,
+      "rawPrice": 0.137741,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Perfect Orb of Augmentation",
+      "slug": "Perfect_Orb_of_Augmentation",
+      "economyCategory": "currency",
+      "economyLabel": "Currency",
+      "divinePrice": 0.114679,
+      "exaltedPrice": 62.61,
+      "rawPrice": 0.114679,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Glassblower's Bauble",
+      "slug": "Glassblowers_Bauble",
+      "economyCategory": "currency",
+      "economyLabel": "Currency",
+      "divinePrice": 0.079365,
+      "exaltedPrice": 43.33,
+      "rawPrice": 0.079365,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Greater Exalted Orb",
+      "slug": "Greater_Exalted_Orb",
+      "economyCategory": "currency",
+      "economyLabel": "Currency",
+      "divinePrice": 0.070423,
+      "exaltedPrice": 38.45,
+      "rawPrice": 0.070423,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Orb of Chance",
+      "slug": "Orb_of_Chance",
+      "economyCategory": "currency",
+      "economyLabel": "Currency",
+      "divinePrice": 0.061728,
+      "exaltedPrice": 33.7,
+      "rawPrice": 0.061728,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Gemcutter's Prism",
+      "slug": "Gemcutters_Prism",
+      "economyCategory": "currency",
+      "economyLabel": "Currency",
+      "divinePrice": 0.04878,
+      "exaltedPrice": 26.63,
+      "rawPrice": 0.04878,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Blacksmith's Whetstone",
+      "slug": "Blacksmiths_Whetstone",
+      "economyCategory": "currency",
+      "economyLabel": "Currency",
+      "divinePrice": 0.045249,
+      "exaltedPrice": 24.71,
+      "rawPrice": 0.045249,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Perfect Orb of Transmutation",
+      "slug": "Perfect_Orb_of_Transmutation",
+      "economyCategory": "currency",
+      "economyLabel": "Currency",
+      "divinePrice": 0.04329,
+      "exaltedPrice": 23.64,
+      "rawPrice": 0.04329,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Artificer's Orb",
+      "slug": "Artificers_Orb",
+      "economyCategory": "currency",
+      "economyLabel": "Currency",
+      "divinePrice": 0.041494,
+      "exaltedPrice": 22.66,
+      "rawPrice": 0.041494,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Greater Jeweller's Orb",
+      "slug": "Greater_Jewellers_Orb",
+      "economyCategory": "currency",
+      "economyLabel": "Currency",
+      "divinePrice": 0.040486,
+      "exaltedPrice": 22.11,
+      "rawPrice": 0.040486,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Greater Regal Orb",
+      "slug": "Greater_Regal_Orb",
+      "economyCategory": "currency",
+      "economyLabel": "Currency",
+      "divinePrice": 0.028736,
+      "exaltedPrice": 15.69,
+      "rawPrice": 0.028736,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Arcanist's Etcher",
+      "slug": "Arcanists_Etcher",
+      "economyCategory": "currency",
+      "economyLabel": "Currency",
+      "divinePrice": 0.015055,
+      "exaltedPrice": 8.22,
+      "rawPrice": 8.22,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Vaal Orb",
+      "slug": "Vaal_Orb",
+      "economyCategory": "currency",
+      "economyLabel": "Currency",
+      "divinePrice": 0.011792,
+      "exaltedPrice": 6.44,
+      "rawPrice": 0.011792,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Armourer's Scrap",
+      "slug": "Armourers_Scrap",
+      "economyCategory": "currency",
+      "economyLabel": "Currency",
+      "divinePrice": 0.010834,
+      "exaltedPrice": 5.92,
+      "rawPrice": 0.010834,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Greater Orb of Transmutation",
+      "slug": "Greater_Orb_of_Transmutation",
+      "economyCategory": "currency",
+      "economyLabel": "Currency",
+      "divinePrice": 0.007246,
+      "exaltedPrice": 3.96,
+      "rawPrice": 0.007246,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Greater Orb of Augmentation",
+      "slug": "Greater_Orb_of_Augmentation",
+      "economyCategory": "currency",
+      "economyLabel": "Currency",
+      "divinePrice": 0.003333,
+      "exaltedPrice": 1.82,
+      "rawPrice": 0.003333,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Regal Orb",
+      "slug": "Regal_Orb",
+      "economyCategory": "currency",
+      "economyLabel": "Currency",
+      "divinePrice": 0.003831,
+      "exaltedPrice": 2.09,
+      "rawPrice": 0.003831,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Orb of Augmentation",
+      "slug": "Orb_of_Augmentation",
+      "economyCategory": "currency",
+      "economyLabel": "Currency",
+      "divinePrice": 0.000202,
+      "exaltedPrice": 0.11,
+      "rawPrice": 0.110497,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Orb of Transmutation",
+      "slug": "Orb_of_Transmutation",
+      "economyCategory": "currency",
+      "economyLabel": "Currency",
+      "divinePrice": 0.000004,
+      "exaltedPrice": 0,
+      "rawPrice": 0.002326,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Exalted Orb",
+      "slug": "Exalted_Orb",
+      "economyCategory": "currency",
+      "economyLabel": "Currency",
+      "divinePrice": 0.001832,
+      "exaltedPrice": 1,
+      "rawPrice": 0.001832,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Orb of Alchemy",
+      "slug": "Orb_of_Alchemy",
+      "economyCategory": "currency",
+      "economyLabel": "Currency",
+      "divinePrice": 0.001618,
+      "exaltedPrice": 0.88,
+      "rawPrice": 0.001618,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Lesser Jeweller's Orb",
+      "slug": "Lesser_Jewellers_Orb",
+      "economyCategory": "currency",
+      "economyLabel": "Currency",
+      "divinePrice": 0.000115,
+      "exaltedPrice": 0.06,
+      "rawPrice": 0.062893,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Chance Shard",
+      "slug": "Chance_Shard",
+      "economyCategory": "currency",
+      "economyLabel": "Currency",
+      "divinePrice": 0.001832,
+      "exaltedPrice": 1,
+      "rawPrice": 1,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Scroll of Wisdom",
+      "slug": "Scroll_of_Wisdom",
+      "economyCategory": "currency",
+      "economyLabel": "Currency",
+      "divinePrice": 0.000011,
+      "exaltedPrice": 0.01,
+      "rawPrice": 0.005814,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "The Trialmaster's Reliquary Key",
+      "slug": "The_Trialmasters_Reliquary_Key",
+      "economyCategory": "fragments",
+      "economyLabel": "Fragments",
+      "divinePrice": 300,
+      "exaltedPrice": 163800,
+      "rawPrice": 300,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "The Arbiter's Reliquary Key",
+      "slug": "The_Arbiters_Reliquary_Key",
+      "economyCategory": "fragments",
+      "economyLabel": "Fragments",
+      "divinePrice": 54.5,
+      "exaltedPrice": 29757,
+      "rawPrice": 54.5,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Origin Core",
+      "slug": "Origin_Core",
+      "economyCategory": "fragments",
+      "economyLabel": "Fragments",
+      "divinePrice": 24.5,
+      "exaltedPrice": 13377,
+      "rawPrice": 24.5,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Origin Cradle",
+      "slug": "Origin_Cradle",
+      "economyCategory": "fragments",
+      "economyLabel": "Fragments",
+      "divinePrice": 8.16,
+      "exaltedPrice": 4455.36,
+      "rawPrice": 8.16,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Origin Spark",
+      "slug": "Origin_Spark",
+      "economyCategory": "fragments",
+      "economyLabel": "Fragments",
+      "divinePrice": 7.86,
+      "exaltedPrice": 4291.56,
+      "rawPrice": 7.86,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Victorious Fate",
+      "slug": "Victorious_Fate",
+      "economyCategory": "fragments",
+      "economyLabel": "Fragments",
+      "divinePrice": 5.45,
+      "exaltedPrice": 2975.7,
+      "rawPrice": 5.45,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Cowardly Fate",
+      "slug": "Cowardly_Fate",
+      "economyCategory": "fragments",
+      "economyLabel": "Fragments",
+      "divinePrice": 5.37,
+      "exaltedPrice": 2932.02,
+      "rawPrice": 5.37,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Deadly Fate",
+      "slug": "Deadly_Fate",
+      "economyCategory": "fragments",
+      "economyLabel": "Fragments",
+      "divinePrice": 5.15,
+      "exaltedPrice": 2811.9,
+      "rawPrice": 5.15,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Faded Crisis Fragment",
+      "slug": "Faded_Crisis_Fragment",
+      "economyCategory": "fragments",
+      "economyLabel": "Fragments",
+      "divinePrice": 4.81,
+      "exaltedPrice": 2626.26,
+      "rawPrice": 4.81,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Ancient Crisis Fragment",
+      "slug": "Ancient_Crisis_Fragment",
+      "economyCategory": "fragments",
+      "economyLabel": "Fragments",
+      "divinePrice": 3.67,
+      "exaltedPrice": 2003.82,
+      "rawPrice": 3.67,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Weathered Crisis Fragment",
+      "slug": "Weathered_Crisis_Fragment",
+      "economyCategory": "fragments",
+      "economyLabel": "Fragments",
+      "divinePrice": 1.21,
+      "exaltedPrice": 660.66,
+      "rawPrice": 1.21,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Call of the Shadows",
+      "slug": "Call_of_the_Shadows",
+      "economyCategory": "fragments",
+      "economyLabel": "Fragments",
+      "divinePrice": 0.490196,
+      "exaltedPrice": 267.65,
+      "rawPrice": 0.490196,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Twilight Reliquary Key",
+      "slug": "Twilight_Reliquary_Key",
+      "economyCategory": "fragments",
+      "economyLabel": "Fragments",
+      "divinePrice": 0.161812,
+      "exaltedPrice": 88.35,
+      "rawPrice": 0.161812,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Omen of Sinistral Erasure",
+      "slug": "Omen_of_Sinistral_Erasure",
+      "economyCategory": "ritual",
+      "economyLabel": "Ritual",
+      "divinePrice": 33.9,
+      "exaltedPrice": 18509.4,
+      "rawPrice": 33.9,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Omen of Sinistral Annulment",
+      "slug": "Omen_of_Sinistral_Annulment",
+      "economyCategory": "ritual",
+      "economyLabel": "Ritual",
+      "divinePrice": 30.5,
+      "exaltedPrice": 16653,
+      "rawPrice": 30.5,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Omen of Dextral Erasure",
+      "slug": "Omen_of_Dextral_Erasure",
+      "economyCategory": "ritual",
+      "economyLabel": "Ritual",
+      "divinePrice": 30.3,
+      "exaltedPrice": 16543.8,
+      "rawPrice": 30.3,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Omen of Whittling",
+      "slug": "Omen_of_Whittling",
+      "economyCategory": "ritual",
+      "economyLabel": "Ritual",
+      "divinePrice": 15.1,
+      "exaltedPrice": 8244.6,
+      "rawPrice": 15.1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Omen of Dextral Annulment",
+      "slug": "Omen_of_Dextral_Annulment",
+      "economyCategory": "ritual",
+      "economyLabel": "Ritual",
+      "divinePrice": 13.7,
+      "exaltedPrice": 7480.2,
+      "rawPrice": 13.7,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Omen of Chance",
+      "slug": "Omen_of_Chance",
+      "economyCategory": "ritual",
+      "economyLabel": "Ritual",
+      "divinePrice": 11.2,
+      "exaltedPrice": 6115.2,
+      "rawPrice": 11.2,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Omen of the Hunt",
+      "slug": "Omen_of_the_Hunt",
+      "economyCategory": "ritual",
+      "economyLabel": "Ritual",
+      "divinePrice": 6.38,
+      "exaltedPrice": 3483.48,
+      "rawPrice": 6.38,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Head of the King",
+      "slug": "Head_of_the_King",
+      "economyCategory": "ritual",
+      "economyLabel": "Ritual",
+      "divinePrice": 3.55,
+      "exaltedPrice": 1938.3,
+      "rawPrice": 3.55,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Omen of Sanctification",
+      "slug": "Omen_of_Sanctification",
+      "economyCategory": "ritual",
+      "economyLabel": "Ritual",
+      "divinePrice": 2.23,
+      "exaltedPrice": 1217.58,
+      "rawPrice": 2.23,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Omen of Secret Compartments",
+      "slug": "Omen_of_Secret_Compartments",
+      "economyCategory": "ritual",
+      "economyLabel": "Ritual",
+      "divinePrice": 2.18,
+      "exaltedPrice": 1190.28,
+      "rawPrice": 2.18,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Omen of Reinforcements",
+      "slug": "Omen_of_Reinforcements",
+      "economyCategory": "ritual",
+      "economyLabel": "Ritual",
+      "divinePrice": 1.5,
+      "exaltedPrice": 819,
+      "rawPrice": 1.5,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Omen of Answered Prayers",
+      "slug": "Omen_of_Answered_Prayers",
+      "economyCategory": "ritual",
+      "economyLabel": "Ritual",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Omen of Dextral Crystallisation",
+      "slug": "Omen_of_Dextral_Crystallisation",
+      "economyCategory": "ritual",
+      "economyLabel": "Ritual",
+      "divinePrice": 0.609756,
+      "exaltedPrice": 332.93,
+      "rawPrice": 0.609756,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Omen of the Blessed",
+      "slug": "Omen_of_the_Blessed",
+      "economyCategory": "ritual",
+      "economyLabel": "Ritual",
+      "divinePrice": 0.947658,
+      "exaltedPrice": 517.42,
+      "rawPrice": 6.88,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Omen of Sinistral Crystallisation",
+      "slug": "Omen_of_Sinistral_Crystallisation",
+      "economyCategory": "ritual",
+      "economyLabel": "Ritual",
+      "divinePrice": 0.502513,
+      "exaltedPrice": 274.37,
+      "rawPrice": 0.502513,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Omen of Bartering",
+      "slug": "Omen_of_Bartering",
+      "economyCategory": "ritual",
+      "economyLabel": "Ritual",
+      "divinePrice": 0.310559,
+      "exaltedPrice": 169.57,
+      "rawPrice": 0.310559,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "An Audience with the King",
+      "slug": "An_Audience_with_the_King",
+      "economyCategory": "ritual",
+      "economyLabel": "Ritual",
+      "divinePrice": 0.308642,
+      "exaltedPrice": 168.52,
+      "rawPrice": 0.308642,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Omen of Sinistral Exaltation",
+      "slug": "Omen_of_Sinistral_Exaltation",
+      "economyCategory": "ritual",
+      "economyLabel": "Ritual",
+      "divinePrice": 0.208768,
+      "exaltedPrice": 113.99,
+      "rawPrice": 0.208768,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Omen of Chaotic Quantity",
+      "slug": "Omen_of_Chaotic_Quantity",
+      "economyCategory": "ritual",
+      "economyLabel": "Ritual",
+      "divinePrice": 0.199601,
+      "exaltedPrice": 108.98,
+      "rawPrice": 0.199601,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Omen of Amelioration",
+      "slug": "Omen_of_Amelioration",
+      "economyCategory": "ritual",
+      "economyLabel": "Ritual",
+      "divinePrice": 0.182149,
+      "exaltedPrice": 99.45,
+      "rawPrice": 0.182149,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Omen of Chaotic Effectiveness",
+      "slug": "Omen_of_Chaotic_Effectiveness",
+      "economyCategory": "ritual",
+      "economyLabel": "Ritual",
+      "divinePrice": 0.17762,
+      "exaltedPrice": 96.98,
+      "rawPrice": 0.17762,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Omen of Chaotic Monsters",
+      "slug": "Omen_of_Chaotic_Monsters",
+      "economyCategory": "ritual",
+      "economyLabel": "Ritual",
+      "divinePrice": 0.165563,
+      "exaltedPrice": 90.4,
+      "rawPrice": 0.165563,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Omen of Chaotic Rarity",
+      "slug": "Omen_of_Chaotic_Rarity",
+      "economyCategory": "ritual",
+      "economyLabel": "Ritual",
+      "divinePrice": 0.15456,
+      "exaltedPrice": 84.39,
+      "rawPrice": 0.15456,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Omen of Resurgence",
+      "slug": "Omen_of_Resurgence",
+      "economyCategory": "ritual",
+      "economyLabel": "Ritual",
+      "divinePrice": 0.080645,
+      "exaltedPrice": 44.03,
+      "rawPrice": 0.080645,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Omen of Catalysing Exaltation",
+      "slug": "Omen_of_Catalysing_Exaltation",
+      "economyCategory": "ritual",
+      "economyLabel": "Ritual",
+      "divinePrice": 0.052632,
+      "exaltedPrice": 28.74,
+      "rawPrice": 0.052632,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Omen of Dextral Exaltation",
+      "slug": "Omen_of_Dextral_Exaltation",
+      "economyCategory": "ritual",
+      "economyLabel": "Ritual",
+      "divinePrice": 0.022527,
+      "exaltedPrice": 12.3,
+      "rawPrice": 12.3,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Omen of Gambling",
+      "slug": "Omen_of_Gambling",
+      "economyCategory": "ritual",
+      "economyLabel": "Ritual",
+      "divinePrice": 0.027548,
+      "exaltedPrice": 15.04,
+      "rawPrice": 0.2,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Omen of Greater Exaltation",
+      "slug": "Omen_of_Greater_Exaltation",
+      "economyCategory": "ritual",
+      "economyLabel": "Ritual",
+      "divinePrice": 0.015366,
+      "exaltedPrice": 8.39,
+      "rawPrice": 8.39,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Omen of the Ancients",
+      "slug": "Omen_of_the_Ancients",
+      "economyCategory": "ritual",
+      "economyLabel": "Ritual",
+      "divinePrice": 0.011795,
+      "exaltedPrice": 6.44,
+      "rawPrice": 6.44,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Omen of Refreshment",
+      "slug": "Omen_of_Refreshment",
+      "economyCategory": "ritual",
+      "economyLabel": "Ritual",
+      "divinePrice": 0.001059,
+      "exaltedPrice": 0.58,
+      "rawPrice": 0.578035,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Perfect Essence of Battle",
+      "slug": "Perfect_Essence_of_Battle",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 3.22,
+      "exaltedPrice": 1758.12,
+      "rawPrice": 3.22,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Lesser Essence of Ice",
+      "slug": "Lesser_Essence_of_Ice",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Lesser Essence of Ruin",
+      "slug": "Lesser_Essence_of_Ruin",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Lesser Essence of the Infinite",
+      "slug": "Lesser_Essence_of_the_Infinite",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Essence of Hysteria",
+      "slug": "Essence_of_Hysteria",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Perfect Essence of Electricity",
+      "slug": "Perfect_Essence_of_Electricity",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.680272,
+      "exaltedPrice": 371.43,
+      "rawPrice": 0.680272,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Essence of Horror",
+      "slug": "Essence_of_Horror",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.5,
+      "exaltedPrice": 273,
+      "rawPrice": 0.5,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Perfect Essence of Ruin",
+      "slug": "Perfect_Essence_of_Ruin",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.688705,
+      "exaltedPrice": 376.03,
+      "rawPrice": 5,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Lesser Essence of the Body",
+      "slug": "Lesser_Essence_of_the_Body",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.550964,
+      "exaltedPrice": 300.83,
+      "rawPrice": 4,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Essence of the Abyss",
+      "slug": "Essence_of_the_Abyss",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.350877,
+      "exaltedPrice": 191.58,
+      "rawPrice": 0.350877,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Perfect Essence of Thawing",
+      "slug": "Perfect_Essence_of_Thawing",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.333333,
+      "exaltedPrice": 182,
+      "rawPrice": 0.333333,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Essence of Delirium",
+      "slug": "Essence_of_Delirium",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.30303,
+      "exaltedPrice": 165.45,
+      "rawPrice": 0.30303,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Perfect Essence of the Infinite",
+      "slug": "Perfect_Essence_of_the_Infinite",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.413223,
+      "exaltedPrice": 225.62,
+      "rawPrice": 3,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Perfect Essence of Haste",
+      "slug": "Perfect_Essence_of_Haste",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.25,
+      "exaltedPrice": 136.5,
+      "rawPrice": 0.25,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Perfect Essence of Abrasion",
+      "slug": "Perfect_Essence_of_Abrasion",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.2,
+      "exaltedPrice": 109.2,
+      "rawPrice": 0.2,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Greater Essence of Opulence",
+      "slug": "Greater_Essence_of_Opulence",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.18315,
+      "exaltedPrice": 100,
+      "rawPrice": 0.18315,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Essence of the Breach",
+      "slug": "Essence_of_the_Breach",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.199725,
+      "exaltedPrice": 109.05,
+      "rawPrice": 1.45,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Essence of Insanity",
+      "slug": "Essence_of_Insanity",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.108059,
+      "exaltedPrice": 59,
+      "rawPrice": 59,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Greater Essence of Haste",
+      "slug": "Greater_Essence_of_Haste",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.1,
+      "exaltedPrice": 54.6,
+      "rawPrice": 0.1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Perfect Essence of the Mind",
+      "slug": "Perfect_Essence_of_the_Mind",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.090909,
+      "exaltedPrice": 49.64,
+      "rawPrice": 0.090909,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Perfect Essence of Insulation",
+      "slug": "Perfect_Essence_of_Insulation",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.137741,
+      "exaltedPrice": 75.21,
+      "rawPrice": 1,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Perfect Essence of Enhancement",
+      "slug": "Perfect_Essence_of_Enhancement",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.075188,
+      "exaltedPrice": 41.05,
+      "rawPrice": 0.075188,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Perfect Essence of Opulence",
+      "slug": "Perfect_Essence_of_Opulence",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.064103,
+      "exaltedPrice": 35,
+      "rawPrice": 35,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Essence of the Body",
+      "slug": "Essence_of_the_Body",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.045788,
+      "exaltedPrice": 25,
+      "rawPrice": 25,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Greater Essence of Command",
+      "slug": "Greater_Essence_of_Command",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.046337,
+      "exaltedPrice": 25.3,
+      "rawPrice": 25.3,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Perfect Essence of Ice",
+      "slug": "Perfect_Essence_of_Ice",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.045788,
+      "exaltedPrice": 25,
+      "rawPrice": 25,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Perfect Essence of Flames",
+      "slug": "Perfect_Essence_of_Flames",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.027473,
+      "exaltedPrice": 15,
+      "rawPrice": 15,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Greater Essence of Abrasion",
+      "slug": "Greater_Essence_of_Abrasion",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.025458,
+      "exaltedPrice": 13.9,
+      "rawPrice": 13.9,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Greater Essence of Insulation",
+      "slug": "Greater_Essence_of_Insulation",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.016484,
+      "exaltedPrice": 9,
+      "rawPrice": 9,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Essence of Abrasion",
+      "slug": "Essence_of_Abrasion",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.014652,
+      "exaltedPrice": 8,
+      "rawPrice": 8,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Essence of Opulence",
+      "slug": "Essence_of_Opulence",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.014652,
+      "exaltedPrice": 8,
+      "rawPrice": 8,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Greater Essence of Alacrity",
+      "slug": "Greater_Essence_of_Alacrity",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.014652,
+      "exaltedPrice": 8,
+      "rawPrice": 8,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Perfect Essence of Sorcery",
+      "slug": "Perfect_Essence_of_Sorcery",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.019677,
+      "exaltedPrice": 10.74,
+      "rawPrice": 0.142857,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Perfect Essence of Seeking",
+      "slug": "Perfect_Essence_of_Seeking",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.013077,
+      "exaltedPrice": 7.14,
+      "rawPrice": 7.14,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Greater Essence of Seeking",
+      "slug": "Greater_Essence_of_Seeking",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.009744,
+      "exaltedPrice": 5.32,
+      "rawPrice": 5.32,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Greater Essence of Electricity",
+      "slug": "Greater_Essence_of_Electricity",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.007326,
+      "exaltedPrice": 4,
+      "rawPrice": 4,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Essence of Enhancement",
+      "slug": "Essence_of_Enhancement",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.005495,
+      "exaltedPrice": 3,
+      "rawPrice": 3,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Greater Essence of Enhancement",
+      "slug": "Greater_Essence_of_Enhancement",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.005568,
+      "exaltedPrice": 3.04,
+      "rawPrice": 3.04,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Greater Essence of Grounding",
+      "slug": "Greater_Essence_of_Grounding",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.006117,
+      "exaltedPrice": 3.34,
+      "rawPrice": 3.34,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Greater Essence of Battle",
+      "slug": "Greater_Essence_of_Battle",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.005495,
+      "exaltedPrice": 3,
+      "rawPrice": 3,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Lesser Essence of Opulence",
+      "slug": "Lesser_Essence_of_Opulence",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.001832,
+      "exaltedPrice": 1,
+      "rawPrice": 1,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Essence of Insulation",
+      "slug": "Essence_of_Insulation",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.001221,
+      "exaltedPrice": 0.67,
+      "rawPrice": 0.666667,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Essence of Sorcery",
+      "slug": "Essence_of_Sorcery",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.001832,
+      "exaltedPrice": 1,
+      "rawPrice": 1,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Greater Essence of the Body",
+      "slug": "Greater_Essence_of_the_Body",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.001832,
+      "exaltedPrice": 1,
+      "rawPrice": 1,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Greater Essence of the Infinite",
+      "slug": "Greater_Essence_of_the_Infinite",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.001832,
+      "exaltedPrice": 1,
+      "rawPrice": 1,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Greater Essence of Flames",
+      "slug": "Greater_Essence_of_Flames",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.000611,
+      "exaltedPrice": 0.33,
+      "rawPrice": 0.333333,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Greater Essence of Ice",
+      "slug": "Greater_Essence_of_Ice",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.000611,
+      "exaltedPrice": 0.33,
+      "rawPrice": 0.333333,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Greater Essence of Thawing",
+      "slug": "Greater_Essence_of_Thawing",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.001832,
+      "exaltedPrice": 1,
+      "rawPrice": 1,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Greater Essence of Sorcery",
+      "slug": "Greater_Essence_of_Sorcery",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.001832,
+      "exaltedPrice": 1,
+      "rawPrice": 1,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Perfect Essence of the Body",
+      "slug": "Perfect_Essence_of_the_Body",
+      "economyCategory": "essences",
+      "economyLabel": "Essences",
+      "divinePrice": 0.002015,
+      "exaltedPrice": 1.1,
+      "rawPrice": 1.1,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Breachlord Sac",
+      "slug": "Breachlord_Sac",
+      "economyCategory": "breach",
+      "economyLabel": "Breach",
+      "divinePrice": 18,
+      "exaltedPrice": 9828,
+      "rawPrice": 18,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Refined Sibilant Catalyst",
+      "slug": "Refined_Sibilant_Catalyst",
+      "economyCategory": "breach",
+      "economyLabel": "Breach",
+      "divinePrice": 16.6,
+      "exaltedPrice": 9063.6,
+      "rawPrice": 16.6,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Refined Reaver Catalyst",
+      "slug": "Refined_Reaver_Catalyst",
+      "economyCategory": "breach",
+      "economyLabel": "Breach",
+      "divinePrice": 8.76,
+      "exaltedPrice": 4782.96,
+      "rawPrice": 8.76,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Breachstone",
+      "slug": "Breachstone",
+      "economyCategory": "breach",
+      "economyLabel": "Breach",
+      "divinePrice": 1.24,
+      "exaltedPrice": 677.04,
+      "rawPrice": 1.24,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Refined Necrotic Catalyst",
+      "slug": "Refined_Necrotic_Catalyst",
+      "economyCategory": "breach",
+      "economyLabel": "Breach",
+      "divinePrice": 1.05,
+      "exaltedPrice": 573.3,
+      "rawPrice": 1.05,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Refined Carapace Catalyst",
+      "slug": "Refined_Carapace_Catalyst",
+      "economyCategory": "breach",
+      "economyLabel": "Breach",
+      "divinePrice": 0.518135,
+      "exaltedPrice": 282.9,
+      "rawPrice": 0.518135,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Refined Esh's Catalyst",
+      "slug": "Refined_Eshs_Catalyst",
+      "economyCategory": "breach",
+      "economyLabel": "Breach",
+      "divinePrice": 0.409836,
+      "exaltedPrice": 223.77,
+      "rawPrice": 0.409836,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Reaver Catalyst",
+      "slug": "Reaver_Catalyst",
+      "economyCategory": "breach",
+      "economyLabel": "Breach",
+      "divinePrice": 0.37594,
+      "exaltedPrice": 205.26,
+      "rawPrice": 0.37594,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Refined Tul's Catalyst",
+      "slug": "Refined_Tuls_Catalyst",
+      "economyCategory": "breach",
+      "economyLabel": "Breach",
+      "divinePrice": 0.359712,
+      "exaltedPrice": 196.4,
+      "rawPrice": 0.359712,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Refined Xoph's Catalyst",
+      "slug": "Refined_Xophs_Catalyst",
+      "economyCategory": "breach",
+      "economyLabel": "Breach",
+      "divinePrice": 0.330033,
+      "exaltedPrice": 180.2,
+      "rawPrice": 0.330033,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Refined Skittering Catalyst",
+      "slug": "Refined_Skittering_Catalyst",
+      "economyCategory": "breach",
+      "economyLabel": "Breach",
+      "divinePrice": 0.314465,
+      "exaltedPrice": 171.7,
+      "rawPrice": 0.314465,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Sibilant Catalyst",
+      "slug": "Sibilant_Catalyst",
+      "economyCategory": "breach",
+      "economyLabel": "Breach",
+      "divinePrice": 0.260417,
+      "exaltedPrice": 142.19,
+      "rawPrice": 0.260417,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Refined Uul-Netol's Catalyst",
+      "slug": "Refined_Uul-Netols_Catalyst",
+      "economyCategory": "breach",
+      "economyLabel": "Breach",
+      "divinePrice": 0.258398,
+      "exaltedPrice": 141.09,
+      "rawPrice": 0.258398,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Xoph's Catalyst",
+      "slug": "Xophs_Catalyst",
+      "economyCategory": "breach",
+      "economyLabel": "Breach",
+      "divinePrice": 0.255754,
+      "exaltedPrice": 139.64,
+      "rawPrice": 0.255754,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Refined Flesh Catalyst",
+      "slug": "Refined_Flesh_Catalyst",
+      "economyCategory": "breach",
+      "economyLabel": "Breach",
+      "divinePrice": 0.195313,
+      "exaltedPrice": 106.64,
+      "rawPrice": 0.195313,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Tul's Catalyst",
+      "slug": "Tuls_Catalyst",
+      "economyCategory": "breach",
+      "economyLabel": "Breach",
+      "divinePrice": 0.15083,
+      "exaltedPrice": 82.35,
+      "rawPrice": 0.15083,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Chayula's Catalyst",
+      "slug": "Chayulas_Catalyst",
+      "economyCategory": "breach",
+      "economyLabel": "Breach",
+      "divinePrice": 0.15083,
+      "exaltedPrice": 82.35,
+      "rawPrice": 0.15083,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Esh's Catalyst",
+      "slug": "Eshs_Catalyst",
+      "economyCategory": "breach",
+      "economyLabel": "Breach",
+      "divinePrice": 0.141243,
+      "exaltedPrice": 77.12,
+      "rawPrice": 0.141243,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Refined Adaptive Catalyst",
+      "slug": "Refined_Adaptive_Catalyst",
+      "economyCategory": "breach",
+      "economyLabel": "Breach",
+      "divinePrice": 0.118483,
+      "exaltedPrice": 64.69,
+      "rawPrice": 0.118483,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Adaptive Catalyst",
+      "slug": "Adaptive_Catalyst",
+      "economyCategory": "breach",
+      "economyLabel": "Breach",
+      "divinePrice": 0.102987,
+      "exaltedPrice": 56.23,
+      "rawPrice": 0.102987,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Refined Chayula's Catalyst",
+      "slug": "Refined_Chayulas_Catalyst",
+      "economyCategory": "breach",
+      "economyLabel": "Breach",
+      "divinePrice": 0.137741,
+      "exaltedPrice": 75.21,
+      "rawPrice": 1,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Skittering Catalyst",
+      "slug": "Skittering_Catalyst",
+      "economyCategory": "breach",
+      "economyLabel": "Breach",
+      "divinePrice": 0.066667,
+      "exaltedPrice": 36.4,
+      "rawPrice": 0.066667,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Flesh Catalyst",
+      "slug": "Flesh_Catalyst",
+      "economyCategory": "breach",
+      "economyLabel": "Breach",
+      "divinePrice": 0.048544,
+      "exaltedPrice": 26.5,
+      "rawPrice": 0.048544,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Refined Neural Catalyst",
+      "slug": "Refined_Neural_Catalyst",
+      "economyCategory": "breach",
+      "economyLabel": "Breach",
+      "divinePrice": 0.044689,
+      "exaltedPrice": 24.4,
+      "rawPrice": 24.4,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Uul-Netol's Catalyst",
+      "slug": "Uul-Netols_Catalyst",
+      "economyCategory": "breach",
+      "economyLabel": "Breach",
+      "divinePrice": 0.033333,
+      "exaltedPrice": 18.2,
+      "rawPrice": 0.033333,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Neural Catalyst",
+      "slug": "Neural_Catalyst",
+      "economyCategory": "breach",
+      "economyLabel": "Breach",
+      "divinePrice": 0.024096,
+      "exaltedPrice": 13.16,
+      "rawPrice": 0.024096,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Necrotic Catalyst",
+      "slug": "Necrotic_Catalyst",
+      "economyCategory": "breach",
+      "economyLabel": "Breach",
+      "divinePrice": 0.017015,
+      "exaltedPrice": 9.29,
+      "rawPrice": 9.29,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Breach Splinter",
+      "slug": "Breach_Splinter",
+      "economyCategory": "breach",
+      "economyLabel": "Breach",
+      "divinePrice": 0.000168,
+      "exaltedPrice": 0.09,
+      "rawPrice": 0.091743,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Carapace Catalyst",
+      "slug": "Carapace_Catalyst",
+      "economyCategory": "breach",
+      "economyLabel": "Breach",
+      "divinePrice": 0.001621,
+      "exaltedPrice": 0.88,
+      "rawPrice": 0.884956,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Raven-Touched Shard",
+      "slug": "Raven-Touched_Shard",
+      "economyCategory": "delirium",
+      "economyLabel": "Delirium",
+      "divinePrice": 117,
+      "exaltedPrice": 63882,
+      "rawPrice": 117,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Potent Liquid Ferocity",
+      "slug": "Potent_Liquid_Ferocity",
+      "economyCategory": "delirium",
+      "economyLabel": "Delirium",
+      "divinePrice": 8.63,
+      "exaltedPrice": 4711.98,
+      "rawPrice": 8.63,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Ancient Potent Liquid Contempt",
+      "slug": "Ancient_Potent_Liquid_Contempt",
+      "economyCategory": "delirium",
+      "economyLabel": "Delirium",
+      "divinePrice": 8.1,
+      "exaltedPrice": 4422.6,
+      "rawPrice": 8.1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Potent Liquid Contempt",
+      "slug": "Potent_Liquid_Contempt",
+      "economyCategory": "delirium",
+      "economyLabel": "Delirium",
+      "divinePrice": 4.67,
+      "exaltedPrice": 2549.82,
+      "rawPrice": 4.67,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Simulacrum",
+      "slug": "Simulacrum",
+      "economyCategory": "delirium",
+      "economyLabel": "Delirium",
+      "divinePrice": 3.34,
+      "exaltedPrice": 1823.64,
+      "rawPrice": 3.34,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Concentrated Liquid Isolation",
+      "slug": "Concentrated_Liquid_Isolation",
+      "economyCategory": "delirium",
+      "economyLabel": "Delirium",
+      "divinePrice": 1.8,
+      "exaltedPrice": 982.8,
+      "rawPrice": 1.8,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Ancient Concentrated Liquid Isolation",
+      "slug": "Ancient_Concentrated_Liquid_Isolation",
+      "economyCategory": "delirium",
+      "economyLabel": "Delirium",
+      "divinePrice": 0.555556,
+      "exaltedPrice": 303.33,
+      "rawPrice": 0.555556,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Concentrated Liquid Suffering",
+      "slug": "Concentrated_Liquid_Suffering",
+      "economyCategory": "delirium",
+      "economyLabel": "Delirium",
+      "divinePrice": 0.436681,
+      "exaltedPrice": 238.43,
+      "rawPrice": 0.436681,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Ancient Potent Liquid Ferocity",
+      "slug": "Ancient_Potent_Liquid_Ferocity",
+      "economyCategory": "delirium",
+      "economyLabel": "Delirium",
+      "divinePrice": 0.333333,
+      "exaltedPrice": 182,
+      "rawPrice": 0.333333,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Concentrated Liquid Fear",
+      "slug": "Concentrated_Liquid_Fear",
+      "economyCategory": "delirium",
+      "economyLabel": "Delirium",
+      "divinePrice": 0.224215,
+      "exaltedPrice": 122.42,
+      "rawPrice": 0.224215,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Potent Liquid Melancholy",
+      "slug": "Potent_Liquid_Melancholy",
+      "economyCategory": "delirium",
+      "economyLabel": "Delirium",
+      "divinePrice": 0.1,
+      "exaltedPrice": 54.6,
+      "rawPrice": 0.1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Ancient Liquid Despair",
+      "slug": "Ancient_Liquid_Despair",
+      "economyCategory": "delirium",
+      "economyLabel": "Delirium",
+      "divinePrice": 0.07326,
+      "exaltedPrice": 40,
+      "rawPrice": 40,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Liquid Disgust",
+      "slug": "Liquid_Disgust",
+      "economyCategory": "delirium",
+      "economyLabel": "Delirium",
+      "divinePrice": 0.035348,
+      "exaltedPrice": 19.3,
+      "rawPrice": 19.3,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Liquid Despair",
+      "slug": "Liquid_Despair",
+      "economyCategory": "delirium",
+      "economyLabel": "Delirium",
+      "divinePrice": 0.036447,
+      "exaltedPrice": 19.9,
+      "rawPrice": 19.9,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Ancient Concentrated Liquid Fear",
+      "slug": "Ancient_Concentrated_Liquid_Fear",
+      "economyCategory": "delirium",
+      "economyLabel": "Delirium",
+      "divinePrice": 0.03663,
+      "exaltedPrice": 20,
+      "rawPrice": 20,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Ancient Concentrated Liquid Suffering",
+      "slug": "Ancient_Concentrated_Liquid_Suffering",
+      "economyCategory": "delirium",
+      "economyLabel": "Delirium",
+      "divinePrice": 0.034432,
+      "exaltedPrice": 18.8,
+      "rawPrice": 18.8,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Liquid Paranoia",
+      "slug": "Liquid_Paranoia",
+      "economyCategory": "delirium",
+      "economyLabel": "Delirium",
+      "divinePrice": 0.018864,
+      "exaltedPrice": 10.3,
+      "rawPrice": 10.3,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Simulacrum Splinter",
+      "slug": "Simulacrum_Splinter",
+      "economyCategory": "delirium",
+      "economyLabel": "Delirium",
+      "divinePrice": 0.016667,
+      "exaltedPrice": 9.1,
+      "rawPrice": 0.016667,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Liquid Envy",
+      "slug": "Liquid_Envy",
+      "economyCategory": "delirium",
+      "economyLabel": "Delirium",
+      "divinePrice": 0.012656,
+      "exaltedPrice": 6.91,
+      "rawPrice": 6.91,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Ancient Liquid Paranoia",
+      "slug": "Ancient_Liquid_Paranoia",
+      "economyCategory": "delirium",
+      "economyLabel": "Delirium",
+      "divinePrice": 0.004579,
+      "exaltedPrice": 2.5,
+      "rawPrice": 2.5,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Ancient Potent Liquid Melancholy",
+      "slug": "Ancient_Potent_Liquid_Melancholy",
+      "economyCategory": "delirium",
+      "economyLabel": "Delirium",
+      "divinePrice": 0.005495,
+      "exaltedPrice": 3,
+      "rawPrice": 3,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Ancient Liquid Envy",
+      "slug": "Ancient_Liquid_Envy",
+      "economyCategory": "delirium",
+      "economyLabel": "Delirium",
+      "divinePrice": 0.003663,
+      "exaltedPrice": 2,
+      "rawPrice": 2,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Ancient Liquid Disgust",
+      "slug": "Ancient_Liquid_Disgust",
+      "economyCategory": "delirium",
+      "economyLabel": "Delirium",
+      "divinePrice": 0.003663,
+      "exaltedPrice": 2,
+      "rawPrice": 2,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Diluted Liquid Ire",
+      "slug": "Diluted_Liquid_Ire",
+      "economyCategory": "delirium",
+      "economyLabel": "Delirium",
+      "divinePrice": 0.000266,
+      "exaltedPrice": 0.15,
+      "rawPrice": 0.145349,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Diluted Liquid Guilt",
+      "slug": "Diluted_Liquid_Guilt",
+      "economyCategory": "delirium",
+      "economyLabel": "Delirium",
+      "divinePrice": 0.000458,
+      "exaltedPrice": 0.25,
+      "rawPrice": 0.25,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Diluted Liquid Greed",
+      "slug": "Diluted_Liquid_Greed",
+      "economyCategory": "delirium",
+      "economyLabel": "Delirium",
+      "divinePrice": 0.001367,
+      "exaltedPrice": 0.75,
+      "rawPrice": 0.746269,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Ancient Diluted Liquid Greed",
+      "slug": "Ancient_Diluted_Liquid_Greed",
+      "economyCategory": "delirium",
+      "economyLabel": "Delirium",
+      "divinePrice": 0.001832,
+      "exaltedPrice": 1,
+      "rawPrice": 1,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Perfect Flux",
+      "slug": "Perfect_Flux",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 135,
+      "exaltedPrice": 73710,
+      "rawPrice": 135,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Aldur's Saga",
+      "slug": "Aldurs_Saga",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 78.7,
+      "exaltedPrice": 42970.2,
+      "rawPrice": 78.7,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Celestial Alloy",
+      "slug": "Celestial_Alloy",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 22.7,
+      "exaltedPrice": 12394.2,
+      "rawPrice": 22.7,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Adaptive Alloy",
+      "slug": "Adaptive_Alloy",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 7.6,
+      "exaltedPrice": 4149.6,
+      "rawPrice": 7.6,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Thaumaturgic Flux (Level 20)",
+      "slug": "Thaumaturgic_Flux_%28Level_20%29",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 7.25,
+      "exaltedPrice": 3958.5,
+      "rawPrice": 7.25,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "The Runebinder's Alloy",
+      "slug": "The_Runebinders_Alloy",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 4.08,
+      "exaltedPrice": 2227.68,
+      "rawPrice": 4.08,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Protective Alloy",
+      "slug": "Protective_Alloy",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 3.51,
+      "exaltedPrice": 1916.46,
+      "rawPrice": 3.51,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Sovereign Alloy",
+      "slug": "Sovereign_Alloy",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 3.37,
+      "exaltedPrice": 1840.02,
+      "rawPrice": 3.37,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Runic Alloy",
+      "slug": "Runic_Alloy",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 2.1,
+      "exaltedPrice": 1146.6,
+      "rawPrice": 2.1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Expedition Logbook",
+      "slug": "Expedition_Logbook",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 1.41,
+      "exaltedPrice": 769.86,
+      "rawPrice": 1.41,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Thaumaturgic Flux (Level 15)",
+      "slug": "Thaumaturgic_Flux_%28Level_15%29",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Thaumaturgic Flux (Level 17)",
+      "slug": "Thaumaturgic_Flux_%28Level_17%29",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Vorana's Saga",
+      "slug": "Voranas_Saga",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "The Runefather's Alloy",
+      "slug": "The_Runefathers_Alloy",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Olroth's Crest of the Sun",
+      "slug": "Olroths_Crest_of_the_Sun",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 0.980392,
+      "exaltedPrice": 535.29,
+      "rawPrice": 0.980392,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Uhtred's Saga",
+      "slug": "Uhtreds_Saga",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 0.943396,
+      "exaltedPrice": 515.09,
+      "rawPrice": 0.943396,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Transcendent Alloy",
+      "slug": "Transcendent_Alloy",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 0.917431,
+      "exaltedPrice": 500.92,
+      "rawPrice": 0.917431,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Mystic Alloy",
+      "slug": "Mystic_Alloy",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 0.869565,
+      "exaltedPrice": 474.78,
+      "rawPrice": 0.869565,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Prismatic Alloy",
+      "slug": "Prismatic_Alloy",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 0.840336,
+      "exaltedPrice": 458.82,
+      "rawPrice": 0.840336,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Expansive Alloy",
+      "slug": "Expansive_Alloy",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 0.78125,
+      "exaltedPrice": 426.56,
+      "rawPrice": 0.78125,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Cyclonic Alloy",
+      "slug": "Cyclonic_Alloy",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 0.775194,
+      "exaltedPrice": 423.26,
+      "rawPrice": 0.775194,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Thaumaturgic Flux (Level 12)",
+      "slug": "Thaumaturgic_Flux_%28Level_12%29",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 0.666667,
+      "exaltedPrice": 364,
+      "rawPrice": 0.666667,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Olroth's Saga",
+      "slug": "Olroths_Saga",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 0.352113,
+      "exaltedPrice": 192.25,
+      "rawPrice": 0.352113,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Thaumaturgic Flux (Level 11)",
+      "slug": "Thaumaturgic_Flux_%28Level_11%29",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 0.252747,
+      "exaltedPrice": 138,
+      "rawPrice": 138,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Swift Alloy",
+      "slug": "Swift_Alloy",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 0.203252,
+      "exaltedPrice": 110.98,
+      "rawPrice": 0.203252,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Void Flux",
+      "slug": "Void_Flux",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 0.151282,
+      "exaltedPrice": 82.6,
+      "rawPrice": 82.6,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Thaumaturgic Flux (Level 16)",
+      "slug": "Thaumaturgic_Flux_%28Level_16%29",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 0.12326,
+      "exaltedPrice": 67.3,
+      "rawPrice": 67.3,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Thaumaturgic Flux (Level 13)",
+      "slug": "Thaumaturgic_Flux_%28Level_13%29",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 0.09652,
+      "exaltedPrice": 52.7,
+      "rawPrice": 52.7,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Blazing Flux",
+      "slug": "Blazing_Flux",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 0.091758,
+      "exaltedPrice": 50.1,
+      "rawPrice": 50.1,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Liquid Verisium",
+      "slug": "Liquid_Verisium",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 0.067568,
+      "exaltedPrice": 36.89,
+      "rawPrice": 0.067568,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Exceptional Verisium",
+      "slug": "Exceptional_Verisium",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 0.054945,
+      "exaltedPrice": 30,
+      "rawPrice": 0.054945,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Chilling Flux",
+      "slug": "Chilling_Flux",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 0.053114,
+      "exaltedPrice": 29,
+      "rawPrice": 29,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Uhtred's Crest of the Chalice",
+      "slug": "Uhtreds_Crest_of_the_Chalice",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 0.075682,
+      "exaltedPrice": 41.32,
+      "rawPrice": 0.549451,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Crackling Flux",
+      "slug": "Crackling_Flux",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 0.045055,
+      "exaltedPrice": 24.6,
+      "rawPrice": 24.6,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Thaumaturgic Flux (Level 19)",
+      "slug": "Thaumaturgic_Flux_%28Level_19%29",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 0.027106,
+      "exaltedPrice": 14.8,
+      "rawPrice": 14.8,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Thaumaturgic Flux (Level 18)",
+      "slug": "Thaumaturgic_Flux_%28Level_18%29",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 0.015751,
+      "exaltedPrice": 8.6,
+      "rawPrice": 8.6,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Medved's Saga",
+      "slug": "Medveds_Saga",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 0.004304,
+      "exaltedPrice": 2.35,
+      "rawPrice": 2.35,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Verisium",
+      "slug": "Verisium",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 0.000073,
+      "exaltedPrice": 0.04,
+      "rawPrice": 0.000073,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Medved's Crest of the Circle",
+      "slug": "Medveds_Crest_of_the_Circle",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 0.00029,
+      "exaltedPrice": 0.16,
+      "rawPrice": 0.158479,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Vorana's Crest of the Scythe",
+      "slug": "Voranas_Crest_of_the_Scythe",
+      "economyCategory": "expedition",
+      "economyLabel": "Expedition",
+      "divinePrice": 0.001832,
+      "exaltedPrice": 1,
+      "rawPrice": 1,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Aldur's Legacy",
+      "slug": "Aldurs_Legacy",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 593,
+      "exaltedPrice": 323778,
+      "rawPrice": 593,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Emergent Possibility",
+      "slug": "Emergent_Possibility",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 132,
+      "exaltedPrice": 72072,
+      "rawPrice": 132,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Emergent Instinct",
+      "slug": "Emergent_Instinct",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 37,
+      "exaltedPrice": 20202,
+      "rawPrice": 37,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Ward Rune",
+      "slug": "Ward_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 20,
+      "exaltedPrice": 10920,
+      "rawPrice": 20,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Emergent Vigour",
+      "slug": "Emergent_Vigour",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 16.3,
+      "exaltedPrice": 8899.8,
+      "rawPrice": 16.3,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Serle's Triumph",
+      "slug": "Serles_Triumph",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 12.6,
+      "exaltedPrice": 6879.6,
+      "rawPrice": 12.6,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Perfect Adept Rune",
+      "slug": "Perfect_Adept_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 10,
+      "exaltedPrice": 5460,
+      "rawPrice": 10,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Perfect Body Rune",
+      "slug": "Perfect_Body_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 7.89,
+      "exaltedPrice": 4307.94,
+      "rawPrice": 7.89,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Perfect Charging Rune",
+      "slug": "Perfect_Charging_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 7.33,
+      "exaltedPrice": 4002.18,
+      "rawPrice": 7.33,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Thane Grannell's Rune of Mastery",
+      "slug": "Thane_Grannells_Rune_of_Mastery",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 7.25,
+      "exaltedPrice": 3958.5,
+      "rawPrice": 7.25,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Perfect Rebirth Rune",
+      "slug": "Perfect_Rebirth_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 7,
+      "exaltedPrice": 3822,
+      "rawPrice": 7,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Perfect Inspiration Rune",
+      "slug": "Perfect_Inspiration_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 7,
+      "exaltedPrice": 3822,
+      "rawPrice": 7,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Perfect Mind Rune",
+      "slug": "Perfect_Mind_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 6.84,
+      "exaltedPrice": 3734.64,
+      "rawPrice": 6.84,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Astrid's Creativity",
+      "slug": "Astrids_Creativity",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 6.03,
+      "exaltedPrice": 3292.38,
+      "rawPrice": 6.03,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Perfect Robust Rune",
+      "slug": "Perfect_Robust_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 6,
+      "exaltedPrice": 3276,
+      "rawPrice": 6,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Greater Rune of Leadership",
+      "slug": "Greater_Rune_of_Leadership",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 5.91,
+      "exaltedPrice": 3226.86,
+      "rawPrice": 5.91,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Perfect Resolve Rune",
+      "slug": "Perfect_Resolve_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 5.67,
+      "exaltedPrice": 3095.82,
+      "rawPrice": 5.67,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Perfect Vision Rune",
+      "slug": "Perfect_Vision_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 5,
+      "exaltedPrice": 2730,
+      "rawPrice": 5,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Greater Rune of Tithing",
+      "slug": "Greater_Rune_of_Tithing",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 4.97,
+      "exaltedPrice": 2713.62,
+      "rawPrice": 4.97,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Perfect Glacial Rune",
+      "slug": "Perfect_Glacial_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 4.83,
+      "exaltedPrice": 2637.18,
+      "rawPrice": 4.83,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Perfect Storm Rune",
+      "slug": "Perfect_Storm_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 4.78,
+      "exaltedPrice": 2609.88,
+      "rawPrice": 4.78,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Greater Rune of Alacrity",
+      "slug": "Greater_Rune_of_Alacrity",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 4.67,
+      "exaltedPrice": 2549.82,
+      "rawPrice": 4.67,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Perfect Desert Rune",
+      "slug": "Perfect_Desert_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 4.6,
+      "exaltedPrice": 2511.6,
+      "rawPrice": 4.6,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Perfect Iron Rune",
+      "slug": "Perfect_Iron_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 4.15,
+      "exaltedPrice": 2265.9,
+      "rawPrice": 4.15,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Lesser Glacial Rune",
+      "slug": "Lesser_Glacial_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 3,
+      "exaltedPrice": 1638,
+      "rawPrice": 3,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Storm Rune",
+      "slug": "Storm_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 3,
+      "exaltedPrice": 1638,
+      "rawPrice": 3,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Cadigan's Epiphany",
+      "slug": "Cadigans_Epiphany",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 2.87,
+      "exaltedPrice": 1567.02,
+      "rawPrice": 2.87,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Lesser Storm Rune",
+      "slug": "Lesser_Storm_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 2.25,
+      "exaltedPrice": 1228.5,
+      "rawPrice": 2.25,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Saqawal's Rune of the Sky",
+      "slug": "Saqawals_Rune_of_the_Sky",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 2.03,
+      "exaltedPrice": 1108.38,
+      "rawPrice": 2.03,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Rune of Reach",
+      "slug": "Rune_of_Reach",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 2,
+      "exaltedPrice": 1092,
+      "rawPrice": 2,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Rune of Foundations",
+      "slug": "Rune_of_Foundations",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 1.58,
+      "exaltedPrice": 862.68,
+      "rawPrice": 1.58,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Rune of Acrobatics",
+      "slug": "Rune_of_Acrobatics",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 1.5,
+      "exaltedPrice": 819,
+      "rawPrice": 1.5,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Greater Charging Rune",
+      "slug": "Greater_Charging_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 1.5,
+      "exaltedPrice": 819,
+      "rawPrice": 1.5,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Katla's Gloom",
+      "slug": "Katlas_Gloom",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 1.5,
+      "exaltedPrice": 819,
+      "rawPrice": 1.5,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Countess Seske's Rune of Archery",
+      "slug": "Countess_Seskes_Rune_of_Archery",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 1.29,
+      "exaltedPrice": 704.34,
+      "rawPrice": 1.29,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Masterwork Rune",
+      "slug": "Masterwork_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 1.29,
+      "exaltedPrice": 704.34,
+      "rawPrice": 1.29,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Greater Rune of Nobility",
+      "slug": "Greater_Rune_of_Nobility",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 1.652893,
+      "exaltedPrice": 902.48,
+      "rawPrice": 12,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Desert Rune",
+      "slug": "Desert_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Glacial Rune",
+      "slug": "Glacial_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Saqawal's Rune of Erosion",
+      "slug": "Saqawals_Rune_of_Erosion",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Fenumus' Rune of Draining",
+      "slug": "Fenumus_Rune_of_Draining",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Farrul's Rune of the Chase",
+      "slug": "Farruls_Rune_of_the_Chase",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Ancient Rune of Splinters",
+      "slug": "Ancient_Rune_of_Splinters",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Ancient Rune of the Titan",
+      "slug": "Ancient_Rune_of_the_Titan",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Ancient Rune of Shattering",
+      "slug": "Ancient_Rune_of_Shattering",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Rune of Culmination",
+      "slug": "Rune_of_Culmination",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Rune of Accumulation",
+      "slug": "Rune_of_Accumulation",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Rune of the Blossom",
+      "slug": "Rune_of_the_Blossom",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Greater Ward Rune",
+      "slug": "Greater_Ward_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Warding Rune of Disintegration",
+      "slug": "Warding_Rune_of_Disintegration",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Warding Rune of Equinox",
+      "slug": "Warding_Rune_of_Equinox",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Warding Rune of Hollowing",
+      "slug": "Warding_Rune_of_Hollowing",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Uhtred's Sidereus",
+      "slug": "Uhtreds_Sidereus",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Craiceann's Rune of Warding",
+      "slug": "Craiceanns_Rune_of_Warding",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.854701,
+      "exaltedPrice": 466.67,
+      "rawPrice": 0.854701,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Fenumus' Rune of Spinning",
+      "slug": "Fenumus_Rune_of_Spinning",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.854701,
+      "exaltedPrice": 466.67,
+      "rawPrice": 0.854701,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Warding Rune of Reinforcement",
+      "slug": "Warding_Rune_of_Reinforcement",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.735294,
+      "exaltedPrice": 401.47,
+      "rawPrice": 0.735294,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Kolr's Hunt",
+      "slug": "Kolrs_Hunt",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.636943,
+      "exaltedPrice": 347.77,
+      "rawPrice": 0.636943,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Thane Girt's Rune of Wildness",
+      "slug": "Thane_Girts_Rune_of_Wildness",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.598802,
+      "exaltedPrice": 326.95,
+      "rawPrice": 0.598802,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Rune of the Hunt",
+      "slug": "Rune_of_the_Hunt",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.895317,
+      "exaltedPrice": 488.84,
+      "rawPrice": 6.5,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Rune of Consistency",
+      "slug": "Rune_of_Consistency",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.549451,
+      "exaltedPrice": 300,
+      "rawPrice": 300,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Warding Rune of Annihilation",
+      "slug": "Warding_Rune_of_Annihilation",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.5,
+      "exaltedPrice": 273,
+      "rawPrice": 0.5,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Rune of Vitality",
+      "slug": "Rune_of_Vitality",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.688705,
+      "exaltedPrice": 376.03,
+      "rawPrice": 5,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Thrud's Might",
+      "slug": "Thruds_Might",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.444444,
+      "exaltedPrice": 242.67,
+      "rawPrice": 0.444444,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Medved's Tending",
+      "slug": "Medveds_Tending",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.65427,
+      "exaltedPrice": 357.23,
+      "rawPrice": 4.75,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Warding Rune of Heart",
+      "slug": "Warding_Rune_of_Heart",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.643251,
+      "exaltedPrice": 351.21,
+      "rawPrice": 4.67,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Vorana's Carnage",
+      "slug": "Voranas_Carnage",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.643251,
+      "exaltedPrice": 351.21,
+      "rawPrice": 4.67,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Robust Rune",
+      "slug": "Robust_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.3663,
+      "exaltedPrice": 200,
+      "rawPrice": 200,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Lesser Robust Rune",
+      "slug": "Lesser_Robust_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.550964,
+      "exaltedPrice": 300.83,
+      "rawPrice": 4,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Rune of Renown",
+      "slug": "Rune_of_Renown",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.550964,
+      "exaltedPrice": 300.83,
+      "rawPrice": 4,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Thane Myrk's Rune of Summer",
+      "slug": "Thane_Myrks_Rune_of_Summer",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.333333,
+      "exaltedPrice": 182,
+      "rawPrice": 0.333333,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Rune of Vital Flame",
+      "slug": "Rune_of_Vital_Flame",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.333333,
+      "exaltedPrice": 182,
+      "rawPrice": 0.333333,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Ancient Rune of Prowess",
+      "slug": "Ancient_Rune_of_Prowess",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.413223,
+      "exaltedPrice": 225.62,
+      "rawPrice": 3,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Greater Robust Rune",
+      "slug": "Greater_Robust_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.25,
+      "exaltedPrice": 136.5,
+      "rawPrice": 0.25,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Lesser Iron Rune",
+      "slug": "Lesser_Iron_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.217949,
+      "exaltedPrice": 119,
+      "rawPrice": 119,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Greater Adept Rune",
+      "slug": "Greater_Adept_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.214133,
+      "exaltedPrice": 116.92,
+      "rawPrice": 0.214133,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Passion of Aldur",
+      "slug": "Passion_of_Aldur",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.2,
+      "exaltedPrice": 109.2,
+      "rawPrice": 0.2,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Warding Rune of Obsession",
+      "slug": "Warding_Rune_of_Obsession",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.18315,
+      "exaltedPrice": 100,
+      "rawPrice": 100,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Ancient Rune of Detonation",
+      "slug": "Ancient_Rune_of_Detonation",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.177656,
+      "exaltedPrice": 97,
+      "rawPrice": 97,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Adept Rune",
+      "slug": "Adept_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.158974,
+      "exaltedPrice": 86.8,
+      "rawPrice": 86.8,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Courtesan Mannan's Rune of Cruelty",
+      "slug": "Courtesan_Mannans_Rune_of_Cruelty",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.153846,
+      "exaltedPrice": 84,
+      "rawPrice": 84,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Greater Iron Rune",
+      "slug": "Greater_Iron_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.22314,
+      "exaltedPrice": 121.83,
+      "rawPrice": 1.62,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Vision Rune",
+      "slug": "Vision_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.126374,
+      "exaltedPrice": 69,
+      "rawPrice": 69,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Betrayal of Aldur",
+      "slug": "Betrayal_of_Aldur",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.120879,
+      "exaltedPrice": 66,
+      "rawPrice": 66,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Farrul's Rune of Grace",
+      "slug": "Farruls_Rune_of_Grace",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.10989,
+      "exaltedPrice": 60,
+      "rawPrice": 60,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Warding Rune of Armature",
+      "slug": "Warding_Rune_of_Armature",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.108059,
+      "exaltedPrice": 59,
+      "rawPrice": 59,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "The Greatwolf's Rune of Willpower",
+      "slug": "The_Greatwolfs_Rune_of_Willpower",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.097619,
+      "exaltedPrice": 53.3,
+      "rawPrice": 53.3,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Ancient Rune of Witchcraft",
+      "slug": "Ancient_Rune_of_Witchcraft",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.137741,
+      "exaltedPrice": 75.21,
+      "rawPrice": 1,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Lesser Ward Rune",
+      "slug": "Lesser_Ward_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.088828,
+      "exaltedPrice": 48.5,
+      "rawPrice": 48.5,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Warding Rune of Courage",
+      "slug": "Warding_Rune_of_Courage",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.137741,
+      "exaltedPrice": 75.21,
+      "rawPrice": 1,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Ancient Rune of Decay",
+      "slug": "Ancient_Rune_of_Decay",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.082418,
+      "exaltedPrice": 45,
+      "rawPrice": 45,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "The Greatwolf's Rune of Claws",
+      "slug": "The_Greatwolfs_Rune_of_Claws",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.074359,
+      "exaltedPrice": 40.6,
+      "rawPrice": 40.6,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Ancient Rune of the Horde",
+      "slug": "Ancient_Rune_of_the_Horde",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.07326,
+      "exaltedPrice": 40,
+      "rawPrice": 40,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Craiceann's Rune of Recovery",
+      "slug": "Craiceanns_Rune_of_Recovery",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.067033,
+      "exaltedPrice": 36.6,
+      "rawPrice": 36.6,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Greater Mind Rune",
+      "slug": "Greater_Mind_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.063919,
+      "exaltedPrice": 34.9,
+      "rawPrice": 34.9,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Farrul's Rune of the Hunt",
+      "slug": "Farruls_Rune_of_the_Hunt",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.095654,
+      "exaltedPrice": 52.23,
+      "rawPrice": 0.694444,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Breath of Aldur",
+      "slug": "Breath_of_Aldur",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.054945,
+      "exaltedPrice": 30,
+      "rawPrice": 30,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Greater Stone Rune",
+      "slug": "Greater_Stone_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.068871,
+      "exaltedPrice": 37.6,
+      "rawPrice": 0.5,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Rune of the Prism",
+      "slug": "Rune_of_the_Prism",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.043223,
+      "exaltedPrice": 23.6,
+      "rawPrice": 23.6,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Warding Rune of Protection",
+      "slug": "Warding_Rune_of_Protection",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.043956,
+      "exaltedPrice": 24,
+      "rawPrice": 24,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Fenumus' Rune of Agony",
+      "slug": "Fenumus_Rune_of_Agony",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.041209,
+      "exaltedPrice": 22.5,
+      "rawPrice": 22.5,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Ancient Rune of Dueling",
+      "slug": "Ancient_Rune_of_Dueling",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.032967,
+      "exaltedPrice": 18,
+      "rawPrice": 18,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Saqawal's Rune of Memory",
+      "slug": "Saqawals_Rune_of_Memory",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.029304,
+      "exaltedPrice": 16,
+      "rawPrice": 16,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Emergent Protection",
+      "slug": "Emergent_Protection",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.02381,
+      "exaltedPrice": 13,
+      "rawPrice": 13,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Lesser Desert Rune",
+      "slug": "Lesser_Desert_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.018315,
+      "exaltedPrice": 10,
+      "rawPrice": 10,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Greater Storm Rune",
+      "slug": "Greater_Storm_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.017766,
+      "exaltedPrice": 9.7,
+      "rawPrice": 9.7,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Lesser Vision Rune",
+      "slug": "Lesser_Vision_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.018315,
+      "exaltedPrice": 10,
+      "rawPrice": 10,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Hedgewitch Assandra's Rune of Wisdom",
+      "slug": "Hedgewitch_Assandras_Rune_of_Wisdom",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.018315,
+      "exaltedPrice": 10,
+      "rawPrice": 10,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Warding Rune of Symbiosis",
+      "slug": "Warding_Rune_of_Symbiosis",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.018315,
+      "exaltedPrice": 10,
+      "rawPrice": 10,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Greater Body Rune",
+      "slug": "Greater_Body_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.013736,
+      "exaltedPrice": 7.5,
+      "rawPrice": 7.5,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Greater Desert Rune",
+      "slug": "Greater_Desert_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.00837,
+      "exaltedPrice": 4.57,
+      "rawPrice": 4.57,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Greater Resolve Rune",
+      "slug": "Greater_Resolve_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.008828,
+      "exaltedPrice": 4.82,
+      "rawPrice": 4.82,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Greater Glacial Rune",
+      "slug": "Greater_Glacial_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.005421,
+      "exaltedPrice": 2.96,
+      "rawPrice": 2.96,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Greater Rebirth Rune",
+      "slug": "Greater_Rebirth_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.005495,
+      "exaltedPrice": 3,
+      "rawPrice": 3,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Greater Inspiration Rune",
+      "slug": "Greater_Inspiration_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.003663,
+      "exaltedPrice": 2,
+      "rawPrice": 2,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Lesser Body Rune",
+      "slug": "Lesser_Body_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.001832,
+      "exaltedPrice": 1,
+      "rawPrice": 1,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Body Rune",
+      "slug": "Body_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.001832,
+      "exaltedPrice": 1,
+      "rawPrice": 1,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Greater Vision Rune",
+      "slug": "Greater_Vision_Rune",
+      "economyCategory": "runes",
+      "economyLabel": "Runes",
+      "divinePrice": 0.000366,
+      "exaltedPrice": 0.2,
+      "rawPrice": 0.2,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Xopec's Soul Core of Power",
+      "slug": "Xopecs_Soul_Core_of_Power",
+      "economyCategory": "soul_cores",
+      "economyLabel": "Soul Cores",
+      "divinePrice": 15.5,
+      "exaltedPrice": 8463,
+      "rawPrice": 15.5,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Quipolatl's Soul Core of Flow",
+      "slug": "Quipolatls_Soul_Core_of_Flow",
+      "economyCategory": "soul_cores",
+      "economyLabel": "Soul Cores",
+      "divinePrice": 8.29,
+      "exaltedPrice": 4526.34,
+      "rawPrice": 8.29,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Tzamoto's Soul Core of Ferocity",
+      "slug": "Tzamotos_Soul_Core_of_Ferocity",
+      "economyCategory": "soul_cores",
+      "economyLabel": "Soul Cores",
+      "divinePrice": 4.69,
+      "exaltedPrice": 2560.74,
+      "rawPrice": 4.69,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Soul Core of Cholotl",
+      "slug": "Soul_Core_of_Cholotl",
+      "economyCategory": "soul_cores",
+      "economyLabel": "Soul Cores",
+      "divinePrice": 3.7,
+      "exaltedPrice": 2020.2,
+      "rawPrice": 3.7,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Xipocado's Soul Core of Dominion",
+      "slug": "Xipocados_Soul_Core_of_Dominion",
+      "economyCategory": "soul_cores",
+      "economyLabel": "Soul Cores",
+      "divinePrice": 3,
+      "exaltedPrice": 1638,
+      "rawPrice": 3,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Soul Core of Quipolatl",
+      "slug": "Soul_Core_of_Quipolatl",
+      "economyCategory": "soul_cores",
+      "economyLabel": "Soul Cores",
+      "divinePrice": 2.78,
+      "exaltedPrice": 1517.88,
+      "rawPrice": 2.78,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Soul Core of Zantipi",
+      "slug": "Soul_Core_of_Zantipi",
+      "economyCategory": "soul_cores",
+      "economyLabel": "Soul Cores",
+      "divinePrice": 2.57,
+      "exaltedPrice": 1403.22,
+      "rawPrice": 2.57,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Soul Core of Zalatl",
+      "slug": "Soul_Core_of_Zalatl",
+      "economyCategory": "soul_cores",
+      "economyLabel": "Soul Cores",
+      "divinePrice": 1.67,
+      "exaltedPrice": 911.82,
+      "rawPrice": 1.67,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Opiloti's Soul Core of Assault",
+      "slug": "Opilotis_Soul_Core_of_Assault",
+      "economyCategory": "soul_cores",
+      "economyLabel": "Soul Cores",
+      "divinePrice": 1.67,
+      "exaltedPrice": 911.82,
+      "rawPrice": 1.67,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Soul Core of Azcapa",
+      "slug": "Soul_Core_of_Azcapa",
+      "economyCategory": "soul_cores",
+      "economyLabel": "Soul Cores",
+      "divinePrice": 1.45,
+      "exaltedPrice": 791.7,
+      "rawPrice": 1.45,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Soul Core of Xopec",
+      "slug": "Soul_Core_of_Xopec",
+      "economyCategory": "soul_cores",
+      "economyLabel": "Soul Cores",
+      "divinePrice": 2.203857,
+      "exaltedPrice": 1203.31,
+      "rawPrice": 16,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Soul Core of Citaqualotl",
+      "slug": "Soul_Core_of_Citaqualotl",
+      "economyCategory": "soul_cores",
+      "economyLabel": "Soul Cores",
+      "divinePrice": 1.07,
+      "exaltedPrice": 584.22,
+      "rawPrice": 1.07,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Soul Core of Puhuarte",
+      "slug": "Soul_Core_of_Puhuarte",
+      "economyCategory": "soul_cores",
+      "economyLabel": "Soul Cores",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Soul Core of Tzamoto",
+      "slug": "Soul_Core_of_Tzamoto",
+      "economyCategory": "soul_cores",
+      "economyLabel": "Soul Cores",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Soul Core of Ticaba",
+      "slug": "Soul_Core_of_Ticaba",
+      "economyCategory": "soul_cores",
+      "economyLabel": "Soul Cores",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Atmohua's Soul Core of Retreat",
+      "slug": "Atmohuas_Soul_Core_of_Retreat",
+      "economyCategory": "soul_cores",
+      "economyLabel": "Soul Cores",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Hayoxi's Soul Core of Heatproofing",
+      "slug": "Hayoxis_Soul_Core_of_Heatproofing",
+      "economyCategory": "soul_cores",
+      "economyLabel": "Soul Cores",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Tacati's Soul Core of Affliction",
+      "slug": "Tacatis_Soul_Core_of_Affliction",
+      "economyCategory": "soul_cores",
+      "economyLabel": "Soul Cores",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Estazunti's Soul Core of Convalescence",
+      "slug": "Estazuntis_Soul_Core_of_Convalescence",
+      "economyCategory": "soul_cores",
+      "economyLabel": "Soul Cores",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Soul Core of Jiquani",
+      "slug": "Soul_Core_of_Jiquani",
+      "economyCategory": "soul_cores",
+      "economyLabel": "Soul Cores",
+      "divinePrice": 0.980392,
+      "exaltedPrice": 535.29,
+      "rawPrice": 0.980392,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Uromoti's Soul Core of Attenuation",
+      "slug": "Uromotis_Soul_Core_of_Attenuation",
+      "economyCategory": "soul_cores",
+      "economyLabel": "Soul Cores",
+      "divinePrice": 0.5,
+      "exaltedPrice": 273,
+      "rawPrice": 0.5,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Topotante's Soul Core of Dampening",
+      "slug": "Topotantes_Soul_Core_of_Dampening",
+      "economyCategory": "soul_cores",
+      "economyLabel": "Soul Cores",
+      "divinePrice": 0.364469,
+      "exaltedPrice": 199,
+      "rawPrice": 199,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Soul Core of Topotante",
+      "slug": "Soul_Core_of_Topotante",
+      "economyCategory": "soul_cores",
+      "economyLabel": "Soul Cores",
+      "divinePrice": 0.333333,
+      "exaltedPrice": 182,
+      "rawPrice": 0.333333,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Citaqualotl's Soul Core of Foulness",
+      "slug": "Citaqualotls_Soul_Core_of_Foulness",
+      "economyCategory": "soul_cores",
+      "economyLabel": "Soul Cores",
+      "divinePrice": 0.333333,
+      "exaltedPrice": 182,
+      "rawPrice": 0.333333,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Zalatl's Soul Core of Insulation",
+      "slug": "Zalatls_Soul_Core_of_Insulation",
+      "economyCategory": "soul_cores",
+      "economyLabel": "Soul Cores",
+      "divinePrice": 0.2,
+      "exaltedPrice": 109.2,
+      "rawPrice": 0.2,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Soul Core of Tacati",
+      "slug": "Soul_Core_of_Tacati",
+      "economyCategory": "soul_cores",
+      "economyLabel": "Soul Cores",
+      "divinePrice": 0.275482,
+      "exaltedPrice": 150.41,
+      "rawPrice": 2,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Cholotl's Soul Core of War",
+      "slug": "Cholotls_Soul_Core_of_War",
+      "economyCategory": "soul_cores",
+      "economyLabel": "Soul Cores",
+      "divinePrice": 0.078755,
+      "exaltedPrice": 43,
+      "rawPrice": 43,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Soul Core of Opiloti",
+      "slug": "Soul_Core_of_Opiloti",
+      "economyCategory": "soul_cores",
+      "economyLabel": "Soul Cores",
+      "divinePrice": 0.068871,
+      "exaltedPrice": 37.6,
+      "rawPrice": 0.5,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Guatelitzi's Soul Core of Endurance",
+      "slug": "Guatelitzis_Soul_Core_of_Endurance",
+      "economyCategory": "soul_cores",
+      "economyLabel": "Soul Cores",
+      "divinePrice": 0.018315,
+      "exaltedPrice": 10,
+      "rawPrice": 10,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Soul Core of Atmohua",
+      "slug": "Soul_Core_of_Atmohua",
+      "economyCategory": "soul_cores",
+      "economyLabel": "Soul Cores",
+      "divinePrice": 0.012637,
+      "exaltedPrice": 6.9,
+      "rawPrice": 6.9,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Carved Majesty",
+      "slug": "Carved_Majesty",
+      "economyCategory": "idols",
+      "economyLabel": "Idols",
+      "divinePrice": 289,
+      "exaltedPrice": 157794,
+      "rawPrice": 289,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Carved Cunning",
+      "slug": "Carved_Cunning",
+      "economyCategory": "idols",
+      "economyLabel": "Idols",
+      "divinePrice": 14,
+      "exaltedPrice": 7644,
+      "rawPrice": 14,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Fox Idol",
+      "slug": "Fox_Idol",
+      "economyCategory": "idols",
+      "economyLabel": "Idols",
+      "divinePrice": 7.92,
+      "exaltedPrice": 4324.32,
+      "rawPrice": 7.92,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Idol of Eeshta",
+      "slug": "Idol_of_Eeshta",
+      "economyCategory": "idols",
+      "economyLabel": "Idols",
+      "divinePrice": 4.29,
+      "exaltedPrice": 2342.34,
+      "rawPrice": 4.29,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Carved Tenacity",
+      "slug": "Carved_Tenacity",
+      "economyCategory": "idols",
+      "economyLabel": "Idols",
+      "divinePrice": 4,
+      "exaltedPrice": 2184,
+      "rawPrice": 4,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Idol of Ralakesh",
+      "slug": "Idol_of_Ralakesh",
+      "economyCategory": "idols",
+      "economyLabel": "Idols",
+      "divinePrice": 3.79,
+      "exaltedPrice": 2069.34,
+      "rawPrice": 3.79,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Idol of Eramir",
+      "slug": "Idol_of_Eramir",
+      "economyCategory": "idols",
+      "economyLabel": "Idols",
+      "divinePrice": 3.75,
+      "exaltedPrice": 2047.5,
+      "rawPrice": 3.75,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Idol of Egrin",
+      "slug": "Idol_of_Egrin",
+      "economyCategory": "idols",
+      "economyLabel": "Idols",
+      "divinePrice": 2,
+      "exaltedPrice": 1092,
+      "rawPrice": 2,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Idol of Thruldana",
+      "slug": "Idol_of_Thruldana",
+      "economyCategory": "idols",
+      "economyLabel": "Idols",
+      "divinePrice": 1.5,
+      "exaltedPrice": 819,
+      "rawPrice": 1.5,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Idol of Sirrius",
+      "slug": "Idol_of_Sirrius",
+      "economyCategory": "idols",
+      "economyLabel": "Idols",
+      "divinePrice": 1.27,
+      "exaltedPrice": 693.42,
+      "rawPrice": 1.27,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Idol of Maxarius",
+      "slug": "Idol_of_Maxarius",
+      "economyCategory": "idols",
+      "economyLabel": "Idols",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Idol of Greust",
+      "slug": "Idol_of_Greust",
+      "economyCategory": "idols",
+      "economyLabel": "Idols",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Idol of Yeena",
+      "slug": "Idol_of_Yeena",
+      "economyCategory": "idols",
+      "economyLabel": "Idols",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Idol of Oak",
+      "slug": "Idol_of_Oak",
+      "economyCategory": "idols",
+      "economyLabel": "Idols",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Idol of Alira",
+      "slug": "Idol_of_Alira",
+      "economyCategory": "idols",
+      "economyLabel": "Idols",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Idol of Kraityn",
+      "slug": "Idol_of_Kraityn",
+      "economyCategory": "idols",
+      "economyLabel": "Idols",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Idol of the Sycophant",
+      "slug": "Idol_of_the_Sycophant",
+      "economyCategory": "idols",
+      "economyLabel": "Idols",
+      "divinePrice": 0.8,
+      "exaltedPrice": 436.8,
+      "rawPrice": 0.8,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Idol of the Pharisee",
+      "slug": "Idol_of_the_Pharisee",
+      "economyCategory": "idols",
+      "economyLabel": "Idols",
+      "divinePrice": 0.8,
+      "exaltedPrice": 436.8,
+      "rawPrice": 0.8,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Rabbit Idol",
+      "slug": "Rabbit_Idol",
+      "economyCategory": "idols",
+      "economyLabel": "Idols",
+      "divinePrice": 0.729927,
+      "exaltedPrice": 398.54,
+      "rawPrice": 0.729927,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Primate Idol",
+      "slug": "Primate_Idol",
+      "economyCategory": "idols",
+      "economyLabel": "Idols",
+      "divinePrice": 0.584795,
+      "exaltedPrice": 319.3,
+      "rawPrice": 0.584795,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Carved Mischief",
+      "slug": "Carved_Mischief",
+      "economyCategory": "idols",
+      "economyLabel": "Idols",
+      "divinePrice": 0.550964,
+      "exaltedPrice": 300.83,
+      "rawPrice": 4,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Bear Idol",
+      "slug": "Bear_Idol",
+      "economyCategory": "idols",
+      "economyLabel": "Idols",
+      "divinePrice": 0.142125,
+      "exaltedPrice": 77.6,
+      "rawPrice": 77.6,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Wolf Idol",
+      "slug": "Wolf_Idol",
+      "economyCategory": "idols",
+      "economyLabel": "Idols",
+      "divinePrice": 0.137741,
+      "exaltedPrice": 75.21,
+      "rawPrice": 1,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Cat Idol",
+      "slug": "Cat_Idol",
+      "economyCategory": "idols",
+      "economyLabel": "Idols",
+      "divinePrice": 0.05,
+      "exaltedPrice": 27.3,
+      "rawPrice": 0.05,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Snake Idol",
+      "slug": "Snake_Idol",
+      "economyCategory": "idols",
+      "economyLabel": "Idols",
+      "divinePrice": 0.025,
+      "exaltedPrice": 13.65,
+      "rawPrice": 0.025,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Ox Idol",
+      "slug": "Ox_Idol",
+      "economyCategory": "idols",
+      "economyLabel": "Idols",
+      "divinePrice": 0.019597,
+      "exaltedPrice": 10.7,
+      "rawPrice": 10.7,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Owl Idol",
+      "slug": "Owl_Idol",
+      "economyCategory": "idols",
+      "economyLabel": "Idols",
+      "divinePrice": 0.016484,
+      "exaltedPrice": 9,
+      "rawPrice": 9,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Boar Idol",
+      "slug": "Boar_Idol",
+      "economyCategory": "idols",
+      "economyLabel": "Idols",
+      "divinePrice": 0.003663,
+      "exaltedPrice": 2,
+      "rawPrice": 2,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Stag Idol",
+      "slug": "Stag_Idol",
+      "economyCategory": "idols",
+      "economyLabel": "Idols",
+      "divinePrice": 0.001832,
+      "exaltedPrice": 1,
+      "rawPrice": 1,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Idol of Grold",
+      "slug": "Idol_of_Grold",
+      "economyCategory": "idols",
+      "economyLabel": "Idols",
+      "divinePrice": 0.001832,
+      "exaltedPrice": 1,
+      "rawPrice": 1,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Idol of the Martyr",
+      "slug": "Idol_of_the_Martyr",
+      "economyCategory": "idols",
+      "economyLabel": "Idols",
+      "divinePrice": 0.001832,
+      "exaltedPrice": 1,
+      "rawPrice": 1,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 4)",
+      "slug": "Uncut_Spirit_Gem_%28Level_4%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 50,
+      "exaltedPrice": 27300,
+      "rawPrice": 50,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 8)",
+      "slug": "Uncut_Spirit_Gem_%28Level_8%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 16.2,
+      "exaltedPrice": 8845.2,
+      "rawPrice": 16.2,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 13)",
+      "slug": "Uncut_Spirit_Gem_%28Level_13%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 12.5,
+      "exaltedPrice": 6825,
+      "rawPrice": 12.5,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Uncut Skill Gem (Level 20)",
+      "slug": "Uncut_Skill_Gem_%28Level_20%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 10.1,
+      "exaltedPrice": 5514.6,
+      "rawPrice": 10.1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 20)",
+      "slug": "Uncut_Spirit_Gem_%28Level_20%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 6.3,
+      "exaltedPrice": 3439.8,
+      "rawPrice": 6.3,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 10)",
+      "slug": "Uncut_Spirit_Gem_%28Level_10%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 5.43,
+      "exaltedPrice": 2964.78,
+      "rawPrice": 5.43,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 5)",
+      "slug": "Uncut_Spirit_Gem_%28Level_5%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 5.11,
+      "exaltedPrice": 2790.06,
+      "rawPrice": 5.11,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 9)",
+      "slug": "Uncut_Spirit_Gem_%28Level_9%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 5,
+      "exaltedPrice": 2730,
+      "rawPrice": 5,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Uncut Skill Gem (Level 7)",
+      "slug": "Uncut_Skill_Gem_%28Level_7%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 2.44,
+      "exaltedPrice": 1332.24,
+      "rawPrice": 2.44,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Uncut Skill Gem (Level 1)",
+      "slug": "Uncut_Skill_Gem_%28Level_1%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 2.25,
+      "exaltedPrice": 1228.5,
+      "rawPrice": 2.25,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 14)",
+      "slug": "Uncut_Spirit_Gem_%28Level_14%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 1.97,
+      "exaltedPrice": 1075.62,
+      "rawPrice": 1.97,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 6)",
+      "slug": "Uncut_Spirit_Gem_%28Level_6%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 2.754821,
+      "exaltedPrice": 1504.13,
+      "rawPrice": 20,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 12)",
+      "slug": "Uncut_Spirit_Gem_%28Level_12%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Uncut Skill Gem (Level 4)",
+      "slug": "Uncut_Skill_Gem_%28Level_4%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 0.884956,
+      "exaltedPrice": 483.19,
+      "rawPrice": 0.884956,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 7)",
+      "slug": "Uncut_Spirit_Gem_%28Level_7%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 0.384615,
+      "exaltedPrice": 210,
+      "rawPrice": 210,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Uncut Skill Gem (Level 2)",
+      "slug": "Uncut_Skill_Gem_%28Level_2%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 0.335165,
+      "exaltedPrice": 183,
+      "rawPrice": 183,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Uncut Skill Gem (Level 13)",
+      "slug": "Uncut_Skill_Gem_%28Level_13%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 0.212454,
+      "exaltedPrice": 116,
+      "rawPrice": 116,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Uncut Support Gem (Level 2)",
+      "slug": "Uncut_Support_Gem_%28Level_2%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 0.2,
+      "exaltedPrice": 109.2,
+      "rawPrice": 0.2,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Uncut Support Gem (Level 5)",
+      "slug": "Uncut_Support_Gem_%28Level_5%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 0.172712,
+      "exaltedPrice": 94.3,
+      "rawPrice": 0.172712,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Uncut Skill Gem (Level 3)",
+      "slug": "Uncut_Skill_Gem_%28Level_3%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 0.119597,
+      "exaltedPrice": 65.3,
+      "rawPrice": 65.3,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Uncut Skill Gem (Level 12)",
+      "slug": "Uncut_Skill_Gem_%28Level_12%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 0.113187,
+      "exaltedPrice": 61.8,
+      "rawPrice": 61.8,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Uncut Skill Gem (Level 9)",
+      "slug": "Uncut_Skill_Gem_%28Level_9%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 0.102564,
+      "exaltedPrice": 56,
+      "rawPrice": 56,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 15)",
+      "slug": "Uncut_Spirit_Gem_%28Level_15%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 0.097253,
+      "exaltedPrice": 53.1,
+      "rawPrice": 53.1,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Uncut Skill Gem (Level 11)",
+      "slug": "Uncut_Skill_Gem_%28Level_11%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 0.089377,
+      "exaltedPrice": 48.8,
+      "rawPrice": 48.8,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 17)",
+      "slug": "Uncut_Spirit_Gem_%28Level_17%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 0.074542,
+      "exaltedPrice": 40.7,
+      "rawPrice": 40.7,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 19)",
+      "slug": "Uncut_Spirit_Gem_%28Level_19%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 0.075641,
+      "exaltedPrice": 41.3,
+      "rawPrice": 41.3,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 16)",
+      "slug": "Uncut_Spirit_Gem_%28Level_16%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 0.061905,
+      "exaltedPrice": 33.8,
+      "rawPrice": 33.8,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Uncut Skill Gem (Level 8)",
+      "slug": "Uncut_Skill_Gem_%28Level_8%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 0.055495,
+      "exaltedPrice": 30.3,
+      "rawPrice": 30.3,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Uncut Support Gem (Level 3)",
+      "slug": "Uncut_Support_Gem_%28Level_3%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 0.045788,
+      "exaltedPrice": 25,
+      "rawPrice": 25,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Uncut Skill Gem (Level 10)",
+      "slug": "Uncut_Skill_Gem_%28Level_10%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 0.03663,
+      "exaltedPrice": 20,
+      "rawPrice": 20,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Uncut Skill Gem (Level 18)",
+      "slug": "Uncut_Skill_Gem_%28Level_18%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 0.037594,
+      "exaltedPrice": 20.53,
+      "rawPrice": 0.037594,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Uncut Skill Gem (Level 19)",
+      "slug": "Uncut_Skill_Gem_%28Level_19%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 0.037546,
+      "exaltedPrice": 20.5,
+      "rawPrice": 20.5,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Uncut Support Gem (Level 1)",
+      "slug": "Uncut_Support_Gem_%28Level_1%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 0.031502,
+      "exaltedPrice": 17.2,
+      "rawPrice": 17.2,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 18)",
+      "slug": "Uncut_Spirit_Gem_%28Level_18%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 0.016447,
+      "exaltedPrice": 8.98,
+      "rawPrice": 8.98,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Uncut Skill Gem (Level 6)",
+      "slug": "Uncut_Skill_Gem_%28Level_6%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 0.011245,
+      "exaltedPrice": 6.14,
+      "rawPrice": 6.14,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Uncut Skill Gem (Level 16)",
+      "slug": "Uncut_Skill_Gem_%28Level_16%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 0.01011,
+      "exaltedPrice": 5.52,
+      "rawPrice": 5.52,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Uncut Skill Gem (Level 15)",
+      "slug": "Uncut_Skill_Gem_%28Level_15%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 0.006374,
+      "exaltedPrice": 3.48,
+      "rawPrice": 3.48,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Uncut Support Gem (Level 4)",
+      "slug": "Uncut_Support_Gem_%28Level_4%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 0.001832,
+      "exaltedPrice": 1,
+      "rawPrice": 1,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 11)",
+      "slug": "Uncut_Spirit_Gem_%28Level_11%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 0.002747,
+      "exaltedPrice": 1.5,
+      "rawPrice": 1.5,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Uncut Skill Gem (Level 5)",
+      "slug": "Uncut_Skill_Gem_%28Level_5%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 0.002564,
+      "exaltedPrice": 1.4,
+      "rawPrice": 1.4,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Uncut Skill Gem (Level 14)",
+      "slug": "Uncut_Skill_Gem_%28Level_14%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 0.001832,
+      "exaltedPrice": 1,
+      "rawPrice": 1,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Uncut Skill Gem (Level 17)",
+      "slug": "Uncut_Skill_Gem_%28Level_17%29",
+      "economyCategory": "uncut_gems",
+      "economyLabel": "Uncut Gems",
+      "divinePrice": 0.000985,
+      "exaltedPrice": 0.54,
+      "rawPrice": 0.537634,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Kurgal's Gaze",
+      "slug": "Kurgals_Gaze",
+      "economyCategory": "abyss",
+      "economyLabel": "Abyss",
+      "divinePrice": 16.4,
+      "exaltedPrice": 8954.4,
+      "rawPrice": 16.4,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Omen of Light",
+      "slug": "Omen_of_Light",
+      "economyCategory": "abyss",
+      "economyLabel": "Abyss",
+      "divinePrice": 9.95,
+      "exaltedPrice": 5432.7,
+      "rawPrice": 9.95,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Preserved Cranium",
+      "slug": "Preserved_Cranium",
+      "economyCategory": "abyss",
+      "economyLabel": "Abyss",
+      "divinePrice": 8.62,
+      "exaltedPrice": 4706.52,
+      "rawPrice": 8.62,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Altered Collarbone",
+      "slug": "Altered_Collarbone",
+      "economyCategory": "abyss",
+      "economyLabel": "Abyss",
+      "divinePrice": 6.93,
+      "exaltedPrice": 3783.78,
+      "rawPrice": 6.93,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Amanamu's Gaze",
+      "slug": "Amanamus_Gaze",
+      "economyCategory": "abyss",
+      "economyLabel": "Abyss",
+      "divinePrice": 5.1,
+      "exaltedPrice": 2784.6,
+      "rawPrice": 5.1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Tecrod's Gaze",
+      "slug": "Tecrods_Gaze",
+      "economyCategory": "abyss",
+      "economyLabel": "Abyss",
+      "divinePrice": 4.81,
+      "exaltedPrice": 2626.26,
+      "rawPrice": 4.81,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Ancient Jawbone",
+      "slug": "Ancient_Jawbone",
+      "economyCategory": "abyss",
+      "economyLabel": "Abyss",
+      "divinePrice": 3.99,
+      "exaltedPrice": 2178.54,
+      "rawPrice": 3.99,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Ancient Collarbone",
+      "slug": "Ancient_Collarbone",
+      "economyCategory": "abyss",
+      "economyLabel": "Abyss",
+      "divinePrice": 3.41,
+      "exaltedPrice": 1861.86,
+      "rawPrice": 3.41,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Ancient Rib",
+      "slug": "Ancient_Rib",
+      "economyCategory": "abyss",
+      "economyLabel": "Abyss",
+      "divinePrice": 2.8,
+      "exaltedPrice": 1528.8,
+      "rawPrice": 2.8,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Kulemak's Invitation",
+      "slug": "Kulemaks_Invitation",
+      "economyCategory": "abyss",
+      "economyLabel": "Abyss",
+      "divinePrice": 1.47,
+      "exaltedPrice": 802.62,
+      "rawPrice": 1.47,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Omen of Dextral Necromancy",
+      "slug": "Omen_of_Dextral_Necromancy",
+      "economyCategory": "abyss",
+      "economyLabel": "Abyss",
+      "divinePrice": 0.546448,
+      "exaltedPrice": 298.36,
+      "rawPrice": 0.546448,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Preserved Collarbone",
+      "slug": "Preserved_Collarbone",
+      "economyCategory": "abyss",
+      "economyLabel": "Abyss",
+      "divinePrice": 0.553719,
+      "exaltedPrice": 302.33,
+      "rawPrice": 4.02,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Ulaman's Gaze",
+      "slug": "Ulamans_Gaze",
+      "economyCategory": "abyss",
+      "economyLabel": "Abyss",
+      "divinePrice": 0.550964,
+      "exaltedPrice": 300.83,
+      "rawPrice": 4,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Gnawed Collarbone",
+      "slug": "Gnawed_Collarbone",
+      "economyCategory": "abyss",
+      "economyLabel": "Abyss",
+      "divinePrice": 0.275482,
+      "exaltedPrice": 150.41,
+      "rawPrice": 2,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Omen of Abyssal Echoes",
+      "slug": "Omen_of_Abyssal_Echoes",
+      "economyCategory": "abyss",
+      "economyLabel": "Abyss",
+      "divinePrice": 0.111982,
+      "exaltedPrice": 61.14,
+      "rawPrice": 0.111982,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Preserved Jawbone",
+      "slug": "Preserved_Jawbone",
+      "economyCategory": "abyss",
+      "economyLabel": "Abyss",
+      "divinePrice": 0.098039,
+      "exaltedPrice": 53.53,
+      "rawPrice": 0.098039,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Omen of Sinistral Necromancy",
+      "slug": "Omen_of_Sinistral_Necromancy",
+      "economyCategory": "abyss",
+      "economyLabel": "Abyss",
+      "divinePrice": 0.034965,
+      "exaltedPrice": 19.09,
+      "rawPrice": 0.034965,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Preserved Rib",
+      "slug": "Preserved_Rib",
+      "economyCategory": "abyss",
+      "economyLabel": "Abyss",
+      "divinePrice": 0.011172,
+      "exaltedPrice": 6.1,
+      "rawPrice": 6.1,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Omen of the Sovereign",
+      "slug": "Omen_of_the_Sovereign",
+      "economyCategory": "abyss",
+      "economyLabel": "Abyss",
+      "divinePrice": 0.005882,
+      "exaltedPrice": 3.21,
+      "rawPrice": 0.005882,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Omen of the Blackblooded",
+      "slug": "Omen_of_the_Blackblooded",
+      "economyCategory": "abyss",
+      "economyLabel": "Abyss",
+      "divinePrice": 0.006667,
+      "exaltedPrice": 3.64,
+      "rawPrice": 0.006667,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Gnawed Jawbone",
+      "slug": "Gnawed_Jawbone",
+      "economyCategory": "abyss",
+      "economyLabel": "Abyss",
+      "divinePrice": 0.001832,
+      "exaltedPrice": 1,
+      "rawPrice": 1,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Gnawed Rib",
+      "slug": "Gnawed_Rib",
+      "economyCategory": "abyss",
+      "economyLabel": "Abyss",
+      "divinePrice": 0.001832,
+      "exaltedPrice": 1,
+      "rawPrice": 1,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Omen of the Liege",
+      "slug": "Omen_of_the_Liege",
+      "economyCategory": "abyss",
+      "economyLabel": "Abyss",
+      "divinePrice": 0.000885,
+      "exaltedPrice": 0.48,
+      "rawPrice": 0.483092,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Omen of Putrefaction",
+      "slug": "Omen_of_Putrefaction",
+      "economyCategory": "abyss",
+      "economyLabel": "Abyss",
+      "divinePrice": 0.002363,
+      "exaltedPrice": 1.29,
+      "rawPrice": 1.29,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Garukhan's Resolve",
+      "slug": "Garukhans_Resolve",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 497,
+      "exaltedPrice": 271362,
+      "rawPrice": 497,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Uul-Netol's Embrace",
+      "slug": "Uul-Netols_Embrace",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 434,
+      "exaltedPrice": 236964,
+      "rawPrice": 434,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Uhtred's Exodus",
+      "slug": "Uhtreds_Exodus",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 264,
+      "exaltedPrice": 144144,
+      "rawPrice": 264,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Atziri's Communion",
+      "slug": "Atziris_Communion",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 257,
+      "exaltedPrice": 140322,
+      "rawPrice": 257,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Seraph's Heart",
+      "slug": "Seraphs_Heart",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 195,
+      "exaltedPrice": 106470,
+      "rawPrice": 195,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Tul's Stillness",
+      "slug": "Tuls_Stillness",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 179,
+      "exaltedPrice": 97734,
+      "rawPrice": 179,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Dialla's Desire",
+      "slug": "Diallas_Desire",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 158,
+      "exaltedPrice": 86268,
+      "rawPrice": 158,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Rigwald's Ferocity",
+      "slug": "Rigwalds_Ferocity",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 144,
+      "exaltedPrice": 78624,
+      "rawPrice": 144,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Her Declaration",
+      "slug": "Her_Declaration",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 111,
+      "exaltedPrice": 60606,
+      "rawPrice": 111,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Esh's Radiance",
+      "slug": "Eshs_Radiance",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 108,
+      "exaltedPrice": 58968,
+      "rawPrice": 108,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Rakiata's Flow",
+      "slug": "Rakiatas_Flow",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 93.2,
+      "exaltedPrice": 50887.2,
+      "rawPrice": 93.2,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Breachlord's Rift",
+      "slug": "Breachlords_Rift",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 54.6,
+      "exaltedPrice": 29811.6,
+      "rawPrice": 54.6,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Xoph's Pyre",
+      "slug": "Xophs_Pyre",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 45.2,
+      "exaltedPrice": 24679.2,
+      "rawPrice": 45.2,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Breachlord's Amalgam",
+      "slug": "Breachlords_Amalgam",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 42.3,
+      "exaltedPrice": 23095.8,
+      "rawPrice": 42.3,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Vorana's Siege",
+      "slug": "Voranas_Siege",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 40.9,
+      "exaltedPrice": 22331.4,
+      "rawPrice": 40.9,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Uhtred's Augury",
+      "slug": "Uhtreds_Augury",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 39.9,
+      "exaltedPrice": 21785.4,
+      "rawPrice": 39.9,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Olroth's Conviction",
+      "slug": "Olroths_Conviction",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 39.2,
+      "exaltedPrice": 21403.2,
+      "rawPrice": 39.2,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Medved's Felling",
+      "slug": "Medveds_Felling",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 26.7,
+      "exaltedPrice": 14578.2,
+      "rawPrice": 26.7,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Atziri's Allure",
+      "slug": "Atziris_Allure",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 19,
+      "exaltedPrice": 10374,
+      "rawPrice": 19,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Uhtred's Omen",
+      "slug": "Uhtreds_Omen",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 12,
+      "exaltedPrice": 6552,
+      "rawPrice": 12,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Zarokh's Revolt",
+      "slug": "Zarokhs_Revolt",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 10,
+      "exaltedPrice": 5460,
+      "rawPrice": 10,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Ahn's Citadel",
+      "slug": "Ahns_Citadel",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 9.67,
+      "exaltedPrice": 5279.82,
+      "rawPrice": 9.67,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Khatal's Rejuvenation",
+      "slug": "Khatals_Rejuvenation",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 6.41,
+      "exaltedPrice": 3499.86,
+      "rawPrice": 6.41,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Amanamu's Tithe",
+      "slug": "Amanamus_Tithe",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 6.22,
+      "exaltedPrice": 3396.12,
+      "rawPrice": 6.22,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Uhtred's Constellation",
+      "slug": "Uhtreds_Constellation",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 4.79,
+      "exaltedPrice": 2615.34,
+      "rawPrice": 4.79,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Sione's Temper",
+      "slug": "Siones_Temper",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 4.67,
+      "exaltedPrice": 2549.82,
+      "rawPrice": 4.67,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Arbiter's Ignition",
+      "slug": "Arbiters_Ignition",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 4.56,
+      "exaltedPrice": 2489.76,
+      "rawPrice": 4.56,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Zarokh's Refrain",
+      "slug": "Zarokhs_Refrain",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 4.25,
+      "exaltedPrice": 2320.5,
+      "rawPrice": 4.25,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Atalui's Bloodletting",
+      "slug": "Ataluis_Bloodletting",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 4.24,
+      "exaltedPrice": 2315.04,
+      "rawPrice": 4.24,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Kaom's Madness",
+      "slug": "Kaoms_Madness",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 4.23,
+      "exaltedPrice": 2309.58,
+      "rawPrice": 4.23,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Esh's Prowess",
+      "slug": "Eshs_Prowess",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 3.88,
+      "exaltedPrice": 2118.48,
+      "rawPrice": 3.88,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Brutus' Brain",
+      "slug": "Brutus_Brain",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 3.64,
+      "exaltedPrice": 1987.44,
+      "rawPrice": 3.64,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Ailith's Chimes",
+      "slug": "Ailiths_Chimes",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 3.13,
+      "exaltedPrice": 1708.98,
+      "rawPrice": 3.13,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Styrn's Ferocity",
+      "slug": "Styrns_Ferocity",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 3,
+      "exaltedPrice": 1638,
+      "rawPrice": 3,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Olroth's Hubris",
+      "slug": "Olroths_Hubris",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 2.17,
+      "exaltedPrice": 1184.82,
+      "rawPrice": 2.17,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Hayoxi's Fulmination",
+      "slug": "Hayoxis_Fulmination",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 2,
+      "exaltedPrice": 1092,
+      "rawPrice": 2,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Mórrigan's Insight",
+      "slug": "M%C3%B3rrigans_Insight",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 2,
+      "exaltedPrice": 1092,
+      "rawPrice": 2,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Ixchel's Torment",
+      "slug": "Ixchels_Torment",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 1.88,
+      "exaltedPrice": 1026.48,
+      "rawPrice": 1.88,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Trickster's Shard",
+      "slug": "Tricksters_Shard",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 1.67,
+      "exaltedPrice": 911.82,
+      "rawPrice": 1.67,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Styrn's Mountain",
+      "slug": "Styrns_Mountain",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 1.5,
+      "exaltedPrice": 819,
+      "rawPrice": 1.5,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Einhar's Beastrite",
+      "slug": "Einhars_Beastrite",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 2.066116,
+      "exaltedPrice": 1128.1,
+      "rawPrice": 15,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Arbiter's Reach",
+      "slug": "Arbiters_Reach",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 1.790634,
+      "exaltedPrice": 977.69,
+      "rawPrice": 13,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Dominus' Grasp",
+      "slug": "Dominus_Grasp",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Atziri's Impatience",
+      "slug": "Atziris_Impatience",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Zerphi's Infamy",
+      "slug": "Zerphis_Infamy",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Oisín's Oath",
+      "slug": "Ois%C3%ADns_Oath",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Uhtred's Rite",
+      "slug": "Uhtreds_Rite",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Catha's Brilliance",
+      "slug": "Cathas_Brilliance",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 1,
+      "exaltedPrice": 546,
+      "rawPrice": 1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Vruun's Inevitability",
+      "slug": "Vruuns_Inevitability",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 0.666667,
+      "exaltedPrice": 364,
+      "rawPrice": 0.666667,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Doedre's Undoing",
+      "slug": "Doedres_Undoing",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 0.5,
+      "exaltedPrice": 273,
+      "rawPrice": 0.5,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Kurgal's Leash",
+      "slug": "Kurgals_Leash",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 0.5,
+      "exaltedPrice": 273,
+      "rawPrice": 0.5,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Tecrod's Revenge",
+      "slug": "Tecrods_Revenge",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 0.423077,
+      "exaltedPrice": 231,
+      "rawPrice": 231,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Xibaqua's Rending",
+      "slug": "Xibaquas_Rending",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 0.28022,
+      "exaltedPrice": 153,
+      "rawPrice": 153,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Morgana's Tempest",
+      "slug": "Morganas_Tempest",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 0.275482,
+      "exaltedPrice": 150.41,
+      "rawPrice": 2,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Tangmazu's Thurible",
+      "slug": "Tangmazus_Thurible",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 0.275482,
+      "exaltedPrice": 150.41,
+      "rawPrice": 2,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Uruk's Smelting",
+      "slug": "Uruks_Smelting",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 0.120696,
+      "exaltedPrice": 65.9,
+      "rawPrice": 65.9,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Paquate's Pact",
+      "slug": "Paquates_Pact",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 0.10989,
+      "exaltedPrice": 60,
+      "rawPrice": 60,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Romira's Requital",
+      "slug": "Romiras_Requital",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 0.037179,
+      "exaltedPrice": 20.3,
+      "rawPrice": 20.3,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Ratha's Assault",
+      "slug": "Rathas_Assault",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 0.028571,
+      "exaltedPrice": 15.6,
+      "rawPrice": 15.6,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Tasalio's Rhythm",
+      "slug": "Tasalios_Rhythm",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 0.022894,
+      "exaltedPrice": 12.5,
+      "rawPrice": 12.5,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Tacati's Ire",
+      "slug": "Tacatis_Ire",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 0.027548,
+      "exaltedPrice": 15.04,
+      "rawPrice": 0.2,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Arakaali's Lust",
+      "slug": "Arakaalis_Lust",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 0.027548,
+      "exaltedPrice": 15.04,
+      "rawPrice": 0.2,
+      "rawCurrency": "chaos"
+    },
+    {
+      "name": "Arjun's Medal",
+      "slug": "Arjuns_Medal",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 0.011447,
+      "exaltedPrice": 6.25,
+      "rawPrice": 6.25,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Vilenta's Propulsion",
+      "slug": "Vilentas_Propulsion",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 0.008059,
+      "exaltedPrice": 4.4,
+      "rawPrice": 4.4,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Daresso's Passion",
+      "slug": "Daressos_Passion",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 0.008846,
+      "exaltedPrice": 4.83,
+      "rawPrice": 4.83,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Tawhoa's Tending",
+      "slug": "Tawhoas_Tending",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 0.001832,
+      "exaltedPrice": 1,
+      "rawPrice": 1,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Bhatair's Vengeance",
+      "slug": "Bhatairs_Vengeance",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 0.001832,
+      "exaltedPrice": 1,
+      "rawPrice": 1,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Guatelitzi's Ablation",
+      "slug": "Guatelitzis_Ablation",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 0.001832,
+      "exaltedPrice": 1,
+      "rawPrice": 1,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Cirel's Cultivation",
+      "slug": "Cirels_Cultivation",
+      "economyCategory": "gems",
+      "economyLabel": "Gems",
+      "divinePrice": 0.001832,
+      "exaltedPrice": 1,
+      "rawPrice": 1,
+      "rawCurrency": "exalted"
+    },
+    {
+      "name": "Jiquani's Thesis",
+      "slug": "Jiquanis_Thesis",
+      "economyCategory": "atziris_temple",
+      "economyLabel": "Atziri's Temple",
+      "divinePrice": 350,
+      "exaltedPrice": 191100,
+      "rawPrice": 350,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Citaqualotl's Thesis",
+      "slug": "Citaqualotls_Thesis",
+      "economyCategory": "atziris_temple",
+      "economyLabel": "Atziri's Temple",
+      "divinePrice": 70,
+      "exaltedPrice": 38220,
+      "rawPrice": 70,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Guatelitzi's Thesis",
+      "slug": "Guatelitzis_Thesis",
+      "economyCategory": "atziris_temple",
+      "economyLabel": "Atziri's Temple",
+      "divinePrice": 59.3,
+      "exaltedPrice": 32377.8,
+      "rawPrice": 59.3,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Quipolatl's Thesis",
+      "slug": "Quipolatls_Thesis",
+      "economyCategory": "atziris_temple",
+      "economyLabel": "Atziri's Temple",
+      "divinePrice": 50,
+      "exaltedPrice": 27300,
+      "rawPrice": 50,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Vaal Catalysing Infuser",
+      "slug": "Vaal_Catalysing_Infuser",
+      "economyCategory": "atziris_temple",
+      "economyLabel": "Atziri's Temple",
+      "divinePrice": 13.5,
+      "exaltedPrice": 7371,
+      "rawPrice": 13.5,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Architect's Orb",
+      "slug": "Architects_Orb",
+      "economyCategory": "atziris_temple",
+      "economyLabel": "Atziri's Temple",
+      "divinePrice": 12.1,
+      "exaltedPrice": 6606.6,
+      "rawPrice": 12.1,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Kopec's Orb of Sacrifice",
+      "slug": "Kopecs_Orb_of_Sacrifice",
+      "economyCategory": "atziris_temple",
+      "economyLabel": "Atziri's Temple",
+      "divinePrice": 6.13,
+      "exaltedPrice": 3346.98,
+      "rawPrice": 6.13,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Crystallised Corruption",
+      "slug": "Crystallised_Corruption",
+      "economyCategory": "atziris_temple",
+      "economyLabel": "Atziri's Temple",
+      "divinePrice": 4.54,
+      "exaltedPrice": 2478.84,
+      "rawPrice": 4.54,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Orb of Extraction",
+      "slug": "Orb_of_Extraction",
+      "economyCategory": "atziris_temple",
+      "economyLabel": "Atziri's Temple",
+      "divinePrice": 2.14,
+      "exaltedPrice": 1168.44,
+      "rawPrice": 2.14,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Yugul's Orb of Sacrifice",
+      "slug": "Yuguls_Orb_of_Sacrifice",
+      "economyCategory": "atziris_temple",
+      "economyLabel": "Atziri's Temple",
+      "divinePrice": 1.5,
+      "exaltedPrice": 819,
+      "rawPrice": 1.5,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Core Destabiliser",
+      "slug": "Core_Destabiliser",
+      "economyCategory": "atziris_temple",
+      "economyLabel": "Atziri's Temple",
+      "divinePrice": 1.44,
+      "exaltedPrice": 786.24,
+      "rawPrice": 1.44,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Vaal Cultivation Orb",
+      "slug": "Vaal_Cultivation_Orb",
+      "economyCategory": "atziris_temple",
+      "economyLabel": "Atziri's Temple",
+      "divinePrice": 1.43,
+      "exaltedPrice": 780.78,
+      "rawPrice": 1.43,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Vaal Armourer's Infuser",
+      "slug": "Vaal_Armourers_Infuser",
+      "economyCategory": "atziris_temple",
+      "economyLabel": "Atziri's Temple",
+      "divinePrice": 1.27,
+      "exaltedPrice": 693.42,
+      "rawPrice": 1.27,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Vaal Blacksmith's Infuser",
+      "slug": "Vaal_Blacksmiths_Infuser",
+      "economyCategory": "atziris_temple",
+      "economyLabel": "Atziri's Temple",
+      "divinePrice": 0.900901,
+      "exaltedPrice": 491.89,
+      "rawPrice": 0.900901,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Ancient Infuser",
+      "slug": "Ancient_Infuser",
+      "economyCategory": "atziris_temple",
+      "economyLabel": "Atziri's Temple",
+      "divinePrice": 0.628931,
+      "exaltedPrice": 343.4,
+      "rawPrice": 0.628931,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Yaomac's Orb of Sacrifice",
+      "slug": "Yaomacs_Orb_of_Sacrifice",
+      "economyCategory": "atziris_temple",
+      "economyLabel": "Atziri's Temple",
+      "divinePrice": 0.598802,
+      "exaltedPrice": 326.95,
+      "rawPrice": 0.598802,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Kamasa's Orb of Sacrifice",
+      "slug": "Kamasas_Orb_of_Sacrifice",
+      "economyCategory": "atziris_temple",
+      "economyLabel": "Atziri's Temple",
+      "divinePrice": 0.5,
+      "exaltedPrice": 273,
+      "rawPrice": 0.5,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Vaal Arcanist's Infuser",
+      "slug": "Vaal_Arcanists_Infuser",
+      "economyCategory": "atziris_temple",
+      "economyLabel": "Atziri's Temple",
+      "divinePrice": 0.125,
+      "exaltedPrice": 68.25,
+      "rawPrice": 0.125,
+      "rawCurrency": "divine"
+    },
+    {
+      "name": "Vaal Siphoner",
+      "slug": "Vaal_Siphoner",
+      "economyCategory": "atziris_temple",
+      "economyLabel": "Atziri's Temple",
+      "divinePrice": 0.027778,
+      "exaltedPrice": 15.17,
+      "rawPrice": 0.027778,
+      "rawCurrency": "divine"
+    }
+  ]
+}
