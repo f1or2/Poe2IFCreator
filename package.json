@@ -1,6 +1,6 @@
 {
   "name": "poe2-i-f-creator",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Path of Exile 2 Item Filter Creator",
   "main": "./out/main/index.js",
   "author": "f1or",
