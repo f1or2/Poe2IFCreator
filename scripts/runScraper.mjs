@@ -92,7 +92,7 @@ import { jewelsTarget } from './targets/jewels.mjs'
 // 3. ЗБИРАННЯ В ОДИН МАСИВ ДЛЯ ЦИКЛУ
 // ==========================================
 const SCRAPE_TARGETS = [
-  /*currencyTarget,
+  currencyTarget,
   expeditionLogbookTarget,
   mapFragmentsTarget,
   pinnacleKeysTarget,
@@ -140,10 +140,10 @@ const SCRAPE_TARGETS = [
   waystonesTarget,
   uncutSkillGemsTarget,
   uncutSpiritGemsTarget,
-  uncutSupportGemsTarget,*/
+  uncutSupportGemsTarget,
   conquerorsTarget,
- /* vaultKeysTarget,
-  jewelsTarget*/
+  vaultKeysTarget,
+  jewelsTarget
 ]
 
 function isGemTargetConfig(targetConfig) {
