@@ -400,5 +400,14 @@
     "backBtn": "← Back",
     "nextBtn": "Next →",
     "applyBtn": "✓ Apply tags"
+  },
+
+  "updater": {
+    "available": "Update v{{version}} available",
+    "downloading": "Downloading update: {{percent}}%",
+    "downloaded": "Update v{{version}} is ready to install",
+    "restartBtn": "Restart",
+    "laterBtn": "Later",
+    "error": "Failed to check for updates"
   }
 }

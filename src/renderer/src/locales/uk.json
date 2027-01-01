@@ -401,5 +401,14 @@
     "backBtn": "← Назад",
     "nextBtn": "Далі →",
     "applyBtn": "✓ Застосувати теги"
+  },
+
+  "updater": {
+    "available": "Доступне оновлення v{{version}}",
+    "downloading": "Завантаження оновлення: {{percent}}%",
+    "downloaded": "Оновлення v{{version}} готове до встановлення",
+    "restartBtn": "Перезапустити",
+    "laterBtn": "Пізніше",
+    "error": "Помилка перевірки оновлень"
   }
 }
