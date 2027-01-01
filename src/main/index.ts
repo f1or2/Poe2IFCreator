@@ -3,6 +3,7 @@ import { join, extname, normalize, sep } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import * as fs from 'fs/promises'
 import { existsSync } from 'fs'
+import { autoUpdater } from 'electron-updater'
 import icon from '../../resources/icon.png?asset'
 
 protocol.registerSchemesAsPrivileged([
@@ -227,7 +228,7 @@ function createWindow(): void {
 }
 
 app.whenReady().then(() => {
-  electronApp.setAppUserModelId('com.electron')
+  electronApp.setAppUserModelId('com.poe2ifcreator.app')
 
   // poe2-asset://img/<folder>/<file>.webp -> <userData>/db/assets/img/<folder>/<file>.webp
   protocol.handle('poe2-asset', async (request) => {
@@ -538,6 +539,56 @@ app.whenReady().then(() => {
   })
 
   createWindow()
+
+  // ==========================================
+  // IPC ТА ЛОГІКА АВТООНОВЛЕННЯ
+  // ==========================================
+
+  ipcMain.handle('updater:install', () => {
+    stopChildScrapers()
+    isExitingConfirmed = true
+    autoUpdater.quitAndInstall()
+  })
+
+  if (!is.dev) {
+    autoUpdater.autoDownload = true
+    autoUpdater.autoInstallOnAppQuit = true
+
+    autoUpdater.on('update-available', (info) => {
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.webContents.send('updater:status', {
+          status: 'available',
+          version: info.version
+        })
+      }
+    })
+
+    autoUpdater.on('download-progress', (progress) => {
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.webContents.send('updater:status', {
+          status: 'downloading',
+          percent: Math.round(progress.percent)
+        })
+      }
+    })
+
+    autoUpdater.on('update-downloaded', (info) => {
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.webContents.send('updater:status', {
+          status: 'downloaded',
+          version: info.version
+        })
+      }
+    })
+
+    autoUpdater.on('error', (err) => {
+      console.error('[AutoUpdater]', err)
+    })
+
+    void autoUpdater.checkForUpdates().catch((err) => {
+      console.error('[AutoUpdater] Check failed:', err)
+    })
+  }
 
   app.on('activate', function () {
     if (BrowserWindow.getAllWindows().length === 0) createWindow()

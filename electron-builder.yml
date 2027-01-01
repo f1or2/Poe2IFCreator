@@ -1,8 +1,11 @@
-appId: com.electron.app
-productName: poe2-i-f-creator
+appId: com.poe2ifcreator.app
+productName: Poe2IFCreator
 directories:
   buildResources: build
 files:
+  - 'out/**'
+  - 'resources/**'
+  - 'scripts/**'
   - '!**/.vscode/*'
   - '!src/*'
   - '!electron.vite.config.{js,ts,mjs,cjs}'
@@ -12,12 +15,16 @@ files:
 asarUnpack:
   - resources/**
 win:
-  executableName: poe2-i-f-creator
+  executableName: Poe2IFCreator
+  target:
+    - nsis
 nsis:
   artifactName: ${name}-${version}-setup.${ext}
   shortcutName: ${productName}
   uninstallDisplayName: ${productName}
   createDesktopShortcut: always
+  oneClick: false
+  allowToChangeInstallationDirectory: true
 mac:
   entitlementsInherit: build/entitlements.mac.plist
   extendInfo:
@@ -39,5 +46,7 @@ appImage:
   artifactName: ${name}-${version}.${ext}
 npmRebuild: false
 publish:
-  provider: generic
-  url: https://example.com/auto-updates
+  provider: github
+  owner: f1or2
+  repo: Poe2IFCreator
+  

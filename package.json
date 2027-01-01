@@ -1,11 +1,11 @@
 {
   "name": "poe2-i-f-creator",
   "version": "1.0.0",
-  "description": "An Electron application with React and TypeScript",
+  "description": "Path of Exile 2 Item Filter Creator",
   "main": "./out/main/index.js",
-  "author": "example.com",
-  "homepage": "https://electron-vite.org",
-"scripts": {
+  "author": "f1or",
+  "homepage": "https://github.com/f1or2/Poe2IFCreator",
+  "scripts": {
     "format": "prettier --write .",
     "lint": "eslint --cache .",
     "lint:fix": "eslint --cache --fix .",
@@ -20,12 +20,15 @@
     "postinstall": "electron-builder install-app-deps",
     "build:unpack": "npm run build && electron-builder --dir",
     "build:win": "npm run build && electron-builder --win",
+    "release:win": "npm run build && electron-builder --win --publish always",
     "build:mac": "electron-vite build && electron-builder --mac",
     "build:linux": "electron-vite build && electron-builder --linux"
   },
   "dependencies": {
     "@electron-toolkit/preload": "^3.0.2",
     "@electron-toolkit/utils": "^4.0.0",
+    "cheerio": "^1.2.0",
+    "electron-updater": "^6.8.11",
     "i18next": "^26.4.2",
     "react-i18next": "^17.0.13",
     "zustand": "^5.0.15"
@@ -38,7 +41,6 @@
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^5.1.1",
-    "cheerio": "^1.2.0",
     "electron": "^39.2.6",
     "electron-builder": "^26.0.12",
     "electron-vite": "^5.0.0",

@@ -14,6 +14,12 @@ export interface ScraperProgressEvent {
   count?: number
 }
 
+export interface UpdaterStatusEvent {
+  status: 'available' | 'downloading' | 'downloaded'
+  version?: string
+  percent?: number
+}
+
 export interface PriceDbEntry {
   name: string
   baseType?: string
@@ -60,6 +66,8 @@ export interface AppAPI {
     count?: number
   }>
   cancelPriceScraper?: () => Promise<boolean>
+  onUpdaterStatus?: (callback: (event: UpdaterStatusEvent) => void) => () => void
+  installUpdate?: () => Promise<void>
 }
 
 declare global {

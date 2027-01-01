@@ -298,3 +298,36 @@
   color: #e2d5c0;
   font-size: 13px;
 }
+
+/* Плашка автооновлення */
+.updater-toast {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background-color: #18181d;
+  border: 1px solid rgba(229, 169, 60, 0.5);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
+  color: #f3f4f6;
+  font-size: 13px;
+}
+
+.updater-toast-text {
+  white-space: nowrap;
+}
+
+.updater-toast-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.updater-btn {
+  padding: 4px 10px;
+  font-size: 12px;
+}

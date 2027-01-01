@@ -21,6 +21,12 @@ export interface FilterProjectData {
   tiers?: Record<string, FilterTag> // Для зворотної сумісності зі старими збереженнями
 }
 
+interface UpdaterState {
+  status: 'available' | 'downloading' | 'downloaded'
+  version?: string
+  percent?: number
+}
+
 interface ScraperUpdateButtonProps {
   onError: (msg: string) => void
 }
@@ -138,6 +144,7 @@ function App(): JSX.Element {
   const [tempName, setTempName] = useState(projectName)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isAutoWizardOpen, setIsAutoWizardOpen] = useState(false)
+  const [updateInfo, setUpdateInfo] = useState<UpdaterState | null>(null)
   const dropdownRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
@@ -151,6 +158,17 @@ function App(): JSX.Element {
       handlePriceScraperEvent(ev)
     })
   }, [handleScraperEvent, handlePriceScraperEvent])
+
+  useEffect(() => {
+    if (!window.api?.onUpdaterStatus) return
+    return window.api.onUpdaterStatus((ev) => {
+      setUpdateInfo((prev) => ({
+        status: ev.status,
+        version: ev.version ?? prev?.version,
+        percent: ev.percent ?? prev?.percent
+      }))
+    })
+  }, [])
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent): void => {
@@ -337,6 +355,29 @@ function App(): JSX.Element {
     setIsProjectOpen(false)
   }
 
+  const handleInstallUpdate = (): void => {
+    if (isDirty) {
+      showConfirm({
+        message: t('app.confirmUnsavedClose', {
+          defaultValue: t('app.confirmUnsavedHome')
+        }),
+        confirmLabel: t('app.updateWithoutSaving', { defaultValue: 'Оновити без збереження' }),
+        saveAndExitLabel: t('app.saveAndUpdate', { defaultValue: 'Зберегти та оновити' }),
+        onConfirm: () => {
+          void window.api?.installUpdate?.()
+        },
+        onSaveAndExit: async () => {
+          const saved = await saveProjectInternal()
+          if (saved) {
+            void window.api?.installUpdate?.()
+          }
+        }
+      })
+      return
+    }
+    void window.api?.installUpdate?.()
+  }
+
   // Закриття вікна Electron через кастомний оверлей
   useEffect(() => {
     if (!window.api?.onRequestCloseConfirmation) return
@@ -510,6 +551,48 @@ function App(): JSX.Element {
 
       <AutoFilterWizardModal isOpen={isAutoWizardOpen} onClose={() => setIsAutoWizardOpen(false)} />
       <ScraperProgressBanner />
+
+      {updateInfo && (
+        <div className="updater-toast">
+          {updateInfo.status === 'downloaded' ? (
+            <>
+              <span className="updater-toast-text">
+                🚀{' '}
+                {t('app.updateReady', {
+                  version: updateInfo.version ? `v${updateInfo.version}` : '',
+                  defaultValue: `Оновлення ${updateInfo.version ? `v${updateInfo.version} ` : ''}готове`
+                })}
+              </span>
+              <div className="updater-toast-actions">
+                <button
+                  type="button"
+                  onClick={handleInstallUpdate}
+                  className="app-btn app-btn-primary updater-btn"
+                >
+                  {t('app.restartToUpdate', { defaultValue: 'Перезапустити' })}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setUpdateInfo(null)}
+                  className="app-btn updater-btn"
+                >
+                  {t('app.later', { defaultValue: 'Пізніше' })}
+                </button>
+              </div>
+            </>
+          ) : (
+            <span className="updater-toast-text">
+              ⬇️{' '}
+              {t('app.downloadingUpdate', {
+                version: updateInfo.version ? `v${updateInfo.version}` : '',
+                defaultValue: `Завантаження оновлення ${updateInfo.version ? `v${updateInfo.version}` : ''}`
+              })}
+              {typeof updateInfo.percent === 'number' ? ` (${updateInfo.percent}%)` : '...'}
+            </span>
+          )}
+        </div>
+      )}
+
       <DialogOverlay dialog={dialog} onClose={closeDialog} />
     </>
   )

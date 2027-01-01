@@ -15,8 +15,15 @@ export interface ScraperProgressEvent {
   count?: number
 }
 
+export interface UpdaterStatusEvent {
+  status: 'available' | 'downloading' | 'downloaded'
+  version?: string
+  percent?: number
+}
+
 export interface PriceDbEntry {
   name: string
+  baseType?: string
   slug: string
   economyCategory: string
   economyLabel: string
@@ -60,6 +67,8 @@ export interface AppAPI {
     count?: number
   }>
   cancelPriceScraper?: () => Promise<boolean>
+  onUpdaterStatus?: (callback: (event: UpdaterStatusEvent) => void) => () => void
+  installUpdate?: () => Promise<void>
 }
 
 declare global {
@@ -100,7 +109,16 @@ const api: AppAPI = {
   },
   loadPricesDb: () => ipcRenderer.invoke('prices:load'),
   startPriceScraper: () => ipcRenderer.invoke('prices:scraper-start'),
-  cancelPriceScraper: () => ipcRenderer.invoke('prices:scraper-cancel')
+  cancelPriceScraper: () => ipcRenderer.invoke('prices:scraper-cancel'),
+  onUpdaterStatus: (callback) => {
+    const listener = (_event: Electron.IpcRendererEvent, data: UpdaterStatusEvent): void =>
+      callback(data)
+    ipcRenderer.on('updater:status', listener)
+    return () => {
+      ipcRenderer.removeListener('updater:status', listener)
+    }
+  },
+  installUpdate: () => ipcRenderer.invoke('updater:install')
 }
 
 if (process.contextIsolated) {
