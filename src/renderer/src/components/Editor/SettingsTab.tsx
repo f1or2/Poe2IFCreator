@@ -65,6 +65,8 @@ export const SettingsTab: React.FC = () => {
   const { t } = useTranslation()
   const {
     selectedItem,
+    selectedItems,
+    clearSelectedItems,
     styles,
     tags,
     updateItemStyle,
@@ -72,8 +74,11 @@ export const SettingsTab: React.FC = () => {
     resetItemStyle,
     resetTagStyle,
     createTagWithItem,
+    createTagWithItems,
     addItemToTag,
+    addItemsToTag,
     removeItemFromTag,
+    removeItemsFromTags,
     renameTag
   } = useStore()
 
@@ -81,6 +86,8 @@ export const SettingsTab: React.FC = () => {
   const [activeSubTab, setActiveSubTab] = useState<SettingsSubTab>('colors')
   const [isCreatingTag, setIsCreatingTag] = useState(false)
   const [newTagName, setNewTagName] = useState('')
+  const [isCreatingMultiTag, setIsCreatingMultiTag] = useState(false)
+  const [multiTagName, setMultiTagName] = useState('')
   const [isEditingTagName, setIsEditingTagName] = useState(false)
   const [tempTagName, setTempTagName] = useState('')
   const [showItemsList, setShowItemsList] = useState(false)
@@ -100,6 +107,12 @@ export const SettingsTab: React.FC = () => {
   const availableTags = useMemo(() => {
     return Object.values(tags)
   }, [tags])
+
+  const taggedSelectedCount = useMemo(() => {
+    if (selectedItems.length === 0) return 0
+    const allTaggedIds = new Set(Object.values(tags).flatMap((tag) => tag.items))
+    return selectedItems.filter((id) => allTaggedIds.has(id)).length
+  }, [selectedItems, tags])
 
   if (!selectedItem) {
     return <p className="settings-placeholder">{t('settings.placeholder')}</p>
@@ -121,7 +134,6 @@ export const SettingsTab: React.FC = () => {
       ? uniqueBaseInfo.siblings.filter((id) => id !== selectedItem)
       : []
 
-  // Прямі оновлення DOM для 60 FPS прев'ю без запису в Zustand і без перерендеру SettingsTab
   const handlePreviewFontSize = (size: number): void => {
     if (previewTextRef.current) {
       previewTextRef.current.style.fontSize = `${size * 0.65}px`
@@ -216,6 +228,14 @@ export const SettingsTab: React.FC = () => {
     }
   }
 
+  const handleCreateMultiTag = (): void => {
+    if (multiTagName.trim() && selectedItems.length > 0) {
+      createTagWithItems(multiTagName.trim(), selectedItems)
+      setMultiTagName('')
+      setIsCreatingMultiTag(false)
+    }
+  }
+
   const handleRenameTagSubmit = (): void => {
     if (parentTag && tempTagName.trim()) {
       renameTag(parentTag.id, tempTagName.trim())
@@ -226,6 +246,130 @@ export const SettingsTab: React.FC = () => {
   return (
     <div className="settings-tab-layout">
       <div className="settings-main-column">
+        {/* Панель мультивиділення */}
+        {selectedItems.length > 1 && (
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: '8px',
+              padding: '8px 10px',
+              marginBottom: '10px',
+              borderRadius: '6px',
+              backgroundColor: 'rgba(56, 189, 248, 0.12)',
+              border: '1px solid rgba(56, 189, 248, 0.4)',
+              fontSize: '12px',
+              color: '#bae6fd'
+            }}
+          >
+            <span>
+              ✓{' '}
+              {t('settings.multiSelectedCount', {
+                count: selectedItems.length,
+                defaultValue: `Виділено предметів: ${selectedItems.length}`
+              })}
+            </span>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+              {isCreatingMultiTag ? (
+                <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                  <input
+                    type="text"
+                    placeholder={t('settings.newTagPlaceholder')}
+                    value={multiTagName}
+                    onChange={(e) => setMultiTagName(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') handleCreateMultiTag()
+                      if (e.key === 'Escape') {
+                        setIsCreatingMultiTag(false)
+                        setMultiTagName('')
+                      }
+                    }}
+                    autoFocus
+                    className="rule-card-name-input"
+                    style={{ width: '130px', fontSize: '12px' }}
+                  />
+                  <button
+                    type="button"
+                    onClick={handleCreateMultiTag}
+                    className="settings-sound-btn"
+                    style={{ padding: '4px 8px', fontSize: '11px' }}
+                  >
+                    {t('settings.okBtn')}
+                  </button>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setIsCreatingMultiTag(true)}
+                  className="settings-sound-btn"
+                  style={{ padding: '4px 8px', fontSize: '11px' }}
+                >
+                  + {t('settings.newTagBtn')}
+                </button>
+              )}
+
+              {availableTags.length > 0 && (
+                <select
+                  className="settings-select"
+                  style={{ fontSize: '11px', padding: '4px 6px', maxWidth: '150px' }}
+                  defaultValue=""
+                  onChange={(e) => {
+                    if (e.target.value) {
+                      addItemsToTag(e.target.value, selectedItems)
+                      e.target.value = ''
+                    }
+                  }}
+                >
+                  <option value="" disabled>
+                    + {t('settings.addTagSelect')}...
+                  </option>
+                  {availableTags.map((tag) => (
+                    <option key={tag.id} value={tag.id}>
+                      {tag.name}
+                    </option>
+                  ))}
+                </select>
+              )}
+
+              {taggedSelectedCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() => removeItemsFromTags(selectedItems)}
+                  className="settings-reset-btn"
+                  style={{
+                    padding: '4px 8px',
+                    fontSize: '11px',
+                    color: '#ff7777',
+                    borderColor: 'rgba(255, 119, 119, 0.35)'
+                  }}
+                  title={t('settings.removeSelectedFromTagTooltip', {
+                    defaultValue: 'Прибрати виділені предмети з тегів'
+                  })}
+                >
+                  − {t('settings.removeBtn')} ({taggedSelectedCount})
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={() => {
+                  clearSelectedItems()
+                  setIsCreatingMultiTag(false)
+                  setMultiTagName('')
+                }}
+                className="settings-reset-btn"
+                style={{ padding: '3px 7px', fontSize: '11px' }}
+                title={t('settings.clearSelectionTooltip', { defaultValue: 'Скинути виділення' })}
+              >
+                ✕
+              </button>
+            </div>
+          </div>
+        )}
+
         {/* Шапка */}
         <div className="settings-top-header">
           <div className="settings-header-title">

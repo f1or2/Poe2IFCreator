@@ -140,10 +140,10 @@ const SCRAPE_TARGETS = [
   waystonesTarget,
   uncutSkillGemsTarget,
   uncutSpiritGemsTarget,
-  uncutSupportGemsTarget,
+  uncutSupportGemsTarget,*/
   conquerorsTarget,
-  vaultKeysTarget,*/
-  jewelsTarget
+ /* vaultKeysTarget,
+  jewelsTarget*/
 ]
 
 function isGemTargetConfig(targetConfig) {

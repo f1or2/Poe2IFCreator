@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useStore } from '../../Store/useStore'
 import { ItemTooltip, ItemTooltipData } from '../ItemToolTip/ItemTooltip'
 import './Slot.css'
 
@@ -34,10 +35,12 @@ const SlotComponent: React.FC<SlotProps> = ({
 }) => {
   const { t } = useTranslation()
   const [hoverPos, setHoverPos] = useState<{ x: number; y: number } | null>(null)
+  const isMultiSelected = useStore((s) => s.selectedItems.includes(id))
 
   const classes = [
     'item-slot',
     isSelected ? 'selected' : '',
+    isMultiSelected ? 'multi-selected' : '',
     isSameTier ? 'same-tier' : '',
     isHidden ? 'is-hidden-item' : ''
   ]
@@ -72,6 +75,7 @@ const SlotComponent: React.FC<SlotProps> = ({
       >
         {iconUrl && <img src={iconUrl} alt={id} className="item-slot-icon" />}
         {tier && <span className="item-slot-tier">{tier}</span>}
+        {isMultiSelected && <span className="item-multi-select-badge">✓</span>}
         {isHidden && (
           <span className="item-hidden-indicator" title={t('slot.hiddenTooltip')}>
             🙈

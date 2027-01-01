@@ -95,3 +95,28 @@
   opacity: 0.8;
   pointer-events: none;
 }
+
+.item-slot.multi-selected {
+  border-color: #38bdf8;
+  box-shadow:
+    inset 0 0 8px rgba(56, 189, 248, 0.45),
+    0 0 6px rgba(56, 189, 248, 0.5);
+  background-color: rgba(56, 189, 248, 0.14);
+}
+
+.item-multi-select-badge {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background-color: #38bdf8;
+  color: #0b1120;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 14px;
+  text-align: center;
+  pointer-events: none;
+  z-index: 3;
+}

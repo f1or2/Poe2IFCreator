@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo } from 'react'
+import React, { useCallback, useEffect, useMemo, useRef } from 'react'
 import { useStore } from '../Store/useStore'
 import { getLinkedItemIds } from '../utils/uniqueBaseHelper'
 
@@ -11,6 +11,44 @@ export interface StashSlotSelection {
 
 export const useStashSlotSelection = (): StashSlotSelection => {
   const { selectedItem, tags, styles } = useStore()
+  const isFKeyPressedRef = useRef(false)
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent): void => {
+      if (e.code !== 'KeyF') return
+      const target = e.target as HTMLElement | null
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return
+      }
+      isFKeyPressedRef.current = true
+    }
+
+    const handleKeyUp = (e: KeyboardEvent): void => {
+      if (e.code === 'KeyF') {
+        isFKeyPressedRef.current = false
+      }
+    }
+
+    const handleBlur = (): void => {
+      isFKeyPressedRef.current = false
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    window.addEventListener('keyup', handleKeyUp)
+    window.addEventListener('blur', handleBlur)
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      window.removeEventListener('keyup', handleKeyUp)
+      window.removeEventListener('blur', handleBlur)
+    }
+  }, [])
 
   // Хелпер: чи прихований предмет
   const checkIsHidden = useCallback(
@@ -50,6 +88,13 @@ export const useStashSlotSelection = (): StashSlotSelection => {
     const currentTags = state.tags
     const currentStyles = state.styles
 
+    // Якщо затиснуто F — додаємо/прибираємо предмет із мультивиділення
+    if (isFKeyPressedRef.current) {
+      e.preventDefault()
+      state.toggleItemSelection(id)
+      return
+    }
+
     // Якщо затиснуто Ctrl або Cmd (Mac) — перемикаємо видимість
     if (e.ctrlKey || e.metaKey) {
       const parentTier = Object.values(currentTags).find((t) => t.items.includes(id))
@@ -65,7 +110,7 @@ export const useStashSlotSelection = (): StashSlotSelection => {
       return
     }
 
-    // Звичайний клік — вибір предмета для налаштувань
+    // Звичайний клік — вибір одного предмета (і скидання мультивиділення)
     state.setSelectedItem(id)
   }, [])
 

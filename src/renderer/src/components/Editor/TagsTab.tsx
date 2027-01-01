@@ -21,12 +21,16 @@ export const TagsTab: React.FC = () => {
     tags = {},
     setSelectedItem,
     selectedItem,
+    selectedItems,
+    clearSelectedItems,
     createTag,
     addItemToTag,
+    addItemsToTag,
     updateTagStyle,
     renameTag,
     deleteTag,
-    removeItemFromTag
+    removeItemFromTag,
+    removeItemsFromTag
   } = useStore()
 
   const [search, setSearch] = useState('')
@@ -110,7 +114,6 @@ export const TagsTab: React.FC = () => {
     const existingSet = new Set(activeTag.items)
     const results: AddableItemOption[] = []
 
-    // 1. Пошук серед глобальних правил
     for (const rule of GLOBAL_RULES) {
       if (existingSet.has(rule.id)) continue
       const label = getGlobalRuleLabel(rule, t)
@@ -125,7 +128,6 @@ export const TagsTab: React.FC = () => {
       }
     }
 
-    // 2. Пошук серед звичайних предметів із itemsDb.json
     for (const item of allItems) {
       if (existingSet.has(item.id)) continue
       const name = item.name || item.id
@@ -369,6 +371,88 @@ export const TagsTab: React.FC = () => {
                 </div>
               </div>
             </div>
+
+            {/* Швидке додавання / видалення виділених предметів */}
+            {selectedItems.length > 0 &&
+              (() => {
+                const activeSet = new Set(activeTag.items)
+                const inActiveTag = selectedItems.filter((id) => activeSet.has(id))
+                const notInActiveTag = selectedItems.filter((id) => !activeSet.has(id))
+
+                return (
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: '8px',
+                      padding: '6px 10px',
+                      marginBottom: '8px',
+                      borderRadius: '6px',
+                      backgroundColor: 'rgba(56, 189, 248, 0.12)',
+                      border: '1px solid rgba(56, 189, 248, 0.4)',
+                      fontSize: '12px',
+                      color: '#bae6fd'
+                    }}
+                  >
+                    <span>
+                      ✓{' '}
+                      {t('settings.multiSelectedCount', {
+                        count: selectedItems.length,
+                        defaultValue: `Виділено предметів: ${selectedItems.length}`
+                      })}
+                    </span>
+                    <div style={{ display: 'flex', gap: '6px' }}>
+                      {notInActiveTag.length > 0 && (
+                        <button
+                          type="button"
+                          className="tiers-create-confirm-btn"
+                          style={{ width: 'auto', padding: '4px 10px', fontSize: '11px' }}
+                          onClick={() => addItemsToTag(activeTag.id, notInActiveTag)}
+                        >
+                          +{' '}
+                          {t('tiersTab.addSelectedBtn', {
+                            count: notInActiveTag.length,
+                            defaultValue: `Додати (${notInActiveTag.length})`
+                          })}
+                        </button>
+                      )}
+
+                      {inActiveTag.length > 0 && (
+                        <button
+                          type="button"
+                          className="tiers-create-cancel-btn"
+                          style={{
+                            width: 'auto',
+                            padding: '4px 10px',
+                            fontSize: '11px',
+                            color: '#ff7777',
+                            borderColor: 'rgba(255, 119, 119, 0.4)'
+                          }}
+                          onClick={() => removeItemsFromTag(activeTag.id, inActiveTag)}
+                        >
+                          −{' '}
+                          {t('tiersTab.removeSelectedBtn', {
+                            count: inActiveTag.length,
+                            defaultValue: `Видалити (${inActiveTag.length})`
+                          })}
+                        </button>
+                      )}
+
+                      <button
+                        type="button"
+                        className="tiers-create-cancel-btn"
+                        onClick={clearSelectedItems}
+                        title={t('settings.clearSelectionTooltip', {
+                          defaultValue: 'Скинути виділення'
+                        })}
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  </div>
+                )
+              })()}
 
             {/* Пошук і додавання предметів у тег */}
             <div className="tier-add-item-box">

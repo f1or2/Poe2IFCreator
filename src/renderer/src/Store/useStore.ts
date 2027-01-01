@@ -119,6 +119,10 @@ interface AppState {
   selectedItem: string | null
   setSelectedItem: (id: string | null) => void
 
+  selectedItems: string[]
+  toggleItemSelection: (id: string) => void
+  clearSelectedItems: () => void
+
   styles: Record<string, ItemStyle>
   tags: Record<string, FilterTag>
   savedSnapshot: SavedProjectSnapshot | null
@@ -138,8 +142,12 @@ interface AppState {
 
   createTag: (tagName: string) => string
   createTagWithItem: (tagName: string, initialItem: string, category?: string) => void
+  createTagWithItems: (tagName: string, items: string[]) => string
   addItemToTag: (tagId: string, item: string) => void
+  addItemsToTag: (tagId: string, items: string[]) => void
   removeItemFromTag: (tagId: string, item: string) => void
+  removeItemsFromTag: (tagId: string, items: string[]) => void
+  removeItemsFromTags: (items: string[]) => void
   renameTag: (tagId: string, newName: string) => void
   deleteTag: (tagId: string) => void
 
@@ -276,7 +284,34 @@ export const useStore = create<AppState>()(
       setHasActiveSession: (hasSession) => set({ hasActiveSession: hasSession }),
 
       selectedItem: 'Chaos Orb',
-      setSelectedItem: (id) => set({ selectedItem: id }),
+      setSelectedItem: (id) => set({ selectedItem: id, selectedItems: [] }),
+
+      selectedItems: [],
+      toggleItemSelection: (id) =>
+        set((state) => {
+          const current = state.selectedItems
+          if (current.includes(id)) {
+            const next = current.filter((item) => item !== id)
+            return {
+              selectedItems: next,
+              selectedItem:
+                state.selectedItem === id
+                  ? (next[next.length - 1] ?? state.selectedItem)
+                  : state.selectedItem
+            }
+          }
+
+          const base =
+            current.length === 0 && state.selectedItem && state.selectedItem !== id
+              ? [state.selectedItem]
+              : current
+
+          return {
+            selectedItems: [...base, id],
+            selectedItem: id
+          }
+        }),
+      clearSelectedItems: () => set({ selectedItems: [] }),
 
       styles: {},
       tags: {},
@@ -444,6 +479,51 @@ export const useStore = create<AppState>()(
           }
         }),
 
+      createTagWithItems: (tagName, items) => {
+        const tagId = `tag_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`
+        set((state) => {
+          const allLinkedIds = Array.from(new Set(items.flatMap((item) => getLinkedItemIds(item))))
+          const linkedSet = new Set(allLinkedIds)
+          const baseStyle = (items[0] && state.styles[items[0]]) || { hidden: false }
+
+          const updatedStyles = { ...state.styles }
+          allLinkedIds.forEach((linkedId) => {
+            delete updatedStyles[linkedId]
+          })
+
+          const updatedTags = { ...state.tags }
+          Object.keys(updatedTags).forEach((tKey) => {
+            const filteredItems = updatedTags[tKey].items.filter((i) => !linkedSet.has(i))
+            if (filteredItems.length === 0) {
+              delete updatedTags[tKey]
+            } else {
+              updatedTags[tKey] = {
+                ...updatedTags[tKey],
+                items: filteredItems,
+                category: calculateTagCategory(filteredItems)
+              }
+            }
+          })
+
+          return {
+            isDirty: true,
+            selectedItems: [],
+            styles: updatedStyles,
+            tags: {
+              ...updatedTags,
+              [tagId]: {
+                id: tagId,
+                name: tagName.trim() || i18n.t('store.defaultTierName'),
+                category: calculateTagCategory(allLinkedIds),
+                items: allLinkedIds,
+                style: baseStyle
+              }
+            }
+          }
+        })
+        return tagId
+      },
+
       addItemToTag: (tagId, item) =>
         set((state) => {
           const tag = state.tags[tagId]
@@ -490,6 +570,52 @@ export const useStore = create<AppState>()(
           }
         }),
 
+      addItemsToTag: (tagId, items) =>
+        set((state) => {
+          const tag = state.tags[tagId]
+          if (!tag || items.length === 0) return state
+
+          const allLinkedIds = Array.from(new Set(items.flatMap((item) => getLinkedItemIds(item))))
+          const linkedSet = new Set(allLinkedIds)
+
+          const updatedTags = { ...state.tags }
+          Object.keys(updatedTags).forEach((tKey) => {
+            if (tKey === tagId) return
+            const filteredItems = updatedTags[tKey].items.filter((i) => !linkedSet.has(i))
+            if (filteredItems.length === 0) {
+              delete updatedTags[tKey]
+            } else {
+              updatedTags[tKey] = {
+                ...updatedTags[tKey],
+                items: filteredItems,
+                category: calculateTagCategory(filteredItems)
+              }
+            }
+          })
+
+          const existingSet = new Set(tag.items)
+          const itemsToAdd = allLinkedIds.filter((linkedId) => !existingSet.has(linkedId))
+          const newItems = [...tag.items, ...itemsToAdd]
+
+          updatedTags[tagId] = {
+            ...tag,
+            items: newItems,
+            category: calculateTagCategory(newItems)
+          }
+
+          const updatedStyles = { ...state.styles }
+          allLinkedIds.forEach((linkedId) => {
+            delete updatedStyles[linkedId]
+          })
+
+          return {
+            isDirty: true,
+            selectedItems: [],
+            styles: updatedStyles,
+            tags: updatedTags
+          }
+        }),
+
       removeItemFromTag: (tagId, item) =>
         set((state) => {
           const tag = state.tags[tagId]
@@ -518,6 +644,86 @@ export const useStore = create<AppState>()(
 
           return {
             isDirty: true,
+            tags: updatedTags,
+            styles: updatedStyles
+          }
+        }),
+
+      removeItemsFromTag: (tagId, items) =>
+        set((state) => {
+          const tag = state.tags[tagId]
+          if (!tag || items.length === 0) return state
+
+          const allLinkedIds = Array.from(new Set(items.flatMap((item) => getLinkedItemIds(item))))
+          const linkedSet = new Set(allLinkedIds)
+
+          const removedIds = tag.items.filter((i) => linkedSet.has(i))
+          if (removedIds.length === 0) return state
+
+          const newItems = tag.items.filter((i) => !linkedSet.has(i))
+          const updatedTags = { ...state.tags }
+
+          if (newItems.length === 0) {
+            delete updatedTags[tagId]
+          } else {
+            updatedTags[tagId] = {
+              ...tag,
+              items: newItems,
+              category: calculateTagCategory(newItems)
+            }
+          }
+
+          const updatedStyles = { ...state.styles }
+          removedIds.forEach((linkedId) => {
+            updatedStyles[linkedId] = { ...tag.style }
+          })
+
+          return {
+            isDirty: true,
+            selectedItems: [],
+            tags: updatedTags,
+            styles: updatedStyles
+          }
+        }),
+
+      removeItemsFromTags: (items) =>
+        set((state) => {
+          if (items.length === 0) return state
+
+          const allLinkedIds = Array.from(new Set(items.flatMap((item) => getLinkedItemIds(item))))
+          const linkedSet = new Set(allLinkedIds)
+
+          const updatedTags = { ...state.tags }
+          const updatedStyles = { ...state.styles }
+          let changed = false
+
+          Object.keys(updatedTags).forEach((tagId) => {
+            const tag = updatedTags[tagId]
+            const removedFromThisTag = tag.items.filter((i) => linkedSet.has(i))
+            if (removedFromThisTag.length === 0) return
+
+            changed = true
+            const newItems = tag.items.filter((i) => !linkedSet.has(i))
+            if (newItems.length === 0) {
+              delete updatedTags[tagId]
+            } else {
+              updatedTags[tagId] = {
+                ...tag,
+                items: newItems,
+                category: calculateTagCategory(newItems)
+              }
+            }
+
+            removedFromThisTag.forEach((linkedId) => {
+              updatedStyles[linkedId] = { ...tag.style }
+            })
+          })
+
+          if (!changed) return state
+
+          return {
+            isDirty: true,
+            selectedItems: [],
             tags: updatedTags,
             styles: updatedStyles
           }
@@ -634,6 +840,7 @@ export const useStore = create<AppState>()(
         set((state) => ({
           styles: newStyles,
           tags: newTags,
+          selectedItems: [],
           savedSnapshot: cloneSnapshot(
             state.projectName,
             state.currentFilePath,
@@ -663,7 +870,8 @@ export const useStore = create<AppState>()(
           const snap = state.savedSnapshot
           if (!snap) {
             return {
-              isDirty: false
+              isDirty: false,
+              selectedItems: []
             }
           }
           return {
@@ -671,6 +879,7 @@ export const useStore = create<AppState>()(
             currentFilePath: snap.currentFilePath,
             styles: JSON.parse(JSON.stringify(snap.styles)),
             tags: JSON.parse(JSON.stringify(snap.tags)),
+            selectedItems: [],
             isDirty: false
           }
         }),
@@ -685,6 +894,7 @@ export const useStore = create<AppState>()(
           tags: {},
           savedSnapshot: cloneSnapshot(cleanName, null, {}, {}),
           selectedItem: 'Chaos Orb',
+          selectedItems: [],
           isAdvancedOpen: false,
           isDirty: false,
           isProjectOpen: true,
